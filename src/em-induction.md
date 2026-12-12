@@ -87,6 +87,46 @@ $0.5=2/(s/0.2+0.2/s)$. With $u=s/0.2$: $u^2-4u+1=0$, $u=0.268$, $s=5.4\%$.
 DOL: $36\times0.04=1.44\,T_{fl}$. Star–delta: $0.48\,T_{fl}$.
 :::
 
+## Rotor-fed induction motor
+
+Supply the rotor and short the stator. The rotor field turns at $N_s$ relative to the rotor, so the rotor turns **opposite** to its own field, at $N$. In space the field then moves at $N_s-N=sN_s$, opposite to the rotor's rotation. Stator currents have frequency $sf$, and both fields are still stationary relative to each other.
+
+## Rotor current locus
+
+:::derive Circle for the rotor current
+$I_2=\dfrac{E_2}{\sqrt{(R_2/s)^2+x_2^2}}$ and $\sin\theta_2=\dfrac{x_2}{\sqrt{(R_2/s)^2+x_2^2}}$. Therefore $I_2=\dfrac{E_2}{x_2}\sin\theta_2$.
+:::
+
+:::result
+The tip of $\bar I_2$ moves on a circle of diameter $E_2/x_2$.
+:::
+
+## Braking calculations
+
+- **Regenerative:** speed above $N_s$, slip negative. Put $T<0$ in the torque equation and take the small-$\lvert s\rvert$ root (stable side).
+- **Plugging:** two supply leads swapped, slip becomes $2-s$. Current is limited by added rotor resistance $R'$: $I=V/\lvert R_1+R'/(2-s)+jX\rvert$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> A 4-pole, 50 Hz slip-ring motor is fed on the rotor side with the stator shorted, and runs at 1440 rpm. Find stator frequency and the field speeds.
+
+:::answer
+$s=0.04$, stator frequency 2 Hz. Stator field: 60 rpm w.r.t. stator, opposite to rotation; 1500 rpm w.r.t. rotor; zero w.r.t. rotor field.
+:::
+
+<span class="tag">IES 2013</span> 400 V, 6-pole, 50 Hz star motor, $R_1=R_2'=1$ Ω, $X_1=X_2'=2$ Ω, turns ratio 2.3. (a) Speed when regenerating 100 N·m. (b) Plugging from 950 rpm with current limited to 1.5 times full-load value: external resistance and braking torque.
+
+:::answer
+(a) With $a=R_2'/s$: $a^2+17.28a+17=0$, stable root $a=-16.23$, $s=-0.0616$, $N=1062$ rpm.
+(b) $I_{fl}=230.9/\lvert21+j4\rvert=10.80$ A, limit 16.2 A. Plugging slip 1.95 gives $R'=24.7$ Ω, so external $=23.7$ Ω referred, $4.48$ Ω in the rotor. Torque $=95.4$ N·m.
+:::
+
+<span class="tag">IES 2016</span> A 12-pole, 50 Hz motor takes 250 A, 100 kW on short circuit; rotor resistance (referred) equals stator resistance. Find starting torque.
+
+:::answer
+Half the input crosses to rotor copper: $P_g=50$ kW. $\omega_s=52.36$ rad/s, so $T=955$ N·m (at the test voltage).
+:::
+
 ## Interview questions
 
 **Why can an induction motor never run at synchronous speed?**

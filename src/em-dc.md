@@ -79,6 +79,50 @@ $I=20\sqrt2=28.28$ A. $N=1000\times\dfrac{(240-28.28)/28.28}{220/20}=681$ rpm.
 $0.02\times720\times1000/60=240$ V ($P=A$).
 :::
 
+## Build-up of a shunt generator: what happens if…
+
+| Change | Builds up? |
+|---|---|
+| Rotation reversed | No: field current now opposes residual flux |
+| Field connections reversed | No |
+| Residual magnetism reversed | Yes, with reversed polarity |
+| Rotation **and** field connections reversed | Yes, with reversed polarity |
+| Field resistance above critical, or speed below critical | No (only a small residual voltage) |
+
+**Why laminate the poles when the field is DC?** The rotating armature slots make the air-gap flux pulsate at the pole face, inducing eddy currents there.
+
+## Fan loads and coupled series motors
+
+For a fan $T\propto N^2$. For an unsaturated series motor $T\propto I^2$, so $I\propto N$. Then use $N\propto E/I$.
+
+For two machines on one shaft, write each back EMF as $E_k=c_kNI$, using its own test data to find $c_kI$, and add the EMFs of machines in series.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2013</span> A 220 V shunt motor takes 20 A at 2500 rpm; $R_a=0.4$ Ω, $R_{sh}=176$ Ω. A 0.1 Ω series winding makes it long-shunt differential compound, changing flux by 11% at the same torque. Find the new speed.
+
+:::answer
+$I_a=18.75$ A, new $I_a=18.75/0.89=21.07$ A. $E_1=212.5$ V, $E_2=220-21.07(0.5)=209.5$ V. $N_2=2500\times\dfrac{209.5}{212.5}\times\dfrac1{0.89}=2769$ rpm.
+:::
+
+<span class="tag">IES 2013</span> Two series motors, total resistance 0.36 Ω each, run at 700 and 750 rpm taking 50 A at 500 V. Coupled and connected in series on 500 V, drawing 50 A, find the speed.
+
+:::answer
+Each $E=482$ V at its own speed. $482N\left(\dfrac1{700}+\dfrac1{750}\right)=500-36$, so $N=348.5$ rpm.
+:::
+
+<span class="tag">IES 2016</span> A 240 V series motor takes 40 A at rated output, 1500 rpm; resistance 0.3 Ω. Find the added resistance for rated torque at starting and at 1000 rpm.
+
+:::answer
+Rated torque means 40 A. Start: $240/40-0.3=5.7$ Ω. At 1000 rpm: $E=228\times2/3=152$ V, $R=(240-152)/40-0.3=1.9$ Ω.
+:::
+
+<span class="tag">IES 2016</span> A 220 V series motor driving a fan takes 25 A at 300 rpm; $R_a=0.6$ Ω, $R_{se}=0.4$ Ω. Find fan power, torque, and the resistance for 200 rpm.
+
+:::answer
+$E=195$ V, $P=4875$ W, $T=155$ N·m. At 200 rpm $I=25\times\tfrac23=16.67$ A and $E=195\times\tfrac23\times\tfrac23=86.7$ V. $R=(220-86.7)/16.67-1=7$ Ω. Power $=1444$ W.
+:::
+
 ## Interview questions
 
 **Why never start a series motor without load?**

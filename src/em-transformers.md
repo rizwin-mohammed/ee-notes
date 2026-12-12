@@ -95,6 +95,62 @@ $0.8+3=3.8\%$. Maximum $=\sqrt{26}=5.1\%$ at pf $0.196$ lag.
 $k=2/3$, rating $=10/(1/3)=30$ kVA.
 :::
 
+## Inductances from core dimensions
+
+:::derive Self and mutual inductance
+Reluctance $\mathcal R=\dfrac{l}{\mu_0\mu_rA}$ and flux $\phi=NI/\mathcal R$. Linkage per ampere gives
+:::
+
+:::result
+$$L_1=\frac{N_1^2}{\mathcal R},\qquad L_2=\frac{N_2^2}{\mathcal R},\qquad M=\frac{N_1N_2}{\mathcal R}=k\sqrt{L_1L_2}$$
+:::
+
+**Scaling:** if every linear dimension is multiplied by $k$, core area goes as $k^2$ and volume as $k^3$. At the same flux density and frequency, volts per turn $\propto k^2$ and core loss $\propto k^3$.
+
+## Autotransformer rating gain
+
+:::result
+$$\frac{S_{auto}}{S_{2w}}=\frac{V_H}{V_H-V_L}=\frac1{1-V_L/V_H}$$
+:::
+
+The gain is large when the two voltages are close (ratio near 1) and tends to 1 when they are very different.
+
+## Three single-phase units as a bank
+
+The bank rating is $3\times$ one unit. Analyse **one unit** using its own phase voltage and current: star side $V_{ph}=V_L/\sqrt3$, delta side $V_{ph}=V_L$. Efficiency of the bank equals that of one unit.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2016</span> Core area 12 cm², magnetic path 50 cm, $\mu_r=20000$, turns 500 and 1000. Find $L_1$, $L_2$, $M$.
+
+:::answer
+$\mathcal R=1.66\times10^4$ A/Wb. $L_1=15.08$ H, $L_2=60.3$ H, $M=30.16$ H (linear core assumed).
+:::
+
+<span class="tag">IES 2012</span> Full-load regulation is 6% at 0.8 lagging and 6.6% at 0.6 lagging. Full-load copper loss equals iron loss. Find the pf of maximum regulation and the full-load efficiency at unity pf.
+
+:::answer
+$0.8r+0.6x=6$, $0.6r+0.8x=6.6$ give $r=3\%$, $x=6\%$. Maximum at $\cos\phi=r/z=0.447$ lag. $\eta=1/(1+0.03+0.03)=94.3\%$.
+:::
+
+<span class="tag">IES 2014</span> A 50 kVA transformer has maximum efficiency 97.4% at 90% load, unity pf. Find the efficiency at full load, 0.8 pf.
+
+:::answer
+Losses at 45 kW: $45(1/0.974-1)=1.201$ kW, so $P_i=0.601$ kW and $P_{cu,fl}=0.601/0.81=0.742$ kW. $\eta=40/41.34=96.75\%$.
+:::
+
+<span class="tag">IES 2016</span> 25 kVA, 2300/230 V: core loss 250 W, copper loss 300 W at half load. Find efficiency at full load, 0.866 lagging.
+
+:::answer
+$P_{cu,fl}=1200$ W. $\eta=21650/(21650+1450)=93.72\%$.
+:::
+
+<span class="tag">IES 2013</span> Three 11 kVA, 220/440 V units form a Y–Δ step-up bank. Primary winding: 39.5 mΩ, $R_c=240$ Ω. Secondary winding: 133.5 mΩ. Find bank rating and efficiency at full load, 0.8 lagging.
+
+:::answer
+33 kVA. Per unit: $I_1=50$ A, $I_2=25$ A, copper $=98.8+83.4=182$ W, core $=220^2/240=202$ W. $\eta=8800/9184=95.8\%$.
+:::
+
 ## Interview questions
 
 **Why is the SC test done on the HV side?**

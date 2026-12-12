@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generation · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>Generation</span><button id="open">Open all answers</button><button id="theme">Light / dark</button></header>
+<div class="wrap"><nav><a class="" href="index.html">Home</a><details open><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Corona, insulators, cables, distribution</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="here" href="ps-generation.html">Generation</a><a class="sub" href="#s1">Comparing the main plant types</a><a class="sub" href="#s2">Hydroelectric plants</a><a class="sub" href="#s3">Thermal (steam) plants</a><a class="sub" href="#s4">Nuclear plants</a><a class="sub" href="#s5">Gas turbine and combined cycle</a><a class="sub" href="#s6">Economics</a><a class="sub" href="#s7">Practice numericals</a><a class="sub" href="#s8">Interview questions</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="" href="el-microprocessor.html">Microprocessors</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Network theory</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="maths.html">Maths formula sheet</a></details></nav><main><h1>Power generation</h1>
+<h2 id="s1">Comparing the main plant types</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Hydro</th>
+<th>Thermal (coal)</th>
+<th>Nuclear</th>
+<th>Gas turbine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Energy source</td>
+<td>stored water (renewable)</td>
+<td>coal</td>
+<td>fission</td>
+<td>natural gas or liquid fuel</td>
+</tr>
+<tr>
+<td>Capital cost per kW</td>
+<td>high (civil works)</td>
+<td>moderate</td>
+<td>very high</td>
+<td>low</td>
+</tr>
+<tr>
+<td>Running cost</td>
+<td>very low</td>
+<td>high</td>
+<td>low</td>
+<td>highest fuel cost</td>
+</tr>
+<tr>
+<td>Start-up</td>
+<td>minutes</td>
+<td>hours</td>
+<td>days</td>
+<td>minutes</td>
+</tr>
+<tr>
+<td>Usual duty</td>
+<td>peak or base</td>
+<td>base</td>
+<td>base</td>
+<td>peak</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>where head and water exist</td>
+<td>near coal, water, rail</td>
+<td>away from dense population, near cooling water</td>
+<td>near fuel supply and load</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">Hydroelectric plants</h2>
+<figure><svg viewBox="0 0 562 158" width="562" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="1" y="10" width="120" height="44" rx="6"/><text stroke="none" x="61" y="29" text-anchor="middle" class="">Reservoir</text><text stroke="none" x="61" y="45" text-anchor="middle" class="">and dam</text><line x1="122" y1="32" x2="145" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 32) rotate(0)" class="acc"/><rect x="147" y="10" width="120" height="44" rx="6"/><text stroke="none" x="207" y="29" text-anchor="middle" class="">Trash rack,</text><text stroke="none" x="207" y="45" text-anchor="middle" class="">intake gate</text><line x1="268" y1="32" x2="291" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 32) rotate(0)" class="acc"/><rect x="293" y="10" width="120" height="44" rx="6"/><text stroke="none" x="353" y="29" text-anchor="middle" class="">Penstock,</text><text stroke="none" x="353" y="45" text-anchor="middle" class="">surge tank</text><line x1="414" y1="32" x2="437" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 32) rotate(0)" class="acc"/><rect x="439" y="10" width="120" height="44" rx="6"/><text stroke="none" x="499" y="29" text-anchor="middle" class="">Turbine +</text><text stroke="none" x="499" y="45" text-anchor="middle" class="">generator</text><rect x="1" y="76" width="120" height="44" rx="6"/><text stroke="none" x="61" y="103" text-anchor="middle" class="">Draft tube</text><line x1="122" y1="98" x2="145" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 98) rotate(0)" class="acc"/><rect x="147" y="76" width="120" height="44" rx="6"/><text stroke="none" x="207" y="103" text-anchor="middle" class="">Tail race</text><line x1="268" y1="98" x2="291" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 98) rotate(0)" class="acc"/><rect x="293" y="76" width="120" height="44" rx="6"/><text stroke="none" x="353" y="95" text-anchor="middle" class="">Step-up</text><text stroke="none" x="353" y="111" text-anchor="middle" class="">transformer</text><line x1="414" y1="98" x2="437" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 98) rotate(0)" class="acc"/><rect x="439" y="76" width="120" height="44" rx="6"/><text stroke="none" x="499" y="103" text-anchor="middle" class="">Grid</text><text stroke="none" x="280" y="146" text-anchor="middle" class="tacc">water path, then power path</text></svg><figcaption>Main parts of a hydro station.</figcaption></figure>
+<p>Hydro stations are usually far from load centres, in hill regions. Water is not consumed as a fuel, the plant has a very long physical life, and reservoirs also serve irrigation and flood control. Output is seasonal. Hydro supplied about 14% of the world’s electricity in 2025 (Ember), a share that has been falling as other sources grow.</p>
+
+<div class="box derive"><p class="boxtitle">Water power</p>
+<p>Mass flow <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\rho Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρQ</span></span></span></span> falls through head <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span>, releasing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mi>Q</mi><mi>g</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">\rho QgH</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρQ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> joules per second.</p>
+
+</div>
+
+<div class="box result">
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mi>η</mi><mtext> </mtext><mi>ρ</mi><mi>g</mi><mi>Q</mi><mi>H</mi><mtext> W</mtext><mo>=</mo><mn>9.81</mn><mtext> </mtext><mi>η</mi><mi>Q</mi><mi>H</mi><mtext> kW</mtext><mspace width="1em"/><mo stretchy="false">(</mo><mi>Q</mi><mtext> in m³/s, </mtext><mi>H</mi><mtext> in m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P=\eta\,\rho gQH\ \text{W}=9.81\,\eta QH\ \text{kW}\quad(Q\text{ in m³/s, }H\text{ in m})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">Q</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace"> </span><span class="mord text"><span class="mord">W</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">9.81</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mord mathnormal">Q</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mord text"><span class="mord"> in m³/s, </span></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord text"><span class="mord"> in m</span></span><span class="mclose">)</span></span></span></span></span></p>
+
+</div>
+<p><strong>Dams</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>How it holds water</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravity</td>
+<td>its own weight</td>
+</tr>
+<tr>
+<td>Buttress</td>
+<td>a thin face supported on the downstream side by buttresses</td>
+</tr>
+<tr>
+<td>Arch</td>
+<td>curved in plan, convex towards the water; transfers load to the valley walls</td>
+</tr>
+<tr>
+<td>Earth or rock fill</td>
+<td>embankment with an impervious core; base very wide compared with height</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Water passage parts</strong></p>
+<ul>
+<li><strong>Boom and trash rack:</strong> keep out ice, timber and debris.</li>
+<li><strong>Penstock:</strong> steel or reinforced-concrete pressure pipe to the turbine.</li>
+<li><strong>Surge tank:</strong> absorbs water hammer when load changes suddenly.</li>
+<li><strong>Draft tube:</strong> expanding outlet of a reaction turbine. It converts exit kinetic energy back into pressure head and so lets the turbine use the head down to the tail race.</li>
+<li><strong>Cavitation:</strong> where local pressure falls too low (near vapour pressure), bubbles form and collapse on the blades, pitting them. Runner outlets and draft tube inlets are the sensitive places.</li>
+</ul>
+<p><strong>Turbines</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Turbine</th>
+<th>Type</th>
+<th>Head</th>
+<th>Flow</th>
+<th>Specific speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pelton</td>
+<td>impulse, runner in air at atmospheric pressure</td>
+<td>high (above about 250 m)</td>
+<td>low</td>
+<td>low</td>
+</tr>
+<tr>
+<td>Francis</td>
+<td>reaction, runner submerged</td>
+<td>medium (about 30–450 m)</td>
+<td>medium</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Kaplan / propeller</td>
+<td>reaction, submerged; Kaplan has movable blades</td>
+<td>low (below about 60 m)</td>
+<td>high</td>
+<td>high</td>
+</tr>
+</tbody>
+</table></div>
+<p>Head ranges overlap and differ between books. Specific speed: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mi>N</mi><msqrt><mi>P</mi></msqrt><mi mathvariant="normal">/</mi><msup><mi>H</mi><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">N_s=N\sqrt P/H^{5/4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1767em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;padding-left:0.833em;">P</span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5/4</span></span></span></span></span></span></span></span></span></span></span></span>.</p>
+<p><strong>Pumped storage</strong> pumps water up at night and generates at the peak.</p>
+<h2 id="s3">Thermal (steam) plants</h2>
+<figure><svg viewBox="0 0 562 158" width="562" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="1" y="10" width="120" height="44" rx="6"/><text stroke="none" x="61" y="37" text-anchor="middle" class="">Coal mill</text><line x1="122" y1="32" x2="145" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 32) rotate(0)" class="acc"/><rect x="147" y="10" width="120" height="44" rx="6"/><text stroke="none" x="207" y="29" text-anchor="middle" class="">Boiler</text><text stroke="none" x="207" y="45" text-anchor="middle" class="">furnace</text><line x1="268" y1="32" x2="291" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 32) rotate(0)" class="acc"/><rect x="293" y="10" width="120" height="44" rx="6"/><text stroke="none" x="353" y="37" text-anchor="middle" class="">Superheater</text><line x1="414" y1="32" x2="437" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 32) rotate(0)" class="acc"/><rect x="439" y="10" width="120" height="44" rx="6"/><text stroke="none" x="499" y="29" text-anchor="middle" class="">HP, IP, LP</text><text stroke="none" x="499" y="45" text-anchor="middle" class="">turbines</text><rect x="1" y="76" width="120" height="44" rx="6"/><text stroke="none" x="61" y="103" text-anchor="middle" class="">Feed pump</text><line x1="122" y1="98" x2="145" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 98) rotate(0)" class="acc"/><rect x="147" y="76" width="120" height="44" rx="6"/><text stroke="none" x="207" y="95" text-anchor="middle" class="">Economiser</text><text stroke="none" x="207" y="111" text-anchor="middle" class="">(flue gas)</text><line x1="268" y1="98" x2="291" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 98) rotate(0)" class="acc"/><rect x="293" y="76" width="120" height="44" rx="6"/><text stroke="none" x="353" y="95" text-anchor="middle" class="">Cooling</text><text stroke="none" x="353" y="111" text-anchor="middle" class="">tower</text><line x1="414" y1="98" x2="437" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 98) rotate(0)" class="acc"/><rect x="439" y="76" width="120" height="44" rx="6"/><text stroke="none" x="499" y="103" text-anchor="middle" class="">Condenser</text><text stroke="none" x="280" y="146" text-anchor="middle" class="tacc">steam leaves the turbines, condenses and returns to the boiler</text></svg><figcaption>Coal-fired Rankine cycle.</figcaption></figure>
+<p><strong>Where the heat goes.</strong> By far the largest loss is the <strong>condenser</strong>, around half of the fuel energy: the cycle must reject heat. Boiler and stack losses are roughly 10–15%; alternator losses are only about 1–2%.</p>
+<p><strong>Efficiency.</strong> Old sub-critical units run near 30%; modern supercritical and ultra-supercritical units reach the low to mid 40s. (Figures near 50% apply to the best advanced designs or to combined cycles.)</p>
+<ul>
+<li>Raising steam <strong>temperature</strong> improves efficiency steadily; raising <strong>pressure</strong> also helps but with diminishing returns. Both cost more in materials.</li>
+<li>Lowering <strong>condenser pressure</strong> (to about 0.1 kg/cm² absolute) helps.</li>
+<li><strong>Supercritical:</strong> above 221 bar (22.1 MPa) and 374 °C water turns to steam without boiling; no drum is needed. Steam at about 540–600 °C. Better efficiency means less coal and CO₂ per unit.</li>
+<li><strong>Reheat:</strong> steam returns to the boiler between turbine stages, reducing moisture in the last blades.</li>
+<li><strong>Regeneration:</strong> bled steam heats feed water.</li>
+</ul>
+<p><strong>Auxiliaries</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economiser</td>
+<td>flue gas heats feed water (used on high-pressure, high-load-factor plants; tubes need regular cleaning)</td>
+</tr>
+<tr>
+<td>Air preheater</td>
+<td>flue gas heats combustion air</td>
+</tr>
+<tr>
+<td>Superheater</td>
+<td>dries and superheats steam</td>
+</tr>
+<tr>
+<td>Electrostatic precipitator</td>
+<td>removes fly ash</td>
+</tr>
+<tr>
+<td>Condenser</td>
+<td>creates vacuum and recovers condensate</td>
+</tr>
+<tr>
+<td>Deaerator</td>
+<td>removes dissolved oxygen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boilers.</strong> <em>Fire-tube:</em> hot gas inside tubes, small capacity and pressure. <em>Water-tube:</em> water inside tubes, higher pressure and capacity, faster steaming, safer. <em>Once-through:</em> supercritical. Furnaces are lined with refractories (fire clay, silica, kaolin) that keep shape and strength when hot.</p>
+<h2 id="s4">Nuclear plants</h2>
+<figure><svg viewBox="0 0 562 158" width="562" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="1" y="10" width="120" height="44" rx="6"/><text stroke="none" x="61" y="29" text-anchor="middle" class="">Reactor</text><text stroke="none" x="61" y="45" text-anchor="middle" class="">core</text><line x1="122" y1="32" x2="145" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 32) rotate(0)" class="acc"/><rect x="147" y="10" width="120" height="44" rx="6"/><text stroke="none" x="207" y="29" text-anchor="middle" class="">Heat</text><text stroke="none" x="207" y="45" text-anchor="middle" class="">exchanger</text><line x1="268" y1="32" x2="291" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 32) rotate(0)" class="acc"/><rect x="293" y="10" width="120" height="44" rx="6"/><text stroke="none" x="353" y="29" text-anchor="middle" class="">Steam</text><text stroke="none" x="353" y="45" text-anchor="middle" class="">turbine</text><line x1="414" y1="32" x2="437" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 32) rotate(0)" class="acc"/><rect x="439" y="10" width="120" height="44" rx="6"/><text stroke="none" x="499" y="37" text-anchor="middle" class="">Generator</text><rect x="1" y="76" width="120" height="44" rx="6"/><text stroke="none" x="61" y="103" text-anchor="middle" class="">Coolant pump</text><line x1="122" y1="98" x2="145" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 98) rotate(0)" class="acc"/><rect x="147" y="76" width="120" height="44" rx="6"/><text stroke="none" x="207" y="103" text-anchor="middle" class="">Feed pump</text><line x1="268" y1="98" x2="291" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 98) rotate(0)" class="acc"/><rect x="293" y="76" width="120" height="44" rx="6"/><text stroke="none" x="353" y="103" text-anchor="middle" class="">Condenser</text><line x1="414" y1="98" x2="437" y2="98" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 98) rotate(0)" class="acc"/><rect x="439" y="76" width="120" height="44" rx="6"/><text stroke="none" x="499" y="103" text-anchor="middle" class="">Cooling water</text></svg><figcaption>Indirect cycle: the reactor heats a coolant, which raises steam in a heat exchanger.</figcaption></figure>
+<p>A heavy nucleus absorbs a neutron and splits, releasing about 200 MeV and two or three neutrons. A <strong>critical mass</strong> keeps the chain going: for a bare sphere roughly 50 kg of U-235 or 10 kg of Pu-239, much less with a reflector.</p>
+<ul>
+<li><strong>Fissile</strong> (splits with slow neutrons): U-233, U-235, Pu-239. Only U-235 occurs naturally (0.7% of uranium).</li>
+<li><strong>Fertile</strong> (becomes fissile after capturing a neutron): U-238 → Pu-239, Th-232 → U-233.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuel</td>
+<td>fission</td>
+<td>natural or enriched uranium</td>
+</tr>
+<tr>
+<td>Moderator</td>
+<td>slows neutrons to thermal speed</td>
+<td>light water, heavy water, graphite, beryllium</td>
+</tr>
+<tr>
+<td>Control rods</td>
+<td>absorb neutrons</td>
+<td>boron, cadmium, hafnium</td>
+</tr>
+<tr>
+<td>Coolant</td>
+<td>removes heat</td>
+<td>water, heavy water, CO₂, helium, liquid sodium</td>
+</tr>
+<tr>
+<td>Reflector</td>
+<td>returns escaping neutrons</td>
+<td>graphite, beryllium, water</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>stops radiation</td>
+<td>concrete, steel, lead</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good coolant is non-toxic, non-corrosive, stable under radiation and heat, and transfers heat well.</p>
+<p><strong>Reactor classifications</strong></p>
+<ul>
+<li>By neutron energy: <em>thermal</em> (moderated, easy to control, long neutron lifetime, large core, low power density) or <em>fast</em> (no moderator, compact, hard to cool, can <strong>breed</strong>).</li>
+<li>By purpose: power, production (fertile → fissile), research.</li>
+<li>By fuel arrangement: <em>homogeneous</em> (fuel and moderator a fluid mixture, can be refuelled and reprocessed while running) or <em>heterogeneous</em>; <em>one-region</em> (fissile and fertile mixed) or <em>two-region</em>.</li>
+<li>By cooling: <em>direct</em> cycle (BWR: steam raised in the core) or <em>indirect</em> (PWR, PHWR).</li>
+<li>India’s three-stage programme: PHWR (natural uranium) → fast breeder (plutonium) → thorium.</li>
+</ul>
+<p>Fuel weight is tiny, so transport cost is small and the plant needs little land; it is run as a base-load station. Cost is dominated by capital. Modern design lives are 40–60 years.</p>
+<h2 id="s5">Gas turbine and combined cycle</h2>
+<figure><svg viewBox="0 0 562 92" width="562" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="1" y="10" width="120" height="44" rx="6"/><text stroke="none" x="61" y="37" text-anchor="middle" class="">Air inlet</text><line x1="122" y1="32" x2="145" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(145 32) rotate(0)" class="acc"/><rect x="147" y="10" width="120" height="44" rx="6"/><text stroke="none" x="207" y="37" text-anchor="middle" class="">Compressor</text><line x1="268" y1="32" x2="291" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(291 32) rotate(0)" class="acc"/><rect x="293" y="10" width="120" height="44" rx="6"/><text stroke="none" x="353" y="29" text-anchor="middle" class="">Combustion</text><text stroke="none" x="353" y="45" text-anchor="middle" class="">chamber</text><line x1="414" y1="32" x2="437" y2="32" class="acc"/><path d="M-9 -5L0 0L-9 5" transform="translate(437 32) rotate(0)" class="acc"/><rect x="439" y="10" width="120" height="44" rx="6"/><text stroke="none" x="499" y="29" text-anchor="middle" class="">Gas turbine +</text><text stroke="none" x="499" y="45" text-anchor="middle" class="">generator</text><text stroke="none" x="280" y="80" text-anchor="middle" class="tacc">compressor is driven by the turbine shaft</text></svg><figcaption>Open-cycle gas turbine (Brayton cycle).</figcaption></figure>
+<p>Quick to erect and to start, no boiler or condenser, little water. The <strong>compressor absorbs about two thirds</strong> of the turbine’s output, so simple-cycle efficiency is modest.</p>
+<ul>
+<li><strong>Regeneration:</strong> exhaust heats compressed air before the combustor, saving fuel.</li>
+<li><strong>Intercooling:</strong> cooling between compressor stages reduces compression work.</li>
+<li><strong>Reheating:</strong> more work from a second turbine stage.</li>
+<li><strong>Closed cycle:</strong> the working fluid (air, helium, hydrogen) is heated through a heat exchanger and stays clean, so solid fuel can be used.</li>
+<li><strong>Combined cycle:</strong> exhaust raises steam for a second turbine; efficiency about 55–60%.</li>
+</ul>
+<h2 id="s6">Economics</h2>
+
+<div class="box result">
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Annual cost</mtext><mo>=</mo><munder><munder><mi>a</mi><mo stretchy="true">⏟</mo></munder><mtext>fixed</mtext></munder><mo>+</mo><munder><munder><mrow><mi>b</mi><mo>⋅</mo><mtext>kW</mtext></mrow><mo stretchy="true">⏟</mo></munder><mtext>semi-fixed (demand)</mtext></munder><mo>+</mo><munder><munder><mrow><mi>c</mi><mo>⋅</mo><mtext>kWh</mtext></mrow><mo stretchy="true">⏟</mo></munder><mtext>running</mtext></munder></mrow><annotation encoding="application/x-tex">\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_{\text{semi-fixed (demand)}}+\underbrace{c\cdot\text{kWh}}_{\text{running}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Annual cost</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.9174em;vertical-align:-1.3341em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-1.6659em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">fixed</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3341em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2424em;vertical-align:-1.548em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-1.627em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">semi-fixed (demand)</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">kW</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.548em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.146em;vertical-align:-1.4516em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-1.6845em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">running</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">kWh</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4516em;"><span></span></span></span></span></span></span></span></span></span></p>
+
+</div>
+<p><em>Fixed:</em> interest, depreciation, taxes, insurance, senior salaries. <em>Running:</em> fuel, maintenance, operating staff, waste disposal. A higher load factor spreads fixed cost over more units.</p>
+<p><strong>Depreciation:</strong> straight line, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mtext>cost</mtext><mo>−</mo><mtext>salvage</mtext><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mtext>life</mtext></mrow><annotation encoding="application/x-tex">(\text{cost}-\text{salvage})/\text{life}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">cost</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">salvage</span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord text"><span class="mord">life</span></span></span></span></span> per year; sinking fund, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">(</mo><mi>P</mi><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">A=(P-S)\dfrac{r}{(1+r)^n-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0436em;vertical-align:-0.936em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</p>
+<p><strong>Load duration curve</strong> orders the load from highest to lowest over a period; its area is the energy. Base plants fill the bottom, peak plants the top.</p>
+<h2 id="s7">Practice numericals</h2>
+<p><strong>1.</strong> Head 100 m, flow 50 m³/s, overall efficiency 85%. Find output.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.81</mn><mo>×</mo><mn>0.85</mn><mo>×</mo><mn>50</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>41.7</mn></mrow><annotation encoding="application/x-tex">9.81\times0.85\times50\times100=41.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9.81</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.85</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">41.7</span></span></span></span> MW.</p>
+
+</details>
+<p><strong>2.</strong> A plant with 40 MW maximum demand and 60% load factor: annual energy?</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>×</mo><mn>0.6</mn><mo>×</mo><mn>8760</mn><mo>=</mo><mn>210</mn></mrow><annotation encoding="application/x-tex">40\times0.6\times8760=210</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8760</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">210</span></span></span></span> GWh.</p>
+
+</details>
+<h2 id="s8">Interview questions</h2>
+<p><strong>Why can a thermal plant not reach 100% efficiency even with no friction?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>A heat engine must reject heat to a cold sink; the limit is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>T</mi><mi>c</mi></msub><mi mathvariant="normal">/</mi><msub><mi>T</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">1-T_c/T_h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p>
+
+</details>
+<p><strong>Why is a Pelton runner not submerged?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It is an impulse turbine: the jet’s kinetic energy turns it at atmospheric pressure, and water around the runner would only drag it.</p>
+
+</details>
+</main></div><script src="assets/app.js"></script></body></html>

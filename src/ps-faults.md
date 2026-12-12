@@ -96,6 +96,26 @@ $$I_f=\frac{V_k(0)}{Z_{kk}+Z_f},\qquad V_i=V_i(0)-Z_{ik}I_f$$
 | old bus to reference | $Z-\dfrac{Z_{:k}Z_{k:}}{Z_{kk}+z}$ |
 | between old buses $j,k$ | $Z-\dfrac{(Z_{:j}-Z_{:k})(Z_{j:}-Z_{k:})}{Z_{jj}+Z_{kk}-2Z_{jk}+z}$ |
 
+## Operator identities
+
+$$1-a=\sqrt3\angle-30^\circ,\quad1-a^2=\sqrt3\angle30^\circ,\quad a-1=\sqrt3\angle150^\circ,\quad a-a^2=\sqrt3\angle90^\circ,\quad a^2-a=\sqrt3\angle-90^\circ$$
+
+## What each sequence tells us
+
+- **Positive:** the normal working set; relays compare it before and during a disturbance.
+- **Negative:** its field turns backwards at $N_s$, so it cuts the rotor at twice speed and **heats** it with double-frequency current.
+- **Zero:** three in-phase currents give no rotating field; they flow only where there is a path to earth.
+
+## Which fault matters for what
+
+Line-to-ground is by far the most common and is used to set earth-fault relays. The three-phase fault is usually the most severe and sizes circuit breakers, although an LG fault can exceed it close to a solidly earthed generator or transformer.
+
+On an LG fault in an unearthed or resonant-earthed system, healthy phases can rise towards line voltage ($\sqrt3V_{ph}$), and insulation must allow for it.
+
+## During a three-phase fault
+
+The generator behaves like a switched R–L circuit with a slowly changing inductance. The symmetrical part depends on the reactances; the **DC offset in each phase depends on the instantaneous voltage at the moment of the fault**. The subtransient stage lasts a few cycles, the transient stage some tens of cycles, then the steady state, where $X_d\gg X_d'>X_d''$.
+
 ## Practice numericals
 
 **1.** A 100 MVA, 25 kV generator, solidly earthed, has $X_1=X_2=0.2$, $X_0=0.05$ pu. Find the LG fault current. *(GATE 2014 Paper 2, reworded)*

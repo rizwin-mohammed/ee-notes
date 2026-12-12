@@ -101,6 +101,25 @@ $$P_{max}=\frac{E^2}{2X}\quad\text{at }\delta=45^\circ,\;V=E/\sqrt2$$
 
 Near the nose the Jacobian becomes singular. Collapse is driven by reactive shortage, induction motor stalling, tap changers restoring load voltage, and generator over-excitation limiters. Remedies: reactive reserve near loads, SVC or STATCOM, blocking tap changers, under-voltage load shedding.
 
+## Combining inertias
+
+$M=GH/180f$ with $G$ the MVA rating. On a common base:
+
+- machines **swinging together** (coherent): $H_{eq}=\sum H_iG_i/G_{base}$, inertias add;
+- two machines or groups swinging **against** each other: $M_{eq}=\dfrac{M_1M_2}{M_1+M_2}$, like resistors in parallel.
+
+## Factors that help transient stability
+
+| Measure | Why |
+|---|---|
+| More inertia | slower angle change |
+| Faster breakers, single-pole tripping | less accelerating area |
+| Fast governor or valving | cuts $P_m$ quickly |
+| Higher voltage, lower $X$ | more $P_{max}$ |
+| Fast excitation and AVR | holds $E$ up |
+| Dynamic braking resistor | absorbs the surplus power |
+| Neutral impedance: resistance at generators | dissipates power during earth faults |
+
 ## Practice numericals
 
 **1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.

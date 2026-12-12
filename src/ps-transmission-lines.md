@@ -301,6 +301,65 @@ $$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
 
 (subsynchronous resonance).
 
+## Voltage levels in India
+
+| Class | Levels |
+|---|---|
+| Low | 230 V single phase, 400/415 V three phase |
+| Distribution (high voltage) | 11, 22, 33 kV |
+| Sub-transmission and transmission | 66, 110, 132, 220 kV |
+| Extra high | 400 kV, 765 kV |
+| HVDC | ±500 kV and ±800 kV links, and a ±320 kV VSC link |
+
+765 kV is the highest AC level in service. A 1200 kV test station exists at Bina, and a 1150 kV corridor was being planned in late 2026. Kerala's transmission uses 66, 110, 220 and 400 kV. Books use differing names for the bands (HV, EHV, UHV), so quote the numbers.
+
+## Conductors
+
+- **Solid:** strong, but stiff and with more skin effect.
+- **Stranded:** flexible. With $x$ layers of equal strands (counting the centre wire as the first), strands $=3x^2-3x+1$ and overall diameter $=(2x-1)d$.
+- **AAC** all aluminium; **AAAC** alloy; **ACSR** aluminium on a steel core, steel for strength and aluminium for current.
+
+## What changes L and C
+
+| Increase in | L | C |
+|---|---|---|
+| Length | up | up |
+| Phase spacing | up | down |
+| Conductor radius or bundle size | down | up |
+| Height above ground | (hardly) | down (earth effect weakens) |
+| Unsymmetrical spacing, untransposed | phases become unequal | |
+
+Earth raises capacitance only slightly (a fraction of a percent on high lines). Handy forms:
+
+:::result
+$$L=0.4605\log_{10}\frac{D}{r'}\ \text{mH/km},\qquad C_{an}=\frac{0.02413}{\log_{10}(D/r)}\ \mu\text{F/km},\qquad C_{ab}=\frac{0.01207}{\log_{10}(D/r)}\ \mu\text{F/km}$$
+:::
+
+Capacitance of a single conductor at height $h$ with the return conductor $d$ away, earth included: $C_{an}=\dfrac{2\pi\varepsilon}{\ln\left(\dfrac dr\cdot\dfrac{2h}{\sqrt{4h^2+d^2}}\right)}$.
+
+**Bundling** (usual from about 220–400 kV) raises GMR, lowers surface field, raises the disruptive voltage, lowers L, raises C, lowers $Z_c$ and raises SIL.
+
+## Length classes
+
+Short below 80 km; medium 80 to 160 km in some books and up to 250 km in others; long above that. State which you use.
+
+## Regulation and power-angle facts
+
+For impedance angle $\theta=\tan^{-1}X/R$: maximum regulation at lagging pf angle $\phi=\theta$; zero regulation at **leading** angle $\phi=90^\circ-\theta$. For a line of fixed resistance, the steady-state power limit is greatest when $X=\sqrt3R$.
+
+Short line, $Z\angle\theta$:
+$$P_r=\frac{V_sV_r}{Z}\cos(\theta-\delta)-\frac{V_r^2}{Z}\cos\theta,\qquad Q_r=\frac{V_sV_r}{Z}\sin(\theta-\delta)-\frac{V_r^2}{Z}\sin\theta$$
+
+The maximum $P_r$ occurs at $\delta=\theta$, where $Q_r=-\dfrac{V_r^2}{Z}\sin\theta$: the load must be leading.
+
+## Long line, series form
+
+$$A=D\approx1+\frac{ZY}2,\qquad B\approx Z\left(1+\frac{ZY}6\right),\qquad C\approx Y\left(1+\frac{ZY}6\right)$$
+
+## Waves on the line
+
+Velocity $v=1/\sqrt{LC}$, equal to $c/\sqrt{\mu_r\varepsilon_r}$; lower in cables. $\beta=\omega\sqrt{LC}$ and wavelength $\lambda=2\pi/\beta$ (6000 km at 50 Hz overhead). The instantaneous voltage is a function of both time and distance: the sum of an incident and a reflected wave. A line terminated in $Z_c$ behaves like an infinitely long line: there is no reflected wave.
+
 ## Previous-year questions
 
 Questions are reworded; try first.

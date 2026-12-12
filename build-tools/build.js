@@ -3,7 +3,7 @@ const root=path.join(__dirname,'..'), src=path.join(root,'src');
 const md=MD({html:true,typographer:true});
 const figs=require('./figures.js');
 const groups={
- 'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Corona, insulators, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
+ 'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Corona, insulators, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-generation','Generation'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
  'Electrical machines':[['em-energy','Energy conversion'],['em-transformers','Transformers'],['em-dc','DC machines'],['em-induction','Induction machines'],['em-synchronous','Synchronous machines']],
  'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics'],['el-microprocessor','Microprocessors'],['el-communication','Communication']],
  'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics'],['cs-materials','Electrical materials']],

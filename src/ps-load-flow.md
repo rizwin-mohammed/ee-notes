@@ -94,6 +94,10 @@ $$H^TR^{-1}(z-h(x))=0\;\Rightarrow\;(H^TR^{-1}H)\Delta x=H^TR^{-1}(z-h(x))$$
 
 Bad data is detected by a chi-square test on $J$ (degrees of freedom = measurements − states) and located with the largest normalised residual.
 
+## Counting equations
+
+With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns: angles at all $N-1$ non-slack buses and magnitudes at the $M$ PQ buses, so the number of simultaneous equations is $N+M-1$.
+
 ## Practice numericals
 
 **1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?

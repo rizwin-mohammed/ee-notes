@@ -59,6 +59,118 @@ Maximum efficiency when variable loss = constant loss. Maximum mechanical power 
 - **Hopkinson:** two identical machines back to back at full load.
 - **Retardation:** finds rotational loss from $J\omega\,d\omega/dt$. **Field's test:** series machines.
 
+## Construction, and why each part is made so
+
+| Part | Material and reason |
+|---|---|
+| Yoke | cast or fabricated steel: mechanical frame and return flux path |
+| Main poles | laminated, to limit pole-face eddy loss from armature slot ripple |
+| Interpoles | narrow poles between main poles, tapered to avoid saturation at the root |
+| Armature core | laminated silicon steel: it sees alternating flux |
+| Commutator | hard-drawn copper segments with mica between: wear resistance and insulation |
+| Brushes | carbon or electro-graphite: self-lubricating, contact resistance helps commutation |
+
+On load the field winding is simply a powerful electromagnet: it takes power only to supply its own copper loss. The armature does the energy conversion.
+
+## Which MMF moves relative to what
+
+The **field MMF is stationary**. The armature conductors rotate, but the commutator keeps the current pattern fixed in space, so the **armature MMF is also stationary with respect to the field** (and rotates backwards with respect to the armature). Two stationary fields at 90° electrical give steady torque.
+
+## Reactance voltage and interpoles
+
+:::result
+$$E_r=L\frac{2I_c}{T_c}$$
+:::
+
+It grows with armature current, speed (shorter $T_c$) and core length (larger $L$). Interpole MMF must exceed armature MMF in the interpolar zone: the excess creates the flux that generates an EMF opposing $E_r$. Interpoles are in series with the armature so that they track the load.
+
+## Shunt generator: conditions for build-up
+
+1. There must be residual magnetism.
+2. The field connection must aid it for the given direction of rotation.
+3. Field resistance below the **critical resistance** (or speed above critical speed).
+4. No open circuit in field or armature; good brush contact.
+
+Running in reverse makes the field current cancel the residual flux, so the machine fails to excite.
+
+## Compound machine that changes role
+
+A **cumulative compound generator** whose prime mover fails keeps turning, in the same direction, as a motor fed from the bus. Armature and series-field current reverse but shunt-field current does not, so it runs as a **differential compound motor**.
+
+## Starters
+
+Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resistance is inserted and cut out as speed rises.
+
+- **3-point starter:** the hold-on (no-volt) coil is in series with the shunt field. Weakening the field for high speed can release the handle. Suits shunt and compound motors.
+- **4-point starter:** the hold-on coil has its own path across the line, so field control does not affect it.
+- **2-point starter:** for series motors. A 3-point starter is not suitable, because there is no separate shunt field for the coil.
+
+## Open-field cases
+
+- Shunt motor, field opens while running lightly loaded: flux falls to the residual value and the speed rises dangerously.
+- Shunt field open in a **compound** motor: the series field remains, so it behaves as a series motor: it starts and runs under load but races at light load.
+- At start with an open shunt field on a plain shunt motor: very little torque, heavy current.
+
+## Choosing a motor for the load
+
+**Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
+
+## Construction, and why each part is made so
+
+| Part | Material and reason |
+|---|---|
+| Yoke | cast or fabricated steel: mechanical frame and return flux path |
+| Main poles | laminated, to limit pole-face eddy loss from armature slot ripple |
+| Interpoles | narrow poles between main poles, tapered to avoid saturation at the root |
+| Armature core | laminated silicon steel: it sees alternating flux |
+| Commutator | hard-drawn copper segments with mica between: wear resistance and insulation |
+| Brushes | carbon or electro-graphite: self-lubricating, contact resistance helps commutation |
+
+On load the field winding is simply a powerful electromagnet: it takes power only to supply its own copper loss. The armature does the energy conversion.
+
+## Which MMF moves relative to what
+
+The **field MMF is stationary**. The armature conductors rotate, but the commutator keeps the current pattern fixed in space, so the **armature MMF is also stationary with respect to the field** (and rotates backwards with respect to the armature). Two stationary fields at 90° electrical give steady torque.
+
+## Reactance voltage and interpoles
+
+:::result
+$$E_r=L\frac{2I_c}{T_c}$$
+:::
+
+It grows with armature current, speed (shorter $T_c$) and core length (larger $L$). Interpole MMF must exceed armature MMF in the interpolar zone: the excess creates the flux that generates an EMF opposing $E_r$. Interpoles are in series with the armature so that they track the load.
+
+## Shunt generator: conditions for build-up
+
+1. There must be residual magnetism.
+2. The field connection must aid it for the given direction of rotation.
+3. Field resistance below the **critical resistance** (or speed above critical speed).
+4. No open circuit in field or armature; good brush contact.
+
+Running in reverse makes the field current cancel the residual flux, so the machine fails to excite.
+
+## Compound machine that changes role
+
+A **cumulative compound generator** whose prime mover fails keeps turning, in the same direction, as a motor fed from the bus. Armature and series-field current reverse but shunt-field current does not, so it runs as a **differential compound motor**.
+
+## Starters
+
+Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resistance is inserted and cut out as speed rises.
+
+- **3-point starter:** the hold-on (no-volt) coil is in series with the shunt field. Weakening the field for high speed can release the handle. Suits shunt and compound motors.
+- **4-point starter:** the hold-on coil has its own path across the line, so field control does not affect it.
+- **2-point starter:** for series motors. A 3-point starter is not suitable, because there is no separate shunt field for the coil.
+
+## Open-field cases
+
+- Shunt motor, field opens while running lightly loaded: flux falls to the residual value and the speed rises dangerously.
+- Shunt field open in a **compound** motor: the series field remains, so it behaves as a series motor: it starts and runs under load but races at light load.
+- At start with an open shunt field on a plain shunt motor: very little torque, heavy current.
+
+## Choosing a motor for the load
+
+**Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
+
 ## Practice numericals
 
 **1.** A 230 V shunt motor, $R_a=0.5$ Ω, runs at 1000 rpm taking $I_a=20$ A. A 2 Ω resistor is added at the same torque. New speed?

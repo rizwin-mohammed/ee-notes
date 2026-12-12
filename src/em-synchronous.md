@@ -56,6 +56,41 @@ Not self-starting; started by damper bars or a pony motor.
 
 Over-excited motor draws leading current; on no load it is a **synchronous condenser**. **Hunting** is damped by damper windings.
 
+## Winding factors
+
+Slot angle $\beta=180^\circ/(\text{slots per pole})$; with $m$ slots per pole per phase, the phase spread is $\psi=m\beta$.
+
+:::derive Distribution factor
+The $m$ coil EMFs are equal phasors $n\beta$ apart for the $n$th harmonic. The chord of their sum divided by the sum of chords gives $\sin(nm\beta/2)/(m\sin(n\beta/2))$. For a smooth (uniform) spread it becomes arc and chord.
+:::
+
+:::result
+$$k_d=\frac{\sin(nm\beta/2)}{m\sin(n\beta/2)}\approx\frac{\sin(n\psi/2)}{n\psi/2\ (\text{rad})},\qquad k_p=\cos\frac{n\alpha}{2}$$
+:::
+
+| Machine / spread ψ | Fundamental $k_d$ (uniform) |
+|---|---|
+| single phase, 180° | 0.637 |
+| two phase, 90° | 0.900 |
+| three phase narrow, 60° | 0.955 |
+| three phase wide, 120° | 0.827 (and $k_{d3}=0$) |
+
+Re-connecting from 120° to 60° spread raises the kVA by $0.955/0.827=1.15$.
+
+**Chording** by $\alpha$ removes harmonic $n$ when $n\alpha=180^\circ$: $\alpha=60^\circ$ kills the 3rd, $36^\circ$ the 5th, $25.7^\circ$ the 7th. A common compromise is $\alpha=30^\circ$ (5/6 pitch): 5th and 7th fall to $\cos75^\circ=0.26$ of their full-pitch value while the fundamental keeps 0.97.
+
+Star or delta connection keeps triplen harmonics out of the **line** voltage (in delta they circulate inside).
+
+## Where the field is, and relative speeds
+
+The working field is the same whichever member carries the armature. With the field on the stator and armature on the rotor, the air-gap field is stationary in space and rotates at $-N_s$ as seen from the rotor. Large machines put the armature on the stator: easier insulation and cooling, no slip rings for load current.
+
+## Reactance facts
+
+- In a cylindrical-rotor machine the negative-sequence reactance is about equal to the subtransient reactance (more generally $X_2\approx(X_d''+X_q'')/2$).
+- Zero-sequence reactance depends strongly on the **coil pitch**.
+- Large, low-speed drives (roughly above 300 kW) often favour synchronous motors over induction motors: better pf and efficiency.
+
 ## Practice numericals
 
 **1.** $X_s=0.8$ pu, $R_a=0$, rated current at 0.8 lag. Find regulation.

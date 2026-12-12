@@ -133,3 +133,17 @@ exports.blockfb=svg(520,170,C(110,60,14)+T(110,65,'Σ')+arr(30,60,95,60)+T(40,50
 exports.step2=(()=>{const z=.3,wd=Math.sqrt(1-z*z);const y=t=>1-Math.exp(-z*t)*(Math.cos(wd*t)+z/wd*Math.sin(wd*t));const X=t=>60+t*26,Y=v=>180-v*100;const tp=Math.PI/wd;
  return svg(520,220,L(60,180,480,180)+L(60,20,60,180)+L(60,Y(1),470,Y(1),dash)+`<path d="M`+[...Array(161)].map((_,i)=>{const t=i/10;return `${X(t)} ${Y(y(t))}`}).join('L')+`" class="acc" stroke-width="2.5"/>`+L(X(tp),Y(y(tp)),X(tp),180,dash)+T(X(tp),198,'tp')+arr(X(tp)+30,Y(1),X(tp)+30,Y(y(tp)),'red')+T(X(tp)+38,Y(1.2),'Mp','tred','start')+T(48,Y(1)+5,'1')+T(485,195,'t'))})();
 exports.bridge=svg(360,220,[[180,30,100,110],[180,30,260,110],[100,110,180,190],[260,110,180,190]].map(([a,b,c,d])=>L(a,b,c,d)).join('')+[['Z₁',140,70],['Z₂',220,70],['Z₃',140,150],['Z₄',220,150]].map(([n,x,y])=>box(x-18,y-13,36,26,'','')+`<rect x="${x-18}" y="${y-13}" width="36" height="26" fill="var(--bg)"/>`+T(x,y+5,n)).join('')+L(100,110,160,110)+C(180,110,20)+T(180,115,'D')+L(200,110,260,110)+L(180,30,330,30)+L(330,30,330,190)+L(330,190,180,190)+`<circle cx="330" cy="110" r="18" fill="var(--bg)"/>`+T(330,115,'~'));
+
+/* block chains and signal sketches */
+const chain=(rows,note='')=>{let b='',y=10;rows.forEach(r=>{const w=Math.floor((560-24*(r.length-1))/r.length);r.forEach((t,i)=>{const x=i*(w+24);const p=t.split('|');
+ b+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="44" rx="6"/>`;p.forEach((s,k)=>b+=T(x+w/2,y+(p.length>1?19:27)+k*16,s));
+ if(i<r.length-1)b+=arr(x+w,y+22,x+w+23,y+22,'acc')});y+=66});if(note)b+=T(280,y+4,note,'tacc');return svg(562,y+16,b)};
+exports.hydro=chain([['Reservoir|and dam','Trash rack,|intake gate','Penstock,|surge tank','Turbine +|generator'],['Draft tube','Tail race','Step-up|transformer','Grid']],'water path, then power path');
+exports.thermal=chain([['Coal mill','Boiler|furnace','Superheater','HP, IP, LP|turbines'],['Feed pump','Economiser|(flue gas)','Cooling|tower','Condenser']],'steam leaves the turbines, condenses and returns to the boiler');
+exports.gasturbine=chain([['Air inlet','Compressor','Combustion|chamber','Gas turbine +|generator']],'compressor is driven by the turbine shaft');
+exports.nuclear=chain([['Reactor|core','Heat|exchanger','Steam|turbine','Generator'],['Coolant pump','Feed pump','Condenser','Cooling water']]);
+exports.signals=(()=>{let b='';const ax=(x,y,name)=>{b+=arr(x-10,y,x+100,y)+arr(x+30,y+15,x+30,y-65)+T(x+55,y+35,name)};
+ ax(20,90,'u(t) step');b+=L(50,50,110,50,'class="acc" stroke-width="2.5"');
+ ax(160,90,'r(t) ramp');b+=L(190,90,250,35,'class="acc" stroke-width="2.5"');
+ ax(300,90,'δ(t) impulse');b+=arr(330,90,330,35,'acc')+T(345,45,'(1)');
+ ax(440,90,'rect(t/T)');b+=`<path class="acc" stroke-width="2.5" d="M450 90V50H490V90"/>`;return svg(560,135,b)})();

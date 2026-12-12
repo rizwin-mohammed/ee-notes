@@ -67,6 +67,73 @@ $V/f$ control (constant flux, constant torque below base), field weakening above
 
 A pulsating field equals two fields rotating oppositely (**double revolving field theory**), so starting torque is zero. Backward slip is $2-s$. Starting methods: split phase, capacitor start, capacitor run, shaded pole.
 
+## Fields in space: a picture to keep
+
+With the **stator fed** (usual case), the stator field turns at $N_s$. The rotor turns at $N_r$, its currents have frequency $sf$, so its field moves at $N_s-N_r$ relative to the rotor and therefore at $N_s$ relative to the stator. **Stator and rotor fields are always stationary relative to each other**, which is why there is steady torque at any speed.
+
+With the **rotor fed** and the stator shorted, the rotor field turns at $N_s$ relative to the rotor, the rotor runs the opposite way at $N_r$, and the field moves at $N_s-N_r$ relative to the stator. Stator frequency is $sf$.
+
+The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignoring stator drop).
+
+## Compared with a transformer
+
+| | Transformer | Induction motor |
+|---|---|---|
+| Core | closed iron path | has an air gap |
+| Magnetising reactance $X_m$, core-loss resistance $R_m$ | large | smaller |
+| No-load current | about 2–8% of full load | about 30–40% |
+| No-load current parts | small watt part and magnetising part | about 5% watt part, 25–30% magnetising |
+| No-load pf | low | about 0.2 |
+
+Full-load pf is typically about 0.85. Slots are semi-closed to reduce the effective gap (less magnetising current) while limiting leakage.
+
+## Applied voltage halved on no load
+
+Speed hardly changes (no-load slip is tiny either way), but flux and so magnetising current fall: **stator current decreases**. On load it would be different: the current rises to make up the torque.
+
+## Stability of an operating point
+
+Take the point where motor torque $T_M$ meets load torque $T_L$. It is **stable if, just above that speed, $T_L>T_M$** (and just below, $T_M>T_L$), that is $dT_L/dN>dT_M/dN$.
+
+## Torque ratios to remember
+
+:::result
+$$\frac{T_{fl}}{T_{max}}=\frac{2}{\dfrac{s_m}{s_{fl}}+\dfrac{s_{fl}}{s_m}},\qquad\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}\ \ (\text{DOL})$$
+:::
+
+:::derive Where the second comes from
+$T=I_2^2R_2/(s\,\omega_s)$. At start $s=1$, so $T_{st}/T_{fl}=(I_{2st}/I_{2fl})^2s_{fl}$.
+:::
+
+## Efficiency estimate
+
+If stator losses are taken equal to rotor copper loss $sP_g$ and other losses ignored: input $=(1+s)P_g$, output $=(1-s)P_g$, so
+$$\eta\approx\frac{1-s}{1+s}$$
+
+## Harmonics
+
+**Space harmonics** come from the winding arrangement. The $n$th harmonic behaves like a machine with $nP$ poles, speed $N=\dfrac{120f}{nP}$. The 5th rotates backwards, the 7th forwards. The forward 7th can hold the motor near $N_s/7$: **crawling**.
+
+**Time harmonics** come from a distorted supply (inverters). The $n$th order field rotates at $N=\dfrac{120nf}{P}$.
+
+**Skewing** the rotor bars reduces slot harmonics, noise and cogging, at the cost of higher leakage reactance.
+
+## Cage rotor
+
+Each bar carries its own phase of current. The winding behaves as one with as many phases as there are bars under a pole pair, $m_2=\text{bars}/(P/2)$, and adapts itself to any stator pole number.
+
+## Induction generator
+
+- Runs above $N_s$ ($s<0$) and feeds active power to the bus.
+- It cannot make its own excitation. It **draws lagging vars**, which is the same as delivering power at a leading power factor, much like an under-excited alternator. The only reactive power it can "supply" is leading.
+- **Isolated** (self-excited) operation needs residual flux in the rotor iron and a capacitor bank. The voltage builds along the magnetisation curve until it meets the capacitor line, just like a DC shunt generator. Too little capacitance: no build-up.
+
+A delta-connected bank needs one third the capacitance per phase of a star bank for the same vars (but each capacitor sees line voltage).
+
+## Circle diagram
+
+It is a graphical form of the equivalent circuit: the stator current locus is a circle. From no-load and blocked-rotor tests it gives current, pf, torque, slip, efficiency and maximum values without loading the machine.
+
 ## Practice numericals
 
 **1.** 4-pole 50 Hz motor runs at 1440 rpm with 10 kW air-gap power. Find slip, rotor copper loss and torque.

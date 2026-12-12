@@ -445,6 +445,12 @@ $\beta l=0.6$ rad. $X=400/\tan0.3=1293$ Ω. Rating $=400^2/1293=123.7$ MVAr.
 About 400 MW ($Z_c\approx400$ Ω). With bundles it can be nearer 500–600 MW.
 :::
 
+<span class="tag">IES 2014</span> A single-phase distributor has total loop impedance $0.3+j0.4$ Ω. The far end takes 80 A at 0.8 lagging at 220 V; the mid-point M takes 50 A at 0.707 lagging with respect to its own voltage. Find the sending-end voltage and pf.
+
+:::answer
+$I_1=64-j48$ A. $V_M=220+I_1(0.15+j0.2)=239.2+j5.6$ V. $I_2=50\angle(1.34^\circ-45^\circ)$. Total $I=100.2-j82.5$ A. $V_s=V_M+I(0.15+j0.2)=271.1\angle2.8^\circ$ V, pf $=0.74$ lagging.
+:::
+
 ## Interview questions
 
 **Why is internal inductance independent of radius?**

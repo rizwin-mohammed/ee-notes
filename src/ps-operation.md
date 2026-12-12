@@ -110,6 +110,13 @@ $D=1.5\times1260/(100\times0.5)=37.8$ MW/Hz, $1/R=400$. $\Delta f=60/437.8=+0.13
 49.67 Hz and 50.33 Hz, so both beat at 0.33 Hz. Close at **1510 rpm**: the machine then delivers power on closing instead of motoring.
 :::
 
+<span class="tag">IES 2015</span> Generator 1 (no-load 51.5 Hz, slope 1 MW/Hz) and generator 2 (51 Hz, 0.8 MW/Hz; value as read from a scanned paper) share 2.5 MW. Find frequency and sharing, then raise set point 2 by 0.5 Hz.
+
+:::answer
+$(51.5-f)+0.8(51-f)=2.5$: $f=49.89$ Hz, $P_1=1.61$, $P_2=0.89$ MW.
+After raising: $f=50.11$ Hz, $P_1=1.39$, $P_2=1.11$ MW. To shift load at constant frequency, raise set point 2 and lower set point 1 together.
+:::
+
 ## Interview questions
 
 **Why does frequency indicate real power balance?**

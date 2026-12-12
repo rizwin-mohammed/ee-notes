@@ -16,7 +16,7 @@ For several tones $m^2=\sum m_k^2$. DSB-SC drops the carrier (made with a **bala
 
 FM: frequency deviation $\Delta f=k_fA_m$, index $\beta=\Delta f/f_m$, Carson bandwidth $2(\Delta f+f_m)$. PM: phase follows the message. Integrating the message and then phase modulating gives FM (indirect, Armstrong method); a VCO gives direct FM.
 
-A **PLL** (phase detector, low-pass filter, VCO) demodulates FM. A first-order loop has a steady phase error and ties gain to bandwidth; a second-order loop can set them separately and track a frequency step with zero error.
+A **PLL** (phase detector, low-pass filter, VCO) demodulates FM. A first-order loop has a steady phase error and ties gain to bandwidth; a second-order loop with an integrating filter can set them separately and track a frequency step with zero phase error.
 
 ## Pulse modulation and PCM
 

@@ -22,7 +22,7 @@ Rotor current $I_2=sE_2/(R_2+jsX_2)=E_2/(R_2/s+jX_2)$. And $\dfrac{R_2}{s}=R_2+R
 $$P_{gap}:P_{cu,rotor}:P_{mech}=1:s:(1-s),\qquad T=\frac{P_{gap}}{\omega_s}$$
 :::
 
-Rotor efficiency is less than $1-s$.
+Rotor efficiency is $1-s$ (neglecting friction); overall efficiency is always lower.
 
 ## Torque–slip
 

@@ -108,17 +108,39 @@ $M=GH/180f$ with $G$ the MVA rating. On a common base:
 - machines **swinging together** (coherent): $H_{eq}=\sum H_iG_i/G_{base}$, inertias add;
 - two machines or groups swinging **against** each other: $M_{eq}=\dfrac{M_1M_2}{M_1+M_2}$, like resistors in parallel.
 
-## Factors that help transient stability
+## Improving stability: what to do and why it works
 
-| Measure | Why |
-|---|---|
-| More inertia | slower angle change |
-| Faster breakers, single-pole tripping | less accelerating area |
-| Fast governor or valving | cuts $P_m$ quickly |
-| Higher voltage, lower $X$ | more $P_{max}$ |
-| Fast excitation and AVR | holds $E$ up |
-| Dynamic braking resistor | absorbs the surplus power |
-| Neutral impedance: resistance at generators | dissipates power during earth faults |
+Two equations explain every measure:
+
+$$\frac{2H}{\omega_s}\ddot\delta=P_m-P_e,\qquad P_e=\frac{EV}{X}\sin\delta$$
+
+Stability improves if the rotor **accelerates less** during the fault (small $A_1$) or has **more retarding area** left afterwards (large $A_2$).
+
+{{fig:pdelta|Keep A1 small and the available A2 large.}}
+
+| Measure | Acts on | Why it helps |
+|---|---|---|
+| Higher inertia $H$ | $\ddot\delta$ | angle grows more slowly, so it is smaller when the breaker opens |
+| Faster breakers | $A_1$ | less time accelerating |
+| Higher voltage level | $P_{max}$ | $\delta_0$ for the same load is smaller |
+| Lower $X$: parallel lines, bundled conductors | $P_{max}$ | as above |
+| Series capacitors | $X-X_C$ | $P_{max}$ rises by $1/(1-k)$ |
+| Fast excitation | $E$ | raises the post-fault curve within the first swing |
+| Single-pole tripping | fault-period curve | the two healthy phases keep carrying power |
+| Auto-reclosing | post-fault curve | most line faults are transient; restoring the line enlarges $A_2$ |
+| Braking resistor | $P_e$ | switched at the generator to absorb surplus power |
+| Fast valving | $P_m$ | reduces the input itself |
+| Neutral resistance | fault-period $P_e$ | loss in the resistor loads the generator during earth faults |
+| Generator tripping, load shedding | balance | restores $P_m\approx P_e$ in each area |
+| HVDC or FACTS modulation | $P_e$ | changes the power flow in step with the swing |
+
+:::derive Why inertia and clearing time matter
+With $P_e=0$ during the fault, $\ddot\delta=\omega_sP_m/2H$. Integrating twice: $\Delta\delta=\dfrac{\omega_sP_m}{4H}t^2$. The angle falls with $1/H$ but rises with $t^2$, so halving the clearing time does far more than doubling the inertia.
+:::
+
+:::derive Why lower reactance matters
+The operating angle is $\delta_0=\sin^{-1}(P_mX/EV)$. A smaller $X$ lowers $\delta_0$ and raises $\delta_{max}=\pi-\delta_0$ for the same post-fault condition, widening the room to swing.
+:::
 
 ## Practice numericals
 

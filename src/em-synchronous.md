@@ -60,19 +60,41 @@ Not self-starting; started by damper bars or a pony motor.
 
 Over-excited motor draws leading current; on no load it is a **synchronous condenser**. **Hunting** is damped by damper windings.
 
-## Winding factors
+## Why the winding shape removes harmonics
 
-Slot angle $\beta=180^\circ/(\text{slots per pole})$; with $m$ slots per pole per phase, the phase spread is $\psi=m\beta$.
+The air-gap flux is never a perfect sine. Its $n$th space harmonic has $n$ times as many poles, so **every electrical angle is $n$ times larger** for it. An angle that hardly disturbs the fundamental can be a large angle, even a full reversal, for a harmonic. That single idea explains pitch, distribution and skew.
 
-:::derive Distribution factor
-The $m$ coil EMFs are equal phasors $n\beta$ apart for the $n$th harmonic. The chord of their sum divided by the sum of chords gives $\sin(nm\beta/2)/(m\sin(n\beta/2))$. For a smooth (uniform) spread it becomes arc and chord.
+Harmonics are unwanted because they distort the voltage, add copper and iron loss, produce torque ripple and noise, and interfere with communication lines.
+
+### 1. Short pitching (chording)
+
+{{fig:chord|The two sides of a coil, as EMF phasors.}}
+
+A full-pitch coil has its sides one pole pitch apart, so their EMFs add directly. Shorten the span by $\alpha$ and the phasors differ by $\alpha$ for the fundamental but $n\alpha$ for harmonic $n$.
+
+:::derive Pitch factor
+Two phasors of size $E$ at angle $n\alpha$ have resultant $2E\cos(n\alpha/2)$. Divide by $2E$.
 :::
 
 :::result
-$$k_d=\frac{\sin(nm\beta/2)}{m\sin(n\beta/2)}\approx\frac{\sin(n\psi/2)}{n\psi/2\ (\text{rad})},\qquad k_p=\cos\frac{n\alpha}{2}$$
+$$k_{pn}=\cos\frac{n\alpha}{2},\qquad\text{harmonic }n\text{ vanishes when }n\alpha=180^\circ$$
 :::
 
-| Machine / spread ψ | Fundamental $k_d$ (uniform) |
+$\alpha=60^\circ$ kills the 3rd, $36^\circ$ the 5th, $25.7^\circ$ the 7th. It also shortens the end connections, saving copper. The price is a slightly lower fundamental.
+
+### 2. Distribution
+
+Coils of one phase sit in neighbouring slots, so their EMFs are not in phase: $\beta$ apart for the fundamental and $n\beta$ apart for harmonic $n$. The fundamental phasors are still almost in line, while the harmonic phasors fan out and largely cancel.
+
+:::derive Distribution factor
+$m$ equal phasors spaced $n\beta$ are chords of one circle of radius $R$. Each has length $2R\sin(n\beta/2)$ and their sum is the chord $2R\sin(nm\beta/2)$. Divide the sum by $m$ times one chord.
+:::
+
+:::result
+$$k_{dn}=\frac{\sin(nm\beta/2)}{m\sin(n\beta/2)}\approx\frac{\sin(n\psi/2)}{n\psi/2\ (\text{rad})},\qquad\psi=m\beta$$
+:::
+
+| Spread ψ | Fundamental $k_d$ (uniform) |
 |---|---|
 | single phase, 180° | 0.637 |
 | two phase, 90° | 0.900 |
@@ -81,9 +103,40 @@ $$k_d=\frac{\sin(nm\beta/2)}{m\sin(n\beta/2)}\approx\frac{\sin(n\psi/2)}{n\psi/2
 
 Re-connecting from 120° to 60° spread raises the kVA by $0.955/0.827=1.15$.
 
-**Chording** by $\alpha$ removes harmonic $n$ when $n\alpha=180^\circ$: $\alpha=60^\circ$ kills the 3rd, $36^\circ$ the 5th, $25.7^\circ$ the 7th. A common compromise is $\alpha=30^\circ$ (5/6 pitch): 5th and 7th fall to $\cos75^\circ=0.26$ of their full-pitch value while the fundamental keeps 0.97.
+### Both together: 2 slots per pole per phase, 5/6 pitch
 
-Star or delta connection keeps triplen harmonics out of the **line** voltage (in delta they circulate inside).
+| Harmonic | $k_d$ | $k_p$ | $k_w=k_dk_p$ (size) |
+|---|---|---|---|
+| 1 | 0.966 | 0.966 | 0.933 |
+| 5 | 0.259 | 0.259 | 0.067 |
+| 7 | −0.259 | −0.259 | 0.067 |
+| 11 | −0.966 | −0.966 | 0.933 |
+| 13 | −0.966 | −0.966 | 0.933 |
+
+The fundamental loses under 7%, the 5th and 7th almost disappear, but **11 and 13 are not reduced at all**.
+
+### 3. Slot harmonics and fractional-slot windings
+
+:::derive Why slot harmonics survive pitch and distribution
+With $S'$ slots per pole, $\beta=180^\circ/S'$. For $n=2S'k\pm1$: $n\beta=360^\circ k\pm\beta$. Turning a phasor by whole revolutions changes nothing, so these harmonics have the same $k_d$ and $k_p$ (in size) as the fundamental.
+:::
+
+For three phases with $q$ slots per pole per phase, the first pair is $6q\pm1$ (11 and 13 for $q=2$). They come from the slot openings, which the winding arrangement cannot hide.
+
+A **fractional-slot winding** makes $q$ a fraction, such as $2\tfrac12$. The reason it works:
+
+- The slots sit at a **different position under successive poles**, so the slot ripple picked up by coils under one pole is out of step with that under the next, and the sum largely cancels.
+- The first slot-harmonic orders $6q\pm1$ are no longer the odd whole numbers that a symmetrical waveform can contain.
+- A winding with $q=b/c$ (lowest terms) has the fundamental distribution effect of $b$ slots per phase belt, so it behaves as if better distributed, using fewer slots.
+
+The cost: its MMF can contain **sub-harmonics**, causing extra loss, noise and vibration, and not every slot and pole combination gives balanced phases.
+
+### 4. Other measures
+
+- **Skewing** by angle $\sigma$: $k_{sk}=\dfrac{\sin(n\sigma/2)}{n\sigma/2}$. A skew of one slot pitch suppresses slot harmonics.
+- **Pole shaping** (chamfered tips, non-uniform gap) makes the flux wave itself more sinusoidal.
+- **Damper windings and a larger air gap** reduce flux ripple.
+- **Star connection** removes triplen harmonics from line voltage.
 
 ## Where the field is, and relative speeds
 

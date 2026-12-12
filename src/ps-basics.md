@@ -22,11 +22,63 @@ The conjugate makes the angle $\theta_v-\theta_i$, which does not depend on the 
 
 Balanced three phase: $S=3V_{ph}I_{ph}^*$, $P=\sqrt3V_LI_L\cos\phi$. The total instantaneous power is constant, so motor torque has no double-frequency ripple.
 
-### Power-factor correction
+## Power-factor correction: why, how, how far
 
+A motor or transformer needs reactive power to set up its magnetic field. If that $Q$ comes from the power station, it travels through every alternator, transformer and line on the way, using up current capacity while doing no useful work. A capacitor beside the load supplies it locally: the field energy shuttles between capacitor and motor instead of along the line.
+
+{{fig:pfcflow|The capacitor does not reduce the load's Q. It shortens the path Q travels.}}
+
+{{fig:pfcphasor|The capacitor current cancels part of the lagging current; the useful component I cos φ is unchanged.}}
+
+### What low power factor costs, and why
+
+$$I=\frac{P}{\sqrt3\,V\cos\phi}$$
+
+For the same useful power, current rises as pf falls, and everything that depends on current suffers:
+
+| Effect | Relation | Reason |
+|---|---|---|
+| Copper loss | $\propto I^2\propto1/\cos^2\phi$ | heating depends on total current |
+| Equipment rating | $S=P/\cos\phi$ | insulation fixes V, heating fixes I, so machines are rated in kVA |
+| Voltage drop | $I(R\cos\phi+X\sin\phi)$ | in lines $X$ is large, so the lagging part drops the most voltage |
+| Conductor size | larger | must carry the extra current |
+| Tariff | kVA demand charge or penalty | the supplier passes the cost on |
+
+:::derive Capacitor size
+Active power is unchanged. Before: $Q_1=P\tan\phi_1$. After: $Q_2=P\tan\phi_2$. The capacitor supplies the difference, and a capacitor on voltage $V$ gives $V^2\omega C$.
+:::
+
+:::result
 $$Q_c=P(\tan\phi_1-\tan\phi_2),\qquad C_{ph}=\frac{Q_{c,ph}}{\omega V_{ph}^2}$$
+:::
 
-A delta bank needs one third of the capacitance of a star bank for the same kvar.
+**Example.** 500 kW from 0.6 to 0.9 lagging: $Q_c=424.5$ kvar. Current falls to $0.6/0.9=67\%$, line loss to $44\%$, and demand from 833 to 556 kVA.
+
+A delta bank needs one third of the capacitance of a star bank, because each capacitor sees line voltage and $Q\propto V^2C$. Its insulation must then withstand line voltage.
+
+### Why not correct to unity?
+
+The reactive current left is $I\sin\phi$; near unity, a large extra capacitor buys very little current reduction. Over-correction at light load gives a leading pf and a voltage rise. So there is an economic optimum.
+
+:::derive Most economical power factor
+Let the demand charge be Rs $A$ per kVA per year and capacitor cost Rs $B$ per kvar per year. Yearly cost $=AP\sec\phi_2+BP(\tan\phi_1-\tan\phi_2)$. Differentiate with respect to $\phi_2$: $A\sec\phi_2\tan\phi_2-B\sec^2\phi_2=0$.
+:::
+
+:::result
+$$\sin\phi_2=\frac BA$$
+It does not depend on the original power factor.
+:::
+
+### Ways of doing it
+
+| Method | Note |
+|---|---|
+| Static capacitors | cheap, little loss; output falls as $V^2$; switched in steps |
+| Synchronous condenser | over-excited motor on no load; smooth control, costly |
+| Phase advancer | supplies exciting current to the rotor of an induction motor |
+| SVC / STATCOM | fast, for fluctuating loads |
+
+A capacitor switched with a motor should be smaller than the motor's no-load vars, or the motor can self-excite after switch-off.
 
 ## Per-unit system
 

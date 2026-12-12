@@ -149,3 +149,12 @@ exports.signals=(()=>{let b='';const ax=(x,y,name)=>{b+=arr(x-10,y,x+100,y)+arr(
  ax(440,90,'rect(t/T)');b+=`<path class="acc" stroke-width="2.5" d="M450 90V50H490V90"/>`;return svg(560,135,b)})();
 exports.filters=(()=>{let b='';const p=['M0 20H60C75 20 80 40 90 70H110','M0 70H20C30 40 35 20 50 20H110','M0 70H25C40 70 45 20 55 20S70 70 85 70H110','M0 20H25C40 20 45 70 55 70S70 20 85 20H110'];
  ['low pass','high pass','band pass','band stop'].forEach((n,i)=>{const x=15+i*140;b+=`<g transform="translate(${x} 0)">`+arr(0,80,118,80)+arr(0,80,0,5)+`<path class="acc" stroke-width="2.5" d="${p[i]}"/>`+T(55,100,n)+'</g>'});return svg(575,108,b)})();
+const box2=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+T(x+w/2,y+h/2+5,t);
+exports.pfcflow=svg(560,190,
+ T(130,18,'without capacitor')+box2(10,45,70,44,'Source')+arr(80,58,180,58,'acc')+T(130,50,'P')+arr(80,76,180,76,'red')+T(130,94,'Q','tred')+box2(180,45,70,44,'Load')+
+ T(435,18,'with capacitor at the load')+box2(310,45,70,44,'Source')+arr(380,58,480,58,'acc')+T(430,50,'P only')+box2(480,45,70,44,'Load')+box2(400,135,70,36,'C')+
+ `<path class="red" d="M435 135V76H479"/>`+head(479,76,0,'red')+T(448,112,'Q','tred','start')+T(130,135,'line carries √(P² + Q²)')+T(130,157,'heating and drop in every element'));
+exports.pfcphasor=svg(440,220,
+ arr(30,60,400,60)+T(400,50,'V')+arr(30,60,214,198,'red')+T(225,210,'I₁ (load)','tred')+arr(214,198,214,122,'acc')+T(224,165,'I_C','tacc','start')+arr(30,60,214,122,'acc')+T(245,118,'I₂ = I₁ + I_C','tacc','start')+L(214,60,214,120,dash)+T(130,52,'I cos φ (unchanged)')+T(150,84,'φ₂')+T(70,120,'φ₁'));
+exports.chord=(()=>{let b=T(130,18,'full pitch: the two sides add fully')+arr(30,70,130,70,'acc')+arr(130,70,230,70,'acc')+T(130,95,'E + E = 2E');
+ b+=T(420,18,'short pitch by α: they meet at an angle')+arr(310,100,410,100,'acc')+arr(410,100,496.6,50,'acc')+arr(310,100,496.6,50,'red')+L(410,100,470,100,dash)+T(448,93,'α')+T(420,135,'resultant 2E cos(α/2); for harmonic n use nα');return svg(580,145,b)})();

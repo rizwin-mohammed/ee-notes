@@ -89,6 +89,53 @@ $1/20$ ns $=50$ MHz.
 Step $=20$ mV, output $=2.56$ V.
 :::
 
+## Designing your own flip-flop
+
+Write $Q^+$ for every input and present state, then use the excitation table of the given flip-flop. For T: $T=Q\oplus Q^+$.
+
+## Converter choice
+
+Speed, slowest first: dual slope, successive approximation, flash. Dual slope is used in voltmeters because integration over one mains period rejects hum, and R and C drift cancels. An $n$-bit SAR needs $n$ clock periods.
+
+## Counter and memory facts
+
+- Ripple counter: $f_{clk,max}=1/(n\,t_{pd})$. Synchronous: one flip-flop delay plus gating.
+- Ring counter divides by $n$, Johnson by $2n$.
+- Mod-12 from a 4-bit counter: detect 1100 and clear (asynchronous), or detect 1011 and load 0000 (synchronous).
+- Memory expansion: chips $=\dfrac{\text{words needed}}{\text{words per chip}}\times\dfrac{\text{width needed}}{\text{width per chip}}$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> Find the conversion time of an 8-bit successive approximation ADC with a 1 MHz clock.
+
+:::answer
+8 µs.
+:::
+
+<span class="tag">IES 2014</span> Show that two open-collector TTL inverters wired together give NOR.
+
+:::answer
+Outputs are wired-AND: $\bar A\cdot\bar B=\overline{A+B}$.
+:::
+
+<span class="tag">IES 2014 · style</span> Build an L–M flip-flop (00 → 0, 01 → hold, 10 → toggle, 11 → 1) from a T flip-flop.
+
+:::answer
+From $Q=0$: $Q^+=L$. From $Q=1$: $Q^+=M$. So $T=L\bar Q+\bar MQ$.
+:::
+
+<span class="tag">IES 2014</span> Realise a 2K × 8 memory from 256 × 4 RAM chips.
+
+:::answer
+16 chips in 8 pairs. $A_0$–$A_7$ go to all chips; $A_8$–$A_{10}$ drive a 3-to-8 decoder that selects a pair.
+:::
+
+<span class="tag">IES 2016</span> Build a full adder from half adders and one gate.
+
+:::answer
+HA1 adds A, B; HA2 adds its sum to $C_{in}$. Sum from HA2; $C_{out}$ = OR of both carries.
+:::
+
 ## Interview questions
 
 **Why is CMOS preferred?**

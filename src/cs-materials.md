@@ -1,0 +1,51 @@
+# Electrical and electronic materials
+
+## Conduction
+
+:::result
+$$J=\sigma E,\qquad\sigma=nq\mu,\qquad\sigma_{semi}=q(n\mu_n+p\mu_p),\qquad np=n_i^2$$
+:::
+
+**Matthiessen's rule:** $\rho=\rho_{thermal}+\rho_{impurity}+\rho_{defects}$. Metal resistivity rises with temperature; intrinsic semiconductor resistivity falls, because carrier numbers grow.
+
+**Hall effect:** $V_H=\dfrac{R_HIB}{t}$, $R_H=\pm\dfrac1{nq}$, mobility $\mu=\sigma\lvert R_H\rvert$. The sign gives the carrier type.
+
+**Four-point probe** (current through outer pins, voltage across inner, spacing $s$): thick sample $\rho=2\pi sV/I$; thin sheet of thickness $t$, $\rho=\dfrac{\pi t}{\ln2}\dfrac VI$. It removes contact resistance.
+
+## Dielectrics
+
+$P=\varepsilon_0(\varepsilon_r-1)E$. Polarisation: electronic, ionic, orientational (temperature dependent) and interfacial. As frequency rises the slow ones drop out first. Clausius–Mossotti: $\dfrac{\varepsilon_r-1}{\varepsilon_r+2}=\dfrac{N\alpha}{3\varepsilon_0}$. Loss $=V^2\omega C\tan\delta$.
+
+**Breakdown:** intrinsic (electronic), thermal (heat generated exceeds heat removed), electrochemical, and internal discharge in voids.
+
+**Ferroelectrics** (BaTiO₃, Rochelle salt) keep a polarisation and show a P–E hysteresis loop below the Curie temperature; used in capacitors, memories and transducers. Piezoelectric: stress ↔ charge (quartz).
+
+## Magnetic materials
+
+| Class | Susceptibility | Example |
+|---|---|---|
+| Diamagnetic | small, negative | copper |
+| Paramagnetic | small, positive | aluminium |
+| Ferromagnetic | very large | iron |
+| Antiferromagnetic | small, peaks at Néel point | MnO |
+| Ferrimagnetic | large, high resistivity | ferrites |
+
+Curie–Weiss: $\chi=C/(T-\theta)$. **Soft** materials (CRGO steel, ferrite) have narrow loops for cores; **hard** ones (Alnico, NdFeB) have large coercivity for magnets.
+
+## Superconductors
+
+Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_0\left[1-(T/T_c)^2\right]$. **Type I** loses superconductivity abruptly at one low critical field; **type II** has two ($H_{c1}$, $H_{c2}$) with a mixed state, and is used for magnets (NbTi, Nb₃Sn).
+
+## Insulation classes
+
+| Class | Y | A | E | B | F | H | C |
+|---|---|---|---|---|---|---|---|
+| Max °C | 90 | 105 | 120 | 130 | 155 | 180 | above 180 |
+
+## Interview questions
+
+:::answer
+- Why is silicon preferred to germanium? Lower leakage, higher temperature, a good oxide.
+- Why are ferrites used at high frequency? High resistivity keeps eddy loss low.
+- Why are transformer laminations silicon steel? Higher resistivity and less hysteresis loss.
+:::

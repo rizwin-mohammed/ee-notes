@@ -5,8 +5,8 @@ const figs=require('./figures.js');
 const groups={
  'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Corona, insulators, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
  'Electrical machines':[['em-transformers','Transformers'],['em-dc','DC machines'],['em-induction','Induction machines'],['em-synchronous','Synchronous machines']],
- 'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics']],
- 'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics']],
+ 'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics'],['el-microprocessor','Microprocessors'],['el-communication','Communication']],
+ 'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics'],['cs-materials','Electrical materials']],
  'Mathematics':[['maths','Maths formula sheet']]};
 const has=id=>fs.existsSync(path.join(src,id+'.md'));
 const pages=[['index','Home'],...Object.values(groups).flat().filter(p=>has(p[0]))];

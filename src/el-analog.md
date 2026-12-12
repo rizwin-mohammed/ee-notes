@@ -102,6 +102,49 @@ $0.5\times10^6/(2\pi\times10)=7.96$ kHz.
 $1000/100=10$.
 :::
 
+## Rectifier efficiency
+
+:::derive Full wave with diode resistance $r_f$
+$I_{dc}=2I_m/\pi$, $I_{rms}=I_m/\sqrt2$, $P_{dc}=I_{dc}^2R_L$, $P_{ac}=I_{rms}^2(r_f+R_L)$.
+:::
+
+:::result
+$$\eta=\frac{81.2\%}{1+r_f/R_L}\quad(\text{half wave: }40.6\%)$$
+:::
+
+## CE amplifier: design for maximum swing
+
+1. DC load line: $V_{CE}=V_{CC}-I_C(R_C+R_E)$.
+2. AC load line slope $-1/R_{ac}$, with $R_{ac}=R_C\parallel R_L$ (emitter bypassed).
+3. Largest symmetrical swing when $V_{CEQ}=I_{CQ}R_{ac}$, giving $I_{CQ}=\dfrac{V_{CC}}{R_{dc}+R_{ac}}$.
+4. For bias stability take $V_E\approx V_{CC}/10$ and $R_{Th}\le0.1\beta R_E$.
+
+## Op-amp limits and special circuits
+
+- **Slew rate** $=\max dv_o/dt$; full-power bandwidth $f=SR/2\pi V_m$. It is a large-signal limit; bandwidth and rise time ($t_r\approx0.35/BW$) are small-signal ones.
+- **PSRR:** change in input offset voltage per volt change of supply.
+- **Early effect:** higher $V_{CB}$ narrows the base, so $I_C$ rises ($r_o=V_A/I_C$).
+- **Simulated inductor** (single op-amp, $R_2\gg R_1$): $Z_{in}=R_1\dfrac{1+j\omega CR_2}{1+j\omega CR_1}\approx R_1+j\omega CR_1R_2$ in the useful range. Q is largest at $\omega=1/(C\sqrt{R_1R_2})$; adding a capacitor across the port gives a tuned circuit.
+- **Relaxation oscillator:** with thresholds $\pm\beta V_{sat}$, $T=2RC\ln\dfrac{1+\beta}{1-\beta}$. If the thresholds or saturation levels differ, add the two exponential times separately: $t=RC\ln\dfrac{V_{final}-V_{start}}{V_{final}-V_{end}}$.
+
+## Power amplifiers and distortion
+
+Transformer-coupled class A: $\eta_{max}=50\%$; class B: $78.5\%$. Total harmonic distortion $D=\sqrt{D_2^2+D_3^2+\dots}$, and total power $=P_1(1+D^2)$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2010</span> A microphone (15 mV open circuit, 100 kΩ) feeds an amplifier of input resistance 50 kΩ that must deliver 2 W into 8 Ω. Find the voltage gain.
+
+:::answer
+$V_{in}=15\times\frac{50}{150}=5$ mV. $V_o=\sqrt{2\times8}=4$ V. Gain $=800$.
+:::
+
+<span class="tag">IES 2015 · style</span> A FET with $g_m=4$ mS and $r_d=30$ kΩ drives $R_D=10$ kΩ (source bypassed). Find the voltage gain.
+
+:::answer
+$A_v=-g_m(r_d\parallel R_D)=-4\times7.5=-30$.
+:::
+
 ## Interview questions
 
 **What is the Miller effect?**

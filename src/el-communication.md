@@ -1,0 +1,59 @@
+# Communication basics
+
+## Amplitude modulation
+
+:::derive AM power
+$s=A_c(1+m\cos\omega_mt)\cos\omega_ct$ has a carrier and two sidebands of amplitude $mA_c/2$.
+:::
+
+:::result
+$$P_t=P_c\left(1+\frac{m^2}2\right),\quad I_t=I_c\sqrt{1+\frac{m^2}2},\quad\eta=\frac{m^2}{2+m^2}$$
+:::
+
+For several tones $m^2=\sum m_k^2$. DSB-SC drops the carrier (made with a **balanced modulator**, e.g. matched FETs); SSB also drops one sideband, halving bandwidth.
+
+## Angle modulation
+
+FM: frequency deviation $\Delta f=k_fA_m$, index $\beta=\Delta f/f_m$, Carson bandwidth $2(\Delta f+f_m)$. PM: phase follows the message. Integrating the message and then phase modulating gives FM (indirect, Armstrong method); a VCO gives direct FM.
+
+A **PLL** (phase detector, low-pass filter, VCO) demodulates FM. A first-order loop has a steady phase error and ties gain to bandwidth; a second-order loop can set them separately and track a frequency step with zero error.
+
+## Pulse modulation and PCM
+
+PAM varies amplitude, PWM width, PPM position. PCM samples, **quantises** and codes.
+
+:::result
+$$R_b=n f_s,\qquad \text{SQNR}\approx6.02n+1.76\text{ dB},\qquad\text{error}\in[-\Delta/2,\Delta/2]$$
+:::
+
+**Companding** (µ-law, A-law) gives small signals finer steps, so SNR is nearly uniform. TDM bit rate = channels × $f_s$ × bits, plus framing.
+
+## Noise and receivers
+
+:::result Noise figure and Friis formula
+$$F=\frac{SNR_i}{SNR_o},\qquad F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}$$
+:::
+
+Gains and noise figures must be **ratios**, not dB. Thermal noise power $=kTB$; noise temperature $T_e=(F-1)T_0$. Superheterodyne: IF 455 kHz for AM, image frequency $f_s+2f_{IF}$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2012</span> Antenna current is 8 A unmodulated and 8.93 A modulated by one tone. Find the depth of modulation, and the current at 80%.
+
+:::answer
+$m=\sqrt{2\left((8.93/8)^2-1\right)}=0.701$. At 0.8: $8\sqrt{1.32}=9.19$ A.
+:::
+
+<span class="tag">IES 2010</span> RF amplifier: NF 9 dB, gain 15 dB; mixer: NF 20 dB, gain 10 dB; IF amplifier: NF 10 dB. Find the overall noise figure.
+
+:::answer
+$F=7.94+\dfrac{99}{31.6}+\dfrac{9}{316}=11.1$, or **10.45 dB**.
+:::
+
+## Interview questions
+
+:::answer
+- Why modulate? Practical antenna size and channel separation.
+- Why is FM less noisy than AM? Noise mainly disturbs amplitude, which a limiter removes.
+- Nyquist rate? Twice the highest signal frequency.
+:::

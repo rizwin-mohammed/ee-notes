@@ -138,10 +138,10 @@ exports.bridge=svg(360,220,[[180,30,100,110],[180,30,260,110],[100,110,180,190],
 const chain=(rows,note='')=>{let b='',y=10;rows.forEach(r=>{const w=Math.floor((560-24*(r.length-1))/r.length);r.forEach((t,i)=>{const x=i*(w+24);const p=t.split('|');
  b+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="44" rx="6"/>`;p.forEach((s,k)=>b+=T(x+w/2,y+(p.length>1?19:27)+k*16,s));
  if(i<r.length-1)b+=arr(x+w,y+22,x+w+23,y+22,'acc')});y+=66});if(note)b+=T(280,y+4,note,'tacc');return svg(562,y+16,b)};
-exports.hydro=chain([['Reservoir|and dam','Trash rack,|intake gate','Penstock,|surge tank','Turbine +|generator'],['Draft tube','Tail race','Step-up|transformer','Grid']],'water path, then power path');
-exports.thermal=chain([['Coal mill','Boiler|furnace','Superheater','HP, IP, LP|turbines'],['Feed pump','Economiser|(flue gas)','Cooling|tower','Condenser']],'steam leaves the turbines, condenses and returns to the boiler');
+exports.hydro=chain([['Reservoir|and dam','Penstock,|surge tank','Turbine','Draft tube,|tail race'],['Generator|(on turbine shaft)','Step-up|transformer','Grid']],'top row: water path; bottom row: power path');
+exports.thermal=chain([['Coal mill','Boiler|furnace','Superheater','HP, IP, LP|turbines'],['Turbine|exhaust','Condenser','Feed pump,|heaters','Economiser,|to boiler']],'top row: fuel and steam; bottom row: water returning');
 exports.gasturbine=chain([['Air inlet','Compressor','Combustion|chamber','Gas turbine +|generator']],'compressor is driven by the turbine shaft');
-exports.nuclear=chain([['Reactor|core','Heat|exchanger','Steam|turbine','Generator'],['Coolant pump','Feed pump','Condenser','Cooling water']]);
+exports.nuclear=chain([['Reactor|core','Heat|exchanger','Steam|turbine','Generator'],['Turbine|exhaust','Condenser','Feed pump','Back to heat|exchanger']],'a coolant pump circulates coolant between core and exchanger');
 exports.signals=(()=>{let b='';const ax=(x,y,name)=>{b+=arr(x-10,y,x+100,y)+arr(x+30,y+15,x+30,y-65)+T(x+55,y+35,name)};
  ax(20,90,'u(t) step');b+=L(50,50,110,50,'class="acc" stroke-width="2.5"');
  ax(160,90,'r(t) ramp');b+=L(190,90,250,35,'class="acc" stroke-width="2.5"');

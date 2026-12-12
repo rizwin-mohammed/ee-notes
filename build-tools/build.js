@@ -2,14 +2,14 @@ const fs=require('fs'),path=require('path'),katex=require('katex'),MD=require('m
 const root=path.join(__dirname,'..'), src=path.join(root,'src');
 const md=MD({html:true,typographer:true});
 const figs=require('./figures.js');
-const pages=[
- ['index','Home','index.md'],
- ['ps-transmission-lines','Transmission lines','ps-transmission-lines.md'],
- ['maths','Maths formula sheet','maths.md']];
-const todo={'Power systems':['Generation and economics','Distribution, cables, insulators','Load flow','Faults and symmetrical components','Stability','Protection and switchgear','HVDC, FACTS, power quality'],
- 'Electrical machines':['Transformers','DC machines','Induction machines','Synchronous machines'],
- 'Electronics':['Power electronics','Analog electronics','Digital electronics'],
- 'Circuits and systems':['Network theory','Control systems','Signals and DSP','Measurements','Electromagnetics']};
+const groups={
+ 'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Corona, insulators, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
+ 'Electrical machines':[['em-transformers','Transformers'],['em-dc','DC machines'],['em-induction','Induction machines'],['em-synchronous','Synchronous machines']],
+ 'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics']],
+ 'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics']],
+ 'Mathematics':[['maths','Maths formula sheet']]};
+const has=id=>fs.existsSync(path.join(src,id+'.md'));
+const pages=[['index','Home'],...Object.values(groups).flat().filter(p=>has(p[0]))];
 function math(s){const store=[];
  const keep=(t,d)=>{store.push(katex.renderToString(t.trim(),{displayMode:d,throwOnError:true,strict:false}));return `@@M${store.length-1}@@`};
  s=s.replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>keep(t,true)).replace(/\$([^$\n]+?)\$/g,(_,t)=>keep(t,false));
@@ -28,13 +28,14 @@ function render(text){
   else buf.push(l);}
  flush();if(stack.length)throw Error('unclosed box');
  return back(out.join('\n'));}
-for(const [id,title,file] of pages){
- let body=render(fs.readFileSync(path.join(src,file),'utf8'));
+for(const [id,title] of pages){
+ let body=render(fs.readFileSync(path.join(src,id+'.md'),'utf8'));
  const toc=[];let n=0;
  body=body.replace(/<h2>([\s\S]*?)<\/h2>/g,(_,t)=>{const a='s'+(++n);toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<h2 id="${a}">${t}</h2>`});
  body=body.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
- let nav=pages.map(p=>`<a class="${p[0]===id?'here':''}" href="${p[0]}.html">${p[1]}</a>${p[0]===id?toc.join(''):''}`).join('');
- nav+=Object.entries(todo).map(([g,l])=>`<details><summary>${g} <span>coming</span></summary>${l.map(x=>`<span class="soon">${x}</span>`).join('')}</details>`).join('');
+ let nav=`<a class="${id==='index'?'here':''}" href="index.html">Home</a>`;
+ for(const [g,l] of Object.entries(groups)){const open=l.some(p=>p[0]===id)||(id==='index'&&g==='Power systems');
+  nav+=`<details${open?' open':''}><summary>${g}</summary>`+l.map(([p,t])=>has(p)?`<a class="${p===id?'here':''}" href="${p}.html">${t}</a>${p===id?toc.join(''):''}`:`<span class="soon">${t} (coming)</span>`).join('')+'</details>'}
  fs.writeFileSync(path.join(root,id+'.html'),`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>

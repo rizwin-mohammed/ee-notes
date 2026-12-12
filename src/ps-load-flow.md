@@ -1,0 +1,136 @@
+# Load flow
+
+Load flow finds every bus voltage and angle, and from them line flows and losses, for a given loading in steady state. It is non-linear because powers, not currents, are specified.
+
+## Bus admittance matrix
+
+- $Y_{ii}$ = sum of all admittances connected to bus $i$ (including line charging and shunts).
+- $Y_{ik}$ = −(admittance between $i$ and $k$).
+- Symmetric, unless there is a phase-shifting transformer. Very sparse in large systems.
+
+If no element goes to ground, every row sums to zero and $Y_{bus}$ is singular.
+
+**Phase-shifting transformer** with complex ratio $t=V_p/V_s$ and admittance $y$ on the secondary side:
+
+$$\begin{bmatrix}I_p\\I_s\end{bmatrix}=\begin{bmatrix}y/|t|^2&-y/t^*\\-y/t&y\end{bmatrix}\begin{bmatrix}V_p\\V_s\end{bmatrix}$$
+
+## Bus types
+
+| Type | Known | Unknown |
+|---|---|---|
+| Slack | $\lvert V\rvert,\ \delta$ | $P,\ Q$ |
+| PV (generator) | $P,\ \lvert V\rvert$ | $Q,\ \delta$ |
+| PQ (load) | $P,\ Q$ | $\lvert V\rvert,\ \delta$ |
+
+The slack bus supplies the losses, which are unknown until the solution is found.
+
+## Power flow equations
+
+:::derive Derivation
+$$S_i^*=P_i-jQ_i=V_i^*I_i=V_i^*\sum_kY_{ik}V_k$$
+Write $Y_{ik}=G_{ik}+jB_{ik}$ and $\delta_{ik}=\delta_i-\delta_k$, then separate real and imaginary parts.
+:::
+
+:::result
+$$P_i=\sum_k|V_i||V_k|(G_{ik}\cos\delta_{ik}+B_{ik}\sin\delta_{ik})$$
+$$Q_i=\sum_k|V_i||V_k|(G_{ik}\sin\delta_{ik}-B_{ik}\cos\delta_{ik})$$
+:::
+
+## Gauss–Seidel
+
+From $I_i=(P_i-jQ_i)/V_i^*=\sum_kY_{ik}V_k$, solve for $V_i$:
+
+$$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_k^{(m+1)}-\sum_{k>i}Y_{ik}V_k^{(m)}\right]$$
+
+- Acceleration: $V_{acc}=V^{(m)}+\alpha(V^{(m+1)}-V^{(m)})$, $\alpha\approx1.4$–$1.6$.
+- PV bus: first compute $Q_i=-\text{Im}\{V_i^*\sum Y_{ik}V_k\}$, check limits, then update and keep only the angle (reset $|V|$).
+- Linear convergence; iterations grow with system size.
+
+## Newton–Raphson
+
+:::derive Idea
+Expand the mismatch in a Taylor series about the present estimate and keep first-order terms, giving a linear system for the corrections.
+:::
+
+$$\begin{bmatrix}\Delta P\\\Delta Q\end{bmatrix}=\begin{bmatrix}J_1&J_2\\J_3&J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\\Delta|V|\end{bmatrix}$$
+
+:::result Size of the Jacobian
+With $n$ buses, one slack and $m$ PV buses: $(2n-2-m)\times(2n-2-m)$.
+:::
+
+Diagonal terms of $J_1$ and $J_4$:
+
+$$\frac{\partial P_i}{\partial\delta_i}=-Q_i-B_{ii}|V_i|^2,\qquad\frac{\partial Q_i}{\partial|V_i|}=\frac{Q_i}{|V_i|}-B_{ii}|V_i|$$
+
+Quadratic convergence, 3–5 iterations almost regardless of size, but each iteration refactorises the Jacobian. If a PV bus hits a $Q$ limit it becomes PQ and the Jacobian grows by one.
+
+## Decoupled and DC load flow
+
+For transmission lines $X\gg R$, so $P$ depends on angles and $Q$ on magnitudes: $J_2\approx0$, $J_3\approx0$.
+
+:::result Fast decoupled load flow
+$$\frac{\Delta P}{|V|}=-B'\Delta\delta,\qquad\frac{\Delta Q}{|V|}=-B''\Delta|V|$$
+$B'$ and $B''$ are constant, so they are factorised once.
+:::
+
+**DC load flow:** $|V|=1$, $R=0$, $\sin\delta\approx\delta$, giving a single linear solve with $P_{ik}=(\delta_i-\delta_k)/X_{ik}$. No $Q$, no losses.
+
+| Method | Memory | Time per iteration | Convergence |
+|---|---|---|---|
+| Gauss–Seidel | least | small | slow, linear |
+| Newton–Raphson | most | large | quadratic, reliable |
+| Fast decoupled | moderate | small | fast; poor if $R/X$ high |
+
+For radial distribution networks use backward/forward sweep.
+
+## State estimation
+
+Measurements $z=h(x)+e$ are noisy and redundant. Weighted least squares minimises $J=(z-h(x))^TR^{-1}(z-h(x))$.
+
+:::derive Normal equations
+Set the gradient to zero and linearise $h$ with Jacobian $H$:
+$$H^TR^{-1}(z-h(x))=0\;\Rightarrow\;(H^TR^{-1}H)\Delta x=H^TR^{-1}(z-h(x))$$
+:::
+
+Bad data is detected by a chi-square test on $J$ (degrees of freedom = measurements − states) and located with the largest normalised residual.
+
+## Practice numericals
+
+**1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?
+
+:::answer
+$2(100)-2-20=178$, so $178\times178$.
+:::
+
+**2.** Three buses, each pair joined by a line of reactance 0.1 pu. Find $Y_{bus}$ elements.
+
+:::answer
+Each branch admittance is $-j10$. $Y_{ii}=-j20$, $Y_{ik}=+j10$.
+:::
+
+**3.** Two buses, $X=0.2$ pu, both at 1 pu. Bus 2 draws 1 pu. Find its angle by exact and DC methods.
+
+:::answer
+Exact: $\sin\delta=PX=0.2$, $\delta=11.54^\circ$ behind bus 1. DC: $\delta=0.2$ rad $=11.46^\circ$.
+:::
+
+**4.** One Gauss–Seidel step: bus 2 with $y_{12}=-j5$, $V_1=1.0$, load $P=0.5,\ Q=0.2$, start $V_2=1.0$.
+
+:::answer
+$Y_{22}=-j5$, $Y_{21}=j5$. Injection is $-0.5-j0.2$, so $(P-jQ)/V_2^*=-0.5+j0.2$.
+$V_2=(-0.5+j0.2-j5)/(-j5)=0.96-j0.10$ pu.
+:::
+
+## Interview questions
+
+**Why do we need a slack bus?**
+
+:::answer
+Total generation must equal load plus losses, and losses are unknown beforehand. One bus must be free to supply the balance, and it also sets the angle reference.
+:::
+
+**Why does fast decoupled load flow struggle in distribution systems?**
+
+:::answer
+$R/X$ is high, so $P$ and $Q$ are strongly coupled to both magnitude and angle.
+:::

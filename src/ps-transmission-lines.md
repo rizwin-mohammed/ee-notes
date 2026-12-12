@@ -241,6 +241,66 @@ $$P_r=\frac{|V_s||V_r|}{|B|}\cos(\beta-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\beta-
 | Used for | Power limit, stability | Voltage support at heavy load | Ferranti at light load |
 | Watch for | Subsynchronous resonance | Output falls as $V^2$ | — |
 
+## Two-port relations worth memorising
+
+**Open and short circuit tests** from the sending end, for a symmetrical line:
+
+$$Z_{oc}=\frac AC,\qquad Z_{sc}=\frac BD,\qquad Z_c=\sqrt{Z_{oc}Z_{sc}},\qquad\tanh\gamma l=\sqrt{Z_{sc}/Z_{oc}}$$
+
+**Cascade:** multiply the matrices in order, $\begin{bmatrix}A&B\\C&D\end{bmatrix}=M_1M_2$.
+
+**Parallel** lines:
+
+$$A=\frac{A_1B_2+A_2B_1}{B_1+B_2},\qquad B=\frac{B_1B_2}{B_1+B_2}$$
+
+**Receiving end from sending end** (uses $AD-BC=1$): $\;V_r=DV_s-BI_s,\;\; I_r=-CV_s+AI_s$.
+
+**Circle diagram:** for fixed $|V_s|$ and $|V_r|$, the locus of $P_r,Q_r$ is a circle with centre $-\dfrac{|A||V_r|^2}{|B|}\angle(\beta-\alpha)$ and radius $\dfrac{|V_s||V_r|}{|B|}$.
+
+**Efficiency:** $\;\eta=\dfrac{P_r}{P_r+3I^2R}$. Receiving-end maximum power occurs at $\delta=\beta$:
+
+$$P_{r,max}=\frac{|V_s||V_r|}{|B|}-\frac{|A||V_r|^2}{|B|}\cos(\beta-\alpha)$$
+
+## Travelling waves
+
+A sudden voltage (switching or lightning) moves along the line as a wave with speed $v=1/\sqrt{LC}$ and $V^+=Z_cI^+$. The backward wave has $V^-=-Z_cI^-$.
+
+{{fig:reflect|A wave meeting a termination is partly reflected.}}
+
+:::derive Derivation
+At the load, $V=V^++V^-$, $I=(V^+-V^-)/Z_c$ and $V=Z_LI$. Substituting:
+
+$$V^++V^-=\frac{Z_L}{Z_c}(V^+-V^-)$$
+:::
+
+:::result
+$$\Gamma_v=\frac{Z_L-Z_c}{Z_L+Z_c},\qquad\tau_v=1+\Gamma_v=\frac{2Z_L}{Z_L+Z_c},\qquad\Gamma_i=-\Gamma_v$$
+:::
+
+| Termination | Voltage at the end | Current at the end |
+|---|---|---|
+| Open | doubles | zero |
+| Short | zero | doubles |
+| $Z_L=Z_c$ | no reflection | no reflection |
+
+At a junction, $Z_L$ is the parallel combination of all outgoing lines. A series inductor or shunt capacitor slows the wave front.
+
+## Reactive compensation
+
+For series compensation of degree $k=X_C/X_L$:
+
+$$P=\frac{V_sV_r}{X_L(1-k)}\sin\delta$$
+
+For a lossless line compensated by series degree $k_{se}$ and shunt degree $k_{sh}$:
+
+$$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})(1-k_{sh})}$$
+
+Series capacitors raise SIL; shunt reactors lower it. Series compensation with $k$ usually 0.25–0.7 can resonate with turbine shaft modes at
+
+$$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
+
+(subsynchronous resonance).
+
 ## Previous-year questions
 
 Questions are reworded; try first.
@@ -307,6 +367,24 @@ $Z_c=\sqrt{10^{-3}/11.1\times10^{-9}}=300$ Ω. SIL $=400^2/300=533$ MW.
 
 :::answer
 $\beta l=2\pi(50)(300)/(3\times10^5)=0.314$ rad. $V_r=220/\cos0.314=231.3$ kV.
+:::
+
+**5.** A surge of 100 kV on an overhead line of 400 Ω enters a cable of 50 Ω. Find the transmitted voltage.
+
+:::answer
+$\tau_v=2\times50/450=0.222$, so 22.2 kV. This is why a short cable helps protect equipment.
+:::
+
+**6.** A line measures $Z_{oc}=800\angle-86^\circ$ Ω and $Z_{sc}=200\angle78^\circ$ Ω. Find $Z_c$.
+
+:::answer
+$Z_c=\sqrt{160000\angle-8^\circ}=400\angle-4^\circ$ Ω.
+:::
+
+**7.** 40% series compensation is added to a line. By what factor does the steady-state power limit rise (lossless short line)?
+
+:::answer
+$1/(1-0.4)=1.67$.
 :::
 
 ## Interview questions

@@ -1,0 +1,136 @@
+# Stability
+
+Stability is the ability of the system to stay in synchronism and at acceptable voltage and frequency after a disturbance. It is studied as **rotor angle**, **voltage** and **frequency** stability.
+
+## Swing equation
+
+:::derive Derivation
+Newton's law for the rotor: $J\,d^2\theta_m/dt^2=T_m-T_e$. Write $\theta_m=\omega_{sm}t+\delta_m$, multiply by $\omega_m\approx\omega_{sm}$ to get power, and define the inertia constant
+$$H=\frac{\tfrac12J\omega_{sm}^2}{S}\ \ \text{(MJ/MVA = seconds)}$$
+:::
+
+:::result
+$$\frac{2H}{\omega_s}\frac{d^2\delta}{dt^2}=\frac{H}{\pi f}\frac{d^2\delta}{dt^2}=P_m-P_e\quad\text{(pu, δ in radians)}$$
+With δ in electrical degrees: $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2}$.
+:::
+
+- $M=SH/180f$ MJ·s/elec. degree.
+- Machines swinging together: $H_{eq}=\sum H_iS_i/S_{base}$.
+- Two areas: $H_{eq}=\dfrac{H_1H_2}{H_1+H_2}$ on a common base.
+
+## Power-angle curve
+
+$$P_e=\frac{EV}{X}\sin\delta$$
+
+For a salient-pole machine: $P_e=\dfrac{EV}{X_d}\sin\delta+\dfrac{V^2}{2}\left(\dfrac1{X_q}-\dfrac1{X_d}\right)\sin2\delta$. The second term is reluctance power.
+
+## Steady-state stability
+
+Linearise about $\delta_0$:
+
+:::derive Derivation
+$$\frac{2H}{\omega_s}\Delta\ddot\delta+P_s\,\Delta\delta=0,\qquad P_s=\left.\frac{dP_e}{d\delta}\right|_{\delta_0}=P_{max}\cos\delta_0$$
+:::
+
+:::result
+Stable if $P_s>0$ (δ₀ < 90°). Natural frequency
+$$\omega_n=\sqrt{\frac{\omega_sP_s}{2H}}\ \text{rad/s}$$
+typically 0.5–2 Hz.
+:::
+
+Improve the limit: raise $E$ (excitation) or reduce $X$ (parallel lines, bundling, series capacitors).
+
+## Transient stability: equal area criterion
+
+{{fig:pdelta|Accelerating area A1 must not exceed the available decelerating area A2.}}
+
+:::derive Derivation
+Multiply the swing equation by $2\,d\delta/dt$ and integrate:
+$$\left(\frac{d\delta}{dt}\right)^2=\frac{\omega_s}{H}\int_{\delta_0}^{\delta}(P_m-P_e)\,d\delta$$
+The rotor stops swinging away only if the speed returns to zero, so the net area must be zero.
+:::
+
+With pre-fault $P_1$, during-fault $P_2=r_1P_1$, post-fault $P_3=r_2P_1$ (peak values):
+
+:::result Critical clearing angle
+$$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_{3}\cos\delta_{max}-P_{2}\cos\delta_0}{P_{3}-P_{2}},\qquad\delta_{max}=\pi-\sin^{-1}\frac{P_m}{P_{3}}$$
+Angles in radians.
+:::
+
+**Special case**, no power transfer during the fault and line restored ($P_2=0$, $P_3=P_1$): $\cos\delta_{cr}=(\pi-2\delta_0)\sin\delta_0-\cos\delta_0$, and
+
+$$t_{cr}=\sqrt{\frac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}$$
+
+The closed form for $t_{cr}$ exists only when $P_e=0$ during the fault, because acceleration is then constant.
+
+**Sudden load increase** from $P_0$ to $P_1$: maximum swing $\delta_2$ satisfies $P_1(\delta_2-\delta_0)=P_{max}(\cos\delta_0-\cos\delta_2)$.
+
+**To improve transient stability:** fast breakers, auto-reclosing, single-pole tripping, fast excitation, fast valving, braking resistors, higher inertia, series compensation, more parallel circuits.
+
+## Numerical solution
+
+For multi-machine systems the swing equations are integrated step by step (point-by-point, modified Euler, Runge–Kutta). Point-by-point:
+
+$$\Delta\delta_n=\Delta\delta_{n-1}+\frac{(\Delta t)^2}{M}P_{a,n-1}$$
+
+## Excitation and power system stabiliser
+
+A fast high-gain AVR raises synchronising torque but can **reduce damping** at heavy load over long lines, causing low-frequency oscillations. A **PSS** adds a signal from speed or power, through washout and lead-lag blocks, so that the extra torque is in phase with speed deviation.
+
+Oscillation modes: local (0.8–2 Hz), inter-area (0.1–0.8 Hz), torsional (subsynchronous).
+
+## Machine model: Park's transformation
+
+Stator inductances of a salient machine vary with rotor position. Transforming to axes fixed on the rotor makes them constant.
+
+$$\begin{bmatrix}i_d\\i_q\\i_0\end{bmatrix}=\frac23\begin{bmatrix}\cos\theta&\cos(\theta-120^\circ)&\cos(\theta+120^\circ)\\-\sin\theta&-\sin(\theta-120^\circ)&-\sin(\theta+120^\circ)\\\tfrac12&\tfrac12&\tfrac12\end{bmatrix}\begin{bmatrix}i_a\\i_b\\i_c\end{bmatrix}$$
+
+In balanced steady state $i_d,i_q$ are DC and $i_0=0$.
+
+## Voltage stability
+
+:::derive Two-bus limit
+Source $E$, reactance $X$, load $P$ at unity pf: $P=\dfrac{EV}{X}\sin\delta$ and $0=\dfrac{EV}{X}\cos\delta-\dfrac{V^2}{X}$. So $V=E\cos\delta$ and $P=\dfrac{E^2}{2X}\sin2\delta$.
+:::
+
+:::result
+$$P_{max}=\frac{E^2}{2X}\quad\text{at }\delta=45^\circ,\;V=E/\sqrt2$$
+:::
+
+{{fig:pvcurve|P–V (nose) curve.}}
+
+Near the nose the Jacobian becomes singular. Collapse is driven by reactive shortage, induction motor stalling, tap changers restoring load voltage, and generator over-excitation limiters. Remedies: reactive reserve near loads, SVC or STATCOM, blocking tap changers, under-voltage load shedding.
+
+## Practice numericals
+
+**1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.
+
+:::answer
+$\delta_0=30^\circ$, $P_s=2\cos30^\circ=1.732$. $\omega_n=\sqrt{314.16\times1.732/10}=7.38$ rad/s $=1.17$ Hz.
+:::
+
+**2.** Same machine, a fault makes $P_e=0$; line is restored on clearing. Find $\delta_{cr}$ and $t_{cr}$.
+
+:::answer
+$\delta_0=0.5236$ rad. $\cos\delta_{cr}=(\pi-1.047)(0.5)-0.866=0.181$, $\delta_{cr}=79.6^\circ=1.389$ rad. $t_{cr}=\sqrt{4\times5\times0.866/314.16}=0.235$ s.
+:::
+
+**3.** A 100 MVA machine with $H=4$ and a 300 MVA machine with $H=3$ swing together. Find $H$ on 100 MVA.
+
+:::answer
+$(400+900)/100=13$ s.
+:::
+
+## Interview questions
+
+**Why is δ limited to well below 90° in practice?**
+
+:::answer
+To keep a margin for disturbances; synchronising power falls as δ approaches 90°.
+:::
+
+**Limitations of the equal area criterion?**
+
+:::answer
+It applies to one machine against an infinite bus (or two machines), assumes constant mechanical power and voltage behind transient reactance, and ignores damping.
+:::

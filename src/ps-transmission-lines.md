@@ -1,0 +1,336 @@
+# Transmission lines: parameters and performance
+
+Four numbers describe a line: series resistance $R$, series inductance $L$, shunt capacitance $C$ and shunt conductance $G$ (usually neglected). This chapter finds $L$ and $C$ from the geometry, then uses them to predict voltages, currents and power.
+
+## Formulas at a glance
+
+| Quantity | Formula |
+|---|---|
+| Inductance per phase | $L=2\times10^{-7}\ln\dfrac{D_{eq}}{D_s}$ H/m |
+| Capacitance to neutral | $C=\dfrac{2\pi\varepsilon_0}{\ln (D_{eq}/D_{sC})}$ F/m |
+| Equivalent spacing | $D_{eq}=\sqrt[3]{D_{ab}D_{bc}D_{ca}}$ |
+| Solid round wire GMR | $r'=re^{-1/4}=0.7788r$ (for $L$ only) |
+| Two-port | $V_s=AV_r+BI_r,\;\; I_s=CV_r+DI_r,\;\; AD-BC=1$ |
+| Surge impedance, SIL | $Z_c=\sqrt{L/C},\;\; SIL=V_{LL}^2/Z_c$ |
+| Real power received, lossless short line | $P=\dfrac{V_sV_r}{X}\sin\delta$ |
+
+## Resistance and skin effect
+
+$$R_{dc}=\frac{\rho l}{A},\qquad \frac{R_2}{R_1}=\frac{T+t_2}{T+t_1}$$
+
+$T\approx228$ °C for aluminium and $234.5$ °C for copper.
+
+**Why AC resistance is higher.** Filaments near the centre are linked by more flux than those near the surface, so they have more reactance. Current therefore crowds towards the surface (**skin effect**), using less of the cross-section. The skin depth is
+
+$$\delta=\sqrt{\frac{2\rho}{\omega\mu}}$$
+
+It gets stronger with higher frequency, larger diameter and higher permeability. **Proximity effect** is the same kind of crowding caused by a neighbouring conductor's field, important in cables.
+
+## Inductance
+
+Start from $L=\lambda/I$: find the flux linkage per ampere, per metre of conductor. There is flux inside the wire and outside it, so do the two separately.
+
+### Step 1: flux inside the conductor
+
+{{fig:internal|A shell inside the wire links only part of the current.}}
+
+:::derive Derivation
+Current inside radius $y$ is $I_y=I\,y^2/r^2$. Ampère's law on a circle of radius $y$:
+
+$$H_y\,2\pi y=I\frac{y^2}{r^2}\;\Rightarrow\; H_y=\frac{Iy}{2\pi r^2}$$
+
+Flux in the shell, per metre length: $d\phi=\mu_0H_y\,dy$. It links only the fraction $y^2/r^2$ of the conductor, so
+
+$$d\lambda=\frac{y^2}{r^2}d\phi=\frac{\mu_0 I}{2\pi r^4}y^3\,dy
+\quad\Rightarrow\quad\lambda_{int}=\frac{\mu_0I}{2\pi r^4}\int_0^r y^3dy=\frac{\mu_0 I}{8\pi}$$
+:::
+
+:::result Internal inductance
+$$L_{int}=\frac{\mu_0}{8\pi}=0.5\times10^{-7}\ \text{H/m, whatever the radius}$$
+:::
+
+### Step 2: flux outside, up to distance D
+
+{{fig:external|Outside the wire every flux line links the full current.}}
+
+:::derive Derivation
+For $y>r$: $H_y=I/2\pi y$, and the flux links all of $I$.
+
+$$\lambda_{ext}=\int_r^D\frac{\mu_0 I}{2\pi y}dy=2\times10^{-7}\,I\ln\frac{D}{r}$$
+
+Add the internal part:
+
+$$\lambda=2\times10^{-7}I\left(\frac14+\ln\frac Dr\right)=2\times10^{-7}I\left(\ln e^{1/4}+\ln\frac Dr\right)=2\times10^{-7}I\ln\frac{D}{re^{-1/4}}$$
+:::
+
+:::result
+$$L=2\times10^{-7}\ln\frac{D}{r'}\ \text{H/m},\qquad r'=0.7788\,r$$
+A single-phase line has two such conductors in series: $L_{loop}=4\times10^{-7}\ln(D/r')$.
+:::
+
+:::trap Read the question
+"Inductance **per conductor**" uses $2\times10^{-7}$. "**Loop** inductance" uses $4\times10^{-7}$. $r'$ is a fictitious hollow tube radius that has the same total flux as the solid wire.
+:::
+
+### Stranded and bundled conductors: GMR and GMD
+
+- **GMR** ($D_s$): geometric mean of all distances *within* one phase, including each strand's own $r'$. For $n$ strands there are $n^2$ distances, so take the $n^2$-th root.
+- **GMD** ($D_m$): geometric mean of all distances *between* two groups.
+
+{{fig:bundle|Symmetrical bundles with spacing d.}}
+
+| Bundle | GMR for inductance | GMR for capacitance |
+|---|---|---|
+| 2 | $\sqrt{r'd}$ | $\sqrt{rd}$ |
+| 3 | $\sqrt[3]{r'd^2}$ | $\sqrt[3]{rd^2}$ |
+| 4 | $1.09\sqrt[4]{r'd^3}$ | $1.09\sqrt[4]{rd^3}$ |
+
+Where does 1.09 come from? Each sub-conductor sees $r'$, $d$, $d$ and $\sqrt2d$, giving $(r'\sqrt2 d^3)^{1/4}$, and $2^{1/8}=1.09$.
+
+Bundling raises $D_s$, so $L$ falls, $C$ rises, SIL rises and the surface electric field (hence corona) falls.
+
+### Three-phase lines and transposition
+
+With unequal spacings the three phases have different flux linkages, so their voltage drops are unbalanced. **Transposition** rotates each conductor through every position.
+
+{{fig:transpose|Each phase (black, blue, red) occupies each position for one third of the length.}}
+
+:::derive Derivation
+For phase $a$ in one section, with $I_a+I_b+I_c=0$:
+
+$$\lambda_a=2\times10^{-7}\left(I_a\ln\frac1{D_s}+I_b\ln\frac1{D_{ab}}+I_c\ln\frac1{D_{ac}}\right)$$
+
+Averaged over the three sections, both $I_b$ and $I_c$ see the mean of all three logarithms, which is $\ln(1/D_{eq})$. Then $I_b+I_c=-I_a$ gives
+
+$$\lambda_a=2\times10^{-7}I_a\ln\frac{D_{eq}}{D_s}$$
+:::
+
+**Double circuit:** treat the two wires of a phase as one composite conductor. Placing them as a–b–c on one side and c–b–a (top to bottom) on the other keeps same-phase wires far apart, which raises $D_s$ and lowers $L$.
+
+## Capacitance
+
+Charge sits on the **surface**, and there is no electric field inside the conductor. So there is no internal term, and the real radius $r$ is used.
+
+:::derive Derivation
+Gauss's law around a line charge $q$ C/m: $E=q/2\pi\varepsilon_0 y$. The voltage between distances $D_1$ and $D_2$ is
+
+$$V_{12}=\int_{D_1}^{D_2}E\,dy=\frac{q}{2\pi\varepsilon_0}\ln\frac{D_2}{D_1}$$
+
+**Single phase** (charges $+q$ and $-q$): add the two contributions.
+
+$$V_{ab}=\frac{q}{2\pi\varepsilon_0}\left[\ln\frac Dr-\ln\frac rD\right]=\frac{q}{\pi\varepsilon_0}\ln\frac Dr
+\;\Rightarrow\; C_{ab}=\frac{\pi\varepsilon_0}{\ln(D/r)}$$
+
+The neutral is midway, so $V_{an}=V_{ab}/2$ and capacitance to neutral doubles.
+:::
+
+:::result
+$$C_{an}=2C_{ab}=\frac{2\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m}$$
+Three phase, transposed: replace $D$ by $D_{eq}$ and $r$ by the capacitance GMR.
+:::
+
+**Effect of earth.** Earth is an equipotential. Replace it with image conductors of opposite charge.
+
+{{fig:images|Method of images for a three-phase line.}}
+
+$$C_n=\frac{2\pi\varepsilon_0}{\ln\dfrac{D_{eq}}{r}-\ln\dfrac{\sqrt[3]{H_{12}H_{23}H_{31}}}{\sqrt[3]{H_1H_2H_3}}}$$
+
+Earth **increases** $C$ slightly.
+
+:::trap Useful check
+$LC=\mu_0\varepsilon_0$ if internal flux is ignored, so wave speed $1/\sqrt{LC}\approx3\times10^8$ m/s on an overhead line. Anything that lowers $L$ raises $C$.
+:::
+
+## Short and medium lines
+
+Every line is a two-port: $\;V_s=AV_r+BI_r$, $\;I_s=CV_r+DI_r$. Use per-phase values with $Z=(r+j\omega L)l$ and $Y=j\omega Cl$.
+
+| Model | Typical length | A = D | B | C |
+|---|---|---|---|---|
+| Short | below 80 km | $1$ | $Z$ | $0$ |
+| Nominal π | 80–250 km | $1+\frac{YZ}{2}$ | $Z$ | $Y\left(1+\frac{YZ}{4}\right)$ |
+| Nominal T | 80–250 km | $1+\frac{YZ}{2}$ | $Z\left(1+\frac{YZ}{4}\right)$ | $Y$ |
+| Long | above 250 km | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ |
+
+{{fig:pimodel|}}
+{{fig:tmodel|}}
+
+:::derive Derivation of nominal π
+Current in the series branch: $I=I_r+\frac Y2V_r$. Then
+
+$$V_s=V_r+ZI=\left(1+\frac{YZ}2\right)V_r+ZI_r$$
+
+$$I_s=I+\frac Y2V_s=Y\left(1+\frac{YZ}4\right)V_r+\left(1+\frac{YZ}2\right)I_r$$
+:::
+
+### Voltage regulation
+
+$$\%VR=\frac{|V_{r,NL}|-|V_{r,FL}|}{|V_{r,FL}|}\times100,\qquad |V_{r,NL}|=\frac{|V_s|}{|A|}$$
+
+For a short line, approximately $\;\%VR\approx\dfrac{I_r(R\cos\phi\pm X\sin\phi)}{V_r}\times100\;$ (+ lagging, − leading).
+
+- **Zero** regulation: leading load with $\tan\phi=R/X$.
+- **Maximum** regulation: lagging load with $\tan\phi=X/R$.
+
+## Long lines
+
+{{fig:element|A short element dx. Distance x is measured from the receiving end.}}
+
+:::derive Derivation
+With $z, y$ per unit length: $\;dV=I\,z\,dx$ and $dI=V\,y\,dx$, so
+
+$$\frac{dV}{dx}=zI,\qquad\frac{dI}{dx}=yV\qquad\Rightarrow\qquad\frac{d^2V}{dx^2}=zy\,V=\gamma^2V$$
+
+General solution: $V=K_1\cosh\gamma x+K_2\sinh\gamma x$.
+
+At $x=0$: $V=V_r$ gives $K_1=V_r$. Also $dV/dx=zI_r=K_2\gamma$, so $K_2=I_rz/\gamma=I_rZ_c$.
+:::
+
+:::result
+$$V(x)=V_r\cosh\gamma x+I_rZ_c\sinh\gamma x,\qquad I(x)=I_r\cosh\gamma x+\frac{V_r}{Z_c}\sinh\gamma x$$
+$$\gamma=\sqrt{zy}=\alpha+j\beta,\qquad Z_c=\sqrt{z/y}$$
+:::
+
+**Equivalent π** (exact, unlike nominal π): $\;Z'=Z\dfrac{\sinh\gamma l}{\gamma l}$, $\quad\dfrac{Y'}{2}=\dfrac Y2\dfrac{\tanh(\gamma l/2)}{\gamma l/2}$.
+
+## Surge impedance loading and Ferranti effect
+
+For a **lossless** line $\gamma=j\beta=j\omega\sqrt{LC}$, $Z_c=\sqrt{L/C}$, and
+
+$$A=D=\cos\beta l,\quad B=jZ_c\sin\beta l,\quad C=\frac{j\sin\beta l}{Z_c}$$
+
+**SIL** is the load delivered to a resistance equal to $Z_c$. Then the reactive power absorbed by $L$ equals that generated by $C$ everywhere: $I^2\omega L=V^2\omega C$, which gives $V/I=\sqrt{L/C}$. The voltage profile is flat.
+
+{{fig:profile|Loading relative to SIL decides whether voltage rises or sags.}}
+
+Typical $Z_c$: overhead about 250–400 Ω, cable about 30–60 Ω.
+
+### Ferranti effect
+
+On no load or light load, the receiving-end voltage exceeds the sending-end voltage. With $I_r=0$:
+
+$$V_r=\frac{V_s}{\cos\beta l}\approx V_s\left(1+\frac{\omega^2LCl^2}{2}\right)$$
+
+{{fig:ferranti|Lumped picture: the drop caused by charging current opposes the receiving voltage.}}
+
+Remedy: shunt reactors. It is worse for longer lines, higher frequency and cables.
+
+## Power flow and compensation
+
+With $V_s\angle\delta$, $V_r\angle0$ and a series reactance $X$:
+
+:::derive Derivation
+$$S_r=V_r I^*=V_r\left(\frac{V_s\angle\delta-V_r}{jX}\right)^{\!*}$$
+
+Separating real and imaginary parts:
+:::
+
+:::result
+$$P_r=\frac{V_sV_r}{X}\sin\delta,\qquad Q_r=\frac{V_sV_r}{X}\cos\delta-\frac{V_r^2}{X}$$
+:::
+
+$P$ depends mainly on the angle $\delta$, $Q$ mainly on the voltage difference.
+
+General line, with $A=|A|\angle\alpha$, $B=|B|\angle\beta$:
+
+$$P_r=\frac{|V_s||V_r|}{|B|}\cos(\beta-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\beta-\alpha)$$
+
+| | Series capacitor | Shunt capacitor | Shunt reactor |
+|---|---|---|---|
+| Main effect | Lowers net $X$ | Supplies $Q$ | Absorbs $Q$ |
+| Used for | Power limit, stability | Voltage support at heavy load | Ferranti at light load |
+| Watch for | Subsynchronous resonance | Output falls as $V^2$ | — |
+
+## Previous-year questions
+
+Questions are reworded; try first.
+
+<span class="tag">GATE 2014 · EE Paper 2 · Q42</span> A single-phase 50 Hz line has conductors of 1.6 cm diameter spaced 6 m apart. Find the capacitance to ground of each conductor per km.
+
+:::answer
+$r=0.008$ m, and "to ground (neutral)" means $2\pi\varepsilon_0$:
+
+$$C=\frac{2\pi(8.854\times10^{-12})}{\ln(6/0.008)}=8.4\times10^{-12}\ \text{F/m}=8.4\times10^{-9}\ \text{F/km}$$
+
+Note: some printed solutions show $10^{-19}$ F/km in the last line. That is a typo.
+:::
+
+<span class="tag">ISRO 2014 · Q42</span> Why are power lines transposed: skin effect, Ferranti effect, transmission loss, or interference with communication lines?
+
+:::answer
+**Interference with neighbouring communication lines.** It also balances the phase parameters.
+:::
+
+<span class="tag">ISRO 2014 · Q44</span> What is the tendency of current to flow more near the surface than the core called?
+
+:::answer
+**Skin effect.**
+:::
+
+<span class="tag">ISRO 2014 · Q58</span> The Ferranti effect appears on a long line when it is: lightly loaded, at full load unity pf, at full load 0.8 lag, or overloaded?
+
+:::answer
+**Lightly loaded.**
+:::
+
+<span class="tag">ISRO 2015 · Q51</span> Why is series compensation used on EHV lines?
+
+:::answer
+**To improve stability.** It reduces $X$, so the same power flows at a smaller $\delta$. (It also increases fault current rather than reducing it.)
+:::
+
+## Practice numericals
+
+**1.** Four identical strands of radius $r$ touch each other in a 2 × 2 square. Find the GMR.
+
+:::answer
+Each strand: own GMR $0.7788r$; distances to the others $2r$, $2r$, $2\sqrt2r$.
+
+$$D_s=(0.7788r\cdot2r\cdot2r\cdot2\sqrt2r)^{1/4}=1.723\,r$$
+:::
+
+**2.** A 400 km, 50 Hz line has $R=0.035$ Ω/km and $L=1$ mH/km, modelled as nominal π. At what load angle is received power maximum?
+
+:::answer
+Maximum when $\cos(\beta-\delta)=1$, so $\delta=\beta=\angle B$. For nominal π, $B=Z=14+j125.66$ Ω.
+
+$$\delta=\tan^{-1}(125.66/14)=83.64^\circ$$
+:::
+
+**3.** A 400 kV line has $L=1$ mH/km and $C=11.1$ nF/km. Find $Z_c$ and SIL.
+
+:::answer
+$Z_c=\sqrt{10^{-3}/11.1\times10^{-9}}=300$ Ω. SIL $=400^2/300=533$ MW.
+:::
+
+**4.** A lossless 50 Hz line is 300 km long with wave speed $3\times10^5$ km/s. Find the no-load receiving voltage if $V_s=220$ kV.
+
+:::answer
+$\beta l=2\pi(50)(300)/(3\times10^5)=0.314$ rad. $V_r=220/\cos0.314=231.3$ kV.
+:::
+
+## Interview questions
+
+**Why is internal inductance independent of radius?**
+
+:::answer
+A thicker wire has more area, but current density and hence field at a given fraction of the radius fall in proportion. In the integral, $r^4$ cancels.
+:::
+
+**Why bundle conductors on EHV lines?**
+
+:::answer
+Higher effective radius lowers the surface gradient (less corona and radio noise), lowers $L$ and raises $C$, so SIL and power transfer limit rise.
+:::
+
+**Why can't long AC cables carry much power?**
+
+:::answer
+Large $C$ means a large charging current, $I_c=\omega CV$ per unit length. Beyond some tens of kilometres it uses up much of the thermal rating, so HVDC is preferred.
+:::
+
+**Is a line usually loaded at SIL?**
+
+:::answer
+No. Short lines can be loaded well above SIL, limited by thermal rating; long lines stay nearer SIL, limited by voltage drop and stability.
+:::

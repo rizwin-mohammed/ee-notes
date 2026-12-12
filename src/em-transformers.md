@@ -87,6 +87,24 @@ $$S_A=S_L\frac{Z_B}{Z_A+Z_B}\quad(\text{impedances in ohms or on a common base})
 
 **Inrush:** switching at voltage zero can push flux to about $2\phi_m$ plus residual, saturating the core.
 
+## Key points
+
+- $E/N=4.44f\phi_m$ is the same in every winding. $\phi_m\propto V/f$.
+- Hysteresis loss $\propto fB_m^{1.6}$, eddy loss $\propto f^2B_m^2t^2$. With $V/f$ constant: $P_i=af+bf^2$. With $V$ constant and $f$ raised: hysteresis falls, eddy unchanged.
+- OC test (LV side, HV open): core loss and shunt branch. SC test (HV side, LV shorted): copper loss and series impedance.
+- Copper loss at load fraction $x$ is $x^2P_{cu}$. Maximum efficiency at $x=\sqrt{P_i/P_{cu}}$.
+- All-day efficiency uses energy; distribution transformers have low core loss.
+- Zero regulation occurs at a leading pf with $\tan\phi=R/X$. Maximum regulation at lagging pf $\tan\phi=X/R$; its value is $Z_{pu}$.
+- Per-unit impedance is the same on either side.
+- Autotransformer with $k=V_L/V_H$: rating $=S_{2w}/(1-k)$, copper $=(1-k)\times$ two-winding copper. Losses unchanged, so efficiency rises. Fault current is larger; no isolation.
+- Parallel: same polarity and phase sequence (essential), same ratio, same pu impedance for proportional sharing, same $X/R$ for same pf. 3-phase: same vector group.
+- Sharing: $S_1=S_L\dfrac{Z_2}{Z_1+Z_2}$ (ohms on a common base).
+- Yd or Dy shift is $\pm30^\circ$. Groups: 1 (0°), 2 (180°), 3 (−30°), 4 (+30°).
+- Open delta (V-V): capacity $57.7\%$ of the delta bank; utilisation of the two units $86.6\%$.
+- Scott connection: 3-phase ↔ 2-phase; teaser turns $86.6\%$.
+- Delta winding (or tertiary) gives a path for third-harmonic exciting current.
+- Inrush: up to about $2\phi_m$ plus residual; rich in 2nd harmonic; worst when switched at voltage zero.
+
 ## Practice numericals
 
 **1.** A 100 kVA transformer has $P_i=1$ kW, $P_{cu,fl}=1.5625$ kW. Find the load for maximum efficiency and its value at unity pf.

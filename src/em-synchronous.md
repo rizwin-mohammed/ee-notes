@@ -148,6 +148,29 @@ The working field is the same whichever member carries the armature. With the fi
 - Zero-sequence reactance depends strongly on the **coil pitch**.
 - Large, low-speed drives (roughly above 300 kW) often favour synchronous motors over induction motors: better pf and efficiency.
 
+## Key points: harmonics
+
+- $n$th harmonic EMF $=4.44\,(nf)\,\phi_nT\,k_{pn}k_{dn}$.
+- Even harmonics are absent when positive and negative half-poles are identical.
+- Triplens are co-phasal: absent from line voltage in star; circulate inside a delta.
+- To remove harmonic $n$ by chording, coil span $=180^\circ(1-1/n)$ (or $1+1/n$): 4/5 pitch for the 5th, 6/7 for the 7th.
+- Slot (tooth) harmonic orders $=2S'\pm1=6q\pm1$, $S'$ = slots per pole.
+- Pitch and distribution **cannot** reduce slot harmonics: their winding factor equals that of the fundamental.
+- Remove or reduce slot harmonics by: skewing (about one slot pitch), fractional-slot winding, semi-closed or closed slots, more slots per pole (raises the order, lowers amplitude), damper bars at a different pitch.
+- Skew factor $k_{sk}=\sin(n\sigma/2)/(n\sigma/2)$; it is exactly zero when $n\sigma=360^\circ$.
+
+## Key points: machine and operation
+
+- $N_s=120f/P$. Salient pole: low speed, hydro, many poles, large diameter. Cylindrical: 2 or 4 poles, turbo, long rotor.
+- Armature reaction, generator: UPF cross-magnetising; zero pf lagging demagnetising; zero pf leading magnetising. Motor: reverse for lag and lead.
+- SCR $=\dfrac{I_f\ \text{for rated voltage on OC}}{I_f\ \text{for rated current on SC}}\approx1/X_s(\text{saturated, pu})$. High SCR: more stable, better regulation, larger and costlier.
+- Regulation estimates: EMF method highest (pessimistic), MMF lowest (optimistic), Potier (ZPF) closest.
+- Slip test gives $X_d=V_{max}/I_{min}$ and $X_q=V_{min}/I_{max}$.
+- Salient power: $P=\dfrac{EV}{X_d}\sin\delta+\dfrac{V^2}{2}\left(\dfrac1{X_q}-\dfrac1{X_d}\right)\sin2\delta$; maximum at $\delta<90^\circ$.
+- Parallel operation: same voltage, frequency, phase sequence and phase.
+- On an infinite bus: excitation changes reactive power; prime-mover input changes active power.
+- Motor: over-excited draws leading current. It is not self-starting; dampers start it and stop hunting.
+
 ## Practice numericals
 
 **1.** $X_s=0.8$ pu, $R_a=0$, rated current at 0.8 lag. Find regulation.

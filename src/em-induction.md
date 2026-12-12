@@ -142,6 +142,22 @@ A delta-connected bank needs one third the capacitance per phase of a star bank 
 
 It is a graphical form of the equivalent circuit: the stator current locus is a circle. From no-load and blocked-rotor tests it gives current, pf, torque, slip, efficiency and maximum values without loading the machine.
 
+## Key points
+
+- $s=(N_s-N)/N_s$; rotor frequency $sf$; rotor field runs at $N_s$ in space, $sN_s$ relative to the rotor.
+- Air-gap power : rotor copper loss : mechanical power $=1:s:(1-s)$.
+- Rotor efficiency $\le1-s$.
+- $T\propto V^2$. $T_{max}$ is independent of $R_2$; the slip for $T_{max}$ is proportional to $R_2$.
+- Added rotor resistance: starting torque up (until $R_2=X_2$), starting current down, efficiency down.
+- Starting: $T_{st}/T_{fl}=(I_{st}/I_{fl})^2s_{fl}$. Star-delta: current and torque 1/3. Autotransformer tap $x$: line current $x^2$, torque $x^2$. Stator reactor $x$: current $x$, torque $x^2$.
+- No-load current is large (air gap): about 30–50% of full load.
+- Harmonics: 5th rotates backward at $N_s/5$; 7th forward at $N_s/7$ (causes crawling near $N_s/7$). Triplens give no rotating field.
+- Cogging: stator and rotor slots equal or integrally related. Cure: unequal slot numbers, skewed rotor.
+- Deep-bar and double-cage: high resistance at start, low when running.
+- $s>1$ plugging, $0<s<1$ motoring, $s<0$ generating.
+- V/f control keeps flux constant below base speed; above it, voltage fixed, flux falls.
+- Reverse rotation by interchanging any two supply leads.
+
 ## Practice numericals
 
 **1.** 4-pole 50 Hz motor runs at 1440 rpm with 10 kW air-gap power. Find slip, rotor copper loss and torque.

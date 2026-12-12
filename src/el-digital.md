@@ -170,6 +170,64 @@ It reports the position of the highest active input; V says whether any is activ
 
 A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
 
+## Key points: minimum universal gates
+
+| To make | 2-input NAND | 2-input NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| Buffer | 2 | 2 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| NAND | 1 | 4 |
+| NOR | 4 | 1 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+| Half adder | 5 | 5 |
+| Half subtractor | 5 | 5 |
+| Full adder | 9 | 9 |
+| Full subtractor | 9 | 9 |
+| 2:1 MUX | 4 | — |
+
+- Universal gates: NAND, NOR. A 2:1 MUX with constants 0 and 1 can also make any function.
+- SOP → two-level NAND-NAND. POS → two-level NOR-NOR.
+- XOR as inverter: $x\oplus1=\bar x$; as buffer: $x\oplus0=x$.
+
+## Key points: flip-flop conversion
+
+| Have → want | Inputs to the flip-flop | Extra gates |
+|---|---|---|
+| JK → T | $J=K=T$ | none |
+| JK → D | $J=D,\ K=\bar D$ | 1 NOT |
+| JK → SR | $J=S,\ K=R$ | none |
+| SR → JK | $S=J\bar Q,\ R=KQ$ | 2 AND |
+| SR → D | $S=D,\ R=\bar D$ | 1 NOT |
+| D → T | $D=T\oplus Q$ | 1 XOR |
+| D → JK | $D=J\bar Q+\bar KQ$ | logic as written |
+| T → D | $T=D\oplus Q$ | 1 XOR |
+| T → JK | $T=J\bar Q+KQ$ | 2 AND, 1 OR |
+
+- Each conversion needs exactly **one** flip-flop of the source type.
+- T flip-flop with $T=1$ divides frequency by 2; $n$ in cascade divide by $2^n$.
+- Race-around: level-triggered JK with $J=K=1$ and pulse width $t_p>$ delay $t_{pd}$. Cure: $t_p<t_{pd}<T$, master-slave, or edge triggering.
+
+## Key points: counters and registers
+
+- Flip-flops for MOD-$N$: $\lceil\log_2N\rceil$. Unused states $2^n-N$.
+- Ring counter: $n$ flip-flops give MOD-$n$. Johnson: MOD-$2n$, unused $2^n-2n$, output frequency $f/2n$.
+- Ripple: $f_{max}=1/(n\,t_{pd})$. Synchronous: $f_{max}=1/(t_{pd}+t_{gates}+t_{setup})$.
+- Cascaded counters multiply moduli: MOD-5 then MOD-2 is MOD-10.
+- Serial-in serial-out, $n$ bits: $n$ clocks to load, $n-1$ more to read out.
+
+## Key points: MUX, decoder, counting
+
+- $2^n:1$ MUX has $n$ select lines. Using only 2:1 MUXes needs $2^n-1$.
+- 64:1 from 4:1 needs $16+4+1=21$.
+- Any $n$-variable function fits one $2^{n-1}:1$ MUX (an inverted input may be needed).
+- 4:16 decoder from 3:8: two, plus one inverter on the enables.
+- 5:32 from 3:8: four, plus one 2:4 decoder.
+- Functions of $n$ variables: $2^{2^n}$. Self-dual functions: $2^{2^{n-1}}$.
+- XOR of $n$ variables has $2^{n-1}$ minterms and cannot be reduced on a K-map.
+
 ## Practice numericals
 
 **1.** Minimise $\sum m(0,2,8,10)$ for 4 variables.

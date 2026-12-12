@@ -123,6 +123,44 @@ Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resist
 
 **Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
 
+## Key points: armature winding
+
+- A conductor is one coil side of one turn. A coil of $T$ turns has $2T$ conductors, so $Z=2CT$ ($C$ = coils = commutator segments).
+- Parallel paths: lap $A=mP$, wave $A=2m$ ($m$ = plex: simplex 1, duplex 2).
+- Conductors in series per path $=Z/A$. Terminal EMF is the EMF of **one path**.
+- Current per conductor $I_c=I_a/A$. Total armature current divides equally among the paths.
+- $E_a=\dfrac{P\phi ZN}{60A}=k_a\phi\omega$, $T=k_a\phi I_a$, $k_a=\dfrac{PZ}{2\pi A}$.
+- Lap: more paths, so **high current, low voltage**. Wave: two paths, so **high voltage, low current**.
+- Same armature reconnected lap → wave: voltage $\times P/2$, current rating $\times 2/P$, **power unchanged**, torque rating unchanged.
+- Armature resistance $=R_{all}/A^2$ ($R_{all}$ = all conductors in series). So $R_{wave}=R_{lap}(P/2)^2$ (simplex).
+- Wave needs only 2 brush positions whatever $P$ is; lap needs $P$. More brush sets are often fitted to wave to shorten the commutator.
+- Wave advantage: each path has conductors under **all** poles, so unequal pole fluxes cause no circulating current. **No equalizer rings** needed.
+- Lap drawback: unequal flux (bearing wear, uneven gap) gives unequal path EMFs; equalizer rings carry the circulating current so the brushes do not.
+- Dummy coils: used in wave windings when slots × coil sides do not fit the pitch rule; they give mechanical balance only and carry no current.
+- Lap commutator pitch $y_c=\pm m$. Wave $y_c=\dfrac{C\pm m}{P/2}$, which must be an integer.
+- Back pitch $y_b$ and front pitch $y_f$ are odd. Lap: $y_b-y_f=\pm2m$. Wave: average pitch $(y_b+y_f)/2=(Z\pm2)/P$.
+- $y_b>y_f$ progressive, $y_b<y_f$ retrogressive (lap).
+
+**Worked split.** 4 poles, $I_a=80$ A, 400 conductors. Lap: 4 paths, 100 conductors in series, 20 A each. Wave: 2 paths, 200 in series, 40 A each.
+
+## Key points: armature reaction and commutation
+
+- Total armature AT per pole $=\dfrac{ZI_c}{2P}$.
+- Brush shift $\theta_m$ mechanical degrees: demagnetising AT/pole $=ZI_c\dfrac{\theta_m}{360}$; cross-magnetising $=ZI_c\left(\dfrac1{2P}-\dfrac{\theta_m}{360}\right)$.
+- Generator: brushes shifted in the direction of rotation; motor: against it.
+- Cross magnetisation shifts the magnetic neutral axis and, through saturation, slightly reduces total flux.
+- Interpoles: in **series** with armature, on the neutral axis. Generator: same polarity as the next main pole ahead; motor: as the pole behind.
+- Compensating winding: in pole-face slots, series with armature; AT/pole $=\dfrac{ZI_c}{2P}\times\dfrac{\text{pole arc}}{\text{pole pitch}}$.
+- Commutation: linear is ideal; under-commutation sparks at the trailing brush edge; over-commutation at the leading edge.
+
+## Key points: characteristics and tests
+
+- Build-up needs residual flux, correct field polarity, $R_f<R_{critical}$ at that speed, speed above critical.
+- $R_{critical}$ is proportional to speed.
+- Series motor: $T\propto I_a^2$ unsaturated, $\propto I_a$ saturated; never run on no load.
+- Armature voltage control: below base speed, constant torque. Field weakening: above base speed, constant power.
+- Swinburne: shunt and compound only, no-load test. Hopkinson: two identical machines, full-load conditions at loss power only. Retardation: rotational losses. Field test: two series motors.
+
 ## Practice numericals
 
 **1.** A 230 V shunt motor, $R_a=0.5$ Ω, runs at 1000 rpm taking $I_a=20$ A. A 2 Ω resistor is added at the same torque. New speed?

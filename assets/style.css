@@ -26,3 +26,4 @@ svg text{fill:currentColor}.acc{stroke:var(--acc)}.red{stroke:var(--red)}svg .ta
 pre{overflow-x:auto;max-width:100%;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.45}
 main{min-width:0}table{display:block;overflow-x:auto;width:fit-content;max-width:100%}
 .katex-display,table{position:relative}
+.katex-mathml{overflow:hidden}p,li{overflow-wrap:break-word}

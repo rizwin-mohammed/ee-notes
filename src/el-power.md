@@ -131,7 +131,9 @@ The $2t_c$ term is there because the output ramps from $2V_s$ to zero while the 
 ## Harmonics of shaped inverter outputs
 
 - Quasi-square (pulse width $\delta$): $b_n=\dfrac{4V}{n\pi}\sin\dfrac{n\pi}{2}\sin\dfrac{n\delta}{2}$. $\delta=120^\circ$ removes triplens.
-- Bipolar PWM with quarter-wave symmetry and notches at $\alpha_1,\alpha_2,\alpha_3$: $b_n=\dfrac{4V}{n\pi}\left(1-2\cos n\alpha_1+2\cos n\alpha_2-2\cos n\alpha_3\right)$. Set $b_1$ to the wanted value and $b_3=b_5=0$ (**selective harmonic elimination**).
+- Bipolar PWM with quarter-wave symmetry and notches at $\alpha_1,\alpha_2,\alpha_3$ (**selective harmonic elimination**: set $b_1$ to the wanted value and $b_3=b_5=0$):
+
+$$b_n=\frac{4V}{n\pi}\left(1-2\cos n\alpha_1+2\cos n\alpha_2-2\cos n\alpha_3\right)$$
 
 ## Past exam questions (worked)
 

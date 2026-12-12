@@ -364,6 +364,19 @@ $$A=D\approx1+\frac{ZY}2,\qquad B\approx Z\left(1+\frac{ZY}6\right),\qquad C\app
 
 Velocity $v=1/\sqrt{LC}$, equal to $c/\sqrt{\mu_r\varepsilon_r}$; lower in cables. $\beta=\omega\sqrt{LC}$ and wavelength $\lambda=2\pi/\beta$ (6000 km at 50 Hz overhead). The instantaneous voltage is a function of both time and distance: the sum of an incident and a reflected wave. A line terminated in $Z_c$ behaves like an infinitely long line: there is no reflected wave.
 
+## Key points
+
+- ACSR: steel gives strength, aluminium carries current. Stranded count $3n^2-3n+1$ for $n$ layers.
+- Skin effect rises with frequency, diameter and permeability; hence $R_{ac}>R_{dc}$. Proximity effect matters in cables.
+- GMR of solid round conductor $r'=0.7788r$ (inductance only; capacitance uses $r$).
+- Bundling: lowers $L$, raises $C$, lowers surface gradient, corona and interference.
+- Larger spacing: $L$ up, $C$ down. Transposition balances the phases and reduces interference.
+- Earth raises capacitance slightly.
+- Short line < 80 km, medium 80–250 km, long > 250 km. $AD-BC=1$; $A=D$ for symmetry.
+- $Z_c=\sqrt{z/y}$: overhead about 400 Ω, cable about 40–60 Ω. SIL $=V^2/Z_c$.
+- Load below SIL: receiving voltage rises (Ferranti), use shunt reactors. Above SIL: voltage drops, use capacitors.
+- Ferranti rise $\approx V_s\,\omega^2LCl^2/2$. Velocity $\approx3\times10^8$ m/s; 50 Hz wavelength 6000 km.
+
 ## Previous-year questions
 
 Questions are reworded; try first.

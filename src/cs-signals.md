@@ -147,6 +147,17 @@ $z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is t
 | left sided, e.g. $-a^nu[-n-1]$ | inside the smallest-magnitude pole |
 | two sided | a ring between poles |
 
+## Key points
+
+- Energy signal: finite energy, zero power. Power signal: finite power.
+- LTI causal: $h(t)=0$ for $t<0$. BIBO stable: $h$ absolutely integrable.
+- Causal and stable: all s-poles in left half; z-poles inside unit circle.
+- Even symmetry: cosine terms only; odd: sine only; half-wave: odd harmonics only.
+- Linear convolution length $N+M-1$. Circular equals linear if $N\ge N_1+N_2-1$.
+- DFT direct $N^2$ complex multiplications; radix-2 FFT $(N/2)\log_2N$, with $\log_2N$ stages.
+- FIR: always stable, can have exact linear phase. IIR: lower order, feedback.
+- Bilinear transform: no aliasing, frequency warping. Impulse invariance: aliasing.
+
 ## Practice numericals
 
 **1.** A 7 kHz tone sampled at 10 kHz appears at?

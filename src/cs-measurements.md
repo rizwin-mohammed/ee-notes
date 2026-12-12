@@ -62,6 +62,17 @@ Deflection $d=\dfrac{lLV_d}{2dV_a}$ (plate length $l$, separation $d$, screen di
 
 Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rho}{\epsilon}$. LVDT: displacement. Thermocouple (Seebeck), RTD (linear, platinum), thermistor (sensitive, non-linear, negative coefficient). Piezoelectric: dynamic force only. Hall effect: flux and contactless current.
 
+## Key points
+
+- PMMC: DC, average, uniform scale. Moving iron: AC and DC, rms, cramped scale. Dynamometer: transfer instrument, wattmeter. Induction: AC only, energy meter.
+- Controlling torque by spring or gravity; damping by air, fluid or eddy current.
+- Shunt $R_{sh}=R_m/(m-1)$; multiplier $R_s=(m-1)R_m$. Swamping resistor is manganin.
+- Voltmeter sensitivity (Ω/V) $=1/I_{fsd}$.
+- Bridges: Wheatstone (medium R), Kelvin (low), loss of charge and megger (high); Maxwell (L, medium Q), Hay (high Q), Anderson (L), Owen; Schering (C, loss angle); Wien (frequency).
+- Lissajous $f_y/f_x$ = horizontal tangencies/vertical tangencies.
+- LVDT: displacement; strain gauge factor $1+2\nu+$ piezoresistive term; thermocouple: active; RTD (Pt): positive coefficient; thermistor: negative.
+- Energy meter creeping stopped by holes in the disc.
+
 ## Practice numericals
 
 **1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.

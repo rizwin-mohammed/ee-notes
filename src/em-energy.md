@@ -67,6 +67,15 @@ Here $D$ is the bore diameter and $L$ the core length. The **torque angle** $\de
 
 $$T=\frac{\pi}{2}\left(\frac P2\right)^2\phi_{res}F_r\sin\delta_r$$
 
+## Key points
+
+- Force acts to reduce reluctance, to increase inductance, and to increase co-energy at constant current.
+- Linear system: energy = co-energy.
+- Most energy of a gapped core is stored in the air gap, density $B^2/2\mu_0$.
+- Reluctance torque exists with single excitation only if inductance varies with position.
+- Steady average torque needs stator and rotor fields stationary relative to each other, with equal pole numbers.
+- $\theta_{elec}=(P/2)\theta_{mech}$.
+
 ## Interview questions
 
 **Why is the air gap so important?**

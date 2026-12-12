@@ -142,6 +142,16 @@ With $P_e=0$ during the fault, $\ddot\delta=\omega_sP_m/2H$. Integrating twice: 
 The operating angle is $\delta_0=\sin^{-1}(P_mX/EV)$. A smaller $X$ lowers $\delta_0$ and raises $\delta_{max}=\pi-\delta_0$ for the same post-fault condition, widening the room to swing.
 :::
 
+## Key points
+
+- $H$ = stored energy/rating (MJ/MVA); $M=GH/(\pi f)$ (MJ·s/elec rad).
+- Coherent machines: $H_{eq}=\sum H_iG_i/G_{base}$. Two swinging machines: $M=M_1M_2/(M_1+M_2)$.
+- Steady-state limit at $\delta=90^\circ$; synchronising coefficient $dP/d\delta=P_{max}\cos\delta$.
+- Transient limit < steady-state limit.
+- Natural frequency $f_n=\dfrac1{2\pi}\sqrt{\dfrac{\pi fP_{max}\cos\delta_0}{H}}$.
+- Equal area criterion applies to one machine-infinite bus or two machines only.
+- Critical clearing angle is an angle; critical clearing time follows from the swing equation.
+
 ## Practice numericals
 
 **1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.

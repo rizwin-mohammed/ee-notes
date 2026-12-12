@@ -124,6 +124,23 @@ On an LG fault in an unearthed or resonant-earthed system, healthy phases can ri
 
 The generator behaves like a switched R–L circuit with a slowly changing inductance. The symmetrical part depends on the reactances; the **DC offset in each phase depends on the instantaneous voltage at the moment of the fault**. The subtransient stage lasts a few cycles, the transient stage some tens of cycles, then the steady state, where $X_d\gg X_d'>X_d''$.
 
+## Key points
+
+| Fault | Sequence networks | Sequences present |
+|---|---|---|
+| Three-phase | positive only | 1 |
+| Line-line | positive ∥ negative | 1, 2 |
+| Line-ground | all three in series | 1, 2, 0 |
+| Double line-ground | positive, then negative ∥ zero | 1, 2, 0 |
+
+- Frequency of occurrence: LG most (about 70%+), three-phase least but usually most severe.
+- Neutral impedance appears as $3Z_n$ in the zero sequence.
+- Zero-sequence current needs a ground path: star-grounded passes; delta circulates but blocks the line; ungrounded star is open.
+- Transposed line: $Z_1=Z_2$, $Z_0>Z_1$ (about 3 times). Transformer $Z_1=Z_2$. Generator $X_0<X_2$ usually.
+- $I_n=3I_{a0}$.
+- Order: $X''<X'<X_s$. Sub-transient for breaker making current; transient for stability.
+- Current-limiting reactors reduce fault level.
+
 ## Practice numericals
 
 **1.** A 100 MVA, 25 kV generator, solidly earthed, has $X_1=X_2=0.2$, $X_0=0.05$ pu. Find the LG fault current. *(GATE 2014 Paper 2, reworded)*

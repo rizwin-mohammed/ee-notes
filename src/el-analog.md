@@ -165,6 +165,19 @@ $$f_H'=f_H\sqrt{2^{1/n}-1}$$
 
 Here $V_L$ is the negative saturation level. Virtual short holds only with **negative** feedback, so never apply it to a Schmitt trigger.
 
+## Key points
+
+- Si drop 0.7 V, Ge 0.3 V; drop falls about 2.5 mV/°C; reverse current doubles per 10 °C.
+- Half wave: PIV $V_m$, ripple 1.21. Centre tap: PIV $2V_m$. Bridge: $V_m$. Full-wave ripple 0.482.
+- BJT: $\beta=\alpha/(1-\alpha)$; $I_C=\beta I_B+(\beta+1)I_{CO}$. Active: BE forward, BC reverse.
+- CE: high gain, inverts. CB: current gain <1, good at high frequency. CC: voltage gain ≈1, high $Z_{in}$, low $Z_{out}$.
+- $r_e=25\text{ mV}/I_E$, $g_m=I_C/V_T$.
+- Negative feedback: gain, noise, distortion divided by $1+A\beta$; bandwidth multiplied. Series mixing raises $R_{in}$; voltage sampling lowers $R_{out}$.
+- $n$ identical stages: $f_H'=f_H\sqrt{2^{1/n}-1}$.
+- Ideal op-amp: infinite gain, $R_{in}$, bandwidth; zero $R_{out}$. Slew: $f_{max}=SR/(2\pi V_m)$.
+- Oscillation: loop gain 1, phase 0°. RC phase shift needs gain 29; Wien needs 3.
+- Class A 25% (50% transformer), B 78.5%; AB removes crossover distortion.
+
 ## Practice numericals
 
 **1.** $V_{CC}=12$ V, $R_1=40$ k, $R_2=10$ k, $R_E=1$ k, $\beta=100$, $V_{BE}=0.7$. Find $I_C$.

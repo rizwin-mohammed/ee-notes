@@ -118,6 +118,15 @@ A high load factor and high diversity factor both lower the cost per unit.
 
 **Load model (ZIP):** $\;P=P_0\left[a_1(V/V_0)^2+a_2(V/V_0)+a_3\right]$ with $a_1+a_2+a_3=1$ for constant impedance, current and power parts.
 
+## Key points
+
+- $S=VI^*$: lagging load gives $+Q$.
+- Three-phase power $\sqrt3V_LI_L\cos\phi$ is constant in time when balanced.
+- Two-wattmeter: $W_1+W_2=P$, $\tan\phi=\sqrt3(W_1-W_2)/(W_1+W_2)$. At pf 0.5 one reads zero; below 0.5 one is negative.
+- Load models: constant Z ($P\propto V^2$), constant I ($\propto V$), constant power.
+- Same length, power and loss, conductor volume $\propto1/(V^2\cos^2\phi)$.
+- $Z_{pu}$ is proportional to MVA base and inversely to kV² base.
+
 ## Practice numericals
 
 **1.** Base impedance for 100 MVA, 11 kV?

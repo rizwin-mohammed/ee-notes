@@ -100,6 +100,16 @@ KEEP: DCR C
 
 16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.
 
+## Key points (8085)
+
+- 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ multiplexed, latched by ALE.
+- Flags: S, Z, AC, P, CY.
+- Interrupts by priority: TRAP (non-maskable), RST 7.5, 6.5, 5.5, INTR.
+- Vectors: TRAP 0024H, 5.5 002CH, 6.5 0034H, 7.5 003CH.
+- INR and DCR do not change CY; INX and DCX change no flags.
+- MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.
+- Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.
+
 ## Past exam questions (worked)
 
 <span class="tag">IES 2010</span> How does the CPU know how many bytes to fetch for an instruction, and when does ALE appear?

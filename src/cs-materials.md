@@ -46,6 +46,14 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 |---|---|---|---|---|---|---|---|
 | Max °C | 90 | 105 | 120 | 130 | 155 | 180 | above 180 |
 
+## Key points
+
+- Diamagnetic: $\chi<0$. Paramagnetic: small positive. Ferromagnetic: large, above Curie temperature becomes paramagnetic.
+- Soft iron, silicon steel: narrow loop (cores). Hard: wide loop (permanent magnets). Ferrites: high resistivity, high frequency.
+- Metal resistance rises with temperature; semiconductor and insulator resistance falls.
+- Superconductor: zero resistance, Meissner effect, critical temperature, field and current.
+- Insulation classes: Y 90, A 105, E 120, B 130, F 155, H 180 °C.
+
 ## Interview questions
 
 :::answer

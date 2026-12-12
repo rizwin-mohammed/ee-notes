@@ -89,6 +89,17 @@ DFIG rotor power $\approx -sP_s$: it feeds the grid above synchronous speed and 
 
 **Grid-following** inverters lock to the grid with a PLL and inject current. **Grid-forming** inverters set voltage and frequency and can give inertia-like support.
 
+## Key points
+
+- DC advantages: no reactive power or skin effect in the line, asynchronous link, fast control, fewer conductors. Costs: converters, harmonics, reactive demand at terminals, DC breakers.
+- Break-even distance: roughly 500–800 km overhead, 30–50 km cable.
+- Links: monopolar (earth or sea return), bipolar, homopolar, back-to-back.
+- 6-pulse bridge: $V_d=1.35V_{LL}\cos\alpha-3X_cI_d/\pi$. AC harmonics $6k\pm1$, DC $6k$. 12-pulse: $12k\pm1$ and $12k$.
+- Rectifier $\alpha<90^\circ$; inverter $\alpha>90^\circ$.
+- Normal control: rectifier holds current, inverter holds extinction angle.
+- TCSC, SSSC: series. SVC, STATCOM: shunt. UPFC: both (controls $P$, $Q$ and $V$).
+- STATCOM current holds at low voltage; SVC output falls as $V^2$.
+
 ## Practice numericals
 
 **1.** A six-pulse rectifier has $V_L=200$ kV, $\alpha=15^\circ$, $X_c=10$ Ω, $I_d=1$ kA. Find $V_d$.

@@ -102,6 +102,21 @@ Bad data is detected by a chi-square test on $J$ (degrees of freedom = measureme
 
 With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns: angles at all $N-1$ non-slack buses and magnitudes at the $M$ PQ buses, so the number of simultaneous equations is $N+M-1$.
 
+## Key points
+
+| Bus | Known | Unknown |
+|---|---|---|
+| Slack | $\lvert V\rvert,\delta$ | $P,Q$ |
+| PV | $P,\lvert V\rvert$ | $Q,\delta$ |
+| PQ | $P,Q$ | $\lvert V\rvert,\delta$ |
+
+- Jacobian size for $n$ buses with $m$ PV buses (one slack): $2n-2-m$.
+- $Y_{bus}$: diagonal = sum of admittances at the bus; off-diagonal = negative of branch admittance. It is symmetric (without phase shifters) and sparse.
+- Sparsity % = zero elements/$n^2$.
+- Gauss-Seidel: linear convergence, iterations grow with size. Newton-Raphson: quadratic, iterations nearly independent of size. FDLF: constant matrices, fastest per iteration.
+- PV bus hitting a Q limit is treated as PQ.
+- Acceleration factor about 1.6.
+
 ## Practice numericals
 
 **1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?

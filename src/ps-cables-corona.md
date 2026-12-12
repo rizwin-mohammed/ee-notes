@@ -127,6 +127,17 @@ $$L=\frac{1}{3\omega^2C}$$
 
 A system is **effectively earthed** when $X_0/X_1\le3$ and $R_0/X_1\le1$.
 
+## Key points
+
+- Maximum stress at conductor surface $=V/(r\ln(R/r))$; least when $R/r=e$.
+- Grading: capacitance grading (several dielectrics, highest $\varepsilon$ inside) and intersheath grading.
+- Cable capacitance per km is far larger than overhead; limits AC cable length.
+- Three-core belted: $C_{ph}=C_s+3C_c$.
+- Dielectric loss $=\omega CV^2\tan\delta$.
+- String efficiency $=V_{string}/(n\times V_{\text{disc nearest conductor}})$. Improve by longer cross-arm, capacitance grading, guard ring.
+- Corona: disruptive critical voltage rises with radius, spacing and air density. Loss rises with frequency and bad weather.
+- Corona: hiss, violet glow, ozone, loss; but it damps lightning surges.
+
 ## Practice numericals
 
 **1.** A 3-disc string has $K=0.11$. Find the string efficiency.

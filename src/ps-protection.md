@@ -137,6 +137,20 @@ Peak $=2V_m$ at $t=\pi\sqrt{LC}$. Natural frequency $f_n=\dfrac1{2\pi\sqrt{LC}}$
 
 Equipment insulation level must exceed the arrester protective level with margin: BIL (lightning, 1.2/50 µs wave) and switching level (250/2500 µs). **Metal oxide (ZnO) arresters** are gapless and are placed as close to the equipment as possible. Overhead **earth wires** shield against direct strokes; low tower footing resistance reduces back-flashover.
 
+## Key points
+
+- Relay qualities: selectivity, speed, sensitivity, reliability, discrimination.
+- Distance relays: impedance (medium lines), reactance (short lines, unaffected by arc resistance), mho (long lines, inherently directional, least affected by power swing).
+- IDMT: PSM = fault current/(CT ratio × plug setting); time = curve time × TMS.
+- Differential: unit protection. Percentage bias copes with CT mismatch; 2nd harmonic restraint for inrush.
+- Buchholz: oil-filled transformers with conservator, internal faults only.
+- Never open a CT secondary under load.
+- Breaker: restriking voltage is the transient; recovery voltage is power frequency. RRRV maximum $\approx V_m\omega_n$; natural frequency $1/(2\pi\sqrt{LC})$.
+- Current chopping: small inductive currents; voltage $i\sqrt{L/C}$. Resistance switching damps it; critical $R=\tfrac12\sqrt{L/C}$.
+- Making capacity $=2.55\times$ symmetrical breaking current.
+- SF₆: high dielectric strength, electronegative. Vacuum: medium voltage. Air blast: fast. Oil: fire risk.
+- Lightning arrester: protects equipment; ground wire: shields the line.
+
 ## Practice numericals
 
 **1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find operating time (standard inverse).

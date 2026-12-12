@@ -78,6 +78,29 @@ $$V_o=V_s\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)}$$
 
 With RL load, control exists only for $\alpha>\phi=\tan^{-1}\omega L/R$. A **cycloconverter** converts AC to lower-frequency AC directly (typically below $f/3$). DC drives: armature control by rectifier or chopper. AC drives: V/f, **vector control** (separate flux and torque currents), direct torque control.
 
+## Key points: devices
+
+- SCR: latching current > holding current. Turn-on by gate, $dv/dt$, temperature, light, forward breakover.
+- Snubber limits $dv/dt$; series inductor limits $di/dt$.
+- MOSFET: voltage driven, fastest, majority carrier. IGBT: voltage driven, lower drop at high voltage. GTO: gate turn-off. TRIAC: bidirectional.
+- Circuit turn-off time must exceed device turn-off time $t_q$.
+
+## Key points: converters
+
+| Rectifier | $V_{dc}$ |
+|---|---|
+| 1-φ half wave, R | $\frac{V_m}{2\pi}(1+\cos\alpha)$ |
+| 1-φ full, continuous | $\frac{2V_m}{\pi}\cos\alpha$ |
+| 1-φ semi | $\frac{V_m}{\pi}(1+\cos\alpha)$ |
+| 3-φ half wave | $\frac{3\sqrt3V_m}{2\pi}\cos\alpha$ (α<30°) |
+| 3-φ full | $\frac{3V_{mL}}{\pi}\cos\alpha$ |
+
+- Full converter, level load: displacement factor $\cos\alpha$; 1-φ pf $0.9\cos\alpha$; 3-φ $0.955\cos\alpha$.
+- Source inductance drop: 1-φ full $2\omega L_sI/\pi$; 3-φ full $3\omega L_sI/\pi$.
+- Chopper: buck $D V$, boost $V/(1-D)$, buck-boost $DV/(1-D)$.
+- Square-wave inverter: no triplens in 3-φ output. 180° mode: three devices conduct; 120° mode: two.
+- PWM moves harmonics to high frequency. SPWM fundamental peak $=m V_{dc}/2$ per leg.
+
 ## Practice numericals
 
 **1.** 230 V, 50 Hz full converter, $\alpha=60^\circ$, constant current 10 A. Find $V_{dc}$, power and pf.

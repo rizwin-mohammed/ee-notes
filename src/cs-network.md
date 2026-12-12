@@ -183,6 +183,18 @@ At cut-off the output is $0.707$ of the pass-band value ($-3$ dB). **Constant-k*
 - Wattmeters needed: **two** for any three-wire load, balanced or not; three for an unbalanced four-wire load; one suffices for a balanced load with a neutral or artificial star point.
 - Two-wattmeter readings: $W_1=V_LI_L\cos(30^\circ+\phi)$, $W_2=V_LI_L\cos(30^\circ-\phi)$. At pf 0.5 one reads zero; below 0.5 one reads negative; at unity they are equal.
 
+## Key points
+
+- Maximum power: $R_L=R_{th}$; AC $Z_L=Z_{th}^*$; resistive load only, $R_L=\lvert Z_{th}\rvert$. Efficiency 50%.
+- Superposition: linear only; not for power. Reciprocity: one source, linear bilateral. Tellegen: any lumped network.
+- Capacitor voltage and inductor current cannot jump (without impulses).
+- $\tau=RC$ or $L/R$; $R$ is Thevenin resistance seen by the element.
+- Series resonance: $Q=\omega_0L/R$; parallel RLC $Q=R/\omega_0L$. $\omega_0=\sqrt{\omega_1\omega_2}$.
+- Two-port: reciprocal if $z_{12}=z_{21}$, $h_{12}=-h_{21}$, $AD-BC=1$; symmetric if $z_{11}=z_{22}$, $A=D$.
+- Connections: series adds Z; parallel adds Y; cascade multiplies ABCD.
+- Independent loops $b-n+1$; twigs $n-1$.
+- Delta to star: product of adjacent/sum. Equal resistors: $R_Y=R_\Delta/3$.
+
 ## Practice numericals
 
 **1.** A 12 V source with 4 Ω feeds a node with 12 Ω to ground. Find Thevenin equivalent and maximum load power.

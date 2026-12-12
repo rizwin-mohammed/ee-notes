@@ -62,6 +62,16 @@ States: **normal → alert → emergency → in extremis → restorative**. **N�
 - **Optimal power flow** minimises cost subject to full network limits; nodal prices are **locational marginal prices**, differing when lines congest.
 - SCADA and EMS collect data; PMUs give time-synchronised phasors through GPS.
 
+## Key points
+
+- Economic dispatch: equal incremental cost $dC_i/dP_i=\lambda$; with losses $\lambda=L_i\,dC_i/dP_i$, $L_i=1/(1-\partial P_L/\partial P_i)$.
+- A unit at a limit is held there; the rest share at equal $\lambda$.
+- Droop $R$: $\Delta P=-\Delta f/R$. Units share load change inversely to pu droop on a common base.
+- Area frequency response $\beta=D+1/R$; steady error $\Delta f=-\Delta P_L/\beta$.
+- Governor = primary control; AGC = secondary (removes the error); dispatch = tertiary.
+- $P$–$f$ loop and $Q$–$V$ loop are nearly independent.
+- ACE $=\Delta P_{tie}+B\,\Delta f$.
+
 ## Practice numericals
 
 **1.** $IC_1=20+0.1P_1$, $IC_2=25+0.08P_2$ (Rs/MWh), load 300 MW. Dispatch.

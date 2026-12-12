@@ -70,6 +70,18 @@ $$\dot x=Ax+Bu,\ y=Cx+Du,\qquad G(s)=C(sI-A)^{-1}B+D,\qquad\phi(t)=e^{At}=\mathc
 
 Controllable if rank $[B\ AB\ \dots\ A^{n-1}B]=n$. Observable if rank of $[C;CA;\dots;CA^{n-1}]=n$. Poles are eigenvalues of $A$.
 
+## Key points
+
+- Type = poles at origin. Step error $1/(1+K_p)$, ramp $1/K_v$, parabola $1/K_a$.
+- $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$; $t_p=\pi/\omega_d$; $t_s=4/\zeta\omega_n$ (2%).
+- Routh: sign changes = right-half-plane roots; a zero row means symmetrically placed roots.
+- Root locus: branches = poles (if poles ≥ zeros); asymptotes $(2k+1)180^\circ/(P-Z)$.
+- Adding a pole pushes the locus right; adding a zero pulls it left.
+- Nyquist: $Z=N+P$ ($N$ clockwise encirclements of −1); stable if $Z=0$.
+- Bode slope 20 dB/dec per pole or zero. Minimum phase: no right-half-plane zeros or poles.
+- Lead: more bandwidth, faster, more noise. Lag: reduces steady error, slower. PI raises type; PD adds damping.
+- Controllable if $[B\ AB\ldots]$ has full rank; observable if $[C;CA;\ldots]$ has.
+
 ## Practice numericals
 
 **1.** $G=25/(s(s+6))$, unity feedback. Find $\zeta$, $\omega_n$, overshoot.

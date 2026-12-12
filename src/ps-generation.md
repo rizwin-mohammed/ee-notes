@@ -139,6 +139,15 @@ $$\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_
 
 **Load duration curve** orders the load from highest to lowest over a period; its area is the energy. Base plants fill the bottom, peak plants the top.
 
+## Key points
+
+- Load factor = average/maximum demand. Demand factor = maximum demand/connected load (≤1). Diversity factor = sum of individual maxima/system maximum (≥1).
+- Plant capacity factor = average/installed capacity. Plant use factor = energy/(capacity × hours run). Reserve = capacity − maximum demand.
+- Base load: nuclear, large thermal, run-of-river. Peak load: hydro with storage, pumped storage, gas turbine.
+- Hydro power $P=9.81\,\eta QH$ kW. Turbines: Pelton (high head), Francis (medium), Kaplan (low). Specific speed rises in that order.
+- Thermal cycle: Rankine; gas turbine: Brayton. Economiser heats feed water; air preheater heats air; superheater dries steam.
+- Nuclear: fuel, moderator (slows neutrons), control rods (cadmium, boron absorb them), coolant.
+
 ## Practice numericals
 
 **1.** Head 100 m, flow 50 m³/s, overall efficiency 85%. Find output.

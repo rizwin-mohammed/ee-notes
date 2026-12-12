@@ -44,6 +44,14 @@ $$F=\frac{SNR_i}{SNR_o},\qquad F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}$$
 
 Gains and noise figures must be **ratios**, not dB. Thermal noise power $=kTB$; noise temperature $T_e=(F-1)T_0$. Superheterodyne: IF 455 kHz for AM, image frequency $f_s+2f_{IF}$.
 
+## Key points
+
+- AM: bandwidth $2f_m$, power $P_c(1+m^2/2)$; SSB uses $f_m$.
+- FM bandwidth $\approx2(\Delta f+f_m)$; power constant.
+- Superheterodyne image $=f_s+2f_{IF}$ (high-side oscillator).
+- Nyquist rate $2f_m$. PCM rate $nf_s$; each extra bit adds about 6 dB.
+- Capacity $C=B\log_2(1+S/N)$.
+
 ## Past exam questions (worked)
 
 <span class="tag">IES 2012</span> Antenna current is 8 A unmodulated and 8.93 A modulated by one tone. Find the depth of modulation, and the current at 80%.

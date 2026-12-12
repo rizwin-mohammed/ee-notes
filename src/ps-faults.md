@@ -122,6 +122,37 @@ $I_f=1/j0.1=-j10$. $V_1=1-(j0.061)(-j10)=0.39$ pu.
 $I_0=0$. $I_1=(10+a\cdot(-10))/3=5.77\angle-30^\circ$ A, $I_2=5.77\angle30^\circ$ A.
 :::
 
+## Short-circuit kVA method
+
+1. Choose one MVA base and convert all reactances (percent) to it.
+2. Reduce to a single $\%X$ between source and fault.
+3. Fault MVA $=\dfrac{100}{\%X}\times$ base MVA.
+
+Lines given in ohms: $\%X=X_\Omega\,\text{MVA}_B\times100/\text{kV}^2$. Keep $R$ and combine as $|R+jX|$ when it is significant.
+
+**Motors as sources:** synchronous and large induction motors feed subtransient current into a fault, so include their $X''$ in parallel with the supply. The breaker current is the total fault current minus the contribution of the motor behind that breaker.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2016</span> Two 10 MVA alternators (15%) and one 5 MVA (10%) feed a 33 kV line through a 3 MVA, 5% transformer. The line is $6+j21$ Ω. Find fault MVA at the transformer HV terminals and at the line end.
+
+:::answer
+Base 10 MVA: generators $15\%,15\%,20\%$ in parallel $=5.45\%$; transformer $16.67\%$. At HV terminals $22.12\%$, so **45.2 MVA**.
+Line in pu on $108.9$ Ω: $0.055+j0.193$. Total $|0.055+j0.414|=0.418$, so **23.9 MVA**.
+:::
+
+<span class="tag">GATE 2012 · EE</span> Sequence currents at a fault are $I_1=j1.5$, $I_2=-j0.5$, $I_0=-j1$ pu. What fault is it?
+
+:::answer
+All three present and they sum to zero (healthy phase current is zero): **double line to ground**.
+:::
+
+<span class="tag">GATE 2010 · EE</span> What is the symmetrical breaking current of a 33 kV, 2000 MVA breaker?
+
+:::answer
+$2000/(\sqrt3\times33)=35$ kA.
+:::
+
 ## Interview questions
 
 **Why is $3Z_n$ used in the zero-sequence network?**

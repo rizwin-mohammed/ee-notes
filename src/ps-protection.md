@@ -149,6 +149,34 @@ $V_m=132\sqrt2/\sqrt3=107.8$ kV. Peak $=215.6$ kV. $\sqrt{LC}=10^{-5}$ s, $f_n=1
 $p=200\times10/6351=31.5\%$.
 :::
 
+## Load encroachment
+
+A mho zone 3 reaches far into the R–X plane. Under heavy load with low voltage the apparent impedance $Z=V^2/S^*$ can fall inside it and trip a healthy line. Remedies: load blinders, lens or quadrilateral characteristics.
+
+## CT ratios for differential protection
+
+Compute full-load line current on each side, choose CTs near these, and allow for the connection: CTs connected in Δ give $\sqrt3$ times their secondary current in the pilot wires.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2012</span> In a 132 kV system, $C=0.01$ µF and $L=4$ H. A 5 A magnetising current is chopped. Find the voltage and the critical damping resistance.
+
+:::answer
+$v=i\sqrt{L/C}=5\times\sqrt{4/10^{-8}}=100$ kV. $R=\tfrac12\sqrt{L/C}=10$ kΩ.
+:::
+
+<span class="tag">GATE 2010 · EE</span> What current flows in the operating coil of a differential relay for an internal fault?
+
+:::answer
+The **difference** of the two CT secondary currents: convert each primary current by the CT ratio, keeping direction signs. For infeed from both ends they add.
+:::
+
+<span class="tag">ISRO 2015</span> What does a negative sequence current in a motor during single phasing cause?
+
+:::answer
+Double-frequency rotor currents and **excessive rotor heating**, with reduced torque.
+:::
+
 ## Interview questions
 
 **Why is SF₆ a good interrupting medium?**

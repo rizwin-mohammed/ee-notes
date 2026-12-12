@@ -387,6 +387,64 @@ $Z_c=\sqrt{160000\angle-8^\circ}=400\angle-4^\circ$ Ω.
 $1/(1-0.4)=1.67$.
 :::
 
+## Special problem types
+
+### Reactor needed to hold voltage on no load
+
+:::derive Shunt reactor at the receiving end
+Lossless line, reactor $X$ at the receiving end: $I_r=V_r/jX$. Then $V_s=AV_r+BI_r=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$.
+:::
+
+:::result For $|V_s|=|V_r|$
+$$X=\frac{Z_c\sin\beta l}{1-\cos\beta l}=\frac{Z_c}{\tan(\beta l/2)},\qquad Q_{reactor}=\frac{V_r^2}{X}$$
+:::
+
+### Trapped charge
+
+Opening a lightly loaded long line interrupts a capacitive current at a current zero, which is a voltage peak. The line can therefore stay charged at about **1 pu peak** (higher with the Ferranti rise). Reclosing against opposite-polarity source voltage can then give surges near 3 pu, which is why closing resistors or controlled switching are used.
+
+### Surge meeting an inductor or capacitor
+
+At the first instant an inductor behaves as an open circuit (voltage **doubles**) and a capacitor as a short (voltage zero). Each then moves to its steady value exponentially, with $\tau=L/Z_c$ or $CZ_c$.
+
+### Feeder with a tapped load
+
+Work from the far end. Add section currents as phasors referred to **one reference**, then add each section's drop $IZ$. If a load pf is given "with respect to the voltage at that point", rotate its current by that point's voltage angle.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2010</span> A 220 kV, 40 km, three-phase line has 0.15 Ω/km and 1.5923 mH/km per phase. It supplies 381 MVA at 0.8 lagging. Find sending-end voltage, power, regulation and efficiency.
+
+:::answer
+$R=6$ Ω, $X=2\pi50(1.5923\times10^{-3})(40)=20$ Ω. $I=381/(\sqrt3\times220)=1.0$ kA, $V_r=127.02$ kV per phase.
+$V_s=127.02+(0.8-j0.6)(6+j20)=143.82+j12.4=144.35$ kV, or **250 kV** line.
+Loss $=3(1)^2(6)=18$ MW; $P_r=304.8$ MW; $P_s=322.8$ MW. Regulation $=13.6\%$, efficiency $=94.4\%$.
+:::
+
+<span class="tag">IES 2010</span> A 10 kV surge travels in a 50 Ω cable towards a 450 Ω overhead line. What voltage enters the line?
+
+:::answer
+$10\times\dfrac{2\times450}{500}=18$ kV.
+:::
+
+<span class="tag">GATE 2010 · EE</span> A 1 pu voltage step on a lossless line reaches a terminating reactor. What is the voltage across it at that instant?
+
+:::answer
+2 pu: the reactor is momentarily an open circuit.
+:::
+
+<span class="tag">IES 2013</span> A 300 km, 400 kV line with $Z_c=400$ Ω and $\beta=0.002$ rad/km is on no load. Find the receiving-end reactor that keeps $V_r$ at 400 kV.
+
+:::answer
+$\beta l=0.6$ rad. $X=400/\tan0.3=1293$ Ω. Rating $=400^2/1293=123.7$ MVAr.
+:::
+
+<span class="tag">ISRO 2013</span> What is roughly the SIL of a 400 kV overhead line?
+
+:::answer
+About 400 MW ($Z_c\approx400$ Ω). With bundles it can be nearer 500–600 MW.
+:::
+
 ## Interview questions
 
 **Why is internal inductance independent of radius?**

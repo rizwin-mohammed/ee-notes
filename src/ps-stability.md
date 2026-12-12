@@ -121,6 +121,45 @@ $\delta_0=0.5236$ rad. $\cos\delta_{cr}=(\pi-1.047)(0.5)-0.866=0.181$, $\delta_{
 $(400+900)/100=13$ s.
 :::
 
+## Change of speed and angle during a fault
+
+With $P_e=0$ the acceleration is constant: $\alpha=P_m\omega_s/2H$ (elec rad/s²), so
+
+$$\Delta\delta=\tfrac12\alpha t^2,\qquad\Delta\omega=\alpha t,\qquad N=N_s+\frac{60\,\Delta\omega}{2\pi\,(P/2)}$$
+
+## Dynamics of hunting
+
+:::derive Small oscillations of a round-rotor machine
+$M\ddot\delta+D\dot\delta+P_{max}\sin\delta=P_m$. About $\delta_0$: $M\Delta\ddot\delta+D\Delta\dot\delta+P_s\Delta\delta=0$, so $s=\dfrac{-D\pm\sqrt{D^2-4MP_s}}{2M}$.
+:::
+
+:::result
+Damped oscillation if $D>0$ and $P_s>0$. Unstable if $P_s<0$ (δ₀ > 90°) or if the net damping is negative.
+:::
+
+Causes: sudden load or excitation changes, pulsating prime-mover or load torque. Effects: current and power swings, mechanical stress, possible loss of synchronism. Cure: damper windings (induction-motor action), flywheels, PSS.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> A 500 MVA, 20 kV, 60 Hz, 4-pole generator with $H=6$ delivers 1.0 pu. A fault reduces output to zero. Find the acceleration, and speed and angle change after 15 cycles.
+
+:::answer
+$\alpha=1.0\times376.99/12=31.42$ elec rad/s² $=1800$ elec °/s². $t=0.25$ s. $\Delta\delta=56.25^\circ$. $\Delta\omega=450$ elec °/s $=37.5$ mechanical rpm, so $N=1837.5$ rpm.
+:::
+
+<span class="tag">IES 2015</span> Pre-fault peak power is 5 pu with 2.5 pu being transmitted; peaks are 2 pu during and 4 pu after the fault. Find the critical clearing angle.
+
+:::answer
+$\delta_0=30^\circ$, $\delta_{max}=180^\circ-\sin^{-1}(2.5/4)=141.3^\circ$.
+$\cos\delta_{cr}=\dfrac{2.5(1.943)+4\cos141.3^\circ-2\cos30^\circ}{4-2}\approx0.001$, so $\delta_{cr}\approx90^\circ$.
+:::
+
+<span class="tag">IES 2013</span> A generator sends 2000 MW (base 1000 MVA) to an infinite bus through $X=0.1$ pu, both voltages 1 pu. Find the reactive power at the infinite bus.
+
+:::answer
+$\sin\delta=0.2$. $Q_r=(\cos\delta-1)/X=-0.202$ pu: the bus **supplies** 202 MVAr into the line, and by symmetry so does the generator.
+:::
+
 ## Interview questions
 
 **Why is δ limited to well below 90° in practice?**

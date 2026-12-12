@@ -82,6 +82,34 @@ Equal per-unit droop means shares in proportion to rating: 100 MW and 200 MW.
 $\beta=0.4167+0.0083=0.425$. $\Delta f=-0.0235$ Hz.
 :::
 
+## Frequency-dependent load
+
+If load changes $k\%$ for a 1% frequency change:
+
+$$D=\frac{k\,P_{load}}{f_0}\ \text{MW/Hz},\qquad\Delta f=-\frac{\Delta P}{D+1/R}$$
+
+## Droop lines of two generators
+
+Write each as $P_i=S_{pi}(f_{nl,i}-f)$ and set $\sum P_i=P_{load}$. Raising a governor set point shifts its line up. To move load from unit 1 to unit 2 at constant frequency, raise unit 2's set point and lower unit 1's by corresponding amounts.
+
+## Synchronising with lamps
+
+With lamps across the same phases (dark-lamp method) all three flicker together if the phase sequence is right, and rotate if it is wrong. With one lamp straight and two crossed (bright–dark), the lamps light in rotation, and the direction shows whether the incoming machine is fast or slow. Beat frequency $=|f_{inc}-f_{bus}|$. Close when slightly **fast**, so that it takes load as a generator.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2010</span> Load 1260 MW at 50 Hz varies 1.5% for 1% frequency change; $R=0.0025$ Hz/MW. 60 MW is suddenly tripped. Find the steady frequency change.
+
+:::answer
+$D=1.5\times1260/(100\times0.5)=37.8$ MW/Hz, $1/R=400$. $\Delta f=60/437.8=+0.137$ Hz.
+:::
+
+<span class="tag">IES 2015</span> A 3-phase, 4-pole alternator is to be synchronised to a 50 Hz bus. Find the lamp beat frequency at 1490 and 1510 rpm, and the better case for closing.
+
+:::answer
+49.67 Hz and 50.33 Hz, so both beat at 0.33 Hz. Close at **1510 rpm**: the machine then delivers power on closing instead of motoring.
+:::
+
 ## Interview questions
 
 **Why does frequency indicate real power balance?**

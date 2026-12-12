@@ -88,6 +88,41 @@ $Q_c=500(\tan53.13^\circ-\tan25.84^\circ)=500(1.3333-0.4843)=424.5$ kvar.
 Average load $=175200/8760=20$ MW. Load factor $=0.5$, capacity factor $=0.333$.
 :::
 
+## Symmetrical component power
+
+:::derive Three-phase power from sequence quantities
+$S=V_{abc}^TI_{abc}^*$. With $V_{abc}=AV_{012}$: $S=V_{012}^TA^TA^*I_{012}^*$, and $A^TA^*=3U$.
+:::
+
+:::result
+$$S_{3\phi}=3\,(V_0I_0^*+V_1I_1^*+V_2I_2^*)$$
+:::
+
+## Choosing bases across transformers
+
+Pick $S_B$ once for the whole system and one $V_B$ in one zone. Every other zone's $V_B$ follows from transformer **rated** voltage ratios, not from the equipment rating there. Then convert every reactance with the change-of-base formula. A line in ohms becomes $X_{pu}=X_\Omega S_B/V_B^2$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2015</span> A plant takes 100 kVA at 0.6 lagging. A 10 kW synchronous motor running at 0.5 leading is added. Find the overall pf. What motor pf would raise it to 0.9 lagging?
+
+:::answer
+Plant: $60+j80$. Motor: $10-j17.32$. Total $70+j62.68$, pf $=0.745$ lag.
+For 0.9 lag: $Q=70\tan25.84^\circ=33.9$, so the motor supplies $46.1$ kvar. Motor pf $=10/\sqrt{10^2+46.1^2}=0.212$ leading.
+:::
+
+<span class="tag">GATE 2010 · EE</span> Two buses with voltages $100\angle30^\circ$ V and $100\angle0^\circ$ V are joined by $j5$ Ω. Find P and Q supplied by bus 1.
+
+:::answer
+$P=\dfrac{100\times100}{5}\sin30^\circ=1000$ W. $Q=\dfrac{100^2}{5}-\dfrac{100^2}{5}\cos30^\circ=268$ var.
+:::
+
+<span class="tag">IES 2013</span> A 400 V, three-phase star motor takes 20 A at 0.8 lagging (50 Hz). Find the capacitance per phase of a delta bank for unity pf, and the new line current.
+
+:::answer
+$Q=\sqrt3(400)(20)(0.6)=8314$ var, $2771$ var per delta phase. $C=2771/(314.16\times400^2)=55.1$ µF. New current $=20\times0.8=16$ A.
+:::
+
 ## Interview questions
 
 **Does reactive power do any work?**

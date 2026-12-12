@@ -153,6 +153,47 @@ Conductors add: 1.2 Ω. Insulation paths are in parallel: 360 MΩ. Ratio $=300\t
 $\tan\phi=X/R=0.2$, so pf $=0.981$ lagging.
 :::
 
+## Guard ring and string with extra capacitances
+
+When a problem gives capacitances to **both** earth and line, do not use memorised formulas. Call the metal-link potentials $u_1,u_2$ (tower $=0$, line $=1$) and write KCL at each link: the currents into the self, earth and line capacitances must balance.
+
+$$C(u_1-0)+C_eu_1+C_{l1}(u_1-1)=C(u_2-u_1)$$
+
+The disc voltages are $u_1$, $u_2-u_1$, $1-u_2$, and $\eta=1/(3\times\text{largest})$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> Three similar discs; capacitance to earth is one tenth of disc capacitance. The disc next to the line has 10 kV. Find the line voltage.
+
+:::answer
+$V_2=1.1V_1$, $V_3=1.31V_1=10$ kV. So $V_1=7.63$, $V_2=8.40$, total $26.03$ kV per phase and **45.1 kV** line to line.
+:::
+
+<span class="tag">IES 2016</span> Three discs of capacitance C. Each link has 0.2C to earth and 0.1C to line. A guard ring raises the lowest link's capacitance to line to 0.3C. Find string efficiency with and without it.
+
+:::answer
+With ring: $2.3u_1-u_2=0.1$, $-u_1+2.5u_2=1.3$. Disc voltages $0.326, 0.324, 0.349$, $\eta=95.4\%$.
+Without: $-u_1+2.3u_2=1.1$. Voltages $0.310,0.303,0.387$, $\eta=86.1\%$.
+:::
+
+<span class="tag">GATE 2010 · EE</span> Two-disc string on an 11 kV system; self capacitance is 5 times the link-to-earth capacitance. Find the disc voltages.
+
+:::answer
+Phase voltage 6.35 kV. $K=0.2$: $V_{bottom}=1.2V_{top}$. $V_{top}=2.89$ kV, $V_{bottom}=3.46$ kV.
+:::
+
+<span class="tag">GATE 2010 · EE</span> A three-core 11 kV, 50 Hz cable has 0.2 µF between each pair of conductors and 0.4 µF from each conductor to sheath. Find the charging current per phase.
+
+:::answer
+$C_{ph}=C_s+3C_c=1.0$ µF. $I=314.16\times10^{-6}\times6351=2.0$ A.
+:::
+
+<span class="tag">IES 2010 · style</span> Why is a coaxial line's breakdown voltage highest when $\ln(b/a)=1$?
+
+:::answer
+$V_{bd}=E_{bd}\,a\ln(b/a)$ for fixed outer radius $b$. Differentiating, $\ln(b/a)-1=0$.
+:::
+
 ## Interview questions
 
 **Why are ACSR conductors used?**

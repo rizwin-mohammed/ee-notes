@@ -69,6 +69,103 @@ TTL: fast, more power. **CMOS:** very low static power, high noise margin, dynam
 
 8-bit data, 16-bit address (64 kB). Registers A, B–L, SP, PC. Flags S, Z, AC, P, CY. Interrupts by priority: TRAP (non-maskable) > RST7.5 > RST6.5 > RST5.5 > INTR. ALE demultiplexes AD0–AD7.
 
+## Representing signed numbers
+
+Positive numbers look the same in all three forms: a leading 0 and the magnitude.
+
+| Form | Negative number | Range with $n$ bits | Zeros |
+|---|---|---|---|
+| Sign–magnitude | leading 1 + magnitude | $\pm(2^{n-1}-1)$ | two |
+| 1's complement | invert every bit of the positive form | $\pm(2^{n-1}-1)$ | two |
+| 2's complement | 1's complement + 1 | $-2^{n-1}$ to $2^{n-1}-1$ | one |
+
+Make sure the positive form starts with 0 before complementing; add a 0 if needed.
+
+## Codes
+
+- **Weighted:** 8421, 2421, and negative-weight codes such as 631−1.
+- **Non-weighted:** excess-3 (add 3), Gray.
+- **Self-complementing** (inverting the bits gives the 9's complement): 2421, excess-3, 631−1.
+- **Gray** (reflected, unit-distance, cyclic): $G_3=B_3$, $G_i=B_{i+1}\oplus B_i$. Back: $B_3=G_3$, $B_i=B_{i+1}\oplus G_i$.
+
+## Theorems and XOR
+
+- Distribution: $A+BC=(A+B)(A+C)$
+- Consensus: $AB+\bar AC+BC=AB+\bar AC$ and its dual $(A+B)(\bar A+C)(B+C)=(A+B)(\bar A+C)$
+- XOR is the odd-ones detector: $A\oplus0=A$, $A\oplus1=\bar A$, $A\oplus A=0$, $A\oplus\bar A=1$, $A\oplus B\oplus AB=A+B$
+- XNOR: $A\odot B=A\oplus\bar B=\bar A\oplus B$; also $\bar A\oplus\bar B=A\oplus B$
+- For an **odd** number of variables, chained XNOR equals chained XOR.
+
+## Minimum gate counts
+
+| Function | 2-input NAND | 2-input NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| NAND | 1 | 4 |
+| NOR | 4 | 1 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+| Half adder / half subtractor | 5 | 5 |
+| Full adder / full subtractor | 9 | 9 |
+
+With 2:1 multiplexers (inputs 0, 1 free): AND needs one; XOR needs two.
+
+## Adders and subtractors
+
+Full adder carry $=AB+BC+CA$. Full subtractor ($A-B-C$): difference $A\oplus B\oplus C$, borrow $\bar AB+C\,(A\odot B)$.
+
+## Shift registers and counters
+
+| Register | Clock pulses to load and read $N$ bits |
+|---|---|
+| SISO | $N$ in, $N-1$ more out: $2N-1$ |
+| SIPO | $N$ |
+| PISO | 1 to load (none if asynchronous), $N-1$ to shift out |
+| PIPO | 1 to load |
+
+**D** (delay) flip-flop passes the input on at the clock edge. **T** holds or toggles; with $T=1$ it divides frequency by 2, and $n$ stages by $2^n$. **Ring counter:** $N$ states. **Johnson:** $2N$ states.
+
+## Data converters
+
+$$\text{step}=\frac{V_{ref}}{2^n-1}\ \text{(full scale at all ones)},\qquad\%\text{resolution}=\frac{100}{2^n-1}$$
+
+Some data sheets define the step as $V_{ref}/2^n$; read the question.
+
+**Binary-weighted DAC:** $\lvert V_o\rvert=\dfrac{V_{ref}R_f}{2^{n-1}R}\sum b_k2^k$, with the MSB resistor $R$ and the LSB resistor $2^{n-1}R$. The wide spread of values is its weakness; the R-2R ladder avoids it.
+
+| ADC | Method | Maximum conversion time |
+|---|---|---|
+| Counter ramp | counts up until DAC exceeds input | $(2^n-1)T$ |
+| Successive approximation | binary search, first trial $2^{n-1}$ (half scale) | $nT$ |
+| Flash (simultaneous) | $2^n-1$ comparators at once | 1 clock |
+| Dual slope | integrate input, then reference | about $2^{n+1}T$ |
+
+Quantisation error $=\pm\tfrac12$ LSB.
+
+## Priority encoder (4 to 2)
+
+It reports the position of the highest active input; V says whether any is active.
+
+| D0 | D1 | D2 | D3 | X1 | X0 | V |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | × | × | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| × | 1 | 0 | 0 | 0 | 1 | 1 |
+| × | × | 1 | 0 | 1 | 0 | 1 |
+| × | × | × | 1 | 1 | 1 | 1 |
+
+## Programmable logic
+
+| Device | AND array | OR array |
+|---|---|---|
+| PROM | fixed (full decoder) | programmable |
+| PAL | programmable | fixed |
+| PLA | programmable | programmable |
+
+A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
+
 ## Practice numericals
 
 **1.** Minimise $\sum m(0,2,8,10)$ for 4 variables.

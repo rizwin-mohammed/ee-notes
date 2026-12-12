@@ -147,3 +147,5 @@ exports.signals=(()=>{let b='';const ax=(x,y,name)=>{b+=arr(x-10,y,x+100,y)+arr(
  ax(160,90,'r(t) ramp');b+=L(190,90,250,35,'class="acc" stroke-width="2.5"');
  ax(300,90,'δ(t) impulse');b+=arr(330,90,330,35,'acc')+T(345,45,'(1)');
  ax(440,90,'rect(t/T)');b+=`<path class="acc" stroke-width="2.5" d="M450 90V50H490V90"/>`;return svg(560,135,b)})();
+exports.filters=(()=>{let b='';const p=['M0 20H60C75 20 80 40 90 70H110','M0 70H20C30 40 35 20 50 20H110','M0 70H25C40 70 45 20 55 20S70 70 85 70H110','M0 20H25C40 20 45 70 55 70S70 20 85 20H110'];
+ ['low pass','high pass','band pass','band stop'].forEach((n,i)=>{const x=15+i*140;b+=`<g transform="translate(${x} 0)">`+arr(0,80,118,80)+arr(0,80,0,5)+`<path class="acc" stroke-width="2.5" d="${p[i]}"/>`+T(55,100,n)+'</g>'});return svg(575,108,b)})();

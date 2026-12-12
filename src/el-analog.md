@@ -82,6 +82,85 @@ $$\text{CMRR}=\frac{A_d}{A_c},\qquad GBW=A_{CL}\times BW,\qquad f_{max}=\frac{SR
 
 **Power amplifiers:** class A max 25% (50% transformer coupled), class B 78.5% with crossover distortion, class AB removes it, class C for tuned RF.
 
+## Semiconductor basics
+
+- Intrinsic materials: silicon (energy gap 1.1 eV, cut-in about 0.7 V) and germanium (0.67 eV, about 0.3 V).
+- **n-type:** pentavalent donors (P, As, Sb, Bi). **p-type:** trivalent acceptors (B, Al, Ga, In).
+- Mobility in cm²/V·s at 300 K: silicon electrons about 1350, holes about 480; germanium about 3900 and 1900. Electrons are faster, so n-channel devices and npn transistors are preferred.
+- Mass action: $np=n_i^2$.
+
+## Diode equation and temperature
+
+$$I=I_0\left(e^{V/\eta V_T}-1\right),\quad V_T=\frac{T(\text K)}{11600},\quad I_0(T_2)=I_0(T_1)\,2^{(T_2-T_1)/10}$$
+
+$\eta\approx1$ for Ge and 2 for Si (at low current). $V_T\approx26$ mV at room temperature. For a fixed current the forward voltage falls about 2 to 2.5 mV per °C. Dynamic resistance $r_d=\eta V_T/I$.
+
+## Clippers, clampers, attenuators
+
+- A **clipper** removes part of a waveform. With ideal diodes and only shunt branches, the transfer characteristic usually passes through the origin; a source in series with the signal path shifts it away.
+- An **attenuating clipper** is two independent level clippers about zero that limit the output to less than the input swing.
+- A **clamper** adds a DC level; needs $RC\gg$ period of the input.
+
+## Rectifiers: form and ripple factor
+
+$$FF=\frac{V_{rms}}{V_{avg}},\qquad RF=\frac{V_{ripple,rms}}{V_{avg}}=\sqrt{FF^2-1}$$
+
+| | Half wave | Centre-tap full wave | Bridge |
+|---|---|---|---|
+| Form factor | $\pi/2=1.57$ | 1.11 | 1.11 |
+| Ripple factor | 1.21 | 0.482 | 0.482 |
+| PIV | $V_m$ | $2V_m$ | $V_m$ |
+
+**Capacitor filter.** The ripple is nearly a sawtooth of height $V_{dc}T/RC$, whose rms is height$/2\sqrt3$:
+
+:::result
+$$RF\approx\frac{T}{2\sqrt3\,RC}$$
+with $T$ the **ripple** period: 10 ms full wave, 20 ms half wave at 50 Hz.
+:::
+
+## Zener diode
+
+Forward biased it behaves as an ordinary diode. Reverse biased below $V_Z$ it is nearly open. Beyond breakdown it holds $V_Z$, a voltage source, between $I_{Z,min}$ and $I_{Z,max}$. Main use: voltage regulator. Check first whether the Zener is on: open it, find the voltage across it, and compare with $V_Z$.
+
+## Practical integrator
+
+A feedback resistor $R_f$ across $C_f$ stops offset voltage from saturating the output. It behaves as a low-pass filter (a lag, one pole).
+
+$$f_a=\frac1{2\pi R_fC_f},\qquad f_b=\frac1{2\pi R_1C_f}$$
+
+DC gain $R_f/R_1$; good integration from about $10f_a$ upwards, gain falling to one at $f_b$.
+
+## Practical differentiator
+
+The ideal circuit's gain rises with frequency, amplifying noise and risking oscillation. Add $R_1$ in series with the input capacitor and $C_f$ across $R_f$.
+
+$$f_a=\frac1{2\pi R_fC_1},\qquad f_b=\frac1{2\pi R_1C_1}=\frac1{2\pi R_fC_f}$$
+
+It differentiates for signal frequencies up to about $f_a$.
+
+## Frequency response of real op-amps
+
+Internal compensation gives a single dominant pole, so gain × bandwidth is constant and equals the unity-gain frequency (1 MHz for the 741). Splitting a gain over $n$ identical stages:
+
+$$f_H'=f_H\sqrt{2^{1/n}-1}$$
+
+## Non-ideal DC behaviour
+
+- **Input offset voltage** $V_{io}$: the input needed to make the output zero; nulled with a potentiometer on the offset pins; drifts with temperature.
+- **Bias current** $I_B=(I_B^++I_B^-)/2$; **offset current** $I_{os}=\lvert I_B^+-I_B^-\rvert$.
+- Output error without compensation $\approx V_{io}(1+R_f/R_1)+I_B^-R_f$. With $R_1\parallel R_f$ in the non-inverting lead the bias term becomes $I_{os}R_f$.
+
+**CMRR** $=A_d/A_{cm}$; for a simple differential pair it is about $g_mR_E$ (times 1 or 2 depending on how $A_d$ is taken). **Slew rate:** $SR\ge2\pi fV_m$; $f_{max}=SR/2\pi V_m$ is the power bandwidth. A fast comparator needs wide bandwidth and high slew rate.
+
+## Schmitt triggers
+
+| | Upper threshold | Lower threshold |
+|---|---|---|
+| Inverting ($R_1$ to ground or $V_{ref}$, $R_2$ to output) | $\dfrac{V_HR_1+V_{ref}R_2}{R_1+R_2}$ | $\dfrac{V_LR_1+V_{ref}R_2}{R_1+R_2}$ |
+| Non-inverting ($R_1$ input, $R_2$ feedback, $V_{ref}$ at inverting pin) | $V_{ref}\left(1+\dfrac{R_1}{R_2}\right)-V_L\dfrac{R_1}{R_2}$ | $V_{ref}\left(1+\dfrac{R_1}{R_2}\right)-V_H\dfrac{R_1}{R_2}$ |
+
+Here $V_L$ is the negative saturation level. Virtual short holds only with **negative** feedback, so never apply it to a Schmitt trigger.
+
 ## Practice numericals
 
 **1.** $V_{CC}=12$ V, $R_1=40$ k, $R_2=10$ k, $R_E=1$ k, $\beta=100$, $V_{BE}=0.7$. Find $I_C$.

@@ -76,6 +76,109 @@ Two-wattmeter: $P=W_1+W_2$, $\tan\phi=\sqrt3\dfrac{W_1-W_2}{W_1+W_2}$.
 
 Tree: $n-1$ twigs, $b-n+1$ links. Number of trees $=\det(A_rA_r^T)$. Each link defines one fundamental loop; each twig one fundamental cut-set.
 
+## Conduction, briefly
+
+$J=\sigma E$ is Ohm's law in point form; power density is $\sigma E^2$ W/m³. Electrons drift slowly because they keep colliding with the lattice, which is the origin of voltage drop. $\sigma$ depends on material and temperature. Silver is the best conductor, then copper. Electron charge $1.6\times10^{-19}$ C.
+
+## Classifying elements
+
+| Property | Test on the v–i characteristic |
+|---|---|
+| Linear | a straight line **through the origin** (homogeneity and additivity) |
+| Passive | never delivers net energy; a resistor with positive slope |
+| Active | can deliver energy; negative-resistance region, sources |
+| Bilateral | same behaviour for reversed current: characteristic symmetric about the origin |
+| Unilateral | direction matters, e.g. a diode |
+
+A straight line that misses the origin is not linear.
+
+## Where each law applies
+
+- **KCL** is conservation of charge and **KVL** of energy. Both hold for any **lumped** circuit: linear or not, active or passive, time-varying or not, planar or not.
+- **Ohm's law** depends on the nature of the element. Its point form also holds in distributed media, but it does not describe sources.
+- **Tellegen:** $\sum v_kj_k=0$ at every instant for any lumped network, whatever the elements.
+- **Homogeneity** (scale every response with the source) is directly usable in a linear network with a single independent source.
+
+## Thevenin and Norton: three cases
+
+| Sources inside | What to find |
+|---|---|
+| independent only | $V_{th}$; $R_{th}$ with sources killed |
+| independent and dependent | $V_{oc}$ and $I_{sc}$; $R_{th}=V_{oc}/I_{sc}$ |
+| dependent only | $V_{th}=0$, $I_{sc}=0$; apply a test source to get $R_{th}$. Thevenin and Norton equivalents are the same single resistance |
+
+## Maximum power transfer, all cases
+
+Source $V_s$ with $R_s+jX_s$, load $R_L+jX_L$:
+
+| What can vary | Choose |
+|---|---|
+| $R_L$ and $X_L$ | $Z_L=Z_s^*$, $P=V_s^2/4R_s$ |
+| $R_L$ only, $X_L$ fixed | $R_L=\sqrt{R_s^2+(X_s+X_L)^2}$ |
+| purely resistive load | $R_L=\lvert Z_s\rvert$ |
+| $X_L$ only | $X_L=-X_s$ |
+
+In the resistive matched case the load voltage is $V_{th}/2$ and efficiency 50%. The theorem applies to linear networks with dependent sources too.
+
+## Other theorems
+
+- **Reciprocity:** ratio of response to excitation is unchanged when their positions are swapped. Needs a linear, bilateral, passive network with one independent source and no dependent sources.
+- **Substitution:** a branch may be replaced by any element or source that keeps its voltage and current. A 4 Ω branch carrying 4 A (16 V) can be replaced by a 16 V source, a 4 A source, or 3 Ω in series with 4 V. It requires only that the network solution is unique.
+- **Millman:** $E_{eq}=\dfrac{\sum E_k/R_k}{\sum1/R_k}$, $R_{eq}=R_1\parallel R_2\parallel\dots$
+- **Superposition** adds currents and voltages, never powers.
+
+## Duality
+
+| | |
+|---|---|
+| $R\leftrightarrow G$ | $L\leftrightarrow C$ |
+| $Z\leftrightarrow Y$ | $v\leftrightarrow i$ |
+| node ↔ mesh | series ↔ parallel |
+| open ↔ short | Thevenin ↔ Norton |
+| star ↔ delta | $L\,di/dt\leftrightarrow C\,dv/dt$ |
+
+Only planar networks have a dual.
+
+## Resonance explained
+
+**Series** (voltage magnification): $V_R=V$, $V_L=QV\angle90^\circ$, $V_C=QV\angle-90^\circ$. Below $\omega_0$ the circuit is capacitive (leading), above it inductive (lagging). Current is maximum at $\omega_0$; half-power frequencies where $I=I_{max}/\sqrt2$ give $BW=f_H-f_L=f_0/Q$ and $f_0=\sqrt{f_Lf_H}$. Higher Q: sharper, more selective.
+
+**Parallel** (current magnification): $Y=\dfrac1R+j\left(\omega C-\dfrac1{\omega L}\right)$, so at $\omega_0$ admittance is minimum, current drawn is minimum, and $I_L=I_C=QI$ with $Q=R\sqrt{C/L}$. Here the sense reverses: lagging below $\omega_0$, leading above.
+
+**Critical damping** (boundary between ringing and not, $Q=\tfrac12$): series $R=2\sqrt{L/C}$; parallel $R=\tfrac12\sqrt{L/C}$.
+
+By the usual convention an inductor absorbs lagging vars (delivers leading) and a capacitor delivers lagging vars (absorbs leading).
+
+## Image parameters
+
+The image impedances $Z_{i1},Z_{i2}$ are the pair such that port 1 sees $Z_{i1}$ when port 2 is terminated in $Z_{i2}$, and the reverse.
+
+:::result
+$$Z_{i1}=\sqrt{\frac{AB}{CD}}=\sqrt{Z_{1o}Z_{1s}},\quad Z_{i2}=\sqrt{\frac{BD}{AC}}=\sqrt{Z_{2o}Z_{2s}},\quad\theta=\ln\left(\sqrt{AD}+\sqrt{BC}\right)=\tanh^{-1}\sqrt{\frac{BC}{AD}}$$
+:::
+
+For a symmetrical network such as a line, the image impedance is the characteristic impedance and $\theta$ is the propagation constant $\gamma l$.
+
+## Passive filters
+
+{{fig:filters|Ideal shapes of the four basic responses.}}
+
+| Filter | Simple circuit | Key frequency |
+|---|---|---|
+| Low pass | series R, shunt C | $f_c=1/2\pi RC$ |
+| High pass | series C, shunt R | $f_c=1/2\pi RC$ |
+| Band pass | series L and C, output across R | $f_0=1/2\pi\sqrt{LC}$ |
+| Band stop | series parallel-LC and shunt series-LC | output zero at each tank's resonance |
+
+At cut-off the output is $0.707$ of the pass-band value ($-3$ dB). **Constant-k** sections use $Z_1Z_2=k^2$ (a constant), with design resistance $R_0=\sqrt{L/C}$; low pass $f_c=1/\pi\sqrt{LC}$, high pass $f_c=1/4\pi\sqrt{LC}$. The **m-derived** section sharpens the cut-off.
+
+## Three-phase facts
+
+- Same impedances on the same supply: $P_\Delta=3P_Y$.
+- One phase of a star (no neutral) opens: power falls to half. One phase of a delta opens: two thirds.
+- Wattmeters needed: **two** for any three-wire load, balanced or not; three for an unbalanced four-wire load; one suffices for a balanced load with a neutral or artificial star point.
+- Two-wattmeter readings: $W_1=V_LI_L\cos(30^\circ+\phi)$, $W_2=V_LI_L\cos(30^\circ-\phi)$. At pf 0.5 one reads zero; below 0.5 one reads negative; at unity they are equal.
+
 ## Practice numericals
 
 **1.** A 12 V source with 4 Ω feeds a node with 12 Ω to ground. Find Thevenin equivalent and maximum load power.

@@ -65,6 +65,84 @@ $$s=\frac2T\frac{1-z^{-1}}{1+z^{-1}},\qquad\Omega=\frac2T\tan\frac\omega2$$
 
 No aliasing, but frequency is warped, so pre-warp the cut-off.
 
+## Basic signals
+
+{{fig:signals|Step, ramp, impulse and gate.}}
+
+| Signal | Definition |
+|---|---|
+| Unit step $u(t)$ | 1 for $t\ge0$, else 0 |
+| Ramp $r(t)$ | $t\,u(t)$ |
+| Gate $A\,\text{rect}(t/T)$ | $A$ for $\lvert t\rvert<T/2$, else 0 |
+| Impulse $\delta(t)$ | zero for $t\ne0$, unit area |
+| Signum | $+1$ for $t>0$, $-1$ for $t<0$; $\text{sgn}\,t=2u(t)-1=u(t)-u(-t)$ |
+| Step sequence $u[n]$ | 1 for $n\ge0$ |
+| Kronecker $\delta[n]$ | 1 at $n=0$, else 0 |
+
+**Impulse properties:** even, $\delta(-t)=\delta(t)$; scaling $\delta(at)=\delta(t)/\lvert a\rvert$; product $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$; sifting $\int_{t_1}^{t_2}x(t)\delta(t-t_0)dt=x(t_0)$ if $t_0$ lies inside, else 0.
+
+## Transformations
+
+Shift $x(t-t_0)$, scale $x(at)$, reverse $x(-t)$. For $x(at-b)$: **shift first, then scale** (and reverse). The same order works for sequences, where scaling can discard samples.
+
+## Energy and power signals
+
+$$E=\int_{-\infty}^{\infty}\lvert x\rvert^2dt,\qquad P=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}\lvert x\rvert^2dt$$
+
+- Energy signal: finite $E$, so $P=0$. Power signal: finite non-zero $P$, so $E=\infty$.
+- Shortcuts: a bounded signal dying to zero fast enough is usually an energy signal ($e^{-t}u(t)$); constant amplitude for infinite time gives a power signal; every bounded periodic signal is a power signal; finite length and finite amplitude gives an energy signal; power + energy signal = power signal.
+- Unbounded growth: neither. $\delta(t)$ is neither; $\delta[n]$ is an energy signal.
+- Dying to zero is not enough on its own: $u(t-1)/\sqrt t$ has infinite energy and zero power.
+
+## Even, odd, periodic, causal
+
+$x_e=\tfrac12[x(t)+x(-t)]$, $x_o=\tfrac12[x(t)-x(-t)]$.
+
+**Sum of periodic signals:** periodic if every ratio $T_1/T_2$, $T_1/T_3$… is rational. Then $T=\text{LCM of the denominators}\times T_1$. Equivalently $\omega_0=$ HCF of the angular frequencies. Example: $\omega=18\pi$ and $12\pi$ give $\omega_0=6\pi$ and $T=\tfrac13$ s.
+
+**Discrete:** $\cos\Omega n$ is periodic only if $\Omega/2\pi=m/N$ is rational; $N$ is the period (lowest terms).
+
+A causal signal is zero for $t<0$.
+
+## Testing a system
+
+| Property | Test |
+|---|---|
+| Linear | additivity and scaling: $\alpha x_1+\beta x_2\to\alpha y_1+\beta y_2$ |
+| Time invariant | response to $x(t-t_0)$ equals $y(t-t_0)$ |
+| Causal | output never needs a future input: compare the argument **inside** $x(\cdot)$ with $t$ |
+| Static | no memory; dynamic needs stored values |
+| Stable (BIBO) | bounded input gives bounded output |
+
+Operations on the input that break linearity: log, exponential, products or ratios of signals, square root, added constants. Real part, imaginary part and conjugation are additive but not homogeneous for complex scalars.
+
+## Convolution
+
+- $x(t)*\delta(t-t_0)=x(t-t_0)$
+- Derivative orders add: $x^{(m)}*h^{(n)}=y^{(m+n)}$
+- $x(at)*h(at)=y(at)/\lvert a\rvert$
+- $u*\delta=u$, $u*u=r$, $u*r=\tfrac{t^2}2u(t)$
+- Lengths: $m$ and $n$ samples give $m+n-1$
+
+**Tabular method** for $\{-1,2\}*\{a,b,c\}$: multiply each sample of one by the whole other, shift, add:
+
+| row | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $-1\times$ | $-a$ | $-b$ | $-c$ | |
+| $2\times$ | | $2a$ | $2b$ | $2c$ |
+| $y$ | $-a$ | $2a-b$ | $2b-c$ | $2c$ |
+
+## Region of convergence
+
+$z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is the set of $r$ for which $\sum\lvert x[n]r^{-n}\rvert$ is finite. It contains no poles.
+
+| Signal | ROC |
+|---|---|
+| finite length | whole plane, except possibly $z=0$ or $\infty$ |
+| right sided | outside the largest-magnitude pole |
+| left sided, e.g. $-a^nu[-n-1]$ | inside the smallest-magnitude pole |
+| two sided | a ring between poles |
+
 ## Practice numericals
 
 **1.** A 7 kHz tone sampled at 10 kHz appears at?

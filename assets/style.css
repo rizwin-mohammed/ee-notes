@@ -23,3 +23,6 @@ figure{margin:1.4em 0;text-align:center}figure svg{max-width:100%;height:auto;co
 svg text{fill:currentColor}.acc{stroke:var(--acc)}.red{stroke:var(--red)}svg .tacc{fill:var(--acc)}svg .tred{fill:var(--red)}
 @media(max-width:850px){#menu{display:block}#open{display:none}nav{display:none;position:fixed;background:var(--card);z-index:4;border-right:1px solid var(--line)}body.menu nav{display:block}main{padding:18px 16px 80px}}
 @media print{header,nav{display:none}}
+pre{overflow-x:auto;max-width:100%;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.45}
+main{min-width:0}table{display:block;overflow-x:auto;width:fit-content;max-width:100%}
+.katex-display,table{position:relative}

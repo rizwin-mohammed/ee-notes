@@ -95,6 +95,89 @@ $D=0.75$. $L=0.75(0.0625)(50)/(2\times10^5)=11.7$ µH.
 $1.35\times400\times0.866=467.8$ V.
 :::
 
+## Series and parallel thyristor strings
+
+:::result String efficiency and equalising network
+$$\eta=\frac{\text{string rating}}{n\times\text{device rating}},\quad R=\frac{nV_D-V_s}{(n-1)\,\Delta I_b},\quad C=\frac{(n-1)\,\Delta Q_{max}}{nV_D-V_s}$$
+:::
+
+$R$ gives static (off-state) voltage sharing; $C$ (with a small series resistor) gives dynamic sharing during turn-off.
+
+## Charging a battery through a rectifier
+
+:::derive Average current, half wave through R
+The device conducts only while $v>E$: from $\theta_1=\sin^{-1}(E/V_m)$ to $\pi-\theta_1$. Average $(v-E)/R$ over one period.
+:::
+
+:::result
+$$I_{av}=\frac{2V_m\cos\theta_1-E(\pi-2\theta_1)}{2\pi R}$$
+:::
+
+With a **series inductor** instead of R (bridge rectifier), $L\,di/dt=v-E$ gives, from $\omega t=\theta_1$,
+$$i=\frac{V_m(\cos\theta_1-\cos\omega t)-E(\omega t-\theta_1)}{\omega L}$$
+The peak is at $\omega t=\pi-\theta_1$, and the pulse ends where $i$ returns to zero.
+
+## Freewheeling diode: effects
+
+Load voltage cannot go negative, so average output rises; load current is smoother and less likely to be discontinuous; source current flows for less time, so input pf improves and reactive demand falls. Inversion is then impossible.
+
+## Voltage-commutated chopper
+
+:::result
+$$t_c=\frac{CV_s}{I_0},\qquad t_{on,min}=\pi\sqrt{LC},\qquad V_{o,min}=V_sf\,(t_{on,min}+2t_c)$$
+:::
+
+The $2t_c$ term is there because the output ramps from $2V_s$ to zero while the capacitor recharges.
+
+## Harmonics of shaped inverter outputs
+
+- Quasi-square (pulse width $\delta$): $b_n=\dfrac{4V}{n\pi}\sin\dfrac{n\pi}{2}\sin\dfrac{n\delta}{2}$. $\delta=120^\circ$ removes triplens.
+- Bipolar PWM with quarter-wave symmetry and notches at $\alpha_1,\alpha_2,\alpha_3$: $b_n=\dfrac{4V}{n\pi}\left(1-2\cos n\alpha_1+2\cos n\alpha_2-2\cos n\alpha_3\right)$. Set $b_1$ to the wanted value and $b_3=b_5=0$ (**selective harmonic elimination**).
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2013</span> An 11 kV, 4 kA string uses 1.7 kV, 1 kA thyristors with 90% string efficiency. $\Delta I_b=15$ mA, $\Delta Q=24$ µC. Find the numbers, R and C.
+
+:::answer
+Series $11/(1.7\times0.9)=7.2\to8$; parallel $4/0.9=4.4\to5$. $R=(13600-11000)/(7\times0.015)=24.8$ kΩ. $C=7\times24/2600=0.065$ µF.
+:::
+
+<span class="tag">IES 2014</span> A 500 V battery feeds 5 kW into a 440 V, 50 Hz three-phase supply through a line-commutated converter; choke resistance 12.4 Ω. Find α, input pf, fundamental current and efficiency.
+
+:::answer
+$(500-12.4I)I=5000$ gives $I=18.36$ A, $V_d=272.4$ V. $\cos\alpha=-272.4/(1.35\times440)$, $\alpha=117.3^\circ$. pf $=0.955\lvert\cos\alpha\rvert=0.44$. $I_1=0.78I=14.3$ A. Efficiency $=5000/(500I)=54.5\%$. The largest usable α is $180^\circ-(\mu+\gamma)$.
+:::
+
+<span class="tag">IES 2014</span> A 120 V AC regulator feeds 15 Ω. Find α for 500 W, then source current, pf and THD.
+
+:::answer
+$V_o=\sqrt{500\times15}=86.6$ V. Solving $V_o=V\sqrt{(\pi-\alpha+\sin2\alpha/2)/\pi}$: $\alpha=88.1^\circ$. $I=5.77$ A, pf $=0.72$, fundamental 73.2 V, THD $=63\%$.
+:::
+
+<span class="tag">IES 2015</span> A 220 V, 50 Hz AC regulator with 100 Ω heater at α = 90°. Find current, power and pf.
+
+:::answer
+$V_o=220/\sqrt2=155.6$ V, $I=1.556$ A, $P=242$ W, pf $=0.707$.
+:::
+
+<span class="tag">IES 2014</span> Voltage-commutated chopper: 250 V, 20 A, 250 Hz, L = 1.25 mH, C = 8 µF. Find the minimum average output and circuit turn-off time.
+
+:::answer
+$t_c=8\times250/20=100$ µs; $t_{on,min}=314$ µs. $V_{o,min}=250\times250\times514\times10^{-6}=32.1$ V.
+:::
+
+<span class="tag">IES 2015</span> A first-quadrant chopper: 110 V, 500 Hz, load 10 Ω + 15 mH. Take duty 0.5 and find current limits.
+
+:::answer
+$\tau=1.5$ ms, $T=2$ ms. $I_{max}=11\dfrac{1-e^{-1/1.5}}{1-e^{-2/1.5}}=7.27$ A, $I_{min}=I_{max}e^{-1/1.5}=3.73$ A. Ripple 3.54 A, average 5.5 A.
+:::
+
+<span class="tag">IES 2015</span> A single-phase full converter on 220 V, 50 Hz at α = 90° feeds a motor with back EMF 180 V through 50 mH. Neglect resistance. Find the peak current.
+
+:::answer
+Current starts at 90° and peaks where $v=E$, at $180^\circ-35.3^\circ=144.7^\circ$. $i=\dfrac{311(0-\cos144.7^\circ)-180(0.954)}{15.71}=5.2$ A.
+:::
+
 ## Interview questions
 
 **Why does a semiconverter give better power factor than a full converter?**

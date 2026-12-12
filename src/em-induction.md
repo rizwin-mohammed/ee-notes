@@ -4,6 +4,10 @@
 
 Three windings spaced 120° with currents 120° apart give
 
+:::derive
+Each phase gives a pulsating MMF $F_m\cos(\omega t-k120^\circ)\cos(\theta-k120^\circ)$, $k=0,1,2$. Use $\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$. The $(a-b)$ terms are equal and add to $\tfrac32F_m\cos(\omega t-\theta)$; the $(a+b)$ terms are $120^\circ$ apart and cancel.
+:::
+
 :::result
 $$F(\theta,t)=\tfrac32F_m\cos(\omega t-\theta),\qquad N_s=\frac{120f}{P},\qquad s=\frac{N_s-N}{N_s}$$
 :::
@@ -96,6 +100,10 @@ Speed hardly changes (no-load slip is tiny either way), but flux and so magnetis
 Take the point where motor torque $T_M$ meets load torque $T_L$. It is **stable if, just above that speed, $T_L>T_M$** (and just below, $T_M>T_L$), that is $dT_L/dN>dT_M/dN$.
 
 ## Torque ratios to remember
+
+:::derive
+$T\propto\dfrac{sR_2}{R_2^2+(sX_2)^2}$. Maximum at $s_m=R_2/X_2$. Divide $T$ at any slip by $T_{max}$ and substitute $R_2=s_mX_2$: $T/T_{max}=\dfrac{2ss_m}{s^2+s_m^2}$.
+:::
 
 :::result
 $$\frac{T_{fl}}{T_{max}}=\frac{2}{\dfrac{s_m}{s_{fl}}+\dfrac{s_{fl}}{s_m}},\qquad\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}\ \ (\text{DOL})$$

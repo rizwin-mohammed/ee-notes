@@ -4,6 +4,10 @@
 
 With $\phi=\phi_m\sin\omega t$: $e=-N\,d\phi/dt$, peak $N\omega\phi_m$, so
 
+:::derive
+$\phi=\phi_m\sin\omega t$, so $e=N\,d\phi/dt=N\omega\phi_m\cos\omega t$. RMS $=2\pi fN\phi_m/\sqrt2=4.44fN\phi_m$.
+:::
+
 :::result
 $$E=4.44\,f\,N\,\phi_m\qquad\Rightarrow\qquad B_m\propto V/f$$
 :::
@@ -27,6 +31,10 @@ No-load current is small (2–5%), lags by a large angle and is distorted: a sin
 $$\text{OC: }R_c=\frac{V^2}{P_0},\quad I_m=\sqrt{I_0^2-(V/R_c)^2}\qquad\text{SC: }R_{eq}=\frac{P_{sc}}{I_{sc}^2},\quad X_{eq}=\sqrt{Z_{eq}^2-R_{eq}^2}$$
 
 ## Voltage regulation
+
+:::derive
+$V_1'\approx V_2+I(R\cos\phi+X\sin\phi)$ from the phasor diagram (the component of the drop along $V_2$). Divide by $V_2$. Differentiate with respect to $\phi$: $-\epsilon_r\sin\phi+\epsilon_x\cos\phi=0$, so $\tan\phi=X/R$.
+:::
 
 :::result
 $$\text{VR}\approx\epsilon_r\cos\phi\pm\epsilon_x\sin\phi$$
@@ -52,6 +60,10 @@ $$x_{max}=\sqrt{P_i/P_{cu,fl}}$$
 ## Autotransformer
 
 With $k=V_L/V_H$:
+
+:::derive
+With ratio $k=V_L/V_H<1$, only the voltage fraction $(1-k)$ of the input is transformed by magnetic action; the fraction $k$ passes by conduction. The winding is sized for the transformed part only, so for the same copper and core the throughput is $1/(1-k)$ times larger.
+:::
 
 :::result
 Rating as auto $=\dfrac{\text{two-winding rating}}{1-k}$. Conductor material $=(1-k)\times$ that of a two-winding unit. Per-unit impedance is $(1-k)$ times.
@@ -108,6 +120,10 @@ $$L_1=\frac{N_1^2}{\mathcal R},\qquad L_2=\frac{N_2^2}{\mathcal R},\qquad M=\fra
 **Scaling:** if every linear dimension is multiplied by $k$, core area goes as $k^2$ and volume as $k^3$. At the same flux density and frequency, volts per turn $\propto k^2$ and core loss $\propto k^3$.
 
 ## Autotransformer rating gain
+
+:::derive
+Series winding voltage is $V_H-V_L$ and it carries $I_H$, so the winding rating is $S_{2w}=(V_H-V_L)I_H$. The auto throughput is $S_{auto}=V_HI_H$. Divide.
+:::
 
 :::result
 $$\frac{S_{auto}}{S_{2w}}=\frac{V_H}{V_H-V_L}=\frac1{1-V_L/V_H}$$

@@ -2,6 +2,10 @@
 
 ## EMF equation
 
+:::derive
+One full-pitch coil: average EMF per conductor $=$ flux cut per second $=P\phi N/60=2f\phi$. A turn has two conductors: $4f\phi$. RMS $=1.11\times4f\phi=4.44f\phi$ per turn. Multiply by turns per phase, then reduce by $k_p$ (coil sides not $180^\circ$ apart) and $k_d$ (coils spread in adjacent slots).
+:::
+
 :::result
 $$E_{ph}=4.44\,k_w\,f\,\phi\,T_{ph},\qquad k_w=k_pk_d$$
 $$k_p=\cos\frac{\epsilon}{2},\qquad k_d=\frac{\sin(m\beta/2)}{m\sin(\beta/2)}$$

@@ -331,6 +331,10 @@ $$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
 
 Earth raises capacitance only slightly (a fraction of a percent on high lines). Handy forms:
 
+:::derive
+Start from $L=2\times10^{-7}\ln(D/r')$ H/m. Multiply by 1000 m/km and by 1000 mH/H, and use $\ln x=2.303\log_{10}x$. For capacitance, $2\pi\varepsilon_0/\ln(D/r)$ with $\varepsilon_0=8.854\times10^{-12}$ gives the constants in the same way.
+:::
+
 :::result
 $$L=0.4605\log_{10}\frac{D}{r'}\ \text{mH/km},\qquad C_{an}=\frac{0.02413}{\log_{10}(D/r)}\ \mu\text{F/km},\qquad C_{ab}=\frac{0.01207}{\log_{10}(D/r)}\ \mu\text{F/km}$$
 :::

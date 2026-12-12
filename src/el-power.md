@@ -68,6 +68,10 @@ Square wave harmonics are odd with amplitude $1/n$; THD 48.3%. Single pulse widt
 
 ## AC controllers, cycloconverters, drives
 
+:::derive
+$V_{rms}^2=\dfrac1\pi\int_\alpha^{\pi}V_m^2\sin^2\theta\,d\theta=\dfrac{V_m^2}{2\pi}\left(\pi-\alpha+\dfrac{\sin2\alpha}{2}\right)$. Put $V_m=\sqrt2V_s$.
+:::
+
 :::result 1-phase AC voltage controller, R load
 $$V_o=V_s\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)}$$
 :::
@@ -96,6 +100,10 @@ $1.35\times400\times0.866=467.8$ V.
 
 ## Series and parallel thyristor strings
 
+:::derive
+Off-state: the device with least leakage takes most voltage $V_D$; each of the other $n-1$ resistors carries $\Delta I_b$ more. $V_s=nV_D-(n-1)R\,\Delta I_b$, giving $R$. At turn-off the device with least stored charge recovers first and takes extra voltage $(n-1)\Delta Q/C$ shared the same way: $V_D=\dfrac1n\left(V_s+\dfrac{(n-1)\Delta Q}{C}\right)$.
+:::
+
 :::result String efficiency and equalising network
 $$\eta=\frac{\text{string rating}}{n\times\text{device rating}},\quad R=\frac{nV_D-V_s}{(n-1)\,\Delta I_b},\quad C=\frac{(n-1)\,\Delta Q_{max}}{nV_D-V_s}$$
 :::
@@ -121,6 +129,10 @@ The peak is at $\omega t=\pi-\theta_1$, and the pulse ends where $i$ returns to 
 Load voltage cannot go negative, so average output rises; load current is smoother and less likely to be discontinuous; source current flows for less time, so input pf improves and reactive demand falls. Inversion is then impossible.
 
 ## Voltage-commutated chopper
+
+:::derive
+The capacitor charged to $V_s$ is switched across the main SCR and discharges at constant load current $I_0$. The SCR stays reverse biased until $v_C$ reaches zero: $t_c=CV_s/I_0$. After turn-on the capacitor reverses through $L$ in half a resonant period, $\pi\sqrt{LC}$. The output averages these intervals times $f$.
+:::
 
 :::result
 $$t_c=\frac{CV_s}{I_0},\qquad t_{on,min}=\pi\sqrt{LC},\qquad V_{o,min}=V_sf\,(t_{on,min}+2t_c)$$

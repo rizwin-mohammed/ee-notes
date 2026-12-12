@@ -33,6 +33,10 @@ Wattmeter errors: pressure-coil inductance makes it read high on lagging loads, 
 
 {{fig:bridge|AC bridge; D is the detector.}}
 
+:::derive
+No detector current means $Z_1$ and $Z_3$ carry the same current $I_1$, $Z_2$ and $Z_4$ the same $I_2$, and both detector ends are at equal potential: $I_1Z_1=I_2Z_2$ and $I_1Z_3=I_2Z_4$. Divide one by the other.
+:::
+
 :::result Balance
 $$Z_1Z_4=Z_2Z_3\quad(\text{magnitudes and angles both})$$
 :::

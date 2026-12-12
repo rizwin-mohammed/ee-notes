@@ -27,3 +27,5 @@ pre{overflow-x:auto;max-width:100%;background:var(--soft);border-radius:8px;padd
 main{min-width:0}table{display:block;overflow-x:auto;width:fit-content;max-width:100%}
 .katex-display,table{position:relative}
 .katex-mathml{overflow:hidden}p,li{overflow-wrap:break-word}
+details.box{padding:8px 18px}details.box>summary{cursor:pointer;font:600 14px system-ui;color:var(--acc);padding:3px 0}
+.box.why{border-left-color:var(--ok);background:var(--osoft)}

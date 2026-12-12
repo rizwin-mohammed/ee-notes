@@ -93,6 +93,10 @@ $s^4+4s^3+6s^2+4s+K$. Routh: third row $5,\ K$; next $(20-4K)/5=0$, so $K=5$.
 ## Derivative (rate) feedback
 
 For $G=\dfrac{K}{s(s+a)}$ with inner feedback $sd$:
+:::derive
+Inner loop: $\dfrac{K/s(s+a)}{1+sd\,K/s(s+a)}=\dfrac{K}{s(s+a+Kd)}$. Close the unity loop: $T=\dfrac{K}{s^2+(a+Kd)s+K}$. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$: $\omega_n=\sqrt K$, $2\zeta\omega_n=a+Kd$. Then $K_v=\lim sG=K/(a+Kd)$.
+:::
+
 :::result
 $$T=\frac{K}{s^2+(a+Kd)s+K},\qquad\zeta=\frac{a+Kd}{2\sqrt K},\qquad e_{ss,ramp}=\frac{a+Kd}{K}$$
 :::

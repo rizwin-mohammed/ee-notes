@@ -25,6 +25,10 @@ Ratio error $=\dfrac{K_nI_s-I_p}{I_p}\times100$. Protection CTs (class 5P, PS) m
 
 $$T\propto\phi_1\phi_2\sin\theta$$
 
+:::derive
+An electromagnetic relay develops force proportional to (flux)². A current coil gives $K_1I^2$, a voltage coil $K_2V^2$, and two interacting fluxes $K_3VI\cos(\theta-\tau)$, where $\tau$ is the design angle of maximum torque. $K_4$ is the spring. Each relay type keeps some terms; this is a model, not a derivation from one circuit.
+:::
+
 :::result Universal torque equation
 $$T=K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)+K_4$$
 :::
@@ -40,6 +44,10 @@ $$T=K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)+K_4$$
 ## Overcurrent relays
 
 $$\text{PSM}=\frac{\text{fault current in primary}}{\text{plug setting current}\times\text{CT ratio}},\qquad t=t_{\text{curve at TMS=1}}\times\text{TMS}$$
+
+:::derive
+These curves are **standard definitions** (IEC 60255), not derived. The shape imitates heating: $t\propto1/(\text{PSM}^\alpha-1)$, with $\alpha=2$ matching $I^2t$.
+:::
 
 :::result IEC standard inverse (IDMT)
 $$t=\text{TMS}\times\frac{0.14}{\text{PSM}^{0.02}-1}$$

@@ -41,6 +41,10 @@ NAND and NOR are universal. **K-map:** group 1, 2, 4, 8… adjacent cells; use d
 
 **Race-around** in a level-triggered JK with $J=K=1$: use master–slave or edge triggering.
 
+:::derive
+Data leaves flip-flop 1 $t_{cq}$ after a clock edge, passes through logic, and must be stable $t_{setup}$ before the next edge. It must also not arrive so early that it disturbs flip-flop 2 within $t_{hold}$ of the same edge.
+:::
+
 :::result Timing
 $$T_{clk}\ge t_{cq}+t_{comb}+t_{setup},\qquad t_{cq}+t_{comb,min}\ge t_{hold}$$
 :::

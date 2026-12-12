@@ -125,6 +125,10 @@ Quick to erect and to start, no boiler or condenser, little water. The **compres
 
 ## Economics
 
+:::derive
+Total plant cost has a part independent of use (land, staff at the top), a part set by the size installed, which follows maximum demand (kW), and a part set by energy produced (fuel, kWh). Dividing by units generated shows cost per unit falling as load factor rises.
+:::
+
 :::result
 $$\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_{\text{semi-fixed (demand)}}+\underbrace{c\cdot\text{kWh}}_{\text{running}}$$
 :::

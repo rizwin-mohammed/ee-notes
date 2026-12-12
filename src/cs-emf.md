@@ -83,6 +83,10 @@ $10/(2\pi\times0.02)=79.6$ A/m.
 
 $$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$$
 
+:::derive
+$\gamma^2=j\omega\mu(\sigma+j\omega\varepsilon)=-\omega^2\mu\varepsilon\left(1-j\dfrac{\sigma}{\omega\varepsilon}\right)$. For small $\sigma/\omega\varepsilon$, $\sqrt{1-jx}\approx1-jx/2$, so $\gamma\approx j\omega\sqrt{\mu\varepsilon}+\dfrac\sigma2\sqrt{\mu/\varepsilon}$. For large $\sigma/\omega\varepsilon$, $\gamma\approx\sqrt{j\omega\mu\sigma}=(1+j)\sqrt{\pi f\mu\sigma}$.
+:::
+
 :::result
 - Loss tangent $\sigma/\omega\varepsilon$.
 - Poor conductor ($\sigma\ll\omega\varepsilon$): $\alpha\approx\dfrac\sigma2\sqrt{\mu/\varepsilon}$.

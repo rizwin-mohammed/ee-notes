@@ -113,6 +113,10 @@ $$FF=\frac{V_{rms}}{V_{avg}},\qquad RF=\frac{V_{ripple,rms}}{V_{avg}}=\sqrt{FF^2
 
 **Capacitor filter.** The ripple is nearly a sawtooth of height $V_{dc}T/RC$, whose rms is height$/2\sqrt3$:
 
+:::derive
+The capacitor supplies the load between peaks for about one ripple period $T$. Charge lost $=I_{dc}T$, so peak-to-peak ripple $V_{pp}=I_{dc}T/C=V_{dc}T/RC$. A sawtooth of peak-to-peak $V_{pp}$ has rms $V_{pp}/2\sqrt3$. Divide by $V_{dc}$.
+:::
+
 :::result
 $$RF\approx\frac{T}{2\sqrt3\,RC}$$
 with $T$ the **ripple** period: 10 ms full wave, 20 ms half wave at 50 Hz.

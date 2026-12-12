@@ -23,6 +23,7 @@ function render(text){
  for(const l of lines){const m=l.match(/^:::\s*(\w+)\s*(.*)$/);
   if(m){flush();const [,k,t]=m;
    if(k==='answer'){out.push(`<details class="answer"><summary>${t||'Show answer'}</summary>`);stack.push('details')}
+   else if(k==='derive'||k==='why'){out.push(`<details class="box ${k}"><summary>${k==='why'?'Why':'Derivation'}${t?': '+t.replace(/^(Derivation|Why)$/,''):''}</summary>`.replace(': </summary>','</summary>'));stack.push('details')}
    else{out.push(`<div class="box ${k}">${t?`<p class="boxtitle">${t}</p>`:''}`);stack.push('div')}}
   else if(l.trim()===':::'){flush();out.push(`</${stack.pop()}>`)}
   else buf.push(l);}
@@ -39,6 +40,6 @@ for(const [id,title] of pages){
  fs.writeFileSync(path.join(root,id+'.html'),`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
-<body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>${title}</span><button id="open">Open all answers</button><button id="theme">Light / dark</button></header>
+<body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>${title}</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
 <div class="wrap"><nav>${nav}</nav><main>${body}</main></div><script src="assets/app.js"></script></body></html>`);
  console.log(id,'ok');}

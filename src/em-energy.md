@@ -18,6 +18,10 @@ Energy is the area between the magnetisation curve and the flux-linkage axis; co
 
 ## Force and torque
 
+:::derive
+$dW_f=i\,d\lambda-F\,dx$. Writing $W_f(\lambda,x)$ and comparing partial derivatives: $F=-\partial W_f/\partial x$ at constant $\lambda$. With $W_f'=\lambda i-W_f$: $dW_f'=\lambda\,di+F\,dx$, so $F=+\partial W_f'/\partial x$. Linear: $W_f'=\tfrac12L(x)i^2$.
+:::
+
 :::result
 $$F=-\frac{\partial W_f(\lambda,x)}{\partial x}=+\frac{\partial W_f'(i,x)}{\partial x},\qquad\text{linear: }F=\tfrac12i^2\frac{dL}{dx}$$
 :::
@@ -31,6 +35,10 @@ $$F=-\left.\frac{\partial W(q,x)}{\partial x}\right|_q=\frac{q^2}{2\varepsilon_0
 for parallel plates, always attracting. The magnetic and electric cases are duals: $\lambda\leftrightarrow q$ and $i\leftrightarrow v$.
 
 ## Singly and doubly excited machines
+
+:::derive
+Co-energy of two coupled coils: $W'=\tfrac12L_si_s^2+\tfrac12L_ri_r^2+Mi_si_r$. Differentiate with respect to $\theta$ at constant currents.
+:::
 
 :::result Two windings (stator s, rotor r)
 $$T=\tfrac12i_s^2\frac{dL_s}{d\theta}+\tfrac12i_r^2\frac{dL_r}{d\theta}+i_si_r\frac{dM}{d\theta}$$

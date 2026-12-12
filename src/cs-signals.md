@@ -26,6 +26,10 @@ Rectangular pulse ↔ sinc.
 
 ## Sampling
 
+:::derive
+Sampling multiplies $x(t)$ by an impulse train of period $1/f_s$. In frequency this repeats the spectrum at every multiple of $f_s$. The copy centred at $f_s$ reaches down to $f_s-f_{max}$; it stays clear of the original only if $f_s-f_{max}>f_{max}$.
+:::
+
 :::result
 $f_s>2f_{max}$ (Nyquist). Below this, frequency $f$ appears at $|f-kf_s|$ (aliasing).
 :::

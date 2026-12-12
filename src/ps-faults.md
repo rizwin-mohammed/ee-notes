@@ -14,6 +14,10 @@ $X_d''<X_d'<X_d$. There is also a decaying **DC offset**, largest when the fault
 
 Use $X_d''$ for momentary duty, $X_d'$ for stability.
 
+:::derive
+$I_f=E/X_{th}=1/X_{th}$ pu at 1 pu pre-fault voltage, and fault MVA in pu $=VI=1/X_{th}$. Multiply by $S_{base}$; divide by $\sqrt3V$ for amperes.
+:::
+
 :::result Short-circuit level
 $$\text{SC MVA}=\frac{S_{base}}{X_{th,pu}},\qquad I_f=\frac{\text{SC MVA}}{\sqrt3V_{kV}}\ \text{kA}$$
 A current-limiting reactor raises $X_{th}$ and lowers the breaker duty.
@@ -74,6 +78,10 @@ $$I_f=\frac{\sqrt3\,E}{Z_1+Z_2+Z_f}\quad(\text{magnitude})$$
 All three networks in **parallel**:
 
 $$I_1=\frac{E}{Z_1+Z_2\parallel(Z_0+3Z_f)},\qquad I_0=-I_1\frac{Z_2}{Z_2+Z_0+3Z_f},\qquad I_f=3I_0$$
+
+:::derive
+$I_{3\phi}=E/Z_1$, $I_{LL}=\sqrt3E/(Z_1+Z_2)=\dfrac{\sqrt3}{2}I_{3\phi}$, $I_{LG}=3E/(2Z_1+Z_0)$. $I_{LG}>I_{3\phi}$ when $3Z_1>2Z_1+Z_0$.
+:::
 
 :::result Which fault is worst?
 With $Z_1=Z_2$: $\;I_{LL}=\dfrac{\sqrt3}{2}I_{3\phi}$, and $I_{LG}>I_{3\phi}$ when $Z_0<Z_1$ (near a solidly earthed generator or Δ–Yg transformer).

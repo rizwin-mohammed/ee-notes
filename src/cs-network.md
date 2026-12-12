@@ -153,6 +153,10 @@ By the usual convention an inductor absorbs lagging vars (delivers leading) and 
 
 The image impedances $Z_{i1},Z_{i2}$ are the pair such that port 1 sees $Z_{i1}$ when port 2 is terminated in $Z_{i2}$, and the reverse.
 
+:::derive
+With port 2 terminated in $Z_{i2}$: $Z_{in1}=\dfrac{AZ_{i2}+B}{CZ_{i2}+D}=Z_{i1}$. Looking into port 2 with $Z_{i1}$ at port 1: $\dfrac{DZ_{i1}+B}{CZ_{i1}+A}=Z_{i2}$. Solving the pair gives $Z_{i1}^2=AB/CD$ and $Z_{i2}^2=BD/AC$.
+:::
+
 :::result
 $$Z_{i1}=\sqrt{\frac{AB}{CD}}=\sqrt{Z_{1o}Z_{1s}},\quad Z_{i2}=\sqrt{\frac{BD}{AC}}=\sqrt{Z_{2o}Z_{2s}},\quad\theta=\ln\left(\sqrt{AD}+\sqrt{BC}\right)=\tanh^{-1}\sqrt{\frac{BC}{AD}}$$
 :::

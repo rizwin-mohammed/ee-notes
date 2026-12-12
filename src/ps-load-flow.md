@@ -68,6 +68,10 @@ Quadratic convergence, 3–5 iterations almost regardless of size, but each iter
 
 For transmission lines $X\gg R$, so $P$ depends on angles and $Q$ on magnitudes: $J_2\approx0$, $J_3\approx0$.
 
+:::derive
+In NR, take $\cos\delta_{ik}\approx1$, $G_{ik}\sin\delta_{ik}\ll B_{ik}$, $Q_i\ll B_{ii}V_i^2$. Then $J_1\approx-V_iB_{ik}V_k$ and $J_4\approx-V_iB_{ik}$, while $J_2,J_3\approx0$. Divide each equation by $V_i$ and set the remaining $V_k=1$.
+:::
+
 :::result Fast decoupled load flow
 $$\frac{\Delta P}{|V|}=-B'\Delta\delta,\qquad\frac{\Delta Q}{|V|}=-B''\Delta|V|$$
 $B'$ and $B''$ are constant, so they are factorised once.

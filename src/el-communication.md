@@ -22,6 +22,10 @@ A **PLL** (phase detector, low-pass filter, VCO) demodulates FM. A first-order l
 
 PAM varies amplitude, PWM width, PPM position. PCM samples, **quantises** and codes.
 
+:::derive
+Each of $f_s$ samples per second becomes $n$ bits. With step $\Delta=2V_m/2^n$ and uniform error, noise power $=\Delta^2/12$. A sine has power $V_m^2/2$. Ratio $=1.5\times4^n$, or $6.02n+1.76$ dB.
+:::
+
 :::result
 $$R_b=n f_s,\qquad \text{SQNR}\approx6.02n+1.76\text{ dB},\qquad\text{error}\in[-\Delta/2,\Delta/2]$$
 :::
@@ -29,6 +33,10 @@ $$R_b=n f_s,\qquad \text{SQNR}\approx6.02n+1.76\text{ dB},\qquad\text{error}\in[
 **Companding** (µ-law, A-law) gives small signals finer steps, so SNR is nearly uniform. TDM bit rate = channels × $f_s$ × bits, plus framing.
 
 ## Noise and receivers
+
+:::derive
+Output noise of stage 1 referred to input is $F_1kTB$. The excess noise of stage 2, $(F_2-1)kTB$, divides by $G_1$ when referred to the input; that of stage 3 by $G_1G_2$. Add them. Hence the first stage dominates and should be low noise with high gain.
+:::
 
 :::result Noise figure and Friis formula
 $$F=\frac{SNR_i}{SNR_o},\qquad F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}$$

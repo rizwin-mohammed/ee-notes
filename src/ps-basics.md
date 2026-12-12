@@ -34,6 +34,10 @@ Choose $S_B$ (three-phase) and $V_B$ (line-to-line):
 
 $$I_B=\frac{S_B}{\sqrt3V_B},\qquad Z_B=\frac{V_B^2}{S_B}\ \ (\text{kV}^2/\text{MVA}=\Omega)$$
 
+:::derive
+The ohmic value is the same on any base: $Z_\Omega=Z_{old}\dfrac{V_{old}^2}{S_{old}}=Z_{new}\dfrac{V_{new}^2}{S_{new}}$.
+:::
+
 :::result Change of base
 $$Z_{new}=Z_{old}\,\frac{S_{B,new}}{S_{B,old}}\left(\frac{V_{B,old}}{V_{B,new}}\right)^2$$
 :::

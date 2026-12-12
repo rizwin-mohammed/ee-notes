@@ -2,6 +2,10 @@
 
 ## Conduction
 
+:::derive
+In field $E$ carriers reach a mean drift velocity $v_d=\mu E$. Charge crossing unit area per second is $J=nqv_d=nq\mu E$, so $\sigma=nq\mu$. Electrons and holes drift oppositely but carry current the same way, so their terms add. In equilibrium generation equals recombination, which fixes $np$ at $n_i^2$ for a given temperature.
+:::
+
 :::result
 $$J=\sigma E,\qquad\sigma=nq\mu,\qquad\sigma_{semi}=q(n\mu_n+p\mu_p),\qquad np=n_i^2$$
 :::

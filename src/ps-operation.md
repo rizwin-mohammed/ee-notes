@@ -1,0 +1,91 @@
+# Generation, economic operation and control
+
+## Power stations
+
+| Type | Key relation or fact |
+|---|---|
+| Hydro | $P=\rho gQH\eta$; Pelton (high head), Francis (medium), Kaplan (low) |
+| Thermal | Rankine cycle; reheat and regeneration raise efficiency |
+| Nuclear | moderator slows neutrons, control rods absorb them, coolant removes heat |
+| Gas turbine | fast starting, used for peaks; combined cycle is most efficient |
+| Base load | nuclear, large thermal, run-of-river |
+| Peak load | gas, pumped storage, reservoir hydro |
+
+## Economic load dispatch
+
+Fuel cost $C_i=a_i+b_iP_i+c_iP_i^2$; incremental cost $IC_i=b_i+2c_iP_i$.
+
+:::derive Lagrange method
+Minimise $\sum C_i$ with $\sum P_i=P_D+P_L$:
+$$\mathcal L=\sum C_i(P_i)+\lambda\left(P_D+P_L-\sum P_i\right),\qquad\frac{\partial\mathcal L}{\partial P_i}=0$$
+:::
+
+:::result Coordination equation
+$$\frac{dC_i}{dP_i}L_i=\lambda,\qquad L_i=\frac1{1-\partial P_L/\partial P_i}$$
+Without losses: equal incremental costs. A unit at a limit is fixed there and the rest share λ.
+:::
+
+**Loss formula:** $P_L=\sum\sum P_mB_{mn}P_n$, so $\partial P_L/\partial P_i=2\sum_nB_{in}P_n$.
+
+**Unit commitment** chooses which units run, considering start-up cost, minimum up and down times, ramp rates and spinning reserve (priority list, dynamic programming, MILP). **Hydrothermal scheduling** adds the water-availability constraint.
+
+## Load frequency control
+
+{{fig:droop|Governor droop characteristic.}}
+
+:::derive Steady state
+Governor: $\Delta P_m=-\dfrac1R\Delta f$. Load: $\Delta P_e=\Delta P_L+D\Delta f$. In steady state they are equal.
+:::
+
+:::result
+$$\Delta f_{ss}=-\frac{\Delta P_L}{D+1/R}=-\frac{\Delta P_L}{\beta}$$
+Parallel units share load as $\Delta P_i\propto1/R_i$ (on a common MW base).
+:::
+
+Block gains: governor $\dfrac1{1+sT_g}$, turbine $\dfrac1{1+sT_t}$, power system $\dfrac{K_p}{1+sT_p}$ with $K_p=1/D$, $T_p=2H/fD$.
+
+**Secondary control (AGC):** an integral controller restores frequency. For two areas:
+
+$$ACE_i=\Delta P_{tie,i}+B_i\Delta f,\qquad B_i=D_i+\frac1{R_i}$$
+
+Without AGC, a load step $\Delta P_{L1}$ gives $\Delta f=-\dfrac{\Delta P_{L1}}{\beta_1+\beta_2}$ and $\Delta P_{12}=-\dfrac{\beta_2\Delta P_{L1}}{\beta_1+\beta_2}$.
+
+## Voltage and reactive control
+
+Excitation (AVR), tap-changing transformers, shunt capacitors and reactors, synchronous condensers, SVC and STATCOM. Approximately $\Delta V/V\approx Q X/V^2$: a bus voltage sensitivity of $\Delta V_{pu}\approx\Delta Q/S_{sc}$.
+
+## Security and contingency analysis
+
+States: **normal → alert → emergency → in extremis → restorative**. **N−1 criterion:** the system must survive the loss of any one element.
+
+- DC load flow sensitivity: **PTDF** (change in line flow per injection change) and **LODF** (flow shift per outaged line flow).
+- **Optimal power flow** minimises cost subject to full network limits; nodal prices are **locational marginal prices**, differing when lines congest.
+- SCADA and EMS collect data; PMUs give time-synchronised phasors through GPS.
+
+## Practice numericals
+
+**1.** $IC_1=20+0.1P_1$, $IC_2=25+0.08P_2$ (Rs/MWh), load 300 MW. Dispatch.
+
+:::answer
+$20+0.1P_1=25+0.08(300-P_1)$ gives $0.18P_1=29$, $P_1=161.1$ MW, $P_2=138.9$ MW, $\lambda=36.11$.
+:::
+
+**2.** Two generators of 200 MW and 400 MW, each 4% droop, share a 300 MW load increase. Find each share.
+
+:::answer
+Equal per-unit droop means shares in proportion to rating: 100 MW and 200 MW.
+:::
+
+**3.** $R=2.4$ Hz/pu, $D=0.00833$ pu/Hz, load step 0.01 pu. Find $\Delta f$.
+
+:::answer
+$\beta=0.4167+0.0083=0.425$. $\Delta f=-0.0235$ Hz.
+:::
+
+## Interview questions
+
+**Why does frequency indicate real power balance?**
+
+:::answer
+Any mismatch is taken from or stored in rotor kinetic energy, changing speed everywhere. Voltage is local and follows reactive balance.
+:::

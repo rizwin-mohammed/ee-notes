@@ -96,6 +96,44 @@ $\omega_0=1000$ rad/s, $Q=10$, BW $=100$ rad/s.
 $\tan\phi=\sqrt3/3$, $\phi=30^\circ$, pf $=0.866$.
 :::
 
+## Network synthesis
+
+A driving-point impedance must be a **positive real** function. For two-element networks the poles and zeros are simple and **alternate**:
+
+| Type | Where | At the origin | Forms |
+|---|---|---|---|
+| LC | $j\omega$ axis | pole or zero; $X(\omega)$ always rising | Foster, Cauer |
+| RC impedance | negative real axis | nearest critical frequency is a **pole** | |
+| RL impedance | negative real axis | nearest critical frequency is a **zero** | |
+
+- **Foster I:** partial fractions of $Z(s)$ → series chain. **Foster II:** of $Y(s)$ → parallel branches.
+- **Cauer I:** continued fraction about $s=\infty$. **Cauer II:** about $s=0$.
+
+## Capacitor with initial voltage
+
+In the s domain it is $1/sC$ in series with a source $V_0/s$. Charging through R from $V$:
+$$i=\frac{V-V_0}{R}e^{-t/RC},\qquad v_C=V-(V-V_0)e^{-t/RC}$$
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2012</span> A 440 V motor at 0.8 pf takes 25 kW, measured by two wattmeters. Find the readings.
+
+:::answer
+$W_1+W_2=25$, $W_1-W_2=25\tan36.87^\circ/\sqrt3=10.83$. So $17.9$ kW and $7.1$ kW.
+:::
+
+<span class="tag">IES 2012</span> Series RLC on 8.5 V: coil Q = 50, C = 320 pF, resonance 175 kHz. Find L, the current and the capacitor voltage.
+
+:::answer
+$L=1/\omega^2C=2.58$ mH, $R=\omega L/Q=56.8$ Ω, $I=0.15$ A, $V_C=QV=425$ V.
+:::
+
+<span class="tag">IES 2014 · style</span> Realise $Z(s)=\dfrac{(s^2+4)(s^2+9)}{s(s^2+6)}$ in Foster I form.
+
+:::answer
+Poles and zeros alternate, so it is LC. $Z=s+\dfrac6s+\dfrac{s}{s^2+6}$: 1 H, a $\tfrac16$ F capacitor, and a parallel tank (1 F, $\tfrac16$ H), all in series.
+:::
+
 ## Interview questions
 
 **Why can't a capacitor's voltage change instantly?**

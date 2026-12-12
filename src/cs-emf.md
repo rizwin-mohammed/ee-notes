@@ -79,6 +79,24 @@ $1.5\times10^8$ m/s, 188.5 Ω.
 $10/(2\pi\times0.02)=79.6$ A/m.
 :::
 
+## Lossy media
+
+$$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$$
+
+:::result
+- Loss tangent $\sigma/\omega\varepsilon$.
+- Poor conductor ($\sigma\ll\omega\varepsilon$): $\alpha\approx\dfrac\sigma2\sqrt{\mu/\varepsilon}$.
+- Good conductor: $\alpha=\beta=\sqrt{\pi f\mu\sigma}$, $\delta=1/\alpha$, $\eta$ at 45°.
+:::
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2012</span> A dielectric has $2\times10^{19}$ polar molecules/m³ of dipole moment $1.8\times10^{-27}$ C·m, all aligned by $E=10^5$ V/m. Find P and $\varepsilon_r$.
+
+:::answer
+$P=Np=3.6\times10^{-8}$ C/m². $\varepsilon_r=1+P/\varepsilon_0E=1.041$.
+:::
+
 ## Interview questions
 
 **What is the meaning of zero divergence of B?**

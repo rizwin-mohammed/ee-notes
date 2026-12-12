@@ -90,6 +90,43 @@ $0<K<48$. At 48 it oscillates at $\sqrt8$ rad/s.
 $s^4+4s^3+6s^2+4s+K$. Routh: third row $5,\ K$; next $(20-4K)/5=0$, so $K=5$.
 :::
 
+## Derivative (rate) feedback
+
+For $G=\dfrac{K}{s(s+a)}$ with inner feedback $sd$:
+:::result
+$$T=\frac{K}{s^2+(a+Kd)s+K},\qquad\zeta=\frac{a+Kd}{2\sqrt K},\qquad e_{ss,ramp}=\frac{a+Kd}{K}$$
+:::
+Damping rises but ramp error rises too; raising $K$ as well restores the error.
+
+## Mason's gain formula
+
+$$T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad\Delta=1-\sum L_i+\sum L_iL_j-\dots$$
+(products only of **non-touching** loops; $\Delta_k$ drops loops touching path $k$).
+
+## Mechanical analogies
+
+| Mechanical | Force–voltage | Force–current |
+|---|---|---|
+| force | voltage | current |
+| mass M | L | C |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+| velocity | current | voltage |
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2012</span> Find the range of K for stability: $s(s-1)(s^2+4s+20)+K(s+1)=0$.
+
+:::answer
+$s^4+3s^3+16s^2+(K-20)s+K$. Routh needs $-K^2+79K-1360>0$: $25.35<K<53.65$ (conditionally stable).
+:::
+
+<span class="tag">IES 2012 · style</span> Take $G=10/s(s+2)$. Find $\zeta$ and ramp error; then derivative feedback for ζ = 0.8; then the gain that restores the error.
+
+:::answer
+$\zeta=0.316$, $e_{ss}=0.2$. $d=0.306$, $e_{ss}=0.506$. With gain $K$: $K=64$, $d=0.169$.
+:::
+
 ## Interview questions
 
 **What does a pole in the right half plane mean?**

@@ -91,6 +91,18 @@ $\{1,3,5,3\}$.
 $0.5^nu[n]$; DC gain 2.
 :::
 
+## Testing system properties
+
+| System | Linear | Time-invariant | Causal |
+|---|---|---|---|
+| $y=t\,x(t)$ | yes | no | yes |
+| $y=x(2t)$ | yes | no | no |
+| $y=x^2(t)$ | no | yes | yes |
+| $y=x(t)+3$ | no | yes | yes |
+| $y=x(-t)$ | yes | no | no |
+
+**Fourier symmetry:** even signal → cosine terms only; odd → sine only; half-wave symmetry $x(t\pm T/2)=-x(t)$ → odd harmonics only.
+
 ## Interview questions
 
 **Why are FIR filters used when phase matters?**

@@ -78,6 +78,36 @@ Shunt $=100/9999=0.01$ Ω. Multiplier $=100/0.001-100=99.9$ kΩ.
 ±1.5 V, that is ±3% of reading.
 :::
 
+## Moving iron torque
+
+:::derive Energy balance
+For a current $I$, a small movement $d\theta$ changes inductance by $dL$. Electrical input $I^2dL$ = increase in stored energy $\tfrac12I^2dL$ + work $T_d\,d\theta$.
+:::
+
+:::result
+$$T_d=\frac12I^2\frac{dL}{d\theta},\qquad\theta=\frac{I^2}{2K}\frac{dL}{d\theta}$$
+:::
+
+It reads true rms on AC and DC; the scale is crowded at the low end.
+
+## Reactive power with one wattmeter
+
+Current coil in line a, pressure coil across b–c. The meter reads $V_{bc}I_a\cos(90^\circ-\phi)=\sqrt3V_{ph}I\sin\phi$, so $Q_{3\phi}=\sqrt3\times$ reading (balanced load).
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2015</span> Voltage readings: 532, 548, 543, 535, 546, 531, 543, 536 V. Find the average deviation, standard deviation and probable error of one reading.
+
+:::answer
+Mean 539.25 V, average deviation 5.75 V, $s=6.54$ V, probable error $0.6745s=4.41$ V.
+:::
+
+<span class="tag">IES 2014 · style</span> A moving-iron ammeter has $L=10+3\theta-\theta^2/4$ µH and spring constant $25\times10^{-6}$ N·m/rad. Find the deflection at 5 A.
+
+:::answer
+$\tfrac12(25)(3-\theta/2)=25\theta$, so $\theta=1.2$ rad.
+:::
+
 ## Interview questions
 
 **Why is a moving-coil meter useless on AC?**

@@ -1,0 +1,88 @@
+# Electromagnetics
+
+## Electrostatics
+
+$$\mathbf F=\frac{Q_1Q_2}{4\pi\varepsilon r^2}\hat r,\quad\oint\mathbf D\cdot d\mathbf S=Q_{enc},\quad\mathbf E=-\nabla V,\quad\nabla^2V=-\frac{\rho_v}{\varepsilon}$$
+
+| Source | Field |
+|---|---|
+| Point charge | $Q/4\pi\varepsilon r^2$ |
+| Infinite line | $\rho_l/2\pi\varepsilon\rho$ |
+| Infinite sheet | $\rho_s/2\varepsilon$ |
+| Sphere, uniform volume charge, inside | $\rho r/3\varepsilon$ |
+
+:::derive Capacitance recipe
+Assume $\pm Q$, find $E$ by Gauss, integrate for $V$, then $C=Q/V$.
+:::
+
+Parallel plate $\varepsilon A/d$; coaxial $2\pi\varepsilon/\ln(b/a)$ per metre; isolated sphere $4\pi\varepsilon a$. Energy $\tfrac12CV^2$, density $\tfrac12\varepsilon E^2$.
+
+**Boundary conditions:** $E_{t1}=E_{t2}$, $D_{n1}-D_{n2}=\rho_s$; $H_{t1}-H_{t2}=K$, $B_{n1}=B_{n2}$.
+
+## Magnetostatics
+
+$$d\mathbf H=\frac{I\,d\mathbf l\times\hat r}{4\pi r^2},\qquad\oint\mathbf H\cdot d\mathbf l=I_{enc},\qquad\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$$
+
+| Geometry | H |
+|---|---|
+| Long wire | $I/2\pi\rho$ |
+| Centre of circular loop | $I/2a$ |
+| Long solenoid | $NI/l$ |
+| Toroid | $NI/2\pi r$ |
+| Infinite current sheet | $K/2$ |
+
+Energy density $\tfrac12\mu H^2$. Reluctance $\mathcal R=l/\mu A$, flux $=NI/\mathcal R$.
+
+## Maxwell's equations
+
+| Differential | Meaning |
+|---|---|
+| $\nabla\cdot\mathbf D=\rho_v$ | Gauss |
+| $\nabla\cdot\mathbf B=0$ | no magnetic monopole |
+| $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$ | Faraday |
+| $\nabla\times\mathbf H=\mathbf J+\partial\mathbf D/\partial t$ | Ampère–Maxwell |
+
+:::derive Why displacement current
+$\nabla\cdot(\nabla\times\mathbf H)=0$ would force $\nabla\cdot\mathbf J=0$, contradicting continuity $\nabla\cdot\mathbf J=-\partial\rho/\partial t$. Adding $\partial\mathbf D/\partial t$ fixes it.
+:::
+
+## Waves
+
+:::derive Wave equation
+In a source-free region take the curl of Faraday's law and use $\nabla\cdot E=0$:
+$$\nabla^2\mathbf E=\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}$$
+:::
+
+:::result
+$$v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\mu/\varepsilon}\approx377\ \Omega\text{ in free space},\qquad\mathbf P=\mathbf E\times\mathbf H$$
+:::
+
+Lossy medium: $\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$. Good conductor: skin depth $\delta=1/\sqrt{\pi f\mu\sigma}$. Reflection at normal incidence $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$.
+
+## Practice numericals
+
+**1.** Skin depth of copper ($\sigma=5.8\times10^7$ S/m) at 50 Hz?
+
+:::answer
+$1/\sqrt{\pi(50)(4\pi\times10^{-7})(5.8\times10^7)}=9.35$ mm.
+:::
+
+**2.** Wave speed and impedance in a non-magnetic medium with $\varepsilon_r=4$?
+
+:::answer
+$1.5\times10^8$ m/s, 188.5 Ω.
+:::
+
+**3.** H at 2 cm from a long wire carrying 10 A?
+
+:::answer
+$10/(2\pi\times0.02)=79.6$ A/m.
+:::
+
+## Interview questions
+
+**What is the meaning of zero divergence of B?**
+
+:::answer
+Flux lines close on themselves; there are no isolated magnetic poles.
+:::

@@ -14,7 +14,6 @@
 
 SCR: **latching current** (to stay on just after triggering) > **holding current** (to stay on). Unwanted turn-on by high $dv/dt$ (use snubber); damage by high $di/dt$ (use series inductor). Turn-off needs circuit turn-off time $t_c>t_q$.
 
-**Series and parallel strings:** string efficiency $=\dfrac{\text{string rating}}{n\times\text{device rating}}$, derating $=1-\eta$.
 
 ## Controlled rectifiers
 

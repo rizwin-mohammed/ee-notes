@@ -139,6 +139,18 @@ Quick to erect and to start, no boiler or condenser, little water. The **compres
 - **Closed cycle:** the working fluid (air, helium, hydrogen) is heated through a heat exchanger and stays clean, so solid fuel can be used.
 - **Combined cycle:** exhaust raises steam for a second turbine; efficiency about 55–60%.
 
+## Water data curves and nuclear chain reaction <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
+
+| Curve | Axes | Read from it |
+|---|---|---|
+| **hydrograph** | river flow against time (in time order) | maximum, minimum and mean flow |
+| **flow duration curve** | flow against percentage of time it is equalled or exceeded | dependable flow and firm power; area = total water |
+| **mass curve** | cumulative volume against time | required storage: the largest vertical gap between the curve and a line of uniform demand |
+
+The slope of the mass curve at any point is the flow rate. **Spillway** passes flood water safely over or around the dam.
+
+**Multiplication factor** $k$ = neutrons in one generation ÷ neutrons in the preceding one. $k<1$ subcritical (dies out), $k=1$ **critical** (steady power), $k>1$ supercritical (rising power, only while raising output). The **critical mass** is the least fissile mass that can keep $k=1$.
+
 ## Economics
 
 :::derive

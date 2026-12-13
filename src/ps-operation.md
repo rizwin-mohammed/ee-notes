@@ -61,13 +61,76 @@ $$\Delta f_{ss}=-\frac{\Delta P_L}{D+1/R}=-\frac{\Delta P_L}{\beta}$$
 Parallel units share load as $\Delta P_i\propto1/R_i$ (on a common MW base).
 :::
 
-Block gains: governor $\dfrac1{1+sT_g}$, turbine $\dfrac1{1+sT_t}$, power system $\dfrac{K_p}{1+sT_p}$ with $K_p=1/D$, $T_p=2H/fD$.
+### The speed-governing system, element by element <span class="tag">GATE</span> <span class="tag">IES</span>
 
-**Secondary control (AGC):** an integral controller restores frequency. For two areas:
+Four parts: **fly-ball speed governor** (senses speed), **linkage** (compares it with the setting), **hydraulic amplifier** (pilot valve and piston, gives force) and **speed changer** (sets the load reference).
 
-$$ACE_i=\Delta P_{tie,i}+B_i\Delta f,\qquad B_i=D_i+\frac1{R_i}$$
+:::derive Governor transfer function
+1. The linkage gives the pilot-valve signal $\Delta P_g=\Delta P_{ref}-\dfrac{\Delta f}R$
+2. Oil flow is proportional to the pilot-valve opening, and the piston integrates the oil flow
+3. The valve position feeds back through the linkage and closes the pilot valve
+4. So $T_g\dfrac{d\,\Delta P_v}{dt}+\Delta P_v=\Delta P_g$
+5. $\Delta P_v(s)=\dfrac{\Delta P_g(s)}{1+sT_g}$
+:::
 
-Without AGC, a load step $\Delta P_{L1}$ gives $\Delta f=-\dfrac{\Delta P_{L1}}{\beta_1+\beta_2}$ and $\Delta P_{12}=-\dfrac{\beta_2\Delta P_{L1}}{\beta_1+\beta_2}$.
+**Turbine (non-reheat):** steam volume between valve and blades delays the power: $\dfrac{\Delta P_m}{\Delta P_v}=\dfrac1{1+sT_t}$. A reheat turbine adds the factor $\dfrac{1+sK_rT_r}{1+sT_r}$. A hydro turbine behaves as $\dfrac{1-sT_w}{1+0.5sT_w}$: the output first moves the **wrong way** because of water inertia.
+
+:::derive Generator and load
+1. Stored kinetic energy $W=HS_r\left(\dfrac{f}{f_0}\right)^2$
+2. $\dfrac{dW}{dt}\approx\dfrac{2HS_r}{f_0}\dfrac{d\,\Delta f}{dt}$
+3. Power balance in pu: $\Delta P_m-\Delta P_D=\dfrac{2H}{f_0}\dfrac{d\,\Delta f}{dt}+D\,\Delta f$
+4. Laplace: $\Delta f=(\Delta P_m-\Delta P_D)\dfrac{K_p}{1+sT_p}$
+:::
+
+{{fig:lfc_loop|Single-area load frequency control loop. The dashed block is the secondary (integral) control.}}
+
+### Static and dynamic response
+
+With all blocks and no integral control:
+
+$$\Delta f(s)=-\frac{\dfrac{K_p}{1+sT_p}}{1+\dfrac1R\,\dfrac{K_p}{(1+sT_g)(1+sT_t)(1+sT_p)}}\,\Delta P_D(s)$$
+
+:::derive Approximate time response
+1. $T_g,T_t\ll T_p$: set them to zero
+2. $\Delta f(s)=-\dfrac{K_pR}{R(1+sT_p)+K_p}\cdot\dfrac{\Delta P_D}{s}$
+3. Inverse Laplace
+:::
+
+:::result
+$$\Delta f(t)=-\frac{RK_p}{R+K_p}\Delta P_D\left(1-e^{-t/\tau}\right),\qquad\tau=\frac{RT_p}{R+K_p}$$
+:::
+
+Example: $K_p=100$ Hz/pu, $T_p=20$ s, $R=2.5$ Hz/pu, $\Delta P_D=0.02$: final $\Delta f=-0.049$ Hz with $\tau=0.49$ s. Without the governor the change would be $K_p\Delta P_D=-2$ Hz with $\tau=20$ s: the governor loop makes the response about 40 times smaller and faster.
+
+### Integral (secondary) control
+
+The integrator sets $\Delta P_{ref}=-K_i\int\Delta f\,dt$. It keeps acting until $\Delta f=0$, so the steady-state error is zero. Too large a $K_i$ makes the loop oscillatory. The integral of $\Delta f$ is the **time error** of electric clocks.
+
+### Two areas joined by a tie line
+
+:::derive Tie-line power
+1. $P_{12}=\dfrac{V_1V_2}{X}\sin(\delta_1-\delta_2)$
+2. Small change: $\Delta P_{12}=T_{12}(\Delta\delta_1-\Delta\delta_2)$ with $T_{12}=\dfrac{V_1V_2}{X}\cos(\delta_{10}-\delta_{20})$
+3. $\Delta\delta=2\pi\int\Delta f\,dt$
+4. $\Delta P_{12}(s)=\dfrac{2\pi T_{12}}{s}\,[\Delta f_1(s)-\Delta f_2(s)]$
+:::
+
+:::derive Steady state for a load step in area 1
+1. Both areas settle at one frequency change $\Delta f$
+2. Area 1: $-\Delta f/R_1-\Delta P_{L1}=D_1\Delta f+\Delta P_{12}$
+3. Area 2: $-\Delta f/R_2=D_2\Delta f-\Delta P_{12}$
+4. Add: $\Delta f=-\Delta P_{L1}/(\beta_1+\beta_2)$; put into step 3 for $\Delta P_{12}$
+:::
+
+**Secondary control (AGC):** each area integrates its area control error
+
+$$ACE_i=\Delta P_{tie,i}+B_i\Delta f,\qquad B_i=D_i+\frac1{R_i}\ \text{(usual choice)}$$
+
+so that finally both $\Delta f$ and the tie-line change are zero, and **each area meets its own load change** (tie-line bias control). Flat-frequency control uses only $\Delta f$; flat tie-line control only $\Delta P_{tie}$.
+
+Without AGC:
+
+$$\Delta f=-\frac{\Delta P_{L1}}{\beta_1+\beta_2},\qquad\Delta P_{12}=-\frac{\beta_2\,\Delta P_{L1}}{\beta_1+\beta_2}$$
 
 ## Voltage and reactive control
 

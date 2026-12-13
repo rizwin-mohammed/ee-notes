@@ -182,6 +182,50 @@ A chip with $2^n$ locations uses $n$ address lines; the rest go to a decoder. **
 - **XRA A** clears A and the carry and sets zero and parity: the shortest way to clear.
 - STAX works only with BC or DE; through HL use MOV M,A.
 
+## Flags after each instruction group, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
+
+Flag byte, bit 7 to 0: **S Z – AC – P – CY**.
+
+| Instructions | S, Z, P | AC | CY |
+|---|---|---|---|
+| ADD, ADC, SUB, SBB, CMP (and immediate forms) | by result | by result | by result |
+| ANA, ANI | by result | set | reset |
+| ORA, ORI, XRA, XRI | by result | reset | reset |
+| INR, DCR | by result | by result | unchanged |
+| DAD | unchanged | unchanged | by result |
+| RLC, RRC, RAL, RAR, STC, CMC | unchanged | unchanged | changed |
+| CMA, all data transfers, jumps, INX, DCX | unchanged | unchanged | unchanged |
+
+`XRA A` clears A and CY. `ORA A` sets the flags from A and clears CY. **DAA** corrects A after BCD addition using AC and CY.
+
+- **RLC / RRC** rotate the 8 bits (the bit shifted out also goes to CY); **RAL / RAR** rotate through CY as a ninth bit.
+- **CMP r:** computes A − r without storing: $Z=1$ if equal, CY $=1$ if A is smaller (unsigned).
+
+| SIM, A register | D7 SOD | D6 SOE | D5 – | D4 R7.5 reset | D3 MSE (mask set enable) | D2 M7.5 | D1 M6.5 | D0 M5.5 |
+|---|---|---|---|---|---|---|---|---|
+| **RIM, A register** | SID | I7.5 pending | I6.5 | I5.5 | IE | M7.5 | M6.5 | M5.5 |
+
+In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put `EI` before returning from a service routine.
+
+## Numbers and chips that are asked <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
+
+- 8085: 40 pins, +5 V, internal clock 3 MHz from a 6 MHz crystal; 256 input and 256 output ports with `IN`/`OUT`.
+- Active-low signals: $\overline{RD}$, $\overline{WR}$, $\overline{INTA}$, $\overline{RESET\,IN}$; $IO/\overline M$ is low for memory.
+- **Assembler** converts assembly to machine code; a **compiler** translates a whole high-level program at once; an **interpreter** does it statement by statement.
+
+| IC | Function |
+|---|---|
+| 8155 | RAM with I/O ports and timer |
+| 8237 / 8257 | DMA controller |
+| 8251 | serial interface (USART) |
+| 8253 / 8254 | programmable interval timer |
+| 8255 | peripheral interface, three 8-bit ports |
+| 8259 | interrupt controller |
+| 8279 | keyboard and display interface |
+| 7447 | BCD to seven-segment decoder |
+| 7490, 7493 | decade, 4-bit binary counter |
+| 74182 | look-ahead carry generator |
+
 ## Scaling and proportionality
 
 | Change | Effect |

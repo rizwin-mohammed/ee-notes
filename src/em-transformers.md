@@ -186,6 +186,40 @@ Distribution transformers are designed for low core loss, with maximum efficienc
 | same per-unit impedance | desirable: load shares in proportion to kVA rating |
 | same $X/R$ | desirable: both work at the same pf |
 
+## Reading a vector group <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+In **Dyn11**: capital letter = HV connection, small letters = LV connection, *n* = neutral brought out, number = clock position of the LV phasor when the HV phasor is at 12. Each hour is $30^\circ$; clockwise means lagging.
+
+| Group | Clock numbers | LV against HV |
+|---|---|---|
+| 1 | 0, 4, 8 | $0^\circ$, $-120^\circ$, $-240^\circ$ |
+| 2 | 6, 10, 2 | $180^\circ$ and its rotations |
+| 3 | 1, 5 | 1 lags $30^\circ$ |
+| 4 | 11, 7 | 11 leads $30^\circ$ |
+
+Only transformers of the **same** group can be paralleled directly; groups 3 and 4 can be paralleled with each other by interchanging two leads on both sides.
+
+:::derive Voltage ratio of each connection (turns per phase $a=N_1/N_2$)
+1. Line voltage = phase voltage in Δ, $\sqrt3$ times it in Y
+2. Yy and Dd: line ratio $a$
+3. Yd: $\sqrt3a$
+4. Dy: $a/\sqrt3$
+:::
+
+**Zig-zag:** each LV phase is split into two halves on different limbs, joined with reversal. For the same turns it gives $\sqrt3/2=0.866$ of the star voltage, so it needs about 15% more turns. It carries unbalanced loads and triplen currents well and is used as an earthing transformer.
+
+**Third harmonic in three-phase banks.** A sinusoidal flux needs a peaked magnetising current (third harmonic). If the connection blocks it (Yy with no neutral or tertiary), the flux becomes flat-topped and the **phase** EMF peaked, with an oscillating neutral. It is worst in shell-type units and in banks of single-phase transformers; a delta winding cures it.
+
+## Zero and maximum regulation <span class="tag">GATE</span>
+
+With $\varepsilon_r=R_{pu}$, $\varepsilon_x=X_{pu}$, $VR\approx\varepsilon_r\cos\phi\pm\varepsilon_x\sin\phi$ ($+$ lagging).
+
+| Condition | Power factor | Value |
+|---|---|---|
+| maximum | lagging, $\phi=\tan^{-1}(X/R)$ | $Z_{pu}$ |
+| zero | leading, $\tan\phi=R/X$ | 0 |
+| most negative | zero pf leading | $-X_{pu}$ |
+
 ## Scaling and proportionality
 
 Same materials and densities, all linear dimensions $\times k$:

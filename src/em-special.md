@@ -59,6 +59,8 @@ A high rotor resistance ($s_m>1$) gives a falling torque–speed line, which is 
 
 **Other single-phase motors** (split phase, capacitor, shaded pole, reluctance, hysteresis) are in [Induction machines](em-induction.html). Hysteresis motor: smooth, constant torque up to synchronous speed; used in clocks and recorders.
 
+**Why the hysteresis motor gives constant torque.** At slip $s$ the rotor iron is taken round its loop $sf$ times a second, so hysteresis loss $P_h=sfV\oint H\,dB$. Air-gap power is $P_h/s$, independent of slip, so torque is constant from standstill to synchronous speed. The **eddy current** part is $\propto(sf)^2$; divided by $s$ it gives a torque proportional to slip, which vanishes at synchronous speed.
+
 ## Duty classes (IEC 60034-1)
 
 | Class | Name |

@@ -206,6 +206,38 @@ Keep the field excited during braking. Series motors need the field or armature 
 - Armature voltage control: below base speed, constant torque. Field weakening: above base speed, constant power.
 - Swinburne: shunt and compound only, no-load test. Hopkinson: two identical machines, full-load conditions at loss power only. Retardation: rotational losses. Field test: two series motors.
 
+## Brush position, connections of compound machines and characteristics <span class="tag">GATE</span>
+
+**EMF against brush position.** Each parallel path collects the EMF of the coils between brushes. It is greatest with brushes on the magnetic neutral axis; shifting them by $\theta$ electrical degrees gives about $E\cos\theta$, and zero at $90^\circ$. Across diametrically placed slip-rings the same winding gives an alternating voltage.
+
+| Compound connection | Shunt field is across | Series field carries |
+|---|---|---|
+| long shunt | armature **and** series field (line) | $I_a$ |
+| short shunt | armature only | $I_L$ |
+
+| Generator | Terminal voltage as load rises |
+|---|---|
+| separately excited | falls slightly: $I_aR_a$ and armature reaction |
+| shunt | falls more, since field current falls too |
+| series | rises with load until saturation |
+| over-compound | rises |
+| level (flat) compound | same at no load and full load |
+| under-compound | falls a little |
+| differential compound | falls steeply: welding sets |
+
+:::derive Speed–torque line of a separately excited or shunt motor
+1. $V=K\phi\,\omega+I_aR_a$
+2. $T=K\phi I_a$
+3. Eliminate $I_a$
+:::
+
+:::result
+$$\omega=\frac{V}{K\phi}-\frac{R_a}{(K\phi)^2}\,T$$
+Armature voltage shifts the line parallel (below base speed, constant torque); weaker field raises no-load speed and steepens it (above base speed, constant power); added armature resistance only steepens it.
+:::
+
+For a series motor with an unsaturated field $\omega=\dfrac{V}{\sqrt{K_sT}}-\dfrac{R_a+R_{se}}{K_s}$; once saturated it behaves like a shunt motor line. Never run a series motor without load or drive it through a belt.
+
 ## Scaling and proportionality
 
 | Motor | Speed | Torque |

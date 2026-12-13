@@ -255,6 +255,67 @@ A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in
 
 Example: 100 V, 10 kΩ/V and 100 V, 20 kΩ/V in series: resistances 1 MΩ and 2 MΩ, current limit 50 µA, so at most 150 V.
 
+## Wattmeter and energy meter theory <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">PSC / KSEB</span>
+
+:::derive Wattmeter error from pressure-coil inductance
+1. Pressure-coil current lags $V$ by $\beta=\tan^{-1}(\omega L_p/R_p)$ and is smaller by $\cos\beta$
+2. Reading $\propto VI\cos\beta\cos(\phi-\beta)$
+3. True value $\propto VI\cos\phi$
+4. Correction factor $=\dfrac{\cos\phi}{\cos\beta\cos(\phi-\beta)}\approx\dfrac1{1+\tan\phi\tan\beta}$
+:::
+
+Error $\approx+\tan\phi\tan\beta$: zero at unity pf, large at low pf.
+
+**Connection error.** The coil loss that gets included is either $I^2R_{cc}$ (pressure coil on the supply side of the current coil: use when the load current is small) or $V^2/R_p$ (pressure coil on the load side: use when the current is large).
+
+**Induction energy meter.**
+
+:::derive Speed proportional to power
+1. Series magnet flux $\Phi_c\propto I$, in phase with $I$
+2. Shunt magnet flux $\Phi_p\propto V$, made to lag $V$ by $\Delta=90^\circ$ with copper shading bands
+3. Driving torque $T_d\propto\Phi_p\Phi_c\sin(\Delta-\phi)$ (times frequency over disc impedance) $\propto VI\cos\phi$
+4. Brake magnet: $T_b\propto\Phi_m^2N\,d$
+5. $T_d=T_b$, so $N\propto VI\cos\phi$, and revolutions count energy
+:::
+
+| Adjustment | Cures |
+|---|---|
+| brake magnet position (radius $d$) | wrong speed at full load: farther from the centre gives more braking, slower disc |
+| lag adjustment | error at low power factor |
+| light-load (friction) compensation | slow running at small load |
+| holes in the disc | creeping |
+| overload compensation (magnetic shunt on brake) | self-braking by the current flux at heavy load |
+| saturable shunt | voltage variation |
+
+## Ohmmeters, high resistance and the CRO tube
+
+| Ohmmeter | Meter | Zero ohms reads | Scale |
+|---|---|---|---|
+| series | in series with the unknown | full scale | reversed, crowded at high $R$ |
+| shunt | across the unknown | zero | from left, for low $R$ |
+
+Half-scale reading of a series ohmmeter occurs when the unknown equals the meter's internal resistance.
+
+:::derive Loss of charge method
+1. A charged capacitor $C$ discharges through the unknown $R$: $v=Ve^{-t/RC}$
+2. Solve for $R$
+:::
+
+:::result
+$$R=\frac{t}{C\ln(V/v)}=\frac{0.4343\,t}{C\log_{10}(V/v)}$$
+:::
+
+Three-terminal high resistances use a **guard** terminal so that surface leakage bypasses the meter. In the ammeter–voltmeter method put the voltmeter directly across $R$ when $R\ll R_v$ (error $\approx-R/R_v$), and before the ammeter when $R\gg R_a$ (error $+R_a/R$).
+
+**Cathode-ray tube.** Electron gun, pre-accelerating and focusing anodes, deflection plates, post-acceleration (high-frequency tubes), phosphor screen.
+
+:::result Electrostatic deflection
+$$D=\frac{L\,l_d\,V_d}{2\,d\,V_a},\qquad\text{sensitivity }S=\frac D{V_d},\qquad\text{deflection factor }=\frac1S$$
+$L$: plate centre to screen; $l_d$: plate length; $d$: plate spacing; $V_a$: accelerating voltage.
+:::
+
+**Rise time and bandwidth:** $t_r\times BW=0.35$. A measured rise time is $\sqrt{t_{signal}^2+t_{scope}^2}$.
+
 ## Scaling and proportionality
 
 | Instrument | Deflection |

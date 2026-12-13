@@ -117,6 +117,19 @@ The loss does not depend on the resistance; with $R\to0$ it goes into the spark 
 "Two capacitors are connected, find the energy": use charge, never energy, to get the final voltage.
 :::
 
+## Impulse excitation: the one way to jump <span class="tag">GATE</span>
+
+Normally $i_L$ and $v_C$ cannot jump. An impulse supplies infinite value for zero time and can change them.
+
+:::derive
+1. $i_L(0^+)=i_L(0^-)+\dfrac1L\displaystyle\int_{0^-}^{0^+}v_L\,dt$
+2. For $v_L=\delta(t)$ volt-seconds: $i_L(0^+)=1/L$, stored energy $1/2L$
+3. $v_C(0^+)=v_C(0^-)+\dfrac1C\displaystyle\int_{0^-}^{0^+}i_C\,dt$
+4. For $i_C=\delta(t)$ coulombs: $v_C(0^+)=1/C$
+:::
+
+The impulse response is the derivative of the step response. Series RL: $i(t)=\dfrac1Le^{-Rt/L}$. Series RC (current): $i(t)=\dfrac{\delta(t)}R-\dfrac1{R^2C}e^{-t/RC}$.
+
 ## Comparison table
 
 | Circuit | $\tau$ or nature | Response to a DC step |

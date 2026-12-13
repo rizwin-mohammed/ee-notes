@@ -107,6 +107,24 @@ $$Z_{i1}=\sqrt{\frac{AB}{CD}}=\sqrt{Z_{1o}Z_{1s}},\quad Z_{i2}=\sqrt{\frac{BD}{A
 
 $\gamma_i$ is the image transfer constant. For a symmetrical network such as a line the image impedance is the characteristic impedance and $\gamma_i$ is $\gamma l$.
 
+## Lattice network and network functions <span class="tag">IES</span> <span class="tag">GATE</span>
+
+**Symmetrical lattice:** series arms $Z_a$ (top and bottom), cross arms $Z_b$.
+
+:::result
+$$z_{11}=z_{22}=\frac{Z_b+Z_a}{2},\qquad z_{12}=z_{21}=\frac{Z_b-Z_a}{2},\qquad Z_0=\sqrt{Z_aZ_b}$$
+:::
+
+$z_{12}$ changes sign with frequency if the arms differ in kind, which is why lattices make all-pass (phase-correcting) sections.
+
+| Network function | Ratio | Kind |
+|---|---|---|
+| $Z(s)=V_1/I_1$, $Y(s)=I_1/V_1$ | same port | driving point |
+| $V_2/V_1$, $I_2/I_1$ | across ports | voltage, current transfer |
+| $V_2/I_1$, $I_2/V_1$ | across ports | transfer impedance, admittance |
+
+The $z$ and $y$ parameters are measured with a port open or shorted; a network function belongs to the circuit **as terminated**. Stability needs no poles in the right half plane and only simple poles on the $j\omega$ axis. For a driving-point function the same also holds for zeros, and the highest (and lowest) powers of numerator and denominator differ by at most one.
+
 ## Comparison table
 
 | Device or line | Natural set | Why |

@@ -217,6 +217,14 @@ $\delta_2=-0.1$ rad $=-5.73^\circ$.
 $99+79=178$ square.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. A 4-bus system has one slack, one PV and two PQ buses. Unknowns in Newton–Raphson?
+
+:::answer
+Three angles and two magnitudes: 5.
+:::
+
 ## Interview questions
 
 **Why do we need a slack bus?**

@@ -176,6 +176,14 @@ $2\times500\times2=2000$ MW.
 AC: 11th and 13th; DC: 12th.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. A 12-pulse converter carries $I_d=1$ kA on a 500 kV pole. Pole power?
+
+:::answer
+500 MW.
+:::
+
 ## Interview questions
 
 **Why does an LCC converter always absorb reactive power?**

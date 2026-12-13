@@ -211,6 +211,14 @@ Clock 3 MHz; $7\times333=2.33$ µs.
 0024H, 003CH, 0034H, 002CH.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. A delay loop of DCR (4 T) and JNZ (10 T taken, 7 T not) runs with count 10. Total T-states?
+
+:::answer
+$10\times4+9\times10+7=137$.
+:::
+
 ## Interview questions
 
 :::answer

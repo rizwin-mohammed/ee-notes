@@ -210,6 +210,26 @@ $60\times8760=525\,600$ MWh.
 $3.6/(0.3\times20)=0.6$ kg.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. Maximum demand 80 MW, average 48 MW, installed 100 MW. Load and capacity factors?
+
+:::answer
+0.6 and 0.48.
+:::
+
+**Q.** <span class="tag">PSC / KSEB</span> Practice. Wind turbine, rotor diameter 40 m, wind 10 m/s, air 1.2 kg/m³, $C_p=0.4$. Power?
+
+:::answer
+$\tfrac12(1.2)(1256.6)(1000)(0.4)=301.6$ kW.
+:::
+
+**R.** <span class="tag">IES</span> Practice. Specific speed $N\sqrt P/H^{5/4}$ with $N=300$ rpm, $P=8100$ kW, $H=81$ m?
+
+:::answer
+$300\times90/243=111$: a Francis range.
+:::
+
 ## Interview questions
 
 **Why can a thermal plant not reach 100% efficiency even with no friction?**

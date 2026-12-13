@@ -149,6 +149,14 @@ $\varepsilon_0(5-1)E=35.4$ µC/m².
 Diamagnetic.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. Copper with $n=8.5\times10^{28}$ m⁻³ carries 5 A in 1 mm². Drift speed?
+
+:::answer
+$J/ne=5\times10^6/(8.5\times10^{28}\times1.6\times10^{-19})=0.37$ mm/s.
+:::
+
 ## Interview questions
 
 :::answer

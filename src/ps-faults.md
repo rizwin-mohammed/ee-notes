@@ -268,6 +268,14 @@ All three present and they sum to zero (healthy phase current is zero): **double
 $2000/(\sqrt3\times33)=35$ kA.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. $Z_1=Z_2=j0.2$, $Z_0=j0.1$ pu, $E=1$ pu. LG fault current?
+
+:::answer
+$3/0.5=6$ pu.
+:::
+
 ## Interview questions
 
 **Why is $3Z_n$ used in the zero-sequence network?**

@@ -248,6 +248,20 @@ The **difference** of the two CT secondary currents: convert each primary curren
 Double-frequency rotor currents and **excessive rotor heating**, with reduced torque.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. CT 400/5, plug setting 125%, fault current 5000 A. PSM?
+
+:::answer
+Relay current 62.5 A, pick-up 6.25 A, PSM 10.
+:::
+
+**Q.** <span class="tag">PSC / KSEB</span> Practice. IDMT standard inverse $t=0.14\,TMS/(PSM^{0.02}-1)$, TMS 0.5, PSM 10. Time?
+
+:::answer
+$0.07/(10^{0.02}-1)=1.49$ s.
+:::
+
 ## Interview questions
 
 **Why is SF₆ a good interrupting medium?**

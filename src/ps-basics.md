@@ -340,6 +340,14 @@ $P=\dfrac{100\times100}{5}\sin30^\circ=1000$ W. $Q=\dfrac{100^2}{5}-\dfrac{100^2
 $Q=\sqrt3(400)(20)(0.6)=8314$ var, $2771$ var per delta phase. $C=2771/(314.16\times400^2)=55.1$ µF. New current $=20\times0.8=16$ A.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">PSC / KSEB</span> Practice. A load of 100 kW at 0.8 lagging. kVA and kvar?
+
+:::answer
+125 kVA, 75 kvar.
+:::
+
 ## Interview questions
 
 **Does reactive power do any work?**

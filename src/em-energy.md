@@ -175,6 +175,26 @@ $\int_0^4 0.2\sqrt i\,di=0.2\times\tfrac23\times8=1.067$ J.
 $\lambda i-W_f'=0.4\times4-1.067=0.533$ J.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. Coil of 0.5 H carries 4 A. Stored energy?
+
+:::answer
+4 J.
+:::
+
+**Q.** <span class="tag">PSC / KSEB</span> Practice. A magnet with two gaps of 4 cm² each at $B=1$ T. Total pull?
+
+:::answer
+$2\times B^2A/2\mu_0=318$ N.
+:::
+
+**R.** <span class="tag">IES</span> Practice. A reluctance motor has $L=0.3+0.1\cos2\theta_r$ H and carries 2 A DC. Torque at $\theta_r=45^\circ$?
+
+:::answer
+$\tfrac12i^2\,dL/d\theta_r=2(-0.2\sin90^\circ)=-0.4$ N·m.
+:::
+
 ## Interview questions
 
 **Why is the air gap so important?**

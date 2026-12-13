@@ -255,6 +255,20 @@ $\cos\delta_{cr}=\dfrac{2.5(1.943)+4\cos141.3^\circ-2\cos30^\circ}{4-2}\approx0.
 $\sin\delta=0.2$. $Q_r=(\cos\delta-1)/X=-0.202$ pu: the bus **supplies** 202 MVAr into the line, and by symmetry so does the generator.
 :::
 
+## Further numericals
+
+**P.** <span class="tag">GATE</span> Practice. A 100 MVA, 50 Hz machine has $H=5$ MJ/MVA. Stored energy and acceleration for 20 MW unbalance?
+
+:::answer
+500 MJ; $180\times50\times20/500=360$ electrical degrees/s².
+:::
+
+**Q.** <span class="tag">IES</span> Practice. $E=1.2$, $V=1$, $X=0.6$ pu, $P_m=1$ pu. Initial angle?
+
+:::answer
+$P_{max}=2$, $\delta_0=30^\circ$.
+:::
+
 ## Interview questions
 
 **Why is δ limited to well below 90° in practice?**

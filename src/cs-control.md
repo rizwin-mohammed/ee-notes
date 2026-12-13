@@ -210,6 +210,60 @@ The zero-order hold has $\lvert G\rvert=T\,\lvert\mathrm{sinc}(\omega T/2)\rvert
 
 The zero-order hold keeps the last value (staircase); the first-order hold extends the last slope. ZOH is the usual choice: simpler and with less phase lag.
 
+## Block diagram rules and gear trains <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+| Move | What to insert to keep signals the same |
+|---|---|
+| summing point from before $G$ to after $G$ | $G$ in the moved input |
+| summing point from after $G$ to before $G$ | $1/G$ in the moved input |
+| take-off point from before $G$ to after $G$ | $1/G$ in the tapped branch |
+| take-off point from after $G$ to before $G$ | $G$ in the tapped branch |
+| blocks in cascade, in parallel | product, sum |
+| feedback loop | $\dfrac{G}{1\pm GH}$ ($+$ for negative feedback) |
+
+Adjacent summing points may be swapped; a summing point and a take-off point may not be swapped without correction.
+
+**Gears** (the mechanical transformer), $N$ = number of teeth:
+
+$$\frac{N_1}{N_2}=\frac{r_1}{r_2}=\frac{T_1}{T_2}=\frac{\theta_2}{\theta_1}=\frac{\omega_2}{\omega_1}$$
+
+Inertia and friction move across with the square of the ratio: $J_{eq}=J_1+J_2(N_1/N_2)^2$, $B_{eq}=B_1+B_2(N_1/N_2)^2$. Gear ratio for maximum load acceleration: $n=\sqrt{J_L/J_m}$.
+
+## Closed-loop frequency response of the second-order system <span class="tag">GATE</span> <span class="tag">IES</span>
+
+:::result
+$$M_r=\frac1{2\zeta\sqrt{1-\zeta^2}},\quad\omega_r=\omega_n\sqrt{1-2\zeta^2}\qquad(\zeta<0.707)$$
+$$\omega_b=\omega_n\sqrt{1-2\zeta^2+\sqrt{4\zeta^4-4\zeta^2+2}}$$
+$$\omega_{gc}=\omega_n\sqrt{\sqrt{4\zeta^4+1}-2\zeta^2},\qquad PM=\tan^{-1}\frac{2\zeta}{\sqrt{\sqrt{4\zeta^4+1}-2\zeta^2}}$$
+The last two are for unity feedback with $G=\omega_n^2/s(s+2\zeta\omega_n)$; $PM\approx100\zeta$ degrees below about $\zeta=0.6$.
+:::
+
+For $\zeta\ge0.707$ there is no resonant peak: the magnitude only falls.
+
+## M circles, N circles and Nichols chart <span class="tag">IES</span>
+
+For unity feedback put $G(j\omega)=x+jy$.
+
+:::derive Constant-magnitude loci
+1. $M=\dfrac{\lvert x+jy\rvert}{\lvert1+x+jy\rvert}$
+2. $M^2[(1+x)^2+y^2]=x^2+y^2$
+3. Complete the square
+:::
+
+:::result
+**M circle:** centre $\left(\dfrac{M^2}{1-M^2},0\right)$, radius $\left|\dfrac{M}{1-M^2}\right|$; $M=1$ is the line $x=-\tfrac12$.
+**N circle** ($N=\tan\alpha$, closed-loop phase): centre $\left(-\tfrac12,\dfrac1{2N}\right)$, radius $\sqrt{\tfrac14+\dfrac1{4N^2}}$; all pass through $0$ and $-1$.
+:::
+
+The circle tangent to the polar plot gives $M_r$. The **Nichols chart** is the same loci redrawn on open-loop dB against phase, so a gain change just slides the curve up or down.
+
+## Dynamic error coefficients <span class="tag">IES</span>
+
+Static constants give the error only for step, ramp or parabola. For a general input, expand $\dfrac{E(s)}{R(s)}=\dfrac1{1+G(s)}=k_0+k_1s+\dfrac{k_2}{2!}s^2+\dots$, so
+$$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
+
+**Relative stability by shifting the axis:** to test whether every pole lies left of $s=-a$, put $s=z-a$ and apply Routh to the polynomial in $z$.
+
 ## Scaling and proportionality
 
 | Change | Effect |

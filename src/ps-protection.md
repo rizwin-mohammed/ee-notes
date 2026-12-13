@@ -82,6 +82,26 @@ Very inverse: $13.5/(\text{PSM}-1)$. Extremely inverse: $80/(\text{PSM}^2-1)$.
 
 Grading margin between successive relays is about 0.3–0.4 s.
 
+### Relay terms and radial feeder grading <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+- **Pick-up value:** the least actuating quantity at which the relay operates. **Reset (drop-off) value:** the level at which it returns. Reset ratio = reset/pick-up, a little below 1 (about 0.9 for induction disc relays; lower for attracted armature types).
+- **Plug setting** changes the pick-up current (turns of the coil); **time multiplier setting** changes the disc travel, so it scales the time. Required TMS = required time ÷ time on the TMS = 1 curve at the same PSM.
+
+| Grading | Setting | Weakness |
+|---|---|---|
+| time graded (definite time) | same current, time largest near the source | heaviest faults, near the source, are cleared slowest |
+| current graded (instantaneous) | higher pick-up near the source | fault currents at the two ends of a section are nearly equal, so zones are uncertain |
+| time–current graded (IDMT) | inverse curves with a grading margin | best compromise; used on radial feeders |
+
+The relay **farthest** from the source is set fastest. A ring main or parallel feeders need **directional** relays as well.
+
+:::derive Example: setting two IDMT relays
+1. Downstream relay B: PSM 10, TMS 0.1: $t_B=0.1\times\dfrac{0.14}{10^{0.02}-1}=0.30$ s
+2. Margin 0.4 s: relay A must take 0.70 s for the same fault
+3. If A sees PSM 8: time at TMS 1 is $0.14/(8^{0.02}-1)=3.30$ s
+4. TMS of A $=0.70/3.30=0.21$
+:::
+
 ## Distance protection
 
 {{fig:zones|Stepped zones of relay at A.}}
@@ -162,7 +182,33 @@ Peak $=2V_m$ at $t=\pi\sqrt{LC}$. Natural frequency $f_n=\dfrac1{2\pi\sqrt{LC}}$
 | SF₆ | electronegative gas | 33 kV to UHV |
 | Vacuum | vacuum | 3.3–33 kV |
 
+### How the arc is put out
+
+| Method | Idea | Used in |
+|---|---|---|
+| **high resistance** | raise arc resistance until the current cannot be sustained: lengthen it, cool it, split it into series arcs, constrain its cross-section | DC and low-voltage AC (air-break, arc chutes) |
+| **current zero** | let the current reach its natural zero and stop the arc re-striking | all high-voltage AC breakers |
+
+Two views of re-striking: **Slepian** (race between dielectric recovery and recovery voltage) and **Cassie–Mayr** (energy balance: heat generated against heat removed).
+
+**Voltage words:** the *restriking (transient recovery) voltage* is the high-frequency transient just after current zero; the *recovery voltage* is the power-frequency voltage that remains. The instantaneous value of the latter at interruption is the *active recovery voltage*, $V_m\sin\phi$, so **low-power-factor** faults are the hardest.
+
+:::result
+$$\text{average RRRV}=\frac{\text{peak restriking voltage}}{\text{time to reach it}}=\frac{2V_m}{\pi\sqrt{LC}},\qquad\text{maximum}=\frac{V_m}{\sqrt{LC}}$$
+:::
+
+| Breaker | Points asked |
+|---|---|
+| oil | arc splits the oil into gas, mostly hydrogen (about 70%), which cools well; minimum-oil uses oil only for arc control, porcelain for insulation |
+| air blast | arc quenched by a blast independent of the current: fast, but prone to current chopping; needs a compressor |
+| SF₆ | electronegative gas captures electrons; puffer type compresses gas by the contact movement; about 2.5–3 times the strength of air at equal pressure |
+| vacuum | very low pressure (order of $10^{-6}$ torr); arc is metal vapour that condenses at current zero; short gap, little maintenance |
+
+**Auto-reclosing:** most overhead faults are transient, so reclosing after a short dead time restores supply; on EHV lines single-pole reclosing keeps the two healthy phases in step.
+
 **Ratings:** breaking capacity $=\sqrt3VI_{sym}$; making current $=2.55\times I_{sym}$ (rms symmetrical), that is $1.8\sqrt2$; short-time current for 1 or 3 s. Recovery voltage factors: first pole to clear is **1.5** for an unearthed three-phase fault.
+
+**Rating example.** A three-phase breaker rated 33 kV, 1500 MVA: symmetrical breaking current $=1500/(\sqrt3\times33)=26.2$ kA; making current $=2.55\times26.2=66.9$ kA (peak); short-time rating 26.2 kA for the stated 1 s or 3 s.
 
 **Fuse:** acts on its $I^2t$; HRC fuses limit the current before its first peak.
 

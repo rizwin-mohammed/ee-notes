@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electrical materials · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>Electrical materials</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-distribution.html">Distribution and substations</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-batteries.html">Batteries and storage</a><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-special.html">Special motors and duty classes</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="" href="el-microprocessor.html">Microprocessors</a><a class="" href="el-communication.html">Communication</a></details><details open><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-ac.html">AC fundamentals</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-transducers.html">Transducers and sensors</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="here" href="cs-materials.html">Electrical materials</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#conduction">Conduction</a><a class="sub" href="#dielectrics">Dielectrics</a><a class="sub" href="#magnetic-materials">Magnetic materials</a><a class="sub" href="#superconductors">Superconductors</a><a class="sub" href="#insulation-classes">Insulation classes</a><a class="sub" href="#key-points">Key points</a><a class="sub" href="#magnetic-materials-and-insulation-class-examples">Magnetic materials and insulation class examples</a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#further-numericals">Further numericals</a><a class="sub" href="#interview-questions">Interview questions</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Electrical and electronic materials</h1>
+<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-distribution.html">Distribution and substations</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-batteries.html">Batteries and storage</a><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-special.html">Special motors and duty classes</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="" href="el-microprocessor.html">Microprocessors</a><a class="" href="el-communication.html">Communication</a></details><details open><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-ac.html">AC fundamentals</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-transducers.html">Transducers and sensors</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="here" href="cs-materials.html">Electrical materials</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#conduction">Conduction</a><a class="sub" href="#dielectrics">Dielectrics</a><a class="sub" href="#magnetic-materials">Magnetic materials</a><a class="sub" href="#superconductors">Superconductors</a><a class="sub" href="#insulation-classes">Insulation classes</a><a class="sub" href="#key-points">Key points</a><a class="sub" href="#magnetic-materials-and-insulation-class-examples">Magnetic materials and insulation class examples</a><a class="sub" href="#bonding-crystal-structure-and-defects">Bonding, crystal structure and defects <span class="tag">IES</span> <span class="tag">ISRO</span> <span class="tag">PSC / KSEB</span></a><a class="sub" href="#polarization-in-detail">Polarization in detail <span class="tag">IES</span> <span class="tag">GATE</span></a><a class="sub" href="#magnetism-moments-anisotropy-alloys">Magnetism: moments, anisotropy, alloys <span class="tag">IES</span></a><a class="sub" href="#conductors-solders-and-insulating-oil">Conductors, solders and insulating oil <span class="tag">PSC / KSEB</span></a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#further-numericals">Further numericals</a><a class="sub" href="#interview-questions">Interview questions</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Electrical and electronic materials</h1>
 <h2 id="conventions-and-symbols">Conventions and symbols</h2>
 <div class="scroll"><table>
 <thead>
@@ -184,6 +184,208 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="bonding-crystal-structure-and-defects">Bonding, crystal structure and defects <span class="tag">IES</span> <span class="tag">ISRO</span> <span class="tag">PSC / KSEB</span></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bond</th>
+<th>Nature</th>
+<th>Typical properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ionic</td>
+<td>electron transfer, non-directional</td>
+<td>hard, brittle, insulator as solid (NaCl)</td>
+</tr>
+<tr>
+<td>covalent</td>
+<td>electron sharing, <strong>directional</strong></td>
+<td>very hard, high melting (diamond, Si, Ge)</td>
+</tr>
+<tr>
+<td>metallic</td>
+<td>electron gas, non-directional</td>
+<td>conducts, ductile, lustrous</td>
+</tr>
+<tr>
+<td>van der Waals</td>
+<td>weak dipole attraction</td>
+<td>soft, low melting</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Unit cell</th>
+<th>atoms per cell</th>
+<th>coordination number</th>
+<th>radius</th>
+<th>packing factor</th>
+<th>examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simple cubic</td>
+<td>1</td>
+<td>6</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mord">/2</span></span></span></span></td>
+<td>0.52</td>
+<td>Po</td>
+</tr>
+<tr>
+<td>BCC</td>
+<td>2</td>
+<td>8</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>a</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\sqrt3a/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">3</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord">/4</span></span></span></span></td>
+<td>0.68</td>
+<td>α-Fe, W, Cr</td>
+</tr>
+<tr>
+<td>FCC (cubic close packed)</td>
+<td>4</td>
+<td>12</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mi>a</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\sqrt2a/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">2</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord">/4</span></span></span></span></td>
+<td>0.74</td>
+<td>Cu, Al, Ag, Au, Ni, γ-Fe</td>
+</tr>
+<tr>
+<td>HCP</td>
+<td>6</td>
+<td>12</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mord">/2</span></span></span></span></td>
+<td>0.74</td>
+<td>Mg, Zn</td>
+</tr>
+<tr>
+<td>diamond cubic</td>
+<td>8</td>
+<td>4</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi>a</mi><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\sqrt3a/8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">3</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord mathnormal">a</span><span class="mord">/8</span></span></span></span></td>
+<td>0.34</td>
+<td>C, Si, Ge</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Defects.</strong> Point: vacancy, interstitial, substitutional impurity; <strong>Schottky</strong> = a cation–anion pair missing (density falls); <strong>Frenkel</strong> = an ion moved to an interstitial site (density unchanged). Line: dislocation. Surface: grain boundary.</p>
+<h2 id="polarization-in-detail">Polarization in detail <span class="tag">IES</span> <span class="tag">GATE</span></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Cause</th>
+<th>Temperature</th>
+<th>Effective up to about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>electronic</td>
+<td>electron cloud shifts from nucleus, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>e</mi></msub><mo>=</mo><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>R</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\alpha_e=4\pi\varepsilon_0R^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9641em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></td>
+<td>independent</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">10^{15}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">15</span></span></span></span></span></span></span></span></span></span></span></span> Hz (optical)</td>
+</tr>
+<tr>
+<td>ionic</td>
+<td>ions displaced</td>
+<td>nearly independent</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">10^{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span></span></span></span></span></span></span></span> Hz (infrared)</td>
+</tr>
+<tr>
+<td>orientational</td>
+<td>permanent dipoles turn, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>o</mi></msub><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>3</mn><mi>k</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\alpha_o=p^2/3kT</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/3</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∝</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\propto1/T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></td>
+<td>radio to microwave</td>
+</tr>
+<tr>
+<td>space charge</td>
+<td>charge piles up at interfaces</td>
+<td>rises</td>
+<td>power and audio frequencies</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon_r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> therefore <strong>falls in steps</strong> as frequency rises.</li>
+<li><strong>Piezoelectric:</strong> stress gives charge, and field gives strain (quartz). <strong>Pyroelectric:</strong> temperature change gives charge. <strong>Ferroelectric:</strong> spontaneous polarization reversible by a field, with hysteresis and a Curie temperature (BaTiO₃). Every ferroelectric is pyroelectric, and every pyroelectric is piezoelectric.</li>
+<li>Quartz resonator <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>: about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">10^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">10^6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span>.</li>
+</ul>
+<h2 id="magnetism-moments-anisotropy-alloys">Magnetism: moments, anisotropy, alloys <span class="tag">IES</span></h2>
+<ul>
+<li><strong>Bohr magneton</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>B</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>e</mi><mi>h</mi></mrow><mrow><mn>4</mn><mi>π</mi><mi>m</mi></mrow></mfrac></mstyle><mo>=</mo><mn>9.27</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>24</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mu_B=\dfrac{eh}{4\pi m}=9.27\times10^{-24}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="mord mathnormal">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9.27</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">24</span></span></span></span></span></span></span></span></span></span></span></span> A·m². A transition ion’s moment in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\mu_B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (spin only) is about its number of unpaired 3d electrons: Fe²⁺ 4, Fe³⁺ 5, Co²⁺ 3, Ni²⁺ 2.</li>
+<li>Ferromagnetism of Fe, Co, Ni needs exchange interaction favouring parallel spins (ratio of atom spacing to 3d orbit diameter above about 1.5).</li>
+<li><strong>Anisotropy:</strong> easy axes are ⟨100⟩ in iron, ⟨111⟩ in nickel. <strong>Magnetostriction:</strong> dimension changes on magnetising; the source of transformer hum.</li>
+<li>Ferrite <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>O</mi><mo>⋅</mo><mi>F</mi><msub><mi>e</mi><mn>2</mn></msub><msub><mi>O</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">MO\cdot Fe_2O_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (inverse spinel, high resistivity, so low eddy loss at high frequency); garnets for microwave use.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>silicon steel (to about 4–5 % Si)</td>
+<td>power transformers and machines: higher resistivity, less hysteresis and ageing; more brittle</td>
+</tr>
+<tr>
+<td>Ni–Fe: permalloy, mumetal, supermalloy</td>
+<td>very high permeability: instrument transformers, shields</td>
+</tr>
+<tr>
+<td>invar (36 % Ni)</td>
+<td>very low thermal expansion</td>
+</tr>
+<tr>
+<td>alnico, hard ferrite, NdFeB</td>
+<td>permanent magnets</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conductors-solders-and-insulating-oil">Conductors, solders and insulating oil <span class="tag">PSC / KSEB</span></h2>
+<ul>
+<li><strong>Wiedemann–Franz:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi mathvariant="normal">/</mi><mi>σ</mi><mi>T</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">K/\sigma T=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> constant <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>2.45</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\approx2.45\times10^{-8}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2.45</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">8</span></span></span></span></span></span></span></span></span></span></span></span> W·Ω/K².</li>
+<li>Relaxation time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>: drift velocity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>d</mi></msub><mo>=</mo><mi>e</mi><mi>E</mi><mi>τ</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">v_d=eE\tau/m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mord">/</span><span class="mord mathnormal">m</span></span></span></span>, mean free path <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>v</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\lambda=v\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>.</li>
+<li>Phosphor bronze: springs, brush holders. Soft solder: tin–lead (lead-free now tin based), below about 450 °C; hard solder or brazing above it.</li>
+<li>Transformer oil: insulates <strong>and</strong> cools; wants high breakdown strength, high flash point, low viscosity, low pour point. Moisture cuts breakdown strength; silica gel in the breather dries the air. <strong>Askarels</strong> (PCBs) are non-flammable but toxic and banned in new equipment.</li>
+</ul>
 <h2 id="scaling-and-proportionality">Scaling and proportionality</h2>
 <div class="scroll"><table>
 <thead>

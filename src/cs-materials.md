@@ -90,6 +90,59 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 | H | 180 | silicone elastomer, mica or glass with silicone resin |
 | C | above 180 | mica, porcelain, glass, quartz, PTFE |
 
+## Bonding, crystal structure and defects <span class="tag">IES</span> <span class="tag">ISRO</span> <span class="tag">PSC / KSEB</span>
+
+| Bond | Nature | Typical properties |
+|---|---|---|
+| ionic | electron transfer, non-directional | hard, brittle, insulator as solid (NaCl) |
+| covalent | electron sharing, **directional** | very hard, high melting (diamond, Si, Ge) |
+| metallic | electron gas, non-directional | conducts, ductile, lustrous |
+| van der Waals | weak dipole attraction | soft, low melting |
+
+| Unit cell | atoms per cell | coordination number | radius | packing factor | examples |
+|---|---|---|---|---|---|
+| simple cubic | 1 | 6 | $a/2$ | 0.52 | Po |
+| BCC | 2 | 8 | $\sqrt3a/4$ | 0.68 | α-Fe, W, Cr |
+| FCC (cubic close packed) | 4 | 12 | $\sqrt2a/4$ | 0.74 | Cu, Al, Ag, Au, Ni, γ-Fe |
+| HCP | 6 | 12 | $a/2$ | 0.74 | Mg, Zn |
+| diamond cubic | 8 | 4 | $\sqrt3a/8$ | 0.34 | C, Si, Ge |
+
+**Defects.** Point: vacancy, interstitial, substitutional impurity; **Schottky** = a cation–anion pair missing (density falls); **Frenkel** = an ion moved to an interstitial site (density unchanged). Line: dislocation. Surface: grain boundary.
+
+## Polarization in detail <span class="tag">IES</span> <span class="tag">GATE</span>
+
+| Mechanism | Cause | Temperature | Effective up to about |
+|---|---|---|---|
+| electronic | electron cloud shifts from nucleus, $\alpha_e=4\pi\varepsilon_0R^3$ | independent | $10^{15}$ Hz (optical) |
+| ionic | ions displaced | nearly independent | $10^{13}$ Hz (infrared) |
+| orientational | permanent dipoles turn, $\alpha_o=p^2/3kT$ | $\propto1/T$ | radio to microwave |
+| space charge | charge piles up at interfaces | rises | power and audio frequencies |
+
+- $\varepsilon_r$ therefore **falls in steps** as frequency rises.
+- **Piezoelectric:** stress gives charge, and field gives strain (quartz). **Pyroelectric:** temperature change gives charge. **Ferroelectric:** spontaneous polarization reversible by a field, with hysteresis and a Curie temperature (BaTiO₃). Every ferroelectric is pyroelectric, and every pyroelectric is piezoelectric.
+- Quartz resonator $Q$: about $10^4$ to $10^6$.
+
+## Magnetism: moments, anisotropy, alloys <span class="tag">IES</span>
+
+- **Bohr magneton** $\mu_B=\dfrac{eh}{4\pi m}=9.27\times10^{-24}$ A·m². A transition ion's moment in $\mu_B$ (spin only) is about its number of unpaired 3d electrons: Fe²⁺ 4, Fe³⁺ 5, Co²⁺ 3, Ni²⁺ 2.
+- Ferromagnetism of Fe, Co, Ni needs exchange interaction favouring parallel spins (ratio of atom spacing to 3d orbit diameter above about 1.5).
+- **Anisotropy:** easy axes are ⟨100⟩ in iron, ⟨111⟩ in nickel. **Magnetostriction:** dimension changes on magnetising; the source of transformer hum.
+- Ferrite $MO\cdot Fe_2O_3$ (inverse spinel, high resistivity, so low eddy loss at high frequency); garnets for microwave use.
+
+| Material | Use |
+|---|---|
+| silicon steel (to about 4–5 % Si) | power transformers and machines: higher resistivity, less hysteresis and ageing; more brittle |
+| Ni–Fe: permalloy, mumetal, supermalloy | very high permeability: instrument transformers, shields |
+| invar (36 % Ni) | very low thermal expansion |
+| alnico, hard ferrite, NdFeB | permanent magnets |
+
+## Conductors, solders and insulating oil <span class="tag">PSC / KSEB</span>
+
+- **Wiedemann–Franz:** $K/\sigma T=$ constant $\approx2.45\times10^{-8}$ W·Ω/K².
+- Relaxation time $\tau$: drift velocity $v_d=eE\tau/m$, mean free path $\lambda=v\tau$.
+- Phosphor bronze: springs, brush holders. Soft solder: tin–lead (lead-free now tin based), below about 450 °C; hard solder or brazing above it.
+- Transformer oil: insulates **and** cools; wants high breakdown strength, high flash point, low viscosity, low pour point. Moisture cuts breakdown strength; silica gel in the breather dries the air. **Askarels** (PCBs) are non-flammable but toxic and banned in new equipment.
+
 ## Scaling and proportionality
 
 | Change | Effect |

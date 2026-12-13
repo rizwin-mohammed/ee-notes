@@ -157,6 +157,31 @@ A chip with $2^n$ locations uses $n$ address lines; the rest go to a decoder. **
 - PC and SP are 16-bit registers. INTR is the only **non-vectored** interrupt.
 - CALL takes 18 T-states; a **conditional** call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.
 
+## Instruction timing in detail <span class="tag">PSC / KSEB</span>
+
+| Instruction | Bytes | Machine cycles | T-states |
+|---|---|---|---|
+| MOV r,r; ADD r; XRA A | 1 | opcode fetch | 4 |
+| MOV r,M; MOV M,r; LDAX, STAX | 1 | fetch + one read or write | 7 |
+| MVI r; ADI | 2 | fetch + read | 7 |
+| INX, DCX | 1 | 6-T fetch | 6 |
+| LXI rp | 3 | fetch + 2 reads | 10 |
+| MVI M | 2 | fetch, read, write | 10 |
+| INR M, DCR M | 1 | fetch, read, write | 10 |
+| LDA, STA | 3 | fetch, 2 reads, 1 data cycle | 13 |
+| LHLD, SHLD | 3 | five cycles | 16 |
+| RET | 1 | fetch + 2 stack reads | 10 |
+| PUSH | 1 | 6-T fetch + 2 writes | 12 |
+| POP | 1 | fetch + 2 reads | 10 |
+| CALL | 3 | | 18 |
+| XTHL | 1 | | 16 |
+
+- **ALE** is high during T1 and latches the low address from AD0–AD7; this demultiplexing is finished before T2.
+- The **instruction register** holds the opcode being decoded; it is not accessible to the programmer.
+- **INX and DCX change no flag.** They use a 16-bit incrementer/decrementer latch, not the ALU. **INR and DCR** change every flag except carry.
+- **XRA A** clears A and the carry and sets zero and parity: the shortest way to clear.
+- STAX works only with BC or DE; through HL use MOV M,A.
+
 ## Scaling and proportionality
 
 | Change | Effect |

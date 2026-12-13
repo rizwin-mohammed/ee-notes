@@ -151,6 +151,47 @@ A substation uses a buried mesh of conductors with rods, bonding all metalwork. 
 - Traction supply in India: 25 kV, 50 Hz, single phase.
 - Pipe earthing is the most common.
 
+## Electric shock and its effects <span class="tag">PSC / KSEB</span>
+
+Damage depends on the **current through the body**, its path, duration and frequency, not on voltage alone. Power frequency AC is more dangerous than DC of the same value.
+
+| AC current, 50 Hz (approximate, adult) | Effect |
+|---|---|
+| about 0.5 mA | threshold of perception |
+| a few mA | startle, involuntary reaction |
+| about 10 mA | let-go limit: above it the muscles may not release the conductor |
+| about 30 mA | risk to breathing; the trip value chosen for personal-protection RCDs |
+| 75–100 mA and above for about a second | ventricular fibrillation likely |
+
+IEC 60479-1 gives the limits as time–current zones, so textbook values differ a little. Body resistance falls sharply when the skin is wet: $I=V/R_{body}$, so 230 V across 1000 Ω drives 230 mA.
+
+**Step voltage** is between the two feet on the ground near a fault; **touch voltage** is between a hand on faulty metal and the feet. **Equipotential bonding** joins all exposed and extraneous metal to the earth terminal, so that no dangerous difference can appear between two things touched together.
+
+**First aid order:** switch off or separate with a dry insulator, call for help, check breathing, give CPR, treat burns.
+
+## Earth electrodes and house wiring <span class="tag">PSC / KSEB</span>
+
+**Pipe earthing:** a galvanised iron pipe, commonly 38–40 mm diameter and about 2.5 m long, set vertically in a pit filled with alternate layers of **charcoal and salt**. Charcoal holds moisture; salt provides ions; both lower the soil resistivity near the electrode. Plate earthing uses a buried copper or GI plate.
+
+:::derive Resistance of a driven pipe or rod
+1. $R=\dfrac{\rho_s}{2\pi l}\ln\dfrac{4l}{d}$
+2. $\rho_s=100$ Ω·m, $l=2.5$ m, $d=0.04$ m: $\ln250=5.52$
+3. $R=100\times5.52/15.71=35$ Ω
+4. Parallel electrodes spaced at least their length apart reduce it nearly in proportion
+:::
+
+So length matters much more than diameter. Desired values usually quoted: large power station about 0.5 Ω, substation 1 Ω, small substation 2 Ω, other cases 5 to 8 Ω.
+
+| Wiring system | Idea | Remarks |
+|---|---|---|
+| cleat | insulated wires held in porcelain cleats | temporary work |
+| wooden casing and capping | wires in grooves, covered; wood varnished against moisture | old system, fire risk |
+| batten (CTS/TRS) | sheathed cable clipped on teak batten | cheap, indoor |
+| metal-sheathed (lead) | lead sheath, earthed | moisture resistant |
+| conduit (surface or concealed) | wires in steel or PVC pipe | best mechanical and fire protection; longest life |
+
+**Sub-circuit limits (IS 732):** lighting and fan sub-circuit 800 W or 10 points; power sub-circuit 3000 W or 2 points. Switches go in the **phase** wire; fuses and single-pole breakers never in the neutral. A circuit breaker in a hot enclosure carries less than its rating (**derating**).
+
 ## Scaling and proportionality
 
 | Change | Effect |

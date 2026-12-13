@@ -216,6 +216,35 @@ Harmonic $n$ vanishes when $nd=\pi$, that is $2d=360^\circ/n$. For the third, $2
 
 **Space vector PWM** uses 6 active and 2 zero vectors. Its largest linear fundamental is $V_{dc}/\sqrt2=0.707V_{dc}$ (line rms), against $0.612V_{dc}$ for sine PWM: $2/\sqrt3$, that is 15.5% more, with lower distortion.
 
+## Two-transistor model and snubber design
+
+:::derive Anode current
+1. Treat the SCR as a pnp ($\alpha_1$) and an npn ($\alpha_2$) feeding each other
+2. $I_A=\alpha_1I_A+I_{CBO1}+\alpha_2I_K+I_{CBO2}$
+3. $I_K=I_A+I_G$
+4. Solve for $I_A$
+:::
+
+:::result
+$$I_A=\frac{\alpha_2I_G+I_{CBO1}+I_{CBO2}}{1-(\alpha_1+\alpha_2)}$$
+Turn-on as $\alpha_1+\alpha_2\to1$; gate current raises $\alpha_2$.
+:::
+
+**$dv/dt$ turn-on:** the middle junction is a capacitor, so $i=C_j\,dv/dt$ acts like gate current. **Snubber:** $C_s$ across the device limits $dv/dt$; $R_s$ limits the discharge current when the SCR next turns on; a diode across $R_s$ gives a faster charging path.
+
+:::derive Choosing the values (step voltage $V_s$, load resistance $R$)
+1. At the instant of the step $C_s$ is uncharged: it behaves as a short, the diode bypasses $R_s$
+2. $\dfrac{dv}{dt}\Big|_{max}=\dfrac{V_s}{\tau}=\dfrac{V_s}{RC_s}$, so $C_s=\dfrac{V_s}{R\,(dv/dt)}$
+3. At turn-on $C_s$ discharges through $R_s$: peak $V_s/R_s$, added to the load current $V_s/R$
+4. $R_s\ge V_s/(I_{pk}-V_s/R)$
+:::
+
+Example: 400 V, $R=10$ Ω, $dv/dt=200$ V/µs, $I_{pk}=100$ A: $C_s=0.2$ µF and $R_s=400/60=6.7$ Ω. Loss in $R_s=\tfrac12C_sV_s^2f$.
+
+With series inductance $L$: $di/dt_{max}=V_s/L$.
+
+**Switching loss** (linear change of $v$ and $i$ over $t_{sw}$, inductive load): $P=\tfrac12VI\,t_{sw}f$ per transition.
+
 ## Scaling and proportionality
 
 | Change | Effect |

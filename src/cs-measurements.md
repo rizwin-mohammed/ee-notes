@@ -239,6 +239,22 @@ With an open secondary the **whole** primary MMF magnetises the core: very high 
 
 **Dual-slope DVM:** integrating over a mains period rejects 50 Hz hum, and the result does not depend on the clock frequency or on R and C drift.
 
+## Voltmeter sensitivity and loading <span class="tag">PSC / KSEB</span>
+
+:::result
+$$S=\frac1{I_{fs}}\ \ (\Omega/\mathrm V),\qquad R_v=S\times\text{range}$$
+:::
+
+A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in series carry the same current, so the one with the **smallest** $I_{fs}$ (highest Ω/V) limits the total: $V_{max}=I_{lim}(R_1+R_2)$.
+
+:::derive Loading error
+1. Source seen at the points: $V_{th}$, $R_{th}$
+2. Reading $V_m=V_{th}\dfrac{R_v}{R_v+R_{th}}$
+3. Error $=-\dfrac{R_{th}}{R_v+R_{th}}$
+:::
+
+Example: 100 V, 10 kΩ/V and 100 V, 20 kΩ/V in series: resistances 1 MΩ and 2 MΩ, current limit 50 µA, so at most 150 V.
+
 ## Scaling and proportionality
 
 | Instrument | Deflection |

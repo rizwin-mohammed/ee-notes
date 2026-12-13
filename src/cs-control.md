@@ -194,6 +194,22 @@ $\Phi(t)=e^{At}$: $\;\Phi(0)=I$, $\;\Phi^{-1}(t)=\Phi(-t)$, $\;\Phi(t_1+t_2)=\Ph
 
 Observability matrix in the other usual form: $Q_o=[C^T\ A^TC^T\ \dots\ (A^T)^{n-1}C^T]$, rank $n$.
 
+## Sample-and-hold transfer functions <span class="tag">PSC / KSEB</span>
+
+A sampled signal is rebuilt by a hold circuit, sampling period $T$.
+
+:::derive Zero-order hold
+1. An impulse gives a pulse of height 1 and width $T$: $h(t)=u(t)-u(t-T)$
+2. $G_{h0}(s)=\dfrac{1-e^{-Ts}}s$
+:::
+
+:::result
+$$G_{h0}=\frac{1-e^{-Ts}}{s},\qquad G_{h1}=\left(\frac{1-e^{-Ts}}s\right)^2\frac{1+Ts}{T}$$
+The zero-order hold has $\lvert G\rvert=T\,\lvert\mathrm{sinc}(\omega T/2)\rvert$ and phase $-\omega T/2$: a delay of half a sample.
+:::
+
+The zero-order hold keeps the last value (staircase); the first-order hold extends the last slope. ZOH is the usual choice: simpler and with less phase lag.
+
 ## Scaling and proportionality
 
 | Change | Effect |

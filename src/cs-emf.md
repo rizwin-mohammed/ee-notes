@@ -234,6 +234,34 @@ $$v=\frac{c}{\sqrt{\mu_r\varepsilon_r}},\quad c=3\times10^8\ \text{m/s},\qquad\e
 
 Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\sigma\gg\omega\varepsilon$. Time-average power density $P_{avg}=\tfrac12\text{Re}(\mathbf E\times\mathbf H^*)$, which is $|E_0|^2/2\eta$ in a lossless medium.
 
+## Magnetic circuits <span class="tag">PSC / KSEB</span> <span class="tag">GATE</span>
+
+| Electric circuit | Magnetic circuit |
+|---|---|
+| EMF (V) | MMF $F=NI$ (ampere-turns) |
+| current | flux $\Phi$ (Wb) |
+| resistance $\rho l/A$ | reluctance $\mathcal R=l/\mu A$ (A/Wb) |
+| conductance | permeance $\mathcal P=1/\mathcal R$ (Wb/A) |
+| field $E$ | $H=NI/l$ (A/m) |
+
+:::derive Core with an air gap
+1. Same flux passes through iron and gap
+2. $NI=H_il_i+H_gl_g$
+3. $B_g=B_i$ (no fringing), $H_g=B_g/\mu_0$
+4. $NI=\Phi\left(\dfrac{l_i}{\mu_0\mu_rA}+\dfrac{l_g}{\mu_0A}\right)$
+:::
+
+- Series parts add reluctances. **Parallel** paths have the same MMF across them and their fluxes add.
+- A short gap can have far more reluctance than a long iron path, and holds most of the stored energy.
+- **Fringing** spreads the flux at a gap: the effective area increases and the gap reluctance falls. **Leakage** is flux that misses the gap; leakage factor = total flux / useful flux $>1$.
+- Unlike resistance, reluctance changes with flux level (saturation) and keeping flux needs no power in it.
+
+**Induced EMF:** *statically induced* (flux through a stationary coil changes: self or mutual, as in a transformer) or *dynamically* (motional) induced, $e=Blv\sin\theta$, as in a generator.
+
+**Hysteresis loop on a graph:** loss per unit volume per cycle = loop area in cm² × (A/m per cm) × (T per cm), in J/m³. Multiply by volume and frequency for watts.
+
+**Magnetic dipole** $m=IA$: far away on the axis $B=\mu_0m/2\pi r^3$, on the equator half of that; the scalar potential $V_m=m\cos\theta/4\pi r^2$ (in amperes).
+
 ## Scaling and proportionality
 
 | Change | Effect |

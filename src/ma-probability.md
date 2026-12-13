@@ -97,6 +97,16 @@ Both lines pass through $(\bar x,\bar y)$; $r$ takes the sign of the slopes.
 $r=0$ means no **linear** relation. With $x$ symmetric about 0 and $y=x^2$, $r=0$ although $y$ is fully decided by $x$. Correlation also does not prove cause.
 :::
 
+## Formulas for combined variables <span class="tag">GATE</span>
+
+$$P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{\sum_jP(B_j)P(A\mid B_j)}$$
+$$\text{Var}(aX+bY+c)=a^2\text{Var}X+b^2\text{Var}Y+2ab\,\text{Cov}(X,Y)$$
+$$\text{Cov}(X,Y)=E[XY]-E[X]E[Y],\qquad r=\frac{\text{Cov}(X,Y)}{\sigma_X\sigma_Y},\quad-1\le r\le1$$
+$$E[X\mid Y=y]=\sum_xx\,P(x\mid y)$$
+
+**Hypergeometric** (draw $n$ without replacement from $N$ containing $K$ successes):
+$$P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn},\qquad\text{mean}=\frac{nK}N$$
+
 ## Diagrams
 
 {{fig:normal|Area under the standard normal curve within one, two and three standard deviations.}}

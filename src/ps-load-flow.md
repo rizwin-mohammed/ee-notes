@@ -27,8 +27,11 @@ The slack bus supplies the losses, which are unknown until the solution is found
 ## Power flow equations
 
 :::derive Derivation
-$$S_i^*=P_i-jQ_i=V_i^*I_i=V_i^*\sum_kY_{ik}V_k$$
-Write $Y_{ik}=G_{ik}+jB_{ik}$ and $\delta_{ik}=\delta_i-\delta_k$, then separate real and imaginary parts.
+1. $S_i^*=P_i-jQ_i=V_i^*I_i$
+2. $I_i=\sum_kY_{ik}V_k$
+3. So $P_i-jQ_i=V_i^*\sum_kY_{ik}V_k$
+4. Write $Y_{ik}=G_{ik}+jB_{ik}$, $\delta_{ik}=\delta_i-\delta_k$
+5. Separate real and imaginary parts
 :::
 
 :::result
@@ -49,7 +52,11 @@ $$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_
 ## Newton–Raphson
 
 :::derive Idea
-Expand the mismatch in a Taylor series about the present estimate and keep first-order terms, giving a linear system for the corrections.
+1. Take the mismatch at the present estimate
+2. Expand in Taylor series
+3. Keep first-order terms only
+4. Solve the linear equations for the corrections
+5. Update and repeat
 :::
 
 $$\begin{bmatrix}\Delta P\\\Delta Q\end{bmatrix}=\begin{bmatrix}J_1&J_2\\J_3&J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\\Delta|V|\end{bmatrix}$$
@@ -69,7 +76,12 @@ Quadratic convergence, 3–5 iterations almost regardless of size, but each iter
 For transmission lines $X\gg R$, so $P$ depends on angles and $Q$ on magnitudes: $J_2\approx0$, $J_3\approx0$.
 
 :::derive
-In NR, take $\cos\delta_{ik}\approx1$, $G_{ik}\sin\delta_{ik}\ll B_{ik}$, $Q_i\ll B_{ii}V_i^2$. Then $J_1\approx-V_iB_{ik}V_k$ and $J_4\approx-V_iB_{ik}$, while $J_2,J_3\approx0$. Divide each equation by $V_i$ and set the remaining $V_k=1$.
+1. Assume $\cos\delta_{ik}\approx1$
+2. $G_{ik}\sin\delta_{ik}\ll B_{ik}$ and $Q_i\ll B_{ii}V_i^2$
+3. Then $J_2,J_3\approx0$: P and Q decouple
+4. $J_1\approx-V_iB_{ik}V_k$, $J_4\approx-V_iB_{ik}$
+5. Divide by $V_i$ and put remaining $V_k=1$
+6. Matrices become constant
 :::
 
 :::result Fast decoupled load flow
@@ -92,8 +104,10 @@ For radial distribution networks use backward/forward sweep.
 Measurements $z=h(x)+e$ are noisy and redundant. Weighted least squares minimises $J=(z-h(x))^TR^{-1}(z-h(x))$.
 
 :::derive Normal equations
-Set the gradient to zero and linearise $h$ with Jacobian $H$:
-$$H^TR^{-1}(z-h(x))=0\;\Rightarrow\;(H^TR^{-1}H)\Delta x=H^TR^{-1}(z-h(x))$$
+1. Minimise the weighted error $(z-h)^TR^{-1}(z-h)$
+2. Set the gradient to zero: $H^TR^{-1}(z-h(x))=0$
+3. Linearise $h$ with Jacobian $H$
+4. $(H^TR^{-1}H)\Delta x=H^TR^{-1}(z-h(x))$
 :::
 
 Bad data is detected by a chi-square test on $J$ (degrees of freedom = measurements − states) and located with the largest normalised residual.

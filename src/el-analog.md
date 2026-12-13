@@ -23,7 +23,11 @@ Active: EB forward, CB reverse. Saturation: both forward. Cut-off: both reverse.
 {{fig:bjtbias|Voltage-divider bias, the most stable common scheme.}}
 
 :::derive Operating point
-Thevenin the divider: $V_{th}=V_{CC}R_2/(R_1+R_2)$, $R_{th}=R_1\parallel R_2$. KVL: $V_{th}=I_BR_{th}+V_{BE}+(\beta+1)I_BR_E$.
+1. Thevenin voltage: $V_{th}=V_{CC}R_2/(R_1+R_2)$
+2. Thevenin resistance: $R_{th}=R_1\parallel R_2$
+3. Emitter current: $I_E=(\beta+1)I_B$
+4. KVL: $V_{th}=I_BR_{th}+V_{BE}+(\beta+1)I_BR_E$
+5. Solve for $I_B$, then $I_C=\beta I_B$
 :::
 
 :::result
@@ -114,7 +118,11 @@ $$FF=\frac{V_{rms}}{V_{avg}},\qquad RF=\frac{V_{ripple,rms}}{V_{avg}}=\sqrt{FF^2
 **Capacitor filter.** The ripple is nearly a sawtooth of height $V_{dc}T/RC$, whose rms is height$/2\sqrt3$:
 
 :::derive
-The capacitor supplies the load between peaks for about one ripple period $T$. Charge lost $=I_{dc}T$, so peak-to-peak ripple $V_{pp}=I_{dc}T/C=V_{dc}T/RC$. A sawtooth of peak-to-peak $V_{pp}$ has rms $V_{pp}/2\sqrt3$. Divide by $V_{dc}$.
+1. Capacitor feeds the load for about one ripple period $T$
+2. Charge lost $=I_{dc}T$
+3. Ripple peak to peak: $V_{pp}=I_{dc}T/C=V_{dc}T/RC$
+4. Sawtooth rms $=V_{pp}/2\sqrt3$
+5. Divide by $V_{dc}$: $RF=T/2\sqrt3RC$
 :::
 
 :::result
@@ -201,7 +209,11 @@ $1000/100=10$.
 ## Rectifier efficiency
 
 :::derive Full wave with diode resistance $r_f$
-$I_{dc}=2I_m/\pi$, $I_{rms}=I_m/\sqrt2$, $P_{dc}=I_{dc}^2R_L$, $P_{ac}=I_{rms}^2(r_f+R_L)$.
+1. DC current: $I_{dc}=2I_m/\pi$
+2. RMS current: $I_{rms}=I_m/\sqrt2$
+3. Output: $P_{dc}=I_{dc}^2R_L$
+4. Input: $P_{ac}=I_{rms}^2(r_f+R_L)$
+5. Divide: $\eta=\dfrac{8/\pi^2}{1+r_f/R_L}$
 :::
 
 :::result

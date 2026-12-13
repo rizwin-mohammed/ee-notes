@@ -14,7 +14,11 @@
 | Error cause | exciting current | winding impedance and burden |
 
 :::derive Why an open CT secondary is dangerous
-Normally the secondary ampere-turns cancel almost all of the primary ampere-turns. With the secondary open, the whole primary current magnetises the core: it saturates and a very high peaked voltage appears.
+1. Normally secondary AT cancel almost all primary AT
+2. Open the secondary: cancellation is lost
+3. Whole primary current magnetises the core
+4. Core saturates
+5. A very high peaked voltage appears: danger
 :::
 
 Ratio error $=\dfrac{K_nI_s-I_p}{I_p}\times100$. Protection CTs (class 5P, PS) must not saturate at fault current; metering CTs should saturate early.
@@ -26,7 +30,12 @@ Ratio error $=\dfrac{K_nI_s-I_p}{I_p}\times100$. Protection CTs (class 5P, PS) m
 $$T\propto\phi_1\phi_2\sin\theta$$
 
 :::derive
-An electromagnetic relay develops force proportional to (flux)². A current coil gives $K_1I^2$, a voltage coil $K_2V^2$, and two interacting fluxes $K_3VI\cos(\theta-\tau)$, where $\tau$ is the design angle of maximum torque. $K_4$ is the spring. Each relay type keeps some terms; this is a model, not a derivation from one circuit.
+1. Relay force $\propto$ (flux)²
+2. Current coil: $K_1I^2$
+3. Voltage coil: $K_2V^2$
+4. Both interacting: $K_3VI\cos(\theta-\tau)$
+5. Spring: $K_4$
+6. Each relay type keeps only some terms (a model)
 :::
 
 :::result Universal torque equation
@@ -46,7 +55,10 @@ $$T=K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)+K_4$$
 $$\text{PSM}=\frac{\text{fault current in primary}}{\text{plug setting current}\times\text{CT ratio}},\qquad t=t_{\text{curve at TMS=1}}\times\text{TMS}$$
 
 :::derive
-These curves are **standard definitions** (IEC 60255), not derived. The shape imitates heating: $t\propto1/(\text{PSM}^\alpha-1)$, with $\alpha=2$ matching $I^2t$.
+1. These curves are standard definitions (IEC 60255)
+2. Not derived from a circuit
+3. Shape imitates heating
+4. $t\propto1/(\text{PSM}^\alpha-1)$; $\alpha=2$ matches $I^2t$
 :::
 
 :::result IEC standard inverse (IDMT)
@@ -79,7 +91,11 @@ Grading margin between successive relays is about 0.3–0.4 s.
 Compares currents at both ends of the protected zone (Merz-Price).
 
 :::derive Percentage bias
-Unequal CT saturation causes spill current on heavy external faults. A restraining coil carrying the average current raises the pickup as through current rises.
+1. Heavy external fault: CTs saturate unequally
+2. Spill current flows in the operating coil
+3. Restraining coil carries the average current
+4. Pickup rises with through current
+5. So the relay stays stable
 :::
 
 :::result Operate when
@@ -112,8 +128,11 @@ A resistance-earthed star winding cannot be protected for 100% of its turns by d
 The arc is extinguished at a current zero, if the gap recovers dielectric strength faster than the recovery voltage rises.
 
 :::derive Restriking voltage
-Breaking a fault on a circuit with inductance $L$ and stray capacitance $C$: after current zero the capacitor charges through $L$ from a source of peak $V_m$:
-$$v_c=V_m\left(1-\cos\frac t{\sqrt{LC}}\right)$$
+1. Fault interrupted at current zero
+2. Source is then at its peak $V_m$
+3. Capacitor charges through $L$
+4. $v_c=V_m\left(1-\cos\dfrac{t}{\sqrt{LC}}\right)$
+5. Peak $=2V_m$
 :::
 
 :::result

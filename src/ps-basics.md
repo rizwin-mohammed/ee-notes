@@ -5,7 +5,10 @@
 With $v=V_m\sin\omega t$ and $i=I_m\sin(\omega t-\phi)$, and $V,I$ rms:
 
 :::derive Derivation
-$$p=vi=\frac{V_mI_m}{2}\left[\cos\phi-\cos(2\omega t-\phi)\right]=VI\cos\phi\,(1-\cos2\omega t)-VI\sin\phi\,\sin2\omega t$$
+1. $v=V_m\sin\omega t$, $i=I_m\sin(\omega t-\phi)$
+2. $p=vi=\dfrac{V_mI_m}{2}[\cos\phi-\cos(2\omega t-\phi)]$
+3. Expand $\cos(2\omega t-\phi)$
+4. $p=VI\cos\phi(1-\cos2\omega t)-VI\sin\phi\sin2\omega t$
 :::
 
 :::result
@@ -45,7 +48,11 @@ For the same useful power, current rises as pf falls, and everything that depend
 | Tariff | kVA demand charge or penalty | the supplier passes the cost on |
 
 :::derive Capacitor size
-Active power is unchanged. Before: $Q_1=P\tan\phi_1$. After: $Q_2=P\tan\phi_2$. The capacitor supplies the difference, and a capacitor on voltage $V$ gives $V^2\omega C$.
+1. Active power $P$ is unchanged
+2. Before: $Q_1=P\tan\phi_1$
+3. After: $Q_2=P\tan\phi_2$
+4. Capacitor supplies $Q_c=Q_1-Q_2$
+5. Also $Q_c=V^2\omega C$, which gives $C$
 :::
 
 :::result
@@ -61,7 +68,11 @@ A delta bank needs one third of the capacitance of a star bank, because each cap
 The reactive current left is $I\sin\phi$; near unity, a large extra capacitor buys very little current reduction. Over-correction at light load gives a leading pf and a voltage rise. So there is an economic optimum.
 
 :::derive Most economical power factor
-Let the demand charge be Rs $A$ per kVA per year and capacitor cost Rs $B$ per kvar per year. Yearly cost $=AP\sec\phi_2+BP(\tan\phi_1-\tan\phi_2)$. Differentiate with respect to $\phi_2$: $A\sec\phi_2\tan\phi_2-B\sec^2\phi_2=0$.
+1. Demand charge: $A$ per kVA per year
+2. Capacitor cost: $B$ per kvar per year
+3. Cost $=AP\sec\phi_2+BP(\tan\phi_1-\tan\phi_2)$
+4. Differentiate: $A\sec\phi_2\tan\phi_2-B\sec^2\phi_2=0$
+5. So $\sin\phi_2=B/A$
 :::
 
 :::result
@@ -87,7 +98,10 @@ Choose $S_B$ (three-phase) and $V_B$ (line-to-line):
 $$I_B=\frac{S_B}{\sqrt3V_B},\qquad Z_B=\frac{V_B^2}{S_B}\ \ (\text{kV}^2/\text{MVA}=\Omega)$$
 
 :::derive
-The ohmic value is the same on any base: $Z_\Omega=Z_{old}\dfrac{V_{old}^2}{S_{old}}=Z_{new}\dfrac{V_{new}^2}{S_{new}}$.
+1. Ohmic value is the same on any base
+2. $Z_\Omega=Z_{pu,old}\dfrac{V_{old}^2}{S_{old}}$
+3. Also $Z_\Omega=Z_{pu,new}\dfrac{V_{new}^2}{S_{new}}$
+4. Equate and solve for $Z_{pu,new}$
 :::
 
 :::result Change of base
@@ -96,13 +110,68 @@ $$Z_{new}=Z_{old}\,\frac{S_{B,new}}{S_{B,old}}\left(\frac{V_{B,old}}{V_{B,new}}\
 
 **Why a transformer disappears.** Take base voltages in the turns ratio $n$. Then $Z_{B2}=Z_{B1}/n^2$ and the impedance itself refers as $Z_2=Z_1/n^2$, so $Z_2/Z_{B2}=Z_1/Z_{B1}$.
 
-**Three-winding transformer** (all tests on one MVA base):
+## Three-winding transformer
 
+Primary P, secondary S and tertiary T on one core. Each pair has its own leakage impedance, so it is drawn as a **star of three impedances**.
+
+{{fig:threew|Three windings and their per-unit equivalent.}}
+
+**Three short-circuit tests**, all converted to one common MVA base:
+
+| Test | Short | Open | Measures |
+|---|---|---|---|
+| 1 | S | T | $Z_{ps}=Z_p+Z_s$ |
+| 2 | T | S | $Z_{pt}=Z_p+Z_t$ |
+| 3 | T | P | $Z_{st}=Z_s+Z_t$ |
+
+:::derive How the three branch impedances are found
+1. Add all three tests: $Z_{ps}+Z_{pt}+Z_{st}=2(Z_p+Z_s+Z_t)$
+2. Halve: $Z_p+Z_s+Z_t=\tfrac12(Z_{ps}+Z_{pt}+Z_{st})$
+3. Subtract test 3 ($Z_s+Z_t$): this leaves $Z_p$
+4. Subtract test 2 ($Z_p+Z_t$): this leaves $Z_s$
+5. Subtract test 1 ($Z_p+Z_s$): this leaves $Z_t$
+:::
+
+:::result
 $$Z_p=\tfrac12(Z_{ps}+Z_{pt}-Z_{st}),\quad Z_s=\tfrac12(Z_{ps}+Z_{st}-Z_{pt}),\quad Z_t=\tfrac12(Z_{pt}+Z_{st}-Z_{ps})$$
+:::
 
-One branch may come out slightly negative. That is only a feature of the star equivalent.
+**Memory rule:** add the two tests that contain the winding, subtract the one that does not, halve.
 
-**Off-nominal tap** $a:1$ with series admittance $y$ (tap on side $p$) gives a π circuit: series $y/a$, shunt at $p$ side $y(1-a)/a^2$, shunt at the other side $y(a-1)/a$.
+**Example.** $Z_{ps}=0.10$, $Z_{pt}=0.14$, $Z_{st}=0.06$ pu gives $Z_p=0.09$, $Z_s=0.01$, $Z_t=0.05$. Check: $Z_p+Z_s=0.10$.
+
+- One branch may come out slightly negative. It is a feature of the equivalent, not a real negative reactance.
+- Change of base first: ratings of the three windings usually differ.
+- Uses of the tertiary (delta): path for third-harmonic current, supplying auxiliaries, connecting capacitors or a synchronous condenser.
+
+## Off-nominal tap changing transformer
+
+**Nominal** ratio is the one already absorbed by the base voltages. A tap away from it leaves an extra ratio $a:1$ that must stay in the circuit.
+
+{{fig:offtap|Ideal tap with series admittance, and the π circuit that replaces it.}}
+
+:::derive π equivalent (tap on side p)
+1. Voltage after the ideal tap: $V_x=V_p/a$
+2. Current into q: $I_q=y\,(V_q-V_p/a)$
+3. Current through y from the tap side: $-I_q=y\,(V_p/a-V_q)$
+4. An ideal transformer keeps power, so $I_p=-I_q/a$
+5. $I_p=\dfrac{y}{a^2}V_p-\dfrac{y}{a}V_q$
+6. $I_q=-\dfrac{y}{a}V_p+y\,V_q$
+7. Series element = minus the off-diagonal term: $y/a$
+8. Shunt at p $=Y_{pp}-y/a=y(1-a)/a^2$
+9. Shunt at q $=Y_{qq}-y/a=y(a-1)/a$
+:::
+
+:::result
+$$Y_{pp}=\frac{y}{a^2},\quad Y_{qq}=y,\quad Y_{pq}=Y_{qp}=-\frac ya$$
+:::
+
+- $a=1$: both shunts vanish and only $y$ remains.
+- The two shunts have opposite signs: one acts like a capacitor, the other like a reactor.
+- In $Y_{bus}$ only the entries for buses p and q change.
+- Tap changing moves **reactive power** and voltage magnitude. A phase-shifting transformer moves real power and makes $Y_{bus}$ unsymmetrical.
+
+**Example.** $y=-j10$, $a=1.05$: series $-j9.52$, shunt at p $+j0.454$, shunt at q $-j0.476$.
 
 ## Load curves and tariff factors
 
@@ -111,12 +180,67 @@ One branch may come out slightly negative. That is only a feature of the star eq
 | Load factor | average load / maximum demand | ≤ 1 |
 | Demand factor | maximum demand / connected load | ≤ 1 |
 | Diversity factor | sum of individual maxima / maximum of the group | ≥ 1 |
-| Plant capacity factor | average load / installed capacity | ≤ 1 |
-| Plant use factor | energy generated / (capacity × running hours) | ≤ 1 |
+| Plant capacity factor | energy generated / (capacity × **all** hours of the period) | ≤ 1 |
+| Plant use factor | energy generated / (capacity × hours the plant **actually ran**) | ≤ 1 |
 
 A high load factor and high diversity factor both lower the cost per unit.
 
-**Load model (ZIP):** $\;P=P_0\left[a_1(V/V_0)^2+a_2(V/V_0)+a_3\right]$ with $a_1+a_2+a_3=1$ for constant impedance, current and power parts.
+### Diversity factor, explained
+
+Consumers do not reach their own maximum at the same moment.
+
+| Consumer | Own maximum | Time |
+|---|---|---|
+| Workshop | 40 kW | 10 am |
+| Office | 60 kW | 2 pm |
+| Homes | 50 kW | 8 pm |
+
+- Sum of individual maxima $=150$ kW.
+- But the station never sees all three peaks together. Suppose its highest load is 100 kW.
+- Diversity factor $=150/100=1.5$.
+- The station needs only about 100 kW of plant, not 150 kW. So a **higher** diversity factor means cheaper supply.
+- It can never be below 1. It equals 1 only if all peaks coincide.
+- Coincidence factor $=1/$diversity factor.
+
+### Capacity factor and use factor are not the same
+
+A 100 MW plant runs **6000 h** in a year (idle for 2760 h) and generates 360,000 MWh.
+
+| | Calculation | Value |
+|---|---|---|
+| Capacity factor | $360000/(100\times8760)$ | 0.41 |
+| Use factor | $360000/(100\times6000)$ | 0.60 |
+
+- Capacity factor asks: how much of the plant's whole-year ability was used?
+- Use factor asks: while it was running, how heavily was it loaded?
+- They are equal only if the plant runs all 8760 h.
+
+## ZIP load model
+
+Real loads change their power when voltage changes. ZIP splits a load into three parts:
+
+| Part | Meaning | Power varies as | Examples |
+|---|---|---|---|
+| **Z** | constant impedance | $V^2$ | heaters, incandescent lamps |
+| **I** | constant current | $V$ | some discharge lighting (approximately) |
+| **P** | constant power | does not vary | motor drives, electronic supplies |
+
+:::result
+$$P=P_0\left[a_1\left(\frac{V}{V_0}\right)^2+a_2\left(\frac{V}{V_0}\right)+a_3\right],\qquad a_1+a_2+a_3=1$$
+:::
+
+:::why The coefficients add up to 1
+1. $P_0$ is the power at rated voltage $V_0$
+2. At $V=V_0$ every voltage ratio equals 1
+3. The bracket becomes $a_1+a_2+a_3$
+4. The model must give $P=P_0$ there
+5. So the sum is exactly 1: the coefficients are **shares** of the rated load
+6. A sum of 0.9 or 1.1 would predict the wrong power at rated voltage
+:::
+
+**Example.** 50% Z, 20% I, 30% P at $V=0.95$ pu: $P/P_0=0.5(0.9025)+0.2(0.95)+0.3=0.941$.
+
+Reactive power has the same form with its own three coefficients.
 
 ## Key points
 
@@ -156,7 +280,12 @@ Average load $=175200/8760=20$ MW. Load factor $=0.5$, capacity factor $=0.333$.
 ## Symmetrical component power
 
 :::derive Three-phase power from sequence quantities
-$S=V_{abc}^TI_{abc}^*$. With $V_{abc}=AV_{012}$: $S=V_{012}^TA^TA^*I_{012}^*$, and $A^TA^*=3U$.
+1. $S=V_{abc}^T\,I_{abc}^*$
+2. Put $V_{abc}=AV_{012}$ and $I_{abc}=AI_{012}$
+3. Transpose rule: $(AV)^T=V^TA^T$
+4. $S=V_{012}^T\,(A^TA^*)\,I_{012}^*$
+5. $A^TA^*=3U$, where $U$ is the identity matrix
+6. So $S=3(V_0I_0^*+V_1I_1^*+V_2I_2^*)$
 :::
 
 :::result

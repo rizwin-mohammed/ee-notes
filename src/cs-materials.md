@@ -3,7 +3,11 @@
 ## Conduction
 
 :::derive
-In field $E$ carriers reach a mean drift velocity $v_d=\mu E$. Charge crossing unit area per second is $J=nqv_d=nq\mu E$, so $\sigma=nq\mu$. Electrons and holes drift oppositely but carry current the same way, so their terms add. In equilibrium generation equals recombination, which fixes $np$ at $n_i^2$ for a given temperature.
+1. Drift velocity: $v_d=\mu E$
+2. Current density: $J=nqv_d=nq\mu E$
+3. Compare with $J=\sigma E$: $\sigma=nq\mu$
+4. Electrons and holes both add to the current
+5. In equilibrium, generation = recombination, so $np=n_i^2$
 :::
 
 :::result

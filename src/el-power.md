@@ -28,7 +28,10 @@ Average output, continuous current, source peak $V_m$ (phase) or $V_{ml}$ (line)
 | 3-phase full converter | $\dfrac{3V_{ml}}{\pi}\cos\alpha$ |
 
 :::derive Full converter
-$$V_{dc}=\frac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\frac{2V_m}{\pi}\cos\alpha$$
+1. Output follows $V_m\sin\theta$ from $\alpha$ to $\pi+\alpha$
+2. $V_{dc}=\dfrac1\pi\displaystyle\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta$
+3. $=\dfrac{V_m}{\pi}[\cos\alpha-\cos(\pi+\alpha)]$
+4. $=\dfrac{2V_m}{\pi}\cos\alpha$
 :::
 
 **1-phase full converter, constant load current $I$:** fundamental rms $I_{s1}=2\sqrt2I/\pi=0.9I$, displacement factor $\cos\alpha$, current distortion factor $0.9$, pf $=0.9\cos\alpha$, THD $=48.4\%$.
@@ -40,7 +43,11 @@ $$V_{dc}=\frac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\frac{2V_m}{\pi
 {{fig:converters|The three basic converters.}}
 
 :::derive Volt-second balance
-In steady state the average inductor voltage is zero. Boost: $V_sDT+(V_s-V_o)(1-D)T=0$.
+1. Steady state: average inductor voltage is zero
+2. Boost, switch ON: $v_L=V_s$ for $DT$
+3. Switch OFF: $v_L=V_s-V_o$ for $(1-D)T$
+4. Sum: $V_sDT+(V_s-V_o)(1-D)T=0$
+5. So $V_o=V_s/(1-D)$
 :::
 
 | | $V_o/V_s$ | Inductor ripple $\Delta i$ | Critical L |
@@ -69,7 +76,10 @@ Square wave harmonics are odd with amplitude $1/n$; THD 48.3%. Single pulse widt
 ## AC controllers, cycloconverters, drives
 
 :::derive
-$V_{rms}^2=\dfrac1\pi\int_\alpha^{\pi}V_m^2\sin^2\theta\,d\theta=\dfrac{V_m^2}{2\pi}\left(\pi-\alpha+\dfrac{\sin2\alpha}{2}\right)$. Put $V_m=\sqrt2V_s$.
+1. $V_{rms}^2=\dfrac1\pi\displaystyle\int_\alpha^{\pi}V_m^2\sin^2\theta\,d\theta$
+2. Use $\sin^2\theta=(1-\cos2\theta)/2$
+3. $=\dfrac{V_m^2}{2\pi}\left(\pi-\alpha+\dfrac{\sin2\alpha}{2}\right)$
+4. Put $V_m=\sqrt2V_s$ and take the root
 :::
 
 :::result 1-phase AC voltage controller, R load
@@ -124,7 +134,12 @@ $1.35\times400\times0.866=467.8$ V.
 ## Series and parallel thyristor strings
 
 :::derive
-Off-state: the device with least leakage takes most voltage $V_D$; each of the other $n-1$ resistors carries $\Delta I_b$ more. $V_s=nV_D-(n-1)R\,\Delta I_b$, giving $R$. At turn-off the device with least stored charge recovers first and takes extra voltage $(n-1)\Delta Q/C$ shared the same way: $V_D=\dfrac1n\left(V_s+\dfrac{(n-1)\Delta Q}{C}\right)$.
+1. Off state: least-leakage device takes the most voltage $V_D$
+2. Other $n-1$ resistors carry $\Delta I_b$ more
+3. $V_s=nV_D-(n-1)R\,\Delta I_b$, which gives $R$
+4. Turn off: least stored charge recovers first
+5. It takes extra voltage shared through $C$
+6. $V_D=\dfrac1n\left(V_s+\dfrac{(n-1)\Delta Q}{C}\right)$, which gives $C$
 :::
 
 :::result String efficiency and equalising network
@@ -136,7 +151,10 @@ $R$ gives static (off-state) voltage sharing; $C$ (with a small series resistor)
 ## Charging a battery through a rectifier
 
 :::derive Average current, half wave through R
-The device conducts only while $v>E$: from $\theta_1=\sin^{-1}(E/V_m)$ to $\pi-\theta_1$. Average $(v-E)/R$ over one period.
+1. Device conducts only while $v>E$
+2. Starts at $\theta_1=\sin^{-1}(E/V_m)$
+3. Stops at $\pi-\theta_1$
+4. Average $(v-E)/R$ over a full period
 :::
 
 :::result
@@ -154,7 +172,12 @@ Load voltage cannot go negative, so average output rises; load current is smooth
 ## Voltage-commutated chopper
 
 :::derive
-The capacitor charged to $V_s$ is switched across the main SCR and discharges at constant load current $I_0$. The SCR stays reverse biased until $v_C$ reaches zero: $t_c=CV_s/I_0$. After turn-on the capacitor reverses through $L$ in half a resonant period, $\pi\sqrt{LC}$. The output averages these intervals times $f$.
+1. Capacitor charged to $V_s$ is switched across the SCR
+2. It discharges at constant load current $I_0$
+3. SCR stays reverse biased until $v_C=0$
+4. So $t_c=CV_s/I_0$
+5. Next turn on: capacitor reverses through $L$ in $\pi\sqrt{LC}$
+6. Output = sum of these intervals $\times f$
 :::
 
 :::result

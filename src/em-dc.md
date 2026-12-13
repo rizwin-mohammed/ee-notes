@@ -3,7 +3,11 @@
 ## EMF and torque
 
 :::derive Derivation
-A conductor cuts $P\phi$ webers per revolution in $60/N$ seconds, so its average emf is $P\phi N/60$. With $Z$ conductors in $A$ parallel paths there are $Z/A$ in series.
+1. One revolution: a conductor cuts $P\phi$ webers
+2. Time for one revolution $=60/N$ s
+3. EMF per conductor $=P\phi N/60$
+4. Conductors in series per path $=Z/A$
+5. $E=\dfrac{P\phi N}{60}\times\dfrac ZA$
 :::
 
 :::result
@@ -52,7 +56,12 @@ External characteristic: separately excited falls slightly; shunt falls more; se
 ## Losses, efficiency and tests
 
 :::derive
-Efficiency $=\dfrac{VI}{VI+W_c+I^2R}$. Divide by $I$ and minimise $W_c/I+IR$: $-W_c/I^2+R=0$, so $I^2R=W_c$. For power $P_m=EI_a=VI_a-I_a^2R_a$: $dP_m/dI_a=0$ gives $I_aR_a=V/2$.
+1. $\eta=\dfrac{VI}{VI+W_c+I^2R}$
+2. Minimise $W_c/I+IR$
+3. Derivative: $-W_c/I^2+R=0$
+4. So $I^2R=W_c$
+5. Maximum power: $P_m=VI_a-I_a^2R_a$
+6. $dP_m/dI_a=0$ gives $I_aR_a=V/2$
 :::
 
 :::result
@@ -83,7 +92,9 @@ The **field MMF is stationary**. The armature conductors rotate, but the commuta
 ## Reactance voltage and interpoles
 
 :::derive
-The current in a coil being commutated changes from $+I_c$ to $-I_c$ in time $T_c$. An inductance $L$ opposes this with average EMF $L\,\Delta i/\Delta t=L(2I_c)/T_c$.
+1. Coil current goes from $+I_c$ to $-I_c$
+2. Change $=2I_c$ in time $T_c$
+3. Average reactance voltage $=L\times 2I_c/T_c$
 :::
 
 :::result

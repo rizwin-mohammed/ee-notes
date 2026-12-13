@@ -9,8 +9,10 @@ Links: monopolar, bipolar, homopolar, back-to-back.
 ## Six-pulse converter
 
 :::derive Average DC voltage
-The bridge output follows the line voltage $\sqrt2V_L\cos\theta$ over $-30^\circ+\alpha$ to $30^\circ+\alpha$:
-$$V_d=\frac3\pi\int_{-\pi/6+\alpha}^{\pi/6+\alpha}\sqrt2V_L\cos\theta\,d\theta=\frac{3\sqrt2}{\pi}V_L\cos\alpha$$
+1. Output follows $\sqrt2V_L\cos\theta$
+2. From $-30^\circ+\alpha$ to $30^\circ+\alpha$, six times a cycle
+3. $V_d=\dfrac3\pi\displaystyle\int_{-\pi/6+\alpha}^{\pi/6+\alpha}\sqrt2V_L\cos\theta\,d\theta$
+4. $=\dfrac{3\sqrt2}{\pi}V_L\cos\alpha$
 :::
 
 With source reactance $X_c$, commutation takes an **overlap angle** $\mu$ and reduces voltage:
@@ -52,8 +54,11 @@ $P=\dfrac{V_1V_2}{X}\sin\delta$: a controller changes $V$, $X$ or $\delta$.
 | UPFC | series + shunt | V, X and δ |
 
 :::derive TCR susceptance
-The fundamental current of a thyristor-controlled reactor, firing angle $\alpha$ measured from the voltage zero ($90^\circ\le\alpha\le180^\circ$):
-$$B(\alpha)=\frac{2(\pi-\alpha)+\sin2\alpha}{\pi X_L}$$
+1. Voltage $v=V_m\sin\theta$, firing angle $\alpha$
+2. While conducting: $i=\dfrac{V_m}{X_L}(\cos\alpha-\cos\theta)$
+3. Take the fundamental of this current
+4. $I_1=\dfrac{V}{\pi X_L}[2(\pi-\alpha)+\sin2\alpha]$
+5. Divide by $V$: $B(\alpha)$
 :::
 
 SVC reactive output falls as $V^2$ at its limit; STATCOM current stays constant, so output falls only as $V$.

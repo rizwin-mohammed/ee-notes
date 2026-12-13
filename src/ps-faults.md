@@ -15,7 +15,11 @@ $X_d''<X_d'<X_d$. There is also a decaying **DC offset**, largest when the fault
 Use $X_d''$ for momentary duty, $X_d'$ for stability.
 
 :::derive
-$I_f=E/X_{th}=1/X_{th}$ pu at 1 pu pre-fault voltage, and fault MVA in pu $=VI=1/X_{th}$. Multiply by $S_{base}$; divide by $\sqrt3V$ for amperes.
+1. Pre-fault voltage 1 pu
+2. $I_f=1/X_{th}$ pu
+3. Fault MVA pu $=VI=1/X_{th}$
+4. Multiply by $S_{base}$
+5. Amperes: divide by $\sqrt3V$
 :::
 
 :::result Short-circuit level
@@ -32,6 +36,29 @@ $$\begin{bmatrix}V_a\\V_b\\V_c\end{bmatrix}=\begin{bmatrix}1&1&1\\1&a^2&a\\1&a&a
 - Power: $S=3(V_0I_0^*+V_1I_1^*+V_2I_2^*)$.
 - Neutral current $I_n=3I_0$. No neutral path means $I_0=0$.
 - Line-to-line voltages never contain zero sequence.
+
+### What A is, and why $A^TA^*=3U$
+
+$A$ is the **transformation matrix** that builds phase quantities from sequence quantities: $V_{abc}=AV_{012}$.
+
+$$A=\begin{bmatrix}1&1&1\\1&a^2&a\\1&a&a^2\end{bmatrix},\qquad a=1\angle120^\circ$$
+
+$U$ is the **identity (unit) matrix**, not a voltage.
+
+:::derive A transpose times A conjugate, line by line
+1. Operator facts: $a^2=1\angle240^\circ$, $a^3=1$, $1+a+a^2=0$
+2. $A$ is symmetric, so $A^T=A$
+3. Conjugating swaps the operators: $a^*=a^2$ and $(a^2)^*=a$
+4. So $A^*=\begin{bmatrix}1&1&1\\1&a&a^2\\1&a^2&a\end{bmatrix}$
+5. Row 1 × column 1: $1+1+1=3$
+6. Row 2 $(1,a^2,a)$ × column 2 $(1,a,a^2)$: $1+a^3+a^3=3$
+7. Row 3 × column 3: $1+a^3+a^3=3$
+8. Row 1 × column 2: $1+a+a^2=0$
+9. Row 2 × column 1: $1+a^2+a=0$
+10. Row 2 × column 3 $(1,a^2,a)$: $1+a^4+a^2=1+a+a^2=0$
+11. All diagonal terms are 3, all others 0: the product is $3U$
+12. Hence also $A^{-1}=\tfrac13A^*$
+:::
 
 ## Sequence impedances
 
@@ -58,7 +85,11 @@ Y–Δ (standard): positive sequence on the HV side leads LV by 30°; negative s
 Conditions: $I_b=I_c=0$, $V_a=Z_fI_a$.
 
 :::derive Derivation
-From the inverse transform, $I_0=I_1=I_2=I_a/3$: equal currents, so the networks are in **series**. And $V_0+V_1+V_2=Z_fI_a=3Z_fI_1$.
+1. LG fault on phase a: $I_b=I_c=0$
+2. Inverse transform: $I_0=I_1=I_2=I_a/3$
+3. Equal currents: networks in series
+4. Voltage: $V_a=V_0+V_1+V_2=Z_fI_a$
+5. So $V_0+V_1+V_2=3Z_fI_1$
 :::
 
 {{fig:seqlg|LG fault: series connection.}}
@@ -80,7 +111,11 @@ All three networks in **parallel**:
 $$I_1=\frac{E}{Z_1+Z_2\parallel(Z_0+3Z_f)},\qquad I_0=-I_1\frac{Z_2}{Z_2+Z_0+3Z_f},\qquad I_f=3I_0$$
 
 :::derive
-$I_{3\phi}=E/Z_1$, $I_{LL}=\sqrt3E/(Z_1+Z_2)=\dfrac{\sqrt3}{2}I_{3\phi}$, $I_{LG}=3E/(2Z_1+Z_0)$. $I_{LG}>I_{3\phi}$ when $3Z_1>2Z_1+Z_0$.
+1. $I_{3\phi}=E/Z_1$
+2. $I_{LL}=\sqrt3E/(Z_1+Z_2)=\dfrac{\sqrt3}{2}I_{3\phi}$ when $Z_1=Z_2$
+3. $I_{LG}=3E/(2Z_1+Z_0)$
+4. LG exceeds 3-phase when $3Z_1>2Z_1+Z_0$
+5. That is, when $Z_0<Z_1$
 :::
 
 :::result Which fault is worst?

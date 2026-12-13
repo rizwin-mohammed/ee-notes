@@ -16,8 +16,10 @@
 Fuel cost $C_i=a_i+b_iP_i+c_iP_i^2$; incremental cost $IC_i=b_i+2c_iP_i$.
 
 :::derive Lagrange method
-Minimise $\sum C_i$ with $\sum P_i=P_D+P_L$:
-$$\mathcal L=\sum C_i(P_i)+\lambda\left(P_D+P_L-\sum P_i\right),\qquad\frac{\partial\mathcal L}{\partial P_i}=0$$
+1. Minimise $\sum C_i$ with $\sum P_i=P_D+P_L$
+2. $\mathcal L=\sum C_i+\lambda(P_D+P_L-\sum P_i)$
+3. Set $\partial\mathcal L/\partial P_i=0$
+4. $\dfrac{dC_i}{dP_i}=\lambda\left(1-\dfrac{\partial P_L}{\partial P_i}\right)$
 :::
 
 :::result Coordination equation
@@ -34,7 +36,10 @@ Without losses: equal incremental costs. A unit at a limit is fixed there and th
 {{fig:droop|Governor droop characteristic.}}
 
 :::derive Steady state
-Governor: $\Delta P_m=-\dfrac1R\Delta f$. Load: $\Delta P_e=\Delta P_L+D\Delta f$. In steady state they are equal.
+1. Governor: $\Delta P_m=-\Delta f/R$
+2. Load: $\Delta P_e=\Delta P_L+D\Delta f$
+3. Steady state: $\Delta P_m=\Delta P_e$
+4. $\Delta f=-\dfrac{\Delta P_L}{D+1/R}$
 :::
 
 :::result

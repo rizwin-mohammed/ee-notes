@@ -158,3 +158,13 @@ exports.pfcphasor=svg(440,220,
  arr(30,60,400,60)+T(400,50,'V')+arr(30,60,214,198,'red')+T(225,210,'I₁ (load)','tred')+arr(214,198,214,122,'acc')+T(224,165,'I_C','tacc','start')+arr(30,60,214,122,'acc')+T(245,118,'I₂ = I₁ + I_C','tacc','start')+L(214,60,214,120,dash)+T(130,52,'I cos φ (unchanged)')+T(150,84,'φ₂')+T(70,120,'φ₁'));
 exports.chord=(()=>{let b=T(130,18,'full pitch: the two sides add fully')+arr(30,70,130,70,'acc')+arr(130,70,230,70,'acc')+T(130,95,'E + E = 2E');
  b+=T(420,18,'short pitch by α: they meet at an angle')+arr(310,100,410,100,'acc')+arr(410,100,496.6,50,'acc')+arr(310,100,496.6,50,'red')+L(410,100,470,100,dash)+T(448,93,'α')+T(420,135,'resultant 2E cos(α/2); for harmonic n use nα');return svg(580,145,b)})();
+const zb=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="4"/>`+T(x+w/2,y+20,t);
+const dot2=(x,y)=>`<circle cx="${x}" cy="${y}" r="4"/>`;
+exports.threew=svg(560,230,
+ T(130,18,'three windings')+[[90,70,'P'],[170,70,'S'],[130,140,'T']].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="48" fill="none"/>`+T(x,y+5,n,'tacc')).join('')+
+ T(420,18,'per-unit star equivalent')+L(290,90,310,90)+zb(310,75,62,'Z_p')+L(372,90,410,90)+dot2(410,90)+zb(440,45,62,'Z_s')+L(410,90,410,60)+L(410,60,440,60)+L(502,60,540,60)+zb(440,120,62,'Z_t')+L(410,90,410,135)+L(410,135,440,135)+L(502,135,540,135)+T(292,80,'P')+T(548,55,'S')+T(548,130,'T')+T(410,190,'the star point is fictitious (no real terminal)'));
+exports.offtap=svg(560,250,
+ T(140,18,'model: ideal tap a : 1, then y')+dot2(20,60)+T(20,48,'p')+L(20,60,80,60)+`<circle cx="100" cy="60" r="20" fill="none"/><circle cx="124" cy="60" r="20" fill="none"/>`+T(112,100,'a : 1')+L(144,60,170,60)+zb(170,45,60,'y')+L(230,60,270,60)+dot2(270,60)+T(270,48,'q')+
+ T(420,128,'equivalent π')+dot2(300,160)+T(300,148,'p')+L(300,160,370,160)+zb(370,145,90,'y / a')+L(460,160,540,160)+dot2(540,160)+T(540,148,'q')+
+ L(330,160,330,175)+`<rect x="314" y="175" width="32" height="40" rx="4"/>`+L(330,215,330,230)+L(314,230,346,230)+L(510,160,510,175)+`<rect x="494" y="175" width="32" height="40" rx="4"/>`+L(510,215,510,230)+L(494,230,526,230)+T(330,246,'y(1−a)/a²')+T(505,246,'y(a−1)/a'));
+exports.threewatt=(()=>{let b=T(280,16,'three wattmeters: one in each line, common point o');[['a',50],['b',110],['c',170]].forEach(([n,y],i)=>{b+=T(18,y+5,n)+L(35,y,110,y)+`<circle cx="130" cy="${y}" r="20" fill="none"/>`+T(130,y+5,'W'+(i+1))+arr(150,y,430,y,'acc')+L(130,y+20,130,y+32)+L(130,y+32,230+i*30,y+32)+L(230+i*30,y+32,230+i*30,215)});b+=L(230,215,330,215)+T(345,220,'o','tacc','start')+`<rect x="430" y="35" width="90" height="150" rx="8"/>`+T(475,115,'load');return svg(560,235,b)})();

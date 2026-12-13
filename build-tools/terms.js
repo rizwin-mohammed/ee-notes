@@ -1,0 +1,20 @@
+// [pattern, page, heading slug]
+module.exports=[
+ [/diversity factor/i,'ps-basics','diversity-factor-explained'],
+ [/(plant )?(capacity factor|use factor)/i,'ps-basics','capacity-factor-and-use-factor-are-not-the-same'],
+ [/\bZIP\b/,'ps-basics','zip-load-model'],
+ [/per[- ]unit (system|values?|impedance)|\bpu impedance\b/i,'ps-basics','per-unit-system'],
+ [/power[- ]factor (correction|improvement)/i,'ps-basics','power-factor-correction-why-how-how-far'],
+ [/three[- ]winding( transformer)?|tertiary/i,'ps-basics','three-winding-transformer'],
+ [/off[- ]nominal|tap[- ]changing/i,'ps-basics','off-nominal-tap-changing-transformer'],
+ [/symmetrical components?/i,'ps-faults','symmetrical-components'],
+ [/sequence impedances?|zero[- ]sequence/i,'ps-faults','sequence-impedances'],
+ [/(two|three)[- ]wattmeters?( method)?/i,'cs-measurements','three-wattmeter-method'],
+ [/slot harmonics?|distribution factor|pitch factor|chording|skewing/i,'em-synchronous','why-the-winding-shape-removes-harmonics'],
+ [/th[eé]venin/i,'cs-network','thevenin-and-norton-three-cases'],
+ [/maximum power transfer/i,'cs-network','maximum-power-transfer-all-cases'],
+ [/equali[sz]er rings?|dummy coils?|wave winding|lap winding/i,'em-dc','key-points-armature-winding'],
+ [/armature reaction|interpoles?/i,'em-dc','key-points-armature-reaction-and-commutation'],
+ [/race[- ]around/i,'el-digital','key-points-flip-flop-conversion'],
+ [/universal gates?/i,'el-digital','key-points-minimum-universal-gates'],
+];

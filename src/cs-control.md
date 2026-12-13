@@ -5,7 +5,10 @@
 {{fig:blockfb|Negative feedback loop.}}
 
 :::derive Closed loop
-$E=R-HC$ and $C=GE$, so $C(1+GH)=GR$.
+1. Summing point: $E=R-HC$
+2. Forward path: $C=GE$
+3. Substitute $E$: $C=G(R-HC)$
+4. Collect $C$: $C(1+GH)=GR$
 :::
 
 :::result
@@ -106,7 +109,12 @@ $s^4+4s^3+6s^2+4s+K$. Routh: third row $5,\ K$; next $(20-4K)/5=0$, so $K=5$.
 
 For $G=\dfrac{K}{s(s+a)}$ with inner feedback $sd$:
 :::derive
-Inner loop: $\dfrac{K/s(s+a)}{1+sd\,K/s(s+a)}=\dfrac{K}{s(s+a+Kd)}$. Close the unity loop: $T=\dfrac{K}{s^2+(a+Kd)s+K}$. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$: $\omega_n=\sqrt K$, $2\zeta\omega_n=a+Kd$. Then $K_v=\lim sG=K/(a+Kd)$.
+1. Inner loop: $\dfrac{K/s(s+a)}{1+sdK/s(s+a)}$
+2. Simplify: $\dfrac{K}{s(s+a+Kd)}$
+3. Close unity loop: $T=\dfrac{K}{s^2+(a+Kd)s+K}$
+4. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$
+5. So $\omega_n=\sqrt K$ and $2\zeta\omega_n=a+Kd$
+6. Ramp constant: $K_v=\lim sG=K/(a+Kd)$
 :::
 
 :::result

@@ -5,9 +5,11 @@ Every motor, generator, relay and instrument is one idea: energy passes between 
 ## Energy balance
 
 :::derive Conservation of energy
-Electrical input = increase of field energy + mechanical work (losses taken outside):
-$$i\,d\lambda=dW_f+F\,dx$$
-With $e=d\lambda/dt$, the electrical term $dW_e=ei\,dt=i\,d\lambda$. So an EMF must be induced for the source to deliver energy to the field.
+1. Electrical input = field energy rise + mechanical work
+2. $i\,d\lambda=dW_f+F\,dx$
+3. Induced EMF: $e=d\lambda/dt$
+4. So $dW_e=ei\,dt=i\,d\lambda$
+5. Without an induced EMF, no energy reaches the field
 :::
 
 ## Field energy and co-energy
@@ -19,7 +21,12 @@ Energy is the area between the magnetisation curve and the flux-linkage axis; co
 ## Force and torque
 
 :::derive
-$dW_f=i\,d\lambda-F\,dx$. Writing $W_f(\lambda,x)$ and comparing partial derivatives: $F=-\partial W_f/\partial x$ at constant $\lambda$. With $W_f'=\lambda i-W_f$: $dW_f'=\lambda\,di+F\,dx$, so $F=+\partial W_f'/\partial x$. Linear: $W_f'=\tfrac12L(x)i^2$.
+1. $dW_f=i\,d\lambda-F\,dx$
+2. At constant $\lambda$: $F=-\partial W_f/\partial x$
+3. Co-energy: $W_f'=\lambda i-W_f$
+4. $dW_f'=\lambda\,di+F\,dx$
+5. At constant $i$: $F=+\partial W_f'/\partial x$
+6. Linear system: $W_f'=\tfrac12L(x)i^2$
 :::
 
 :::result
@@ -37,7 +44,10 @@ for parallel plates, always attracting. The magnetic and electric cases are dual
 ## Singly and doubly excited machines
 
 :::derive
-Co-energy of two coupled coils: $W'=\tfrac12L_si_s^2+\tfrac12L_ri_r^2+Mi_si_r$. Differentiate with respect to $\theta$ at constant currents.
+1. Co-energy: $W'=\tfrac12L_si_s^2+\tfrac12L_ri_r^2+Mi_si_r$
+2. Hold both currents constant
+3. Differentiate with respect to $\theta$
+4. $T=\dfrac{i_s^2}{2}\dfrac{dL_s}{d\theta}+\dfrac{i_r^2}{2}\dfrac{dL_r}{d\theta}+i_si_r\dfrac{dM}{d\theta}$
 :::
 
 :::result Two windings (stator s, rotor r)

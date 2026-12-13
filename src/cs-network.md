@@ -23,7 +23,10 @@ $$R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}},\qquad R_{ab}=R_a+R_b+\frac{R_aR
 With dependent sources, find $Z_{th}=V_{oc}/I_{sc}$ or apply a test source; do not switch dependent sources off.
 
 :::derive Maximum power transfer
-$P=\dfrac{V^2R_L}{(R_{th}+R_L)^2}$. Setting $dP/dR_L=0$ gives $R_L=R_{th}$.
+1. Load power: $P=\dfrac{V^2R_L}{(R_{th}+R_L)^2}$
+2. Set $dP/dR_L=0$
+3. $(R_{th}+R_L)-2R_L=0$
+4. So $R_L=R_{th}$
 :::
 
 :::result
@@ -33,7 +36,10 @@ $P_{max}=V_{th}^2/4R_{th}$ (efficiency 50%). Complex load: $Z_L=Z_{th}^*$. Resis
 ## Transients
 
 :::derive First order
-RC charging: $V=RC\,dv/dt+v$. Solve: $v=V(1-e^{-t/RC})$.
+1. KVL: $V=RC\,\dfrac{dv}{dt}+v$
+2. Separate: $\dfrac{dv}{V-v}=\dfrac{dt}{RC}$
+3. Integrate with $v(0)=0$
+4. $v=V(1-e^{-t/RC})$
 :::
 
 :::result
@@ -154,7 +160,11 @@ By the usual convention an inductor absorbs lagging vars (delivers leading) and 
 The image impedances $Z_{i1},Z_{i2}$ are the pair such that port 1 sees $Z_{i1}$ when port 2 is terminated in $Z_{i2}$, and the reverse.
 
 :::derive
-With port 2 terminated in $Z_{i2}$: $Z_{in1}=\dfrac{AZ_{i2}+B}{CZ_{i2}+D}=Z_{i1}$. Looking into port 2 with $Z_{i1}$ at port 1: $\dfrac{DZ_{i1}+B}{CZ_{i1}+A}=Z_{i2}$. Solving the pair gives $Z_{i1}^2=AB/CD$ and $Z_{i2}^2=BD/AC$.
+1. Terminate port 2 in $Z_{i2}$: $Z_{i1}=\dfrac{AZ_{i2}+B}{CZ_{i2}+D}$
+2. Terminate port 1 in $Z_{i1}$: $Z_{i2}=\dfrac{DZ_{i1}+B}{CZ_{i1}+A}$
+3. Solve the pair
+4. $Z_{i1}^2=AB/CD$
+5. $Z_{i2}^2=BD/AC$
 :::
 
 :::result

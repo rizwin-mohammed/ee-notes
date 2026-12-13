@@ -5,7 +5,11 @@
 When the electric field at the conductor surface exceeds the breakdown strength of air (about 30 kV/cm peak, **21.1 kV/cm rms** at 25 °C and 76 cm Hg), the air near the surface ionises. You see a violet glow, hear hissing, and smell ozone.
 
 :::derive Disruptive voltage
-For two conductors with $D\gg r$, the surface gradient is $g=\dfrac{V_{ph}}{r\ln(D/r)}$. Setting $g$ to the breakdown value $g_0$, corrected for air density and surface roughness, gives the critical voltage.
+1. Two conductors, $D\gg r$
+2. Surface gradient: $g=\dfrac{V_{ph}}{r\ln(D/r)}$
+3. Breakdown occurs when $g=g_0$
+4. Correct $g_0$ for air density and surface roughness
+5. Solve for $V_{ph}$: critical voltage
 :::
 
 :::result Peek's relations (r and D in cm, kV rms to neutral)
@@ -33,13 +37,11 @@ Types: pin (up to 33 kV), suspension (higher voltages, discs added as needed), s
 Discs would share voltage equally if there were no capacitance to the tower. The charging current of $KC$ must also pass through the lower discs, so the disc next to the **line** takes the most voltage.
 
 :::derive Voltage distribution
-Number discs from the cross-arm. KCL at link $n$, with $V_n$ across disc $n$:
-
-$$\omega CV_{n+1}=\omega CV_n+\omega KC(V_1+\dots+V_n)$$
-
-$$V_{n+1}=V_n+K(V_1+\dots+V_n)$$
-
-So $V_2=(1+K)V_1$ and $V_3=(1+3K+K^2)V_1$.
+1. Number discs from the cross-arm
+2. KCL: $\omega CV_{n+1}=\omega CV_n+\omega KC(V_1+\dots+V_n)$
+3. Cancel $\omega C$: $V_{n+1}=V_n+K(V_1+\dots+V_n)$
+4. $V_2=(1+K)V_1$
+5. $V_3=(1+3K+K^2)V_1$
 :::
 
 :::result String efficiency
@@ -55,9 +57,11 @@ For static guard-ring cancellation, the ring capacitance to link $p$ of an $n$-d
 {{fig:sag|Level supports.}}
 
 :::derive Parabolic sag
-Take the lowest point as origin. For a length $x$ (≈ horizontal distance), moments about the point $(x,y)$ give $T\,y=wx\cdot x/2$, so $y=wx^2/2T$. At $x=L/2$:
-
-$$S=\frac{wL^2}{8T}$$
+1. Lowest point as origin
+2. Load on length $x$ is $wx$, acting at $x/2$
+3. Moments: $Ty=wx\cdot x/2$
+4. So $y=wx^2/2T$
+5. At $x=L/2$: $S=wL^2/8T$
 :::
 
 The exact curve is the catenary $y=\dfrac Tw\left[\cosh\dfrac{wx}{T}-1\right]$.
@@ -72,11 +76,12 @@ The exact curve is the catenary $y=\dfrac Tw\left[\cosh\dfrac{wx}{T}-1\right]$.
 {{fig:cable|Single-core cable.}}
 
 :::derive Stress and capacitance
-With charge $q$ per metre, $g(x)=q/2\pi\varepsilon x$. Integrating from $r$ to $R$: $V=\dfrac{q}{2\pi\varepsilon}\ln\dfrac Rr$. Eliminating $q$:
-
-$$g(x)=\frac{V}{x\ln(R/r)}$$
-
-Maximum at $x=r$. To minimise $g_{max}$ for fixed $V,R$, maximise $r\ln(R/r)$: derivative $\ln(R/r)-1=0$.
+1. Gradient: $g(x)=q/2\pi\varepsilon x$
+2. Voltage: $V=\dfrac{q}{2\pi\varepsilon}\ln\dfrac Rr$
+3. Remove $q$: $g(x)=\dfrac{V}{x\ln(R/r)}$
+4. Maximum at $x=r$
+5. To minimise it, maximise $r\ln(R/r)$
+6. Derivative: $\ln(R/r)-1=0$, so $R/r=e$
 :::
 
 :::result
@@ -104,7 +109,10 @@ Length doubles: capacitance doubles, insulation resistance **halves**.
 $$\text{fed one end: }V_{drop}=\frac{IR}{2},\qquad\text{fed both ends equal: }V_{drop,max}=\frac{IR}{8}$$
 
 :::derive Kelvin's law
-Annual cost against area $a$: $C=P_1+P_2a+P_3/a$. Set $dC/da=0$: $P_2-P_3/a^2=0$.
+1. Annual cost: $C=P_1+P_2a+P_3/a$
+2. Set $dC/da=0$
+3. $P_2-P_3/a^2=0$
+4. So variable capital charge = cost of losses
 :::
 
 :::result

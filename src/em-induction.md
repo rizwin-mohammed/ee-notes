@@ -5,7 +5,11 @@
 Three windings spaced 120° with currents 120° apart give
 
 :::derive
-Each phase gives a pulsating MMF $F_m\cos(\omega t-k120^\circ)\cos(\theta-k120^\circ)$, $k=0,1,2$. Use $\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$. The $(a-b)$ terms are equal and add to $\tfrac32F_m\cos(\omega t-\theta)$; the $(a+b)$ terms are $120^\circ$ apart and cancel.
+1. Phase $k$ MMF: $F_m\cos(\omega t-k120^\circ)\cos(\theta-k120^\circ)$
+2. Use $\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$
+3. The $(a-b)$ terms are equal: they add
+4. The $(a+b)$ terms are $120^\circ$ apart: they cancel
+5. Sum $=\tfrac32F_m\cos(\omega t-\theta)$
 :::
 
 :::result
@@ -19,7 +23,11 @@ Rotor frequency $=sf$, rotor emf $=sE_2$, rotor reactance $=sX_2$. Space harmoni
 {{fig:imeq|Core-loss resistance omitted.}}
 
 :::derive Splitting the rotor resistance
-Rotor current $I_2=sE_2/(R_2+jsX_2)=E_2/(R_2/s+jX_2)$. And $\dfrac{R_2}{s}=R_2+R_2\dfrac{1-s}{s}$: copper loss plus mechanical power.
+1. $I_2=\dfrac{sE_2}{R_2+jsX_2}$
+2. Divide by $s$: $I_2=\dfrac{E_2}{R_2/s+jX_2}$
+3. Split: $\dfrac{R_2}{s}=R_2+R_2\dfrac{1-s}{s}$
+4. First part: rotor copper loss
+5. Second part: mechanical power
 :::
 
 :::result
@@ -31,9 +39,10 @@ Rotor efficiency is $1-s$ (neglecting friction); overall efficiency is always lo
 ## Torque–slip
 
 :::derive Derivation
-Thevenin the stator side ($V_{th},R_{th},X_{th}$):
-$$T=\frac{3}{\omega_s}\cdot\frac{V_{th}^2\,R_2/s}{(R_{th}+R_2/s)^2+(X_{th}+X_2)^2}$$
-Set $dT/ds=0$.
+1. Thevenin the stator side: $V_{th},R_{th},X_{th}$
+2. $T=\dfrac{3}{\omega_s}\cdot\dfrac{V_{th}^2R_2/s}{(R_{th}+R_2/s)^2+(X_{th}+X_2)^2}$
+3. Set $dT/ds=0$
+4. Gives $\dfrac{R_2}{s_m}=\sqrt{R_{th}^2+(X_{th}+X_2)^2}$
 :::
 
 :::result
@@ -102,7 +111,11 @@ Take the point where motor torque $T_M$ meets load torque $T_L$. It is **stable 
 ## Torque ratios to remember
 
 :::derive
-$T\propto\dfrac{sR_2}{R_2^2+(sX_2)^2}$. Maximum at $s_m=R_2/X_2$. Divide $T$ at any slip by $T_{max}$ and substitute $R_2=s_mX_2$: $T/T_{max}=\dfrac{2ss_m}{s^2+s_m^2}$.
+1. $T\propto\dfrac{sR_2}{R_2^2+(sX_2)^2}$
+2. Maximum at $s_m=R_2/X_2$
+3. Divide $T$ by $T_{max}$
+4. Put $R_2=s_mX_2$
+5. $T/T_{max}=\dfrac{2ss_m}{s^2+s_m^2}$
 :::
 
 :::result
@@ -110,7 +123,10 @@ $$\frac{T_{fl}}{T_{max}}=\frac{2}{\dfrac{s_m}{s_{fl}}+\dfrac{s_{fl}}{s_m}},\qqua
 :::
 
 :::derive Where the second comes from
-$T=I_2^2R_2/(s\,\omega_s)$. At start $s=1$, so $T_{st}/T_{fl}=(I_{2st}/I_{2fl})^2s_{fl}$.
+1. $T=\dfrac{I_2^2R_2}{s\,\omega_s}$
+2. At start $s=1$
+3. Divide start by full load
+4. $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{2st}}{I_{2fl}}\right)^2s_{fl}$
 :::
 
 ## Efficiency estimate
@@ -185,7 +201,10 @@ Supply the rotor and short the stator. The rotor field turns at $N_s$ relative t
 ## Rotor current locus
 
 :::derive Circle for the rotor current
-$I_2=\dfrac{E_2}{\sqrt{(R_2/s)^2+x_2^2}}$ and $\sin\theta_2=\dfrac{x_2}{\sqrt{(R_2/s)^2+x_2^2}}$. Therefore $I_2=\dfrac{E_2}{x_2}\sin\theta_2$.
+1. $I_2=\dfrac{E_2}{\sqrt{(R_2/s)^2+x_2^2}}$
+2. $\sin\theta_2=\dfrac{x_2}{\sqrt{(R_2/s)^2+x_2^2}}$
+3. Divide: $I_2=\dfrac{E_2}{x_2}\sin\theta_2$
+4. This is the polar equation of a circle
 :::
 
 :::result

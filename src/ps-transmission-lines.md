@@ -35,14 +35,12 @@ Start from $L=\lambda/I$: find the flux linkage per ampere, per metre of conduct
 {{fig:internal|A shell inside the wire links only part of the current.}}
 
 :::derive Derivation
-Current inside radius $y$ is $I_y=I\,y^2/r^2$. Ampère's law on a circle of radius $y$:
-
-$$H_y\,2\pi y=I\frac{y^2}{r^2}\;\Rightarrow\; H_y=\frac{Iy}{2\pi r^2}$$
-
-Flux in the shell, per metre length: $d\phi=\mu_0H_y\,dy$. It links only the fraction $y^2/r^2$ of the conductor, so
-
-$$d\lambda=\frac{y^2}{r^2}d\phi=\frac{\mu_0 I}{2\pi r^4}y^3\,dy
-\quad\Rightarrow\quad\lambda_{int}=\frac{\mu_0I}{2\pi r^4}\int_0^r y^3dy=\frac{\mu_0 I}{8\pi}$$
+1. Current inside radius $y$: $I_y=Iy^2/r^2$
+2. Ampère: $H_y=\dfrac{Iy}{2\pi r^2}$
+3. Flux in shell: $d\phi=\mu_0H_y\,dy$
+4. It links the fraction $y^2/r^2$
+5. $d\lambda=\dfrac{\mu_0I}{2\pi r^4}y^3\,dy$
+6. Integrate 0 to $r$: $\lambda_{int}=\dfrac{\mu_0I}{8\pi}$
 :::
 
 :::result Internal inductance
@@ -54,13 +52,11 @@ $$L_{int}=\frac{\mu_0}{8\pi}=0.5\times10^{-7}\ \text{H/m, whatever the radius}$$
 {{fig:external|Outside the wire every flux line links the full current.}}
 
 :::derive Derivation
-For $y>r$: $H_y=I/2\pi y$, and the flux links all of $I$.
-
-$$\lambda_{ext}=\int_r^D\frac{\mu_0 I}{2\pi y}dy=2\times10^{-7}\,I\ln\frac{D}{r}$$
-
-Add the internal part:
-
-$$\lambda=2\times10^{-7}I\left(\frac14+\ln\frac Dr\right)=2\times10^{-7}I\left(\ln e^{1/4}+\ln\frac Dr\right)=2\times10^{-7}I\ln\frac{D}{re^{-1/4}}$$
+1. Outside: $H_y=I/2\pi y$, links all of $I$
+2. $\lambda_{ext}=2\times10^{-7}I\ln\dfrac Dr$
+3. Add internal part: $2\times10^{-7}I\left(\dfrac14+\ln\dfrac Dr\right)$
+4. Write $\dfrac14=\ln e^{1/4}$
+5. $\lambda=2\times10^{-7}I\ln\dfrac{D}{re^{-1/4}}$
 :::
 
 :::result
@@ -96,13 +92,12 @@ With unequal spacings the three phases have different flux linkages, so their vo
 {{fig:transpose|Each phase (black, blue, red) occupies each position for one third of the length.}}
 
 :::derive Derivation
-For phase $a$ in one section, with $I_a+I_b+I_c=0$:
-
-$$\lambda_a=2\times10^{-7}\left(I_a\ln\frac1{D_s}+I_b\ln\frac1{D_{ab}}+I_c\ln\frac1{D_{ac}}\right)$$
-
-Averaged over the three sections, both $I_b$ and $I_c$ see the mean of all three logarithms, which is $\ln(1/D_{eq})$. Then $I_b+I_c=-I_a$ gives
-
-$$\lambda_a=2\times10^{-7}I_a\ln\frac{D_{eq}}{D_s}$$
+1. $I_a+I_b+I_c=0$
+2. $\lambda_a=2\times10^{-7}\left(I_a\ln\dfrac1{D_s}+I_b\ln\dfrac1{D_{ab}}+I_c\ln\dfrac1{D_{ac}}\right)$
+3. Transpose: average over three sections
+4. $I_b$ and $I_c$ both see $\ln(1/D_{eq})$
+5. Put $I_b+I_c=-I_a$
+6. $\lambda_a=2\times10^{-7}I_a\ln\dfrac{D_{eq}}{D_s}$
 :::
 
 **Double circuit:** treat the two wires of a phase as one composite conductor. Placing them as a–b–c on one side and c–b–a (top to bottom) on the other keeps same-phase wires far apart, which raises $D_s$ and lowers $L$.
@@ -112,16 +107,12 @@ $$\lambda_a=2\times10^{-7}I_a\ln\frac{D_{eq}}{D_s}$$
 Charge sits on the **surface**, and there is no electric field inside the conductor. So there is no internal term, and the real radius $r$ is used.
 
 :::derive Derivation
-Gauss's law around a line charge $q$ C/m: $E=q/2\pi\varepsilon_0 y$. The voltage between distances $D_1$ and $D_2$ is
-
-$$V_{12}=\int_{D_1}^{D_2}E\,dy=\frac{q}{2\pi\varepsilon_0}\ln\frac{D_2}{D_1}$$
-
-**Single phase** (charges $+q$ and $-q$): add the two contributions.
-
-$$V_{ab}=\frac{q}{2\pi\varepsilon_0}\left[\ln\frac Dr-\ln\frac rD\right]=\frac{q}{\pi\varepsilon_0}\ln\frac Dr
-\;\Rightarrow\; C_{ab}=\frac{\pi\varepsilon_0}{\ln(D/r)}$$
-
-The neutral is midway, so $V_{an}=V_{ab}/2$ and capacitance to neutral doubles.
+1. Gauss: $E=q/2\pi\varepsilon_0y$
+2. $V_{12}=\dfrac{q}{2\pi\varepsilon_0}\ln\dfrac{D_2}{D_1}$
+3. Single phase: add effects of $+q$ and $-q$
+4. $V_{ab}=\dfrac{q}{\pi\varepsilon_0}\ln\dfrac Dr$
+5. $C_{ab}=\dfrac{\pi\varepsilon_0}{\ln(D/r)}$
+6. To neutral: $V_{an}=V_{ab}/2$, so capacitance doubles
 :::
 
 :::result
@@ -156,11 +147,11 @@ Every line is a two-port: $\;V_s=AV_r+BI_r$, $\;I_s=CV_r+DI_r$. Use per-phase va
 {{fig:tmodel|}}
 
 :::derive Derivation of nominal π
-Current in the series branch: $I=I_r+\frac Y2V_r$. Then
-
-$$V_s=V_r+ZI=\left(1+\frac{YZ}2\right)V_r+ZI_r$$
-
-$$I_s=I+\frac Y2V_s=Y\left(1+\frac{YZ}4\right)V_r+\left(1+\frac{YZ}2\right)I_r$$
+1. Series current: $I=I_r+\dfrac Y2V_r$
+2. $V_s=V_r+ZI$
+3. $V_s=\left(1+\dfrac{YZ}2\right)V_r+ZI_r$
+4. $I_s=I+\dfrac Y2V_s$
+5. $I_s=Y\left(1+\dfrac{YZ}4\right)V_r+\left(1+\dfrac{YZ}2\right)I_r$
 :::
 
 ### Voltage regulation
@@ -177,13 +168,12 @@ For a short line, approximately $\;\%VR\approx\dfrac{I_r(R\cos\phi\pm X\sin\phi)
 {{fig:element|A short element dx. Distance x is measured from the receiving end.}}
 
 :::derive Derivation
-With $z, y$ per unit length: $\;dV=I\,z\,dx$ and $dI=V\,y\,dx$, so
-
-$$\frac{dV}{dx}=zI,\qquad\frac{dI}{dx}=yV\qquad\Rightarrow\qquad\frac{d^2V}{dx^2}=zy\,V=\gamma^2V$$
-
-General solution: $V=K_1\cosh\gamma x+K_2\sinh\gamma x$.
-
-At $x=0$: $V=V_r$ gives $K_1=V_r$. Also $dV/dx=zI_r=K_2\gamma$, so $K_2=I_rz/\gamma=I_rZ_c$.
+1. $dV=Iz\,dx$ and $dI=Vy\,dx$
+2. So $\dfrac{dV}{dx}=zI$ and $\dfrac{dI}{dx}=yV$
+3. Differentiate: $\dfrac{d^2V}{dx^2}=\gamma^2V$, with $\gamma^2=zy$
+4. Solution: $V=K_1\cosh\gamma x+K_2\sinh\gamma x$
+5. At $x=0$: $K_1=V_r$
+6. Also $zI_r=K_2\gamma$, so $K_2=I_rZ_c$
 :::
 
 :::result
@@ -220,9 +210,11 @@ Remedy: shunt reactors. It is worse for longer lines, higher frequency and cable
 With $V_s\angle\delta$, $V_r\angle0$ and a series reactance $X$:
 
 :::derive Derivation
-$$S_r=V_r I^*=V_r\left(\frac{V_s\angle\delta-V_r}{jX}\right)^{\!*}$$
-
-Separating real and imaginary parts:
+1. $S_r=V_rI^*$
+2. $I=\dfrac{V_s\angle\delta-V_r}{jX}$
+3. Substitute and take the conjugate
+4. Separate real and imaginary parts
+5. $P=\dfrac{V_sV_r}{X}\sin\delta$, $Q=\dfrac{V_sV_r\cos\delta-V_r^2}{X}$
 :::
 
 :::result
@@ -268,9 +260,11 @@ A sudden voltage (switching or lightning) moves along the line as a wave with sp
 {{fig:reflect|A wave meeting a termination is partly reflected.}}
 
 :::derive Derivation
-At the load, $V=V^++V^-$, $I=(V^+-V^-)/Z_c$ and $V=Z_LI$. Substituting:
-
-$$V^++V^-=\frac{Z_L}{Z_c}(V^+-V^-)$$
+1. At the load: $V=V^++V^-$
+2. $I=(V^+-V^-)/Z_c$
+3. Also $V=Z_LI$
+4. $V^++V^-=\dfrac{Z_L}{Z_c}(V^+-V^-)$
+5. $\Gamma=\dfrac{V^-}{V^+}=\dfrac{Z_L-Z_c}{Z_L+Z_c}$
 :::
 
 :::result
@@ -332,7 +326,11 @@ $$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
 Earth raises capacitance only slightly (a fraction of a percent on high lines). Handy forms:
 
 :::derive
-Start from $L=2\times10^{-7}\ln(D/r')$ H/m. Multiply by 1000 m/km and by 1000 mH/H, and use $\ln x=2.303\log_{10}x$. For capacitance, $2\pi\varepsilon_0/\ln(D/r)$ with $\varepsilon_0=8.854\times10^{-12}$ gives the constants in the same way.
+1. Start: $L=2\times10^{-7}\ln(D/r')$ H/m
+2. Per km and in mH: multiply by $10^6$
+3. Use $\ln x=2.303\log_{10}x$
+4. $L=0.4605\log_{10}(D/r')$ mH/km
+5. Capacitance: same steps with $2\pi\varepsilon_0/\ln(D/r)$
 :::
 
 :::result
@@ -468,7 +466,10 @@ $1/(1-0.4)=1.67$.
 ### Reactor needed to hold voltage on no load
 
 :::derive Shunt reactor at the receiving end
-Lossless line, reactor $X$ at the receiving end: $I_r=V_r/jX$. Then $V_s=AV_r+BI_r=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$.
+1. Lossless line, reactor $X$ at receiving end
+2. $I_r=V_r/jX$
+3. $V_s=AV_r+BI_r$
+4. $V_s=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$
 :::
 
 :::result For $|V_s|=|V_r|$

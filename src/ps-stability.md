@@ -5,8 +5,11 @@ Stability is the ability of the system to stay in synchronism and at acceptable 
 ## Swing equation
 
 :::derive Derivation
-Newton's law for the rotor: $J\,d^2\theta_m/dt^2=T_m-T_e$. Write $\theta_m=\omega_{sm}t+\delta_m$, multiply by $\omega_m\approx\omega_{sm}$ to get power, and define the inertia constant
-$$H=\frac{\tfrac12J\omega_{sm}^2}{S}\ \ \text{(MJ/MVA = seconds)}$$
+1. Rotor: $J\,d^2\theta_m/dt^2=T_m-T_e$
+2. Write $\theta_m=\omega_{sm}t+\delta_m$
+3. Multiply by $\omega_m\approx\omega_{sm}$ to get power
+4. Define $H=\dfrac{\tfrac12J\omega_{sm}^2}{S}$
+5. Divide by rating $S$
 :::
 
 :::result
@@ -29,7 +32,11 @@ For a salient-pole machine: $P_e=\dfrac{EV}{X_d}\sin\delta+\dfrac{V^2}{2}\left(\
 Linearise about $\delta_0$:
 
 :::derive Derivation
-$$\frac{2H}{\omega_s}\Delta\ddot\delta+P_s\,\Delta\delta=0,\qquad P_s=\left.\frac{dP_e}{d\delta}\right|_{\delta_0}=P_{max}\cos\delta_0$$
+1. Swing equation at $\delta_0+\Delta\delta$
+2. $P_e\approx P_{e0}+P_s\Delta\delta$
+3. $P_s=dP_e/d\delta=P_{max}\cos\delta_0$
+4. $\dfrac{2H}{\omega_s}\Delta\ddot\delta+P_s\Delta\delta=0$
+5. Oscillates at $\omega_n=\sqrt{\omega_sP_s/2H}$
 :::
 
 :::result
@@ -45,9 +52,11 @@ Improve the limit: raise $E$ (excitation) or reduce $X$ (parallel lines, bundlin
 {{fig:pdelta|Accelerating area A1 must not exceed the available decelerating area A2.}}
 
 :::derive Derivation
-Multiply the swing equation by $2\,d\delta/dt$ and integrate:
-$$\left(\frac{d\delta}{dt}\right)^2=\frac{\omega_s}{H}\int_{\delta_0}^{\delta}(P_m-P_e)\,d\delta$$
-The rotor stops swinging away only if the speed returns to zero, so the net area must be zero.
+1. Multiply swing equation by $2\,d\delta/dt$
+2. Integrate
+3. $\left(\dfrac{d\delta}{dt}\right)^2=\dfrac{\omega_s}{H}\displaystyle\int_{\delta_0}^{\delta}(P_m-P_e)\,d\delta$
+4. Stable: speed deviation returns to zero
+5. So net area must be zero
 :::
 
 With pre-fault $P_1$, during-fault $P_2=r_1P_1$, post-fault $P_3=r_2P_1$ (peak values):
@@ -90,7 +99,10 @@ In balanced steady state $i_d,i_q$ are DC and $i_0=0$.
 ## Voltage stability
 
 :::derive Two-bus limit
-Source $E$, reactance $X$, load $P$ at unity pf: $P=\dfrac{EV}{X}\sin\delta$ and $0=\dfrac{EV}{X}\cos\delta-\dfrac{V^2}{X}$. So $V=E\cos\delta$ and $P=\dfrac{E^2}{2X}\sin2\delta$.
+1. $P=\dfrac{EV}{X}\sin\delta$
+2. Unity pf load: $0=\dfrac{EV}{X}\cos\delta-\dfrac{V^2}{X}$
+3. So $V=E\cos\delta$
+4. Substitute: $P=\dfrac{E^2}{2X}\sin2\delta$
 :::
 
 :::result
@@ -135,11 +147,18 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
 | HVDC or FACTS modulation | $P_e$ | changes the power flow in step with the swing |
 
 :::derive Why inertia and clearing time matter
-With $P_e=0$ during the fault, $\ddot\delta=\omega_sP_m/2H$. Integrating twice: $\Delta\delta=\dfrac{\omega_sP_m}{4H}t^2$. The angle falls with $1/H$ but rises with $t^2$, so halving the clearing time does far more than doubling the inertia.
+1. During fault $P_e=0$: $\ddot\delta=\omega_sP_m/2H$
+2. Integrate twice
+3. $\Delta\delta=\dfrac{\omega_sP_m}{4H}t^2$
+4. Angle falls as $1/H$, rises as $t^2$
+5. Halving clearing time beats doubling inertia
 :::
 
 :::derive Why lower reactance matters
-The operating angle is $\delta_0=\sin^{-1}(P_mX/EV)$. A smaller $X$ lowers $\delta_0$ and raises $\delta_{max}=\pi-\delta_0$ for the same post-fault condition, widening the room to swing.
+1. $\delta_0=\sin^{-1}(P_mX/EV)$
+2. Smaller $X$ gives smaller $\delta_0$
+3. And larger $\delta_{max}=\pi-\delta_0$
+4. So more room to swing
 :::
 
 ## Key points
@@ -181,7 +200,10 @@ $$\Delta\delta=\tfrac12\alpha t^2,\qquad\Delta\omega=\alpha t,\qquad N=N_s+\frac
 ## Dynamics of hunting
 
 :::derive Small oscillations of a round-rotor machine
-$M\ddot\delta+D\dot\delta+P_{max}\sin\delta=P_m$. About $\delta_0$: $M\Delta\ddot\delta+D\Delta\dot\delta+P_s\Delta\delta=0$, so $s=\dfrac{-D\pm\sqrt{D^2-4MP_s}}{2M}$.
+1. $M\ddot\delta+D\dot\delta+P_{max}\sin\delta=P_m$
+2. Linearise about $\delta_0$
+3. $M\Delta\ddot\delta+D\Delta\dot\delta+P_s\Delta\delta=0$
+4. $s=\dfrac{-D\pm\sqrt{D^2-4MP_s}}{2M}$
 :::
 
 :::result

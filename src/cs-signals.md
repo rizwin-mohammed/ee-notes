@@ -27,7 +27,11 @@ Rectangular pulse ↔ sinc.
 ## Sampling
 
 :::derive
-Sampling multiplies $x(t)$ by an impulse train of period $1/f_s$. In frequency this repeats the spectrum at every multiple of $f_s$. The copy centred at $f_s$ reaches down to $f_s-f_{max}$; it stays clear of the original only if $f_s-f_{max}>f_{max}$.
+1. Sampling multiplies $x(t)$ by an impulse train
+2. The spectrum then repeats every $f_s$
+3. The copy at $f_s$ reaches down to $f_s-f_{max}$
+4. No overlap needs $f_s-f_{max}>f_{max}$
+5. So $f_s>2f_{max}$
 :::
 
 :::result
@@ -47,7 +51,11 @@ $$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad W_N=e^{-j2\pi/N}$$
 Resolution $f_s/N$. Product of DFTs gives **circular** convolution; zero-pad to $N\ge L+M-1$ for linear.
 
 :::derive Radix-2 decimation in time
-Split into even and odd samples: $X[k]=E[k]+W_N^kO[k]$ and $X[k+N/2]=E[k]-W_N^kO[k]$. Repeat on each half.
+1. Split $x[n]$ into even and odd samples
+2. Take $N/2$-point DFTs $E[k]$ and $O[k]$
+3. $X[k]=E[k]+W_N^kO[k]$
+4. $X[k+N/2]=E[k]-W_N^kO[k]$
+5. Repeat on each half
 :::
 
 :::result

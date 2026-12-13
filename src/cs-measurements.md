@@ -29,12 +29,75 @@ Wattmeter errors: pressure-coil inductance makes it read high on lagging loads, 
 
 **Energy meter:** disc speed ∝ power when flux of pressure coil lags voltage by exactly 90° (lag adjustment). Brake magnet sets speed; **creeping** is stopped by two holes in the disc.
 
+## Three-wattmeter method
+
+Used for a **three-phase four-wire** system, or any unbalanced load where the neutral carries current.
+
+{{fig:threewatt|Each current coil is in a line; each pressure coil goes from its line to a common point o.}}
+
+- Each wattmeter reads (pressure-coil voltage) × (current-coil current) × cosine of the angle between them.
+- With o on the **neutral**, each meter reads the true power of its own phase.
+- Total $P=W_1+W_2+W_3$, balanced or not.
+
+:::derive Why the sum is the total power, wherever o is (3-wire)
+1. Instantaneous readings: $w_1=(v_a-v_o)i_a$, $w_2=(v_b-v_o)i_b$, $w_3=(v_c-v_o)i_c$
+2. Add: $\sum w=v_ai_a+v_bi_b+v_ci_c-v_o(i_a+i_b+i_c)$
+3. Three-wire system: $i_a+i_b+i_c=0$
+4. The last term vanishes, whatever $v_o$ is
+5. So $\sum w$ = instantaneous total power
+6. Average over a cycle: $P=W_1+W_2+W_3$
+7. Four-wire: the currents need not add to zero, so o **must** be the neutral
+:::
+
+**Blondel's theorem:** $N$ wires need $N-1$ wattmeters; with $N$ pressure coils to a floating common point, $N$ meters also work.
+
+| System | Wattmeters |
+|---|---|
+| 3-phase, 4-wire, unbalanced | 3 |
+| 3-phase, 3-wire | 2 |
+| 3-phase, balanced, neutral available | 1, then × 3 |
+
+**Example, balanced:** 400 V line, 10 A, pf 0.8. Each meter: $230.9\times10\times0.8=1847$ W. Total 5543 W.
+
+**Example, unbalanced 4-wire:** 230 V per phase; 5 A at pf 1, 8 A at 0.8, 10 A at 0.6. Readings 1150, 1472, 1380 W. Total 4002 W.
+
+### From three meters to two
+
+Join o to line b. Meter 2 then has zero voltage and reads nothing, so it is removed.
+
+$$W_1=V_{ab}I_a\cos(30^\circ+\phi),\qquad W_2=V_{cb}I_c\cos(30^\circ-\phi)$$
+
+:::derive Power factor from two readings (balanced, lagging)
+1. $W_1=V_LI_L\cos(30^\circ+\phi)$
+2. $W_2=V_LI_L\cos(30^\circ-\phi)$
+3. Sum: $W_1+W_2=\sqrt3V_LI_L\cos\phi=P$
+4. Difference: $W_2-W_1=V_LI_L\sin\phi$
+5. Reactive power: $Q=\sqrt3\,(W_2-W_1)$
+6. $\tan\phi=Q/P=\sqrt3\dfrac{W_2-W_1}{W_2+W_1}$
+:::
+
+Here $W_2$ is the **larger** reading for a lagging load.
+
+| pf | $\phi$ | Readings |
+|---|---|---|
+| 1 | 0° | equal |
+| 0.866 | 30° | one is double the other |
+| 0.5 | 60° | one is zero |
+| below 0.5 | above 60° | one is negative: reverse its pressure coil and subtract |
+| 0 | 90° | equal and opposite |
+
+**Single-phase, without a wattmeter** (for comparison): three-voltmeter method uses a series resistor R, $P=(V_3^2-V_1^2-V_2^2)/2R$; three-ammeter method uses a parallel resistor, $P=R\,(I_3^2-I_1^2-I_2^2)/2$.
+
 ## Bridges
 
 {{fig:bridge|AC bridge; D is the detector.}}
 
 :::derive
-No detector current means $Z_1$ and $Z_3$ carry the same current $I_1$, $Z_2$ and $Z_4$ the same $I_2$, and both detector ends are at equal potential: $I_1Z_1=I_2Z_2$ and $I_1Z_3=I_2Z_4$. Divide one by the other.
+1. No detector current, so $Z_1$ and $Z_3$ carry $I_1$
+2. $Z_2$ and $Z_4$ carry $I_2$
+3. Upper drops equal: $I_1Z_1=I_2Z_2$
+4. Lower drops equal: $I_1Z_3=I_2Z_4$
+5. Divide: $Z_1/Z_3=Z_2/Z_4$
 :::
 
 :::result Balance
@@ -96,7 +159,11 @@ Shunt $=100/9999=0.01$ Ω. Multiplier $=100/0.001-100=99.9$ kΩ.
 ## Moving iron torque
 
 :::derive Energy balance
-For a current $I$, a small movement $d\theta$ changes inductance by $dL$. Electrical input $I^2dL$ = increase in stored energy $\tfrac12I^2dL$ + work $T_d\,d\theta$.
+1. Current $I$, small movement $d\theta$, inductance change $dL$
+2. Electrical input $=I^2\,dL$
+3. Rise in stored energy $=\tfrac12I^2\,dL$
+4. Balance: $I^2dL=\tfrac12I^2dL+T_d\,d\theta$
+5. So $T_d=\tfrac12I^2\,dL/d\theta$
 :::
 
 :::result

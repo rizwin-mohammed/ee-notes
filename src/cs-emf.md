@@ -12,7 +12,10 @@ $$\mathbf F=\frac{Q_1Q_2}{4\pi\varepsilon r^2}\hat r,\quad\oint\mathbf D\cdot d\
 | Sphere, uniform volume charge, inside | $\rho r/3\varepsilon$ |
 
 :::derive Capacitance recipe
-Assume $\pm Q$, find $E$ by Gauss, integrate for $V$, then $C=Q/V$.
+1. Assume charges $+Q$ and $-Q$
+2. Find $E$ by Gauss's law
+3. Integrate: $V=\int E\,dl$
+4. Divide: $C=Q/V$
 :::
 
 Parallel plate $\varepsilon A/d$; coaxial $2\pi\varepsilon/\ln(b/a)$ per metre; isolated sphere $4\pi\varepsilon a$. Energy $\tfrac12CV^2$, density $\tfrac12\varepsilon E^2$.
@@ -43,14 +46,21 @@ Energy density $\tfrac12\mu H^2$. Reluctance $\mathcal R=l/\mu A$, flux $=NI/\ma
 | $\nabla\times\mathbf H=\mathbf J+\partial\mathbf D/\partial t$ | Ampère–Maxwell |
 
 :::derive Why displacement current
-$\nabla\cdot(\nabla\times\mathbf H)=0$ would force $\nabla\cdot\mathbf J=0$, contradicting continuity $\nabla\cdot\mathbf J=-\partial\rho/\partial t$. Adding $\partial\mathbf D/\partial t$ fixes it.
+1. Identity: $\nabla\cdot(\nabla\times\mathbf H)=0$ always
+2. If $\nabla\times\mathbf H=\mathbf J$ only, then $\nabla\cdot\mathbf J=0$
+3. But continuity says $\nabla\cdot\mathbf J=-\partial\rho/\partial t$
+4. Contradiction when charge changes
+5. Adding $\partial\mathbf D/\partial t$ removes it
 :::
 
 ## Waves
 
 :::derive Wave equation
-In a source-free region take the curl of Faraday's law and use $\nabla\cdot E=0$:
-$$\nabla^2\mathbf E=\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}$$
+1. Faraday: $\nabla\times\mathbf E=-\mu\,\partial\mathbf H/\partial t$
+2. Curl both sides: $\nabla\times\nabla\times\mathbf E=-\mu\,\partial(\nabla\times\mathbf H)/\partial t$
+3. Source free: $\nabla\times\mathbf H=\varepsilon\,\partial\mathbf E/\partial t$
+4. Identity, with $\nabla\cdot\mathbf E=0$: left side $=-\nabla^2\mathbf E$
+5. Result: $\nabla^2\mathbf E=\mu\varepsilon\,\partial^2\mathbf E/\partial t^2$
 :::
 
 :::result
@@ -93,7 +103,12 @@ $10/(2\pi\times0.02)=79.6$ A/m.
 $$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$$
 
 :::derive
-$\gamma^2=j\omega\mu(\sigma+j\omega\varepsilon)=-\omega^2\mu\varepsilon\left(1-j\dfrac{\sigma}{\omega\varepsilon}\right)$. For small $\sigma/\omega\varepsilon$, $\sqrt{1-jx}\approx1-jx/2$, so $\gamma\approx j\omega\sqrt{\mu\varepsilon}+\dfrac\sigma2\sqrt{\mu/\varepsilon}$. For large $\sigma/\omega\varepsilon$, $\gamma\approx\sqrt{j\omega\mu\sigma}=(1+j)\sqrt{\pi f\mu\sigma}$.
+1. $\gamma^2=j\omega\mu(\sigma+j\omega\varepsilon)$
+2. Rewrite: $\gamma^2=-\omega^2\mu\varepsilon\left(1-j\dfrac{\sigma}{\omega\varepsilon}\right)$
+3. Small $\sigma/\omega\varepsilon$: use $\sqrt{1-jx}\approx1-jx/2$
+4. Then $\gamma\approx j\omega\sqrt{\mu\varepsilon}+\dfrac\sigma2\sqrt{\mu/\varepsilon}$
+5. Large $\sigma/\omega\varepsilon$: $\gamma\approx\sqrt{j\omega\mu\sigma}$
+6. So $\gamma=(1+j)\sqrt{\pi f\mu\sigma}$
 :::
 
 :::result

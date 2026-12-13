@@ -5,7 +5,10 @@
 With $\phi=\phi_m\sin\omega t$: $e=-N\,d\phi/dt$, peak $N\omega\phi_m$, so
 
 :::derive
-$\phi=\phi_m\sin\omega t$, so $e=N\,d\phi/dt=N\omega\phi_m\cos\omega t$. RMS $=2\pi fN\phi_m/\sqrt2=4.44fN\phi_m$.
+1. Flux: $\phi=\phi_m\sin\omega t$
+2. EMF: $e=N\,d\phi/dt=N\omega\phi_m\cos\omega t$
+3. Peak $=2\pi fN\phi_m$
+4. RMS: divide by $\sqrt2$, giving $4.44fN\phi_m$
 :::
 
 :::result
@@ -33,7 +36,10 @@ $$\text{OC: }R_c=\frac{V^2}{P_0},\quad I_m=\sqrt{I_0^2-(V/R_c)^2}\qquad\text{SC:
 ## Voltage regulation
 
 :::derive
-$V_1'\approx V_2+I(R\cos\phi+X\sin\phi)$ from the phasor diagram (the component of the drop along $V_2$). Divide by $V_2$. Differentiate with respect to $\phi$: $-\epsilon_r\sin\phi+\epsilon_x\cos\phi=0$, so $\tan\phi=X/R$.
+1. From phasors: $V_1'\approx V_2+I(R\cos\phi+X\sin\phi)$
+2. Divide the drop by $V_2$: $\epsilon_r\cos\phi+\epsilon_x\sin\phi$
+3. Differentiate: $-\epsilon_r\sin\phi+\epsilon_x\cos\phi=0$
+4. So $\tan\phi=X/R$
 :::
 
 :::result
@@ -48,7 +54,10 @@ Core loss: $P_h=k_hfB_m^x$ ($x\approx1.6$), $P_e=k_ef^2B_m^2$. With $V/f$ consta
 $$\eta=\frac{xS\cos\phi}{xS\cos\phi+P_i+x^2P_{cu}}$$
 
 :::derive Maximum efficiency
-Divide by $x$: losses per unit output are $P_i/x+xP_{cu}$. Differentiate and set to zero: $P_i=x^2P_{cu}$.
+1. Loss per unit output $\propto P_i/x+xP_{cu}$
+2. Differentiate with respect to $x$
+3. $-P_i/x^2+P_{cu}=0$
+4. So $P_i=x^2P_{cu}$
 :::
 
 :::result
@@ -62,7 +71,11 @@ $$x_{max}=\sqrt{P_i/P_{cu,fl}}$$
 With $k=V_L/V_H$:
 
 :::derive
-With ratio $k=V_L/V_H<1$, only the voltage fraction $(1-k)$ of the input is transformed by magnetic action; the fraction $k$ passes by conduction. The winding is sized for the transformed part only, so for the same copper and core the throughput is $1/(1-k)$ times larger.
+1. Let $k=V_L/V_H<1$
+2. Fraction $k$ passes by conduction
+3. Fraction $(1-k)$ passes by magnetic action
+4. Winding is sized only for the magnetic part
+5. So throughput $=1/(1-k)$ times the winding rating
 :::
 
 :::result
@@ -128,7 +141,9 @@ $k=2/3$, rating $=10/(1/3)=30$ kVA.
 ## Inductances from core dimensions
 
 :::derive Self and mutual inductance
-Reluctance $\mathcal R=\dfrac{l}{\mu_0\mu_rA}$ and flux $\phi=NI/\mathcal R$. Linkage per ampere gives
+1. Reluctance: $\mathcal R=\dfrac{l}{\mu_0\mu_rA}$
+2. Flux: $\phi=NI/\mathcal R$
+3. Inductance = flux linkage per ampere
 :::
 
 :::result
@@ -140,7 +155,10 @@ $$L_1=\frac{N_1^2}{\mathcal R},\qquad L_2=\frac{N_2^2}{\mathcal R},\qquad M=\fra
 ## Autotransformer rating gain
 
 :::derive
-Series winding voltage is $V_H-V_L$ and it carries $I_H$, so the winding rating is $S_{2w}=(V_H-V_L)I_H$. The auto throughput is $S_{auto}=V_HI_H$. Divide.
+1. Series winding voltage $=V_H-V_L$, current $=I_H$
+2. Winding rating: $S_{2w}=(V_H-V_L)I_H$
+3. Auto throughput: $S_{auto}=V_HI_H$
+4. Divide: $\dfrac{S_{auto}}{S_{2w}}=\dfrac{V_H}{V_H-V_L}$
 :::
 
 :::result

@@ -9,6 +9,8 @@ const groups={
  'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics'],['cs-materials','Electrical materials']],
  'Mathematics':[['maths','Maths formula sheet']]};
 const has=id=>fs.existsSync(path.join(src,id+'.md'));
+const slug=t=>t.replace(/@@M\d+@@|<[^>]+>|&\w+;/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const terms=require('./terms.js');
 const pages=[['index','Home'],...Object.values(groups).flat().filter(p=>has(p[0]))];
 function math(s){const store=[];
  const keep=(t,d)=>{store.push(katex.renderToString(t.trim(),{displayMode:d,throwOnError:true,strict:false}));return `@@M${store.length-1}@@`};
@@ -28,11 +30,27 @@ function render(text){
   else if(l.trim()===':::'){flush();out.push(`</${stack.pop()}>`)}
   else buf.push(l);}
  flush();if(stack.length)throw Error('unclosed box');
- return back(out.join('\n'));}
+ return back(link(out.join('\n')));}
+// link the first use of a key term in each section to where it is explained
+let page='';const linked=new Set();
+function link(html){let sec='',skip=0,done=new Set();
+ return html.split(/(<[^>]+>)/).map(x=>{
+  if(/^<h2[\s>]/.test(x))done=new Set();
+  if(x[0]==='<'){if(/^<(a|h[1-6]|summary|figure|svg|code)[\s>]/.test(x))skip++;else if(/^<\/(a|h[1-6]|summary|figure|svg|code)>/.test(x))skip--;
+   return x}
+  if(skip){const last=x;if(skip===1&&last.trim()){sec=slug(last)}return x}
+  const hits=[];
+  for(const [re,pg,anchor] of terms){const key=pg+'#'+anchor;
+   if(done.has(key)||(pg===page&&sec===anchor))continue;
+   const m=x.match(re);if(!m)continue;
+   const a=m.index,b=a+m[0].length;if(hits.some(q=>a<q.b&&b>q.a))continue;
+   done.add(key);hits.push({a,b,h:`<a class="xref" href="${pg}.html#${anchor}">${m[0]}</a>`})}
+  hits.sort((p,q)=>q.a-p.a).forEach(q=>x=x.slice(0,q.a)+q.h+x.slice(q.b));
+  return x}).join('');}
 for(const [id,title] of pages){
- let body=render(fs.readFileSync(path.join(src,id+'.md'),'utf8'));
- const toc=[];let n=0;
- body=body.replace(/<h2>([\s\S]*?)<\/h2>/g,(_,t)=>{const a='s'+(++n);toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<h2 id="${a}">${t}</h2>`});
+ page=id;let body=render(fs.readFileSync(path.join(src,id+'.md'),'utf8'));
+ const toc=[],seen={};
+ body=body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_,h,t)=>{let a=slug(t.replace(/<span class="katex[\s\S]*<\/span>/g,' '))||'s';if(seen[a])a+='-'+(++seen[a]);else seen[a]=1;if(h==='h2')toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<${h} id="${a}">${t}</${h}>`});
  body=body.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
  let nav=`<a class="${id==='index'?'here':''}" href="index.html">Home</a>`;
  for(const [g,l] of Object.entries(groups)){const open=l.some(p=>p[0]===id)||(id==='index'&&g==='Power systems');
@@ -41,5 +59,5 @@ for(const [id,title] of pages){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>${title}</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav>${nav}</nav><main>${body}</main></div><script src="assets/app.js"></script></body></html>`);
+<div class="wrap"><nav>${nav}</nav><main>${body}</main></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>`);
  console.log(id,'ok');}

@@ -3,7 +3,11 @@
 ## Amplitude modulation
 
 :::derive AM power
-$s=A_c(1+m\cos\omega_mt)\cos\omega_ct$ has a carrier and two sidebands of amplitude $mA_c/2$.
+1. $s=A_c(1+m\cos\omega_mt)\cos\omega_ct$
+2. Expand: one carrier and two sidebands
+3. Each sideband amplitude $=mA_c/2$
+4. Power goes as amplitude squared
+5. $P_t=P_c(1+m^2/4+m^2/4)$
 :::
 
 :::result
@@ -23,7 +27,11 @@ A **PLL** (phase detector, low-pass filter, VCO) demodulates FM. A first-order l
 PAM varies amplitude, PWM width, PPM position. PCM samples, **quantises** and codes.
 
 :::derive
-Each of $f_s$ samples per second becomes $n$ bits. With step $\Delta=2V_m/2^n$ and uniform error, noise power $=\Delta^2/12$. A sine has power $V_m^2/2$. Ratio $=1.5\times4^n$, or $6.02n+1.76$ dB.
+1. $f_s$ samples per second, $n$ bits each: $R_b=nf_s$
+2. Step size: $\Delta=2V_m/2^n$
+3. Noise power $=\Delta^2/12$
+4. Sine signal power $=V_m^2/2$
+5. Ratio $=1.5\times4^n$, that is $6.02n+1.76$ dB
 :::
 
 :::result
@@ -35,7 +43,11 @@ $$R_b=n f_s,\qquad \text{SQNR}\approx6.02n+1.76\text{ dB},\qquad\text{error}\in[
 ## Noise and receivers
 
 :::derive
-Output noise of stage 1 referred to input is $F_1kTB$. The excess noise of stage 2, $(F_2-1)kTB$, divides by $G_1$ when referred to the input; that of stage 3 by $G_1G_2$. Add them. Hence the first stage dominates and should be low noise with high gain.
+1. Stage 1 noise referred to input: $F_1kTB$
+2. Stage 2 adds $(F_2-1)kTB$, divided by $G_1$
+3. Stage 3 adds $(F_3-1)kTB$, divided by $G_1G_2$
+4. Add all three
+5. So the first stage dominates
 :::
 
 :::result Noise figure and Friis formula

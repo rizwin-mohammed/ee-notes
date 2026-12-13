@@ -3,7 +3,11 @@
 ## EMF equation
 
 :::derive
-One full-pitch coil: average EMF per conductor $=$ flux cut per second $=P\phi N/60=2f\phi$. A turn has two conductors: $4f\phi$. RMS $=1.11\times4f\phi=4.44f\phi$ per turn. Multiply by turns per phase, then reduce by $k_p$ (coil sides not $180^\circ$ apart) and $k_d$ (coils spread in adjacent slots).
+1. EMF per conductor = flux cut per second $=P\phi N/60=2f\phi$
+2. One turn has two conductors: $4f\phi$
+3. RMS $=1.11\times4f\phi=4.44f\phi$
+4. Multiply by turns per phase $T$
+5. Multiply by $k_p$ (short pitch) and $k_d$ (distribution)
 :::
 
 :::result
@@ -73,7 +77,10 @@ Harmonics are unwanted because they distort the voltage, add copper and iron los
 A full-pitch coil has its sides one pole pitch apart, so their EMFs add directly. Shorten the span by $\alpha$ and the phasors differ by $\alpha$ for the fundamental but $n\alpha$ for harmonic $n$.
 
 :::derive Pitch factor
-Two phasors of size $E$ at angle $n\alpha$ have resultant $2E\cos(n\alpha/2)$. Divide by $2E$.
+1. Two coil-side EMFs, each $E$, at angle $n\alpha$
+2. Resultant $=2E\cos(n\alpha/2)$
+3. Full pitch resultant $=2E$
+4. Ratio: $k_{pn}=\cos(n\alpha/2)$
 :::
 
 :::result
@@ -87,7 +94,11 @@ $\alpha=60^\circ$ kills the 3rd, $36^\circ$ the 5th, $25.7^\circ$ the 7th. It al
 Coils of one phase sit in neighbouring slots, so their EMFs are not in phase: $\beta$ apart for the fundamental and $n\beta$ apart for harmonic $n$. The fundamental phasors are still almost in line, while the harmonic phasors fan out and largely cancel.
 
 :::derive Distribution factor
-$m$ equal phasors spaced $n\beta$ are chords of one circle of radius $R$. Each has length $2R\sin(n\beta/2)$ and their sum is the chord $2R\sin(nm\beta/2)$. Divide the sum by $m$ times one chord.
+1. $m$ equal phasors, $n\beta$ apart, are chords of one circle
+2. One chord $=2R\sin(n\beta/2)$
+3. Their vector sum $=2R\sin(nm\beta/2)$
+4. Divide sum by $m$ chords
+5. $k_{dn}=\dfrac{\sin(nm\beta/2)}{m\sin(n\beta/2)}$
 :::
 
 :::result
@@ -118,7 +129,11 @@ The fundamental loses under 7%, the 5th and 7th almost disappear, but **11 and 1
 ### 3. Slot harmonics and fractional-slot windings
 
 :::derive Why slot harmonics survive pitch and distribution
-With $S'$ slots per pole, $\beta=180^\circ/S'$. For $n=2S'k\pm1$: $n\beta=360^\circ k\pm\beta$. Turning a phasor by whole revolutions changes nothing, so these harmonics have the same $k_d$ and $k_p$ (in size) as the fundamental.
+1. $S'$ slots per pole: $\beta=180^\circ/S'$
+2. Take $n=2S'k\pm1$
+3. Then $n\beta=360^\circ k\pm\beta$
+4. Whole turns change nothing
+5. So $k_d$, $k_p$ equal the fundamental's (in size)
 :::
 
 For three phases with $q$ slots per pole per phase, the first pair is $6q\pm1$ (11 and 13 for $q=2$). They come from the slot openings, which the winding arrangement cannot hide.

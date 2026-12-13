@@ -18,7 +18,10 @@
 Hydro stations are usually far from load centres, in hill regions. Water is not consumed as a fuel, the plant has a very long physical life, and reservoirs also serve irrigation and flood control. Output is seasonal. Hydro supplied about 14% of the world's electricity in 2025 (Ember), a share that has been falling as other sources grow.
 
 :::derive Water power
-Mass flow $\rho Q$ falls through head $H$, releasing $\rho QgH$ joules per second.
+1. Mass flow $=\rho Q$
+2. It falls through head $H$
+3. Power $=\rho QgH$ watts
+4. Multiply by efficiency $\eta$
 :::
 
 :::result
@@ -126,7 +129,11 @@ Quick to erect and to start, no boiler or condenser, little water. The **compres
 ## Economics
 
 :::derive
-Total plant cost has a part independent of use (land, staff at the top), a part set by the size installed, which follows maximum demand (kW), and a part set by energy produced (fuel, kWh). Dividing by units generated shows cost per unit falling as load factor rises.
+1. Fixed part: land, top staff
+2. Demand part: follows installed size (kW)
+3. Energy part: fuel (kWh)
+4. Divide total by units generated
+5. Higher load factor: lower cost per unit
 :::
 
 :::result

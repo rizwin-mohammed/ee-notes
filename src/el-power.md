@@ -245,6 +245,105 @@ With series inductance $L$: $di/dt_{max}=V_s/L$.
 
 **Switching loss** (linear change of $v$ and $i$ over $t_{sw}$, inductive load): $P=\tfrac12VI\,t_{sw}f$ per transition.
 
+## Diode recovery and thyristor switching times <span class="tag">GATE</span> <span class="tag">IES</span>
+
+A diode that has been conducting keeps passing **reverse** current for $t_{rr}$ while stored charge $Q_{rr}$ is removed.
+
+:::derive Triangular recovery, fall of current at $di/dt$, recovery mostly in the first part
+1. $I_{RM}\approx t_{rr}\,\dfrac{di}{dt}$
+2. $Q_{rr}=\tfrac12I_{RM}t_{rr}$
+3. Eliminate one of the two
+:::
+
+:::result
+$$t_{rr}=\sqrt{\frac{2Q_{rr}}{di/dt}},\qquad I_{RM}=\sqrt{2Q_{rr}\,\frac{di}{dt}}$$
+:::
+
+Diode types: general purpose (slow, line frequency), fast recovery (choppers, inverters), Schottky (majority carriers, very small recovery, low drop, low voltage).
+
+| Thyristor interval | What happens |
+|---|---|
+| delay time | anode current 0 to 10% |
+| rise time | 10% to 90%; depends on the load |
+| spread time | conduction spreads over the whole junction |
+| reverse recovery $t_{rr}$ | charge leaves the outer junctions |
+| gate recovery $t_{gr}$ | charge recombines at the middle junction |
+| device turn-off time $t_q=t_{rr}+t_{gr}$ | far longer than turn-on |
+
+The **circuit** turn-off time $t_c$ (time the device is reverse biased) must exceed $t_q$. Converter-grade SCRs: $t_q$ about 50–100 µs; inverter-grade: a few to 50 µs.
+
+**Minimum gate pulse width:** the gate must stay until the anode current reaches the latching current $I_L$. Pure L load: $t=LI_L/V$. RL load: $t=-\tau\ln(1-I_LR/V)$. Example: 100 V, $L=0.1$ H, $I_L=100$ mA gives 100 µs.
+
+**Surge and $I^2t$ ratings.** For the same heating, $I_{1/n}^2\dfrac{T}{2n}=I_1^2\dfrac T2$, so a surge lasting $1/n$ of a half cycle may be $\sqrt n$ times the one-half-cycle value $I_1$. The fuse $I^2t$ must be below the device $I^2t=I_1^2T/4$ (peak half-sine $I_1$).
+
+**Heat sink.** Thermal resistances add: $P=\dfrac{T_j-T_A}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$. Better cooling or lower ambient raises the current rating.
+
+## Firing circuits, GTO, TRIAC and DIAC <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+| Firing circuit | Range of $\alpha$ | Note |
+|---|---|---|
+| resistance | 0 to $90^\circ$ | gate voltage in phase with supply, so it cannot fire after the peak |
+| RC | 0 to nearly $180^\circ$ | capacitor voltage lags |
+| UJT relaxation oscillator | wide, stable | sharp pulses, synchronised by the supply |
+| pulse transformer or optocoupler | | isolate the control circuit from power |
+
+:::derive UJT oscillator frequency
+1. The capacitor charges through $R$ towards $V_{BB}$
+2. It fires when $v_C=V_P=\eta V_{BB}+V_D\approx\eta V_{BB}$
+3. $\eta V_{BB}=V_{BB}(1-e^{-T/RC})$
+:::
+
+:::result
+$$T=RC\ln\frac1{1-\eta},\qquad f=\frac1T$$
+$\eta$ is the intrinsic stand-off ratio.
+:::
+
+- **GTO:** turned off by a large negative gate current (turn-off gain about 3 to 5).
+- **TRIAC:** bidirectional, gate triggered by either polarity; most sensitive in the first quadrant ($MT_2$ and gate positive). Poor for strongly inductive loads and high frequency because of its low $dv/dt$ capability.
+- **DIAC:** no gate; breaks over in either direction near 30 V; used to trigger TRIACs.
+
+## Dual converters and quadrants <span class="tag">GATE</span>
+
+| Quadrant | $V$, $I$ | DC machine |
+|---|---|---|
+| I | +, + | forward motoring |
+| II | +, − | forward braking |
+| III | −, − | reverse motoring |
+| IV | −, + | reverse braking |
+
+A full converter gives $\pm V$ with current one way (two quadrants); a semiconverter only one quadrant. A **dual converter** is two full converters back to back, giving all four, with $\alpha_1+\alpha_2=180^\circ$ so that their average voltages are equal.
+
+| | Non-circulating current | Circulating current |
+|---|---|---|
+| operation | one converter at a time | both together |
+| reactor between them | none | needed |
+| changeover | dead time, slower | immediate and smooth |
+| losses, rating | lower | higher |
+
+| Chopper class | Quadrants |
+|---|---|
+| A | I |
+| B | II (regeneration) |
+| C | I and II |
+| D | I and IV |
+| E | all four |
+
+**Chopper-controlled rotor resistance:** a diode bridge on the rotor, a smoothing reactor, and a chopper across resistance $R$ give $R_{eff}=R(1-D)$.
+
+## Isolated DC–DC converters <span class="tag">IES</span>
+
+$n=N_2/N_1$, continuous conduction, ideal.
+
+| Converter | $V_o$ | Note |
+|---|---|---|
+| flyback | $nV_s\dfrac{D}{1-D}$ | transformer stores the energy; low power |
+| forward | $nV_sD$ | needs core reset winding; $D<0.5$ with equal reset turns |
+| push-pull (centre-tapped output) | $2nV_sD$ | $D<0.5$ per switch |
+| half bridge | $nV_sD$ | switches see $V_s$ |
+| full bridge | $2nV_sD$ | highest power |
+
+**Critical capacitance** (boundary at which the capacitor voltage just reaches zero) in a buck converter: $C_c=\dfrac{1-D}{16Lf^2}$; critical inductance $L_c=\dfrac{(1-D)R}{2f}$.
+
 ## Scaling and proportionality
 
 | Change | Effect |

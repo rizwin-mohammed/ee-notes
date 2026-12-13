@@ -168,3 +168,14 @@ exports.offtap=svg(560,250,
  T(420,128,'equivalent π')+dot2(300,160)+T(300,148,'p')+L(300,160,370,160)+zb(370,145,90,'y / a')+L(460,160,540,160)+dot2(540,160)+T(540,148,'q')+
  L(330,160,330,175)+`<rect x="314" y="175" width="32" height="40" rx="4"/>`+L(330,215,330,230)+L(314,230,346,230)+L(510,160,510,175)+`<rect x="494" y="175" width="32" height="40" rx="4"/>`+L(510,215,510,230)+L(494,230,526,230)+T(330,246,'y(1−a)/a²')+T(505,246,'y(a−1)/a'));
 exports.threewatt=(()=>{let b=T(280,16,'three wattmeters: one in each line, common point o');[['a',50],['b',110],['c',170]].forEach(([n,y],i)=>{b+=T(18,y+5,n)+L(35,y,110,y)+`<circle cx="130" cy="${y}" r="20" fill="none"/>`+T(130,y+5,'W'+(i+1))+arr(150,y,430,y,'acc')+L(130,y+20,130,y+32)+L(130,y+32,230+i*30,y+32)+L(230+i*30,y+32,230+i*30,215)});b+=L(230,215,330,215)+T(345,220,'o','tacc','start')+`<rect x="430" y="35" width="90" height="150" rx="8"/>`+T(475,115,'load');return svg(560,235,b)})();
+exports.circle=svg(580,330,
+ '<g transform="translate(45,0)">'+arr(40,90,500,90)+T(492,80,'P_r')+arr(330,320,330,15)+T(350,24,'Q_r')+
+ `<circle cx="170" cy="250" r="200" fill="none" stroke-dasharray="0"/>`.replace('200','190')+
+ dot2(170,250)+T(150,272,'centre','tacc')+arr(170,250,344,174,'acc')+T(120,190,'radius V_sV_r/B','tacc')+dot2(344,174)+T(356,170,'operating point','','start')+
+ L(170,250,360,250,dash)+`<path d="M220 250A50 50 0 0 0 215.8 230" fill="none"/>`+T(248,240,'θ_B−δ')+L(170,250,170,60,dash)+dot2(360,250)+T(372,268,'P_r max (δ = θ_B)','tred','start')+'</g>');
+exports.stclair=(()=>{const X=k=>60+k*0.5,Y=m=>260-m*70;let b=arr(60,260,560,260)+arr(60,260,60,20)+T(70,20,'load / SIL','','start')+T(540,295,'km');
+ [0,200,400,600,800].forEach(k=>b+=L(X(k),260,X(k),265)+T(X(k),280,k));[1,2,3].forEach(m=>b+=L(55,Y(m),60,Y(m))+T(42,Y(m)+5,m));
+ b+=`<path class="acc" d="M${X(80)} ${Y(3)}C${X(150)} ${Y(2.2)} ${X(250)} ${Y(1.5)} ${X(320)} ${Y(1.3)}S${X(600)} ${Y(1.0)} ${X(900)} ${Y(.85)}" fill="none"/>`+L(X(0),Y(3),X(80),Y(3),'acc')+L(X(80),260,X(80),Y(3),dash)+L(X(320),260,X(320),Y(1.3),dash)+L(60,Y(1),X(900),Y(1),dash)+T(X(190),Y(3.05),'thermal','tred')+T(X(200),Y(2.4),'voltage drop','tred','start')+T(X(500),Y(1.5),'stability','tred');return svg(580,305,b)})();
+exports.bewley=(()=>{let b=L(90,40,90,330)+L(430,40,430,330)+T(90,20,'source  Γ = −1/3')+T(430,20,'load  Γ = +1/2');
+ [['+66.7',90,40,430,90],['+33.3',430,90,90,140],['−11.1',90,140,430,190],['−5.6',430,190,90,240],['+1.9',90,240,430,290]].forEach(([t,x1,y1,x2,y2])=>{b+=arr(x1,y1,x2,y2,'acc')+T((x1+x2)/2,(y1+y2)/2-9,t,'tacc')});
+ [['0',40],['2T',140],['4T',240]].forEach(([t,y])=>b+=T(60,y+5,t));[['T : 100',90],['3T : 83.3',190],['5T : 86.1',290]].forEach(([t,y])=>b+=T(445,y+5,t,'','start'));return svg(540,345,b+T(260,335,'time runs downwards; final value 85.7 V'))})();

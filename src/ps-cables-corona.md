@@ -119,6 +119,16 @@ $$\text{fed one end: }V_{drop}=\frac{IR}{2},\qquad\text{fed both ends equal: }V_
 The economic area makes the annual charge on the area-dependent capital equal to the annual cost of energy lost: $a=\sqrt{P_3/P_2}$.
 :::
 
+### Feeder with a tapped load
+
+Work from the far end. Add section currents as phasors referred to **one reference**, then add each section's drop $IZ$. If a load pf is given "with respect to the voltage at that point", rotate its current by that point's voltage angle.
+
+<span class="tag">IES 2014</span> A single-phase distributor has total loop impedance $0.3+j0.4$ Ω. The far end takes 80 A at 0.8 lagging at 220 V; the mid-point M takes 50 A at 0.707 lagging with respect to its own voltage. Find the sending-end voltage and pf.
+
+:::answer
+$I_1=64-j48$ A. $V_M=220+I_1(0.15+j0.2)=239.2+j5.6$ V. $I_2=50\angle(1.34^\circ-45^\circ)$. Total $I=100.2-j82.5$ A. $V_s=V_M+I(0.15+j0.2)=271.1\angle2.8^\circ$ V, pf $=0.74$ lagging.
+:::
+
 ## Neutral earthing
 
 | Method | Earth-fault current | Healthy-phase voltage | Used at |

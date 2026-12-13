@@ -2,6 +2,14 @@
 
 Four numbers describe a line: series resistance $R$, series inductance $L$, shunt capacitance $C$ and shunt conductance $G$ (usually neglected). This chapter finds $L$ and $C$ from the geometry, then uses them to predict voltages, currents and power.
 
+## Conventions used on this page
+
+- **Balanced and transposed** line, unless stated.
+- Line constants $A,B,C,D$, $Z$, $Y$ are **per phase**.
+- In power formulas: put $V_s,V_r$ as **line-to-line** kV to get **three-phase** MW and MVAr; put **phase** voltages to get **per-phase** power.
+- Conductors are non-magnetic ($\mu_r=1$) unless stated.
+- Symbols: $\delta$ load angle, $\delta_s$ skin depth, $\theta_A,\theta_B$ angles of $A$ and $B$, $\alpha+j\beta=\gamma$ propagation constant.
+
 ## Formulas at a glance
 
 | Quantity | Formula |
@@ -14,6 +22,37 @@ Four numbers describe a line: series resistance $R$, series inductance $L$, shun
 | Surge impedance, SIL | $Z_c=\sqrt{L/C},\;\; SIL=V_{LL}^2/Z_c$ |
 | Real power received, lossless short line | $P=\dfrac{V_sV_r}{X}\sin\delta$ |
 
+## Voltage levels in India
+
+| Class | Levels |
+|---|---|
+| Low | 230 V single phase, 400/415 V three phase |
+| Distribution (high voltage) | 11, 22, 33 kV |
+| Sub-transmission and transmission | 66, 110, 132, 220 kV |
+| Extra high | 400 kV, 765 kV |
+| HVDC | ±500 kV and ±800 kV links, and a ±320 kV VSC link |
+
+765 kV is the highest AC level in service. A 1200 kV test station exists at Bina, and a 1150 kV corridor was being planned in late 2026. Kerala's transmission uses 66, 110, 220 and 400 kV. Books use differing names for the bands (HV, EHV, UHV), so quote the numbers.
+
+## Conductors
+
+- **Solid:** strong, but stiff and with more skin effect.
+- **Stranded:** flexible. With $n$ layers of equal strands (counting the centre wire as the first), strands $=3n^2-3n+1$ and overall diameter $=(2n-1)d$.
+- **AAC** all aluminium; **AAAC** alloy; **ACSR** aluminium on a steel core, steel for strength and aluminium for current.
+
+## Typical line parameters (for sanity checks)
+
+Approximate positive-sequence values at 50 Hz. Use the data in the question when given.
+
+| Line | R (Ω/km) | X (Ω/km) | B (µS/km) | $Z_c$ (Ω) | SIL (MW) |
+|---|---|---|---|---|---|
+| 132 kV, ACSR Panther | 0.15 | 0.40 | 2.9 | 375 | 47 |
+| 220 kV, ACSR Zebra | 0.078 | 0.40 | 2.9 | 375 | 130 |
+| 400 kV, twin Moose | 0.031 | 0.33 | 3.5 | 310 | 515 |
+| 765 kV, quad Bersimis | 0.012 | 0.28 | 4.3 | 260 | 2250 |
+
+Cables: $Z_c$ about 30–60 Ω and $C$ roughly ten to thirty times that of an overhead line.
+
 ## Resistance and skin effect
 
 $$R_{dc}=\frac{\rho l}{A},\qquad \frac{R_2}{R_1}=\frac{T+t_2}{T+t_1}$$
@@ -22,9 +61,9 @@ $T\approx228$ °C for aluminium and $234.5$ °C for copper.
 
 **Why AC resistance is higher.** Filaments near the centre are linked by more flux than those near the surface, so they have more reactance. Current therefore crowds towards the surface (**skin effect**), using less of the cross-section. The skin depth is
 
-$$\delta=\sqrt{\frac{2\rho}{\omega\mu}}$$
+$$\delta_s=\sqrt{\frac{2\rho}{\omega\mu}}$$
 
-It gets stronger with higher frequency, larger diameter and higher permeability. **Proximity effect** is the same kind of crowding caused by a neighbouring conductor's field, important in cables.
+The skin **depth** $\delta_s$ becomes **smaller** as $f$ or $\mu$ rises. The skin **effect** ($R_{ac}/R_{dc}$) becomes **stronger** with higher $f$, higher $\mu$ and larger radius, because what matters is $r/\delta_s$. **Proximity effect** is the same kind of crowding caused by a neighbouring conductor's field, important in cables.
 
 ## Inductance
 
@@ -68,6 +107,8 @@ A single-phase line has two such conductors in series: $L_{loop}=4\times10^{-7}\
 "Inductance **per conductor**" uses $2\times10^{-7}$. "**Loop** inductance" uses $4\times10^{-7}$. $r'$ is a fictitious hollow tube radius that has the same total flux as the solid wire.
 :::
 
+If the conductor is magnetic, $L_{int}=\mu_0\mu_r/8\pi$ and $r'=re^{-\mu_r/4}$. The external flux is unchanged.
+
 ### Stranded and bundled conductors: GMR and GMD
 
 - **GMR** ($D_s$): geometric mean of all distances *within* one phase, including each strand's own $r'$. For $n$ strands there are $n^2$ distances, so take the $n^2$-th root.
@@ -100,7 +141,38 @@ With unequal spacings the three phases have different flux linkages, so their vo
 6. $\lambda_a=2\times10^{-7}I_a\ln\dfrac{D_{eq}}{D_s}$
 :::
 
-**Double circuit:** treat the two wires of a phase as one composite conductor. Placing them as a–b–c on one side and c–b–a (top to bottom) on the other keeps same-phase wires far apart, which raises $D_s$ and lowers $L$.
+### Composite conductors: the general formula
+
+Phase X has $m$ strands, phase Y has $n$ strands.
+
+:::result
+$$D_m=\sqrt[mn]{\prod_{i=1}^{m}\prod_{j=1}^{n}D_{ij}},\qquad D_s=\sqrt[m^2]{\prod_{i=1}^{m}\prod_{k=1}^{m}D_{ik}}\ \ (D_{ii}=r'),\qquad L_X=2\times10^{-7}\ln\frac{D_m}{D_s}$$
+:::
+
+**Example.** Each side of a single-phase line has two wires of radius 5 mm, 0.2 m apart vertically; the sides are 5 m apart.
+
+1. $D_m=(5\times5\times\sqrt{25.04}\times\sqrt{25.04})^{1/4}=5.002$ m
+2. $D_s=\sqrt{0.7788\times0.005\times0.2}=0.0279$ m
+3. $L_X=2\times10^{-7}\ln(5.002/0.0279)=1.038\ \mu$H/m
+4. Loop inductance $=2L_X=2.08$ mH/km
+
+### Double-circuit three-phase line
+
+Phase A is made of conductors $a$ and $a'$, and so on.
+
+:::result
+1. Between phases: $D_{AB}=\sqrt[4]{D_{ab}D_{ab'}D_{a'b}D_{a'b'}}$, similarly $D_{BC},D_{CA}$
+2. $D_{eq}=\sqrt[3]{D_{AB}D_{BC}D_{CA}}$
+3. Within a phase: $D_{sA}=\sqrt{D_s\,D_{aa'}}$, similarly $D_{sB},D_{sC}$
+4. $D_{s,eq}=\sqrt[3]{D_{sA}D_{sB}D_{sC}}$
+5. $L=2\times10^{-7}\ln(D_{eq}/D_{s,eq})$ H/m per phase
+:::
+
+For capacitance use the same steps with the real radius $r$ in place of $D_s$. Placing a–b–c on one side and c–b–a on the other (top to bottom) keeps same-phase wires far apart, raising $D_{s,eq}$ and lowering $L$.
+
+### Untransposed line
+
+With unequal spacing, the mutual fluxes from the other two currents do not cancel to one real logarithm. Writing $I_b=a^2I_a$ and $I_c=aI_a$ leaves a term with $j$ in $\lambda_a/I_a$. So each phase has a different, **complex** "inductance": the imaginary part behaves like a resistance that is positive in one phase and negative in another. Result: unequal voltage drops and unbalance.
 
 ## Capacitance
 
@@ -128,11 +200,67 @@ $$C_n=\frac{2\pi\varepsilon_0}{\ln\dfrac{D_{eq}}{r}-\ln\dfrac{\sqrt[3]{H_{12}H_{
 
 Earth **increases** $C$ slightly.
 
+### Single conductor near earth
+
+$$C_{an}=\frac{2\pi\varepsilon}{\ln\left(\dfrac dr\cdot\dfrac{2h}{\sqrt{4h^2+d^2}}\right)}$$
+
+for height $h$ with the return conductor $d$ away.
+
 :::trap Useful check
 $LC=\mu_0\varepsilon_0$ if internal flux is ignored, so wave speed $1/\sqrt{LC}\approx3\times10^8$ m/s on an overhead line. Anything that lowers $L$ raises $C$.
 :::
 
+## What changes L and C
+
+| Increase in | L | C |
+|---|---|---|
+| Length | up | up |
+| Phase spacing | up | down |
+| Conductor radius or bundle size | down | up |
+| Height above ground | positive sequence: no change; zero sequence: changes | down (earth effect weakens) |
+| Unsymmetrical spacing, untransposed | phases become unequal | |
+
+Earth raises capacitance only slightly (a fraction of a percent on high lines). Handy forms:
+
+:::derive
+1. Start: $L=2\times10^{-7}\ln(D/r')$ H/m
+2. Per km and in mH: multiply by $10^6$
+3. Use $\ln x=2.303\log_{10}x$
+4. $L=0.4605\log_{10}(D/r')$ mH/km
+5. Capacitance: same steps with $2\pi\varepsilon_0/\ln(D/r)$
+:::
+
+:::result
+$$L=0.4605\log_{10}\frac{D}{r'}\ \text{mH/km},\qquad C_{an}=\frac{0.02413}{\log_{10}(D/r)}\ \mu\text{F/km},\qquad C_{ab}=\frac{0.01207}{\log_{10}(D/r)}\ \mu\text{F/km}$$
+:::
+
+**Bundling** (usual from about 220–400 kV) raises GMR, lowers surface field, raises the disruptive voltage, lowers $L$, raises $C$, lowers $Z_c$ and raises SIL.
+
+## Sequence values, hollow conductors and interference
+
+| Quantity | Positive = negative | Zero |
+|---|---|---|
+| Series impedance | $Z_1=Z_2$ | $Z_0\approx2.5$ to $3.5\,Z_1$ |
+| Capacitance | $C_1=C_2$ | $C_0<C_1$ |
+
+- Zero-sequence current returns through earth and ground wire, so $Z_0$ depends strongly on the earth path. See <a class="xref" href="ps-faults.html#sequence-impedances">sequence impedances on the Faults page</a>.
+- **Hollow or expanded conductors** (EHV): larger outer diameter for the same metal, so lower surface gradient, less corona and less skin effect.
+- **Interference:** a power line current induces voltage in a nearby communication circuit. For one power conductor at distances $D_1$, $D_2$ from the two communication wires:
+
+$$M=2\times10^{-7}\ln\frac{D_2}{D_1}\ \text{H/m},\qquad V=\omega MI\ \text{per metre}$$
+
+With go and return power conductors $a,b$ and communication wires $1,2$: $M=2\times10^{-7}\ln\dfrac{D_{a2}D_{b1}}{D_{a1}D_{b2}}$. **Transposition** makes the induced voltages cancel.
+
 ## Short and medium lines
+
+### Length classes
+
+| Class | Usual limit | By frequency × length (some books) |
+|---|---|---|
+| Short | below 80 km | below about 4000 Hz·km |
+| Medium | 80–250 km (some books: up to 160 km) | 4000–12000 Hz·km |
+| Long | above that | above 12000 Hz·km |
+
 
 Every line is a two-port: $\;V_s=AV_r+BI_r$, $\;I_s=CV_r+DI_r$. Use per-phase values with $Z=(r+j\omega L)l$ and $Y=j\omega Cl$.
 
@@ -163,6 +291,15 @@ For a short line, approximately $\;\%VR\approx\dfrac{I_r(R\cos\phi\pm X\sin\phi)
 - **Zero** regulation: leading load with $\tan\phi=R/X$.
 - **Maximum** regulation: lagging load with $\tan\phi=X/R$.
 
+- The two zero and maximum conditions come from the **approximate** drop formula. With $Z\angle\theta$: maximum regulation at lagging $\phi=\theta$; zero regulation near leading $\phi=90^\circ-\theta$. The exact zero condition is $\cos(\theta+\phi)=-\dfrac{IZ}{2V_r}$ with $\phi$ leading.
+
+### Efficiency and charging current
+
+- Any line: $\eta=P_r/P_s$.
+- Short line only (same current everywhere): $\eta=P_r/(P_r+3I^2R)$.
+- Charging current per phase: $I_c=\omega C V_{ph}\,l$.
+- Three-phase charging reactive power: $Q_c=\omega C V_{LL}^2\,l$.
+
 ## Long lines
 
 {{fig:element|A short element dx. Distance x is measured from the receiving end.}}
@@ -183,6 +320,25 @@ $$\gamma=\sqrt{zy}=\alpha+j\beta,\qquad Z_c=\sqrt{z/y}$$
 
 **Equivalent π** (exact, unlike nominal π): $\;Z'=Z\dfrac{\sinh\gamma l}{\gamma l}$, $\quad\dfrac{Y'}{2}=\dfrac Y2\dfrac{\tanh(\gamma l/2)}{\gamma l/2}$.
 
+### Series form (quick approximation)
+
+$$A=D\approx1+\frac{ZY}2,\qquad B\approx Z\left(1+\frac{ZY}6\right),\qquad C\approx Y\left(1+\frac{ZY}6\right)$$
+
+## Two-port relations worth memorising
+
+**Open and short circuit tests** from the sending end, for a symmetrical line:
+
+$$Z_{oc}=\frac AC,\qquad Z_{sc}=\frac BD,\qquad Z_c=\sqrt{Z_{oc}Z_{sc}},\qquad\tanh\gamma l=\sqrt{Z_{sc}/Z_{oc}}$$
+
+**Cascade:** multiply the matrices in order, $\begin{bmatrix}A&B\\C&D\end{bmatrix}=M_1M_2$.
+
+**Parallel** lines:
+
+$$A=\frac{A_1B_2+A_2B_1}{B_1+B_2},\qquad B=\frac{B_1B_2}{B_1+B_2},\qquad D=\frac{D_1B_2+D_2B_1}{B_1+B_2}$$
+$$C=C_1+C_2+\frac{(A_1-A_2)(D_2-D_1)}{B_1+B_2}$$
+
+**Receiving end from sending end** (uses $AD-BC=1$): $\;V_r=DV_s-BI_s,\;\; I_r=-CV_s+AI_s$.
+
 ## Surge impedance loading and Ferranti effect
 
 For a **lossless** line $\gamma=j\beta=j\omega\sqrt{LC}$, $Z_c=\sqrt{L/C}$, and
@@ -195,6 +351,16 @@ $$A=D=\cos\beta l,\quad B=jZ_c\sin\beta l,\quad C=\frac{j\sin\beta l}{Z_c}$$
 
 Typical $Z_c$: overhead about 250–400 Ω, cable about 30–60 Ω.
 
+### Loadability curve (St. Clair)
+
+{{fig:stclair|Approximate permissible loading against line length.}}
+
+| Length | What limits the load | Loading |
+|---|---|---|
+| below about 80 km | thermal rating | about 3 × SIL |
+| about 80–320 km | voltage drop (about 5%) | falls towards 1.3 × SIL |
+| above about 320 km | steady-state stability margin (30–35%, $\delta$ about 40–45°) | near or below SIL |
+
 ### Ferranti effect
 
 On no load or light load, the receiving-end voltage exceeds the sending-end voltage. With $I_r=0$:
@@ -205,7 +371,7 @@ $$V_r=\frac{V_s}{\cos\beta l}\approx V_s\left(1+\frac{\omega^2LCl^2}{2}\right)$$
 
 Remedy: shunt reactors. It is worse for longer lines, higher frequency and cables.
 
-## Power flow and compensation
+## Power flow
 
 With $V_s\angle\delta$, $V_r\angle0$ and a series reactance $X$:
 
@@ -223,9 +389,45 @@ $$P_r=\frac{V_sV_r}{X}\sin\delta,\qquad Q_r=\frac{V_sV_r}{X}\cos\delta-\frac{V_r
 
 $P$ depends mainly on the angle $\delta$, $Q$ mainly on the voltage difference.
 
-General line, with $A=|A|\angle\alpha$, $B=|B|\angle\beta$:
+### General line: both ends
 
-$$P_r=\frac{|V_s||V_r|}{|B|}\cos(\beta-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\beta-\alpha)$$
+$A=D=\lvert A\rvert\angle\theta_A$ and $B=\lvert B\rvert\angle\theta_B$.
+
+:::result Receiving end
+$$P_r=\frac{|V_s||V_r|}{|B|}\cos(\theta_B-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\theta_B-\theta_A)$$
+$$Q_r=\frac{|V_s||V_r|}{|B|}\sin(\theta_B-\delta)-\frac{|A||V_r|^2}{|B|}\sin(\theta_B-\theta_A)$$
+:::
+
+:::result Sending end
+$$P_s=\frac{|D||V_s|^2}{|B|}\cos(\theta_B-\theta_A)-\frac{|V_s||V_r|}{|B|}\cos(\theta_B+\delta)$$
+$$Q_s=\frac{|D||V_s|^2}{|B|}\sin(\theta_B-\theta_A)-\frac{|V_s||V_r|}{|B|}\sin(\theta_B+\delta)$$
+:::
+
+Line loss $=P_s-P_r$.
+
+Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\theta_B=\theta$.
+
+### Maximum power and the circle diagram
+
+$$P_{r,max}=\frac{|V_s||V_r|}{|B|}-\frac{|A||V_r|^2}{|B|}\cos(\theta_B-\theta_A)\quad\text{at }\delta=\theta_B$$
+
+At that point the load must be leading.
+
+{{fig:circle|Receiving-end power circle for fixed voltages.}}
+
+- Centre: $-\dfrac{|A||V_r|^2}{|B|}\angle(\theta_B-\theta_A)$
+- Radius: $\dfrac{|V_s||V_r|}{|B|}$
+
+**Fixed resistance, which $X$ gives the most power?**
+
+:::derive Best impedance for a given R
+1. $P_{max}=\dfrac{V_sV_r}{Z}-\dfrac{V_r^2R}{Z^2}$
+2. Differentiate with respect to $Z$: $-\dfrac{V_sV_r}{Z^2}+\dfrac{2V_r^2R}{Z^3}=0$
+3. So $Z=2RV_r/V_s$
+4. Only when $V_s=V_r$: $Z=2R$, so $X=\sqrt3R$
+:::
+
+## Reactive compensation
 
 | | Series capacitor | Shunt capacitor | Shunt reactor |
 |---|---|---|---|
@@ -233,25 +435,59 @@ $$P_r=\frac{|V_s||V_r|}{|B|}\cos(\beta-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\beta-
 | Used for | Power limit, stability | Voltage support at heavy load | Ferranti at light load |
 | Watch for | Subsynchronous resonance | Output falls as $V^2$ | — |
 
-## Two-port relations worth memorising
+### Series and shunt compensation
 
-**Open and short circuit tests** from the sending end, for a symmetrical line:
+For series compensation of degree $k=X_C/X_L$:
 
-$$Z_{oc}=\frac AC,\qquad Z_{sc}=\frac BD,\qquad Z_c=\sqrt{Z_{oc}Z_{sc}},\qquad\tanh\gamma l=\sqrt{Z_{sc}/Z_{oc}}$$
+$$P=\frac{V_sV_r}{X_L(1-k)}\sin\delta$$
 
-**Cascade:** multiply the matrices in order, $\begin{bmatrix}A&B\\C&D\end{bmatrix}=M_1M_2$.
+For a lossless line with series capacitor degree $k_{se}=X_C/X_L$ and **shunt reactor** degree $k_{sh}=B_L/B_C$ (for shunt capacitors use $1+k_{sh}$ in place of $1-k_{sh}$):
 
-**Parallel** lines:
+$$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})(1-k_{sh})}$$
 
-$$A=\frac{A_1B_2+A_2B_1}{B_1+B_2},\qquad B=\frac{B_1B_2}{B_1+B_2}$$
+Series capacitors raise SIL; shunt reactors lower it. Series compensation with $k$ usually 0.25–0.7 can resonate with turbine shaft modes at
 
-**Receiving end from sending end** (uses $AD-BC=1$): $\;V_r=DV_s-BI_s,\;\; I_r=-CV_s+AI_s$.
+$$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
 
-**Circle diagram:** for fixed $|V_s|$ and $|V_r|$, the locus of $P_r,Q_r$ is a circle with centre $-\dfrac{|A||V_r|^2}{|B|}\angle(\beta-\alpha)$ and radius $\dfrac{|V_s||V_r|}{|B|}$.
+(subsynchronous resonance).
 
-**Efficiency:** $\;\eta=\dfrac{P_r}{P_r+3I^2R}$. Receiving-end maximum power occurs at $\delta=\beta$:
+### Where a series capacitor sits
 
-$$P_{r,max}=\frac{|V_s||V_r|}{|B|}-\frac{|A||V_r|^2}{|B|}\cos(\beta-\alpha)$$
+Its voltage $-jIX_C$ opposes the inductive drop, so the voltage **jumps up** at the capacitor's location. Placing it mid-line or in two banks keeps the profile within limits.
+
+### Midpoint shunt compensation (SVC or STATCOM)
+
+The compensator holds the midpoint at the same voltage $V$ as both ends.
+
+:::derive Why the power limit doubles
+1. Without compensation: $P=\dfrac{V^2}{X}\sin\delta$
+2. With midpoint held, the line is two halves of reactance $X/2$
+3. Each half has angle $\delta/2$
+4. $P=\dfrac{V^2}{X/2}\sin\dfrac\delta2=\dfrac{2V^2}{X}\sin\dfrac\delta2$
+5. Maximum $=2V^2/X$, at $\delta=180^\circ$
+6. Compensator output: $Q_c=\dfrac{4V^2}{X}\left(1-\cos\dfrac\delta2\right)$
+:::
+
+### Sizing a shunt capacitor at the load
+
+1. Find $\delta$ from $P=\dfrac{V_sV_r}{X}\sin\delta$
+2. Reactive power the line delivers: $Q_r=\dfrac{V_sV_r}{X}\cos\delta-\dfrac{V_r^2}{X}$
+3. Capacitor: $Q_C=Q_{load}-Q_r$
+
+**Example.** $V_s=V_r=1$, $X=0.5$, load 1 pu at 0.8 lag: $\delta=30^\circ$, $Q_r=-0.268$, $Q_{load}=0.75$, so $Q_C=1.02$ pu.
+
+### Reactor needed to hold voltage on no load
+
+:::derive Shunt reactor at the receiving end
+1. Lossless line, reactor $X$ at receiving end
+2. $I_r=V_r/jX$
+3. $V_s=AV_r+BI_r$
+4. $V_s=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$
+:::
+
+:::result For $|V_s|=|V_r|$
+$$X=\frac{Z_c\sin\beta l}{1-\cos\beta l}=\frac{Z_c}{\tan(\beta l/2)},\qquad Q_{reactor}=\frac{V_r^2}{X}$$
+:::
 
 ## Travelling waves
 
@@ -277,90 +513,41 @@ $$\Gamma_v=\frac{Z_L-Z_c}{Z_L+Z_c},\qquad\tau_v=1+\Gamma_v=\frac{2Z_L}{Z_L+Z_c},
 | Short | zero | doubles |
 | $Z_L=Z_c$ | no reflection | no reflection |
 
-At a junction, $Z_L$ is the parallel combination of all outgoing lines. A series inductor or shunt capacitor slows the wave front.
+At a junction, $Z_L$ is the parallel combination of all outgoing lines.
 
-## Reactive compensation
+- Current: reflection $\Gamma_i=-\Gamma_v$, transmission $\tau_i=1+\Gamma_i=\dfrac{2Z_c}{Z_L+Z_c}$.
+- Velocity $v=1/\sqrt{LC}=c/\sqrt{\mu_r\varepsilon_r}$; lower in cables. $\beta=\omega\sqrt{LC}$, wavelength $2\pi/\beta$ (6000 km at 50 Hz overhead).
+- A line terminated in $Z_c$ behaves like an infinitely long line.
+- Surge power $P=V^2/Z_c=I^2Z_c$. The wave carries equal electric and magnetic energy: $\tfrac12CV^2=\tfrac12LI^2$ per metre.
+- **Distortionless line** (Heaviside): $R/L=G/C$. Then $\alpha=\sqrt{RG}$, $\beta=\omega\sqrt{LC}$, so all frequencies travel at one speed.
 
-For series compensation of degree $k=X_C/X_L$:
+### Surge meeting an inductor or capacitor
 
-$$P=\frac{V_sV_r}{X_L(1-k)}\sin\delta$$
+At the first instant an inductor behaves as an open circuit and a capacitor as a short. The change is then exponential.
 
-For a lossless line compensated by series degree $k_{se}$ and shunt degree $k_{sh}$:
-
-$$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})(1-k_{sh})}$$
-
-Series capacitors raise SIL; shunt reactors lower it. Series compensation with $k$ usually 0.25–0.7 can resonate with turbine shaft modes at
-
-$$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
-
-(subsynchronous resonance).
-
-## Voltage levels in India
-
-| Class | Levels |
+| Arrangement | Time constant |
 |---|---|
-| Low | 230 V single phase, 400/415 V three phase |
-| Distribution (high voltage) | 11, 22, 33 kV |
-| Sub-transmission and transmission | 66, 110, 132, 220 kV |
-| Extra high | 400 kV, 765 kV |
-| HVDC | ±500 kV and ±800 kV links, and a ±320 kV VSC link |
+| Inductor terminating line $Z_c$ | $L/Z_c$ (voltage $2V\to0$) |
+| Capacitor terminating line $Z_c$ | $CZ_c$ (voltage $0\to2V$) |
+| Series inductor between $Z_1$ and $Z_2$ | $L/(Z_1+Z_2)$ |
+| Shunt capacitor at junction of $Z_1$, $Z_2$ | $C\,\dfrac{Z_1Z_2}{Z_1+Z_2}$ |
 
-765 kV is the highest AC level in service. A 1200 kV test station exists at Bina, and a 1150 kV corridor was being planned in late 2026. Kerala's transmission uses 66, 110, 220 and 400 kV. Books use differing names for the bands (HV, EHV, UHV), so quote the numbers.
+For the two junction cases, the voltage passed into $Z_2$ is $\dfrac{2VZ_2}{Z_1+Z_2}\left(1-e^{-t/\tau}\right)$.
 
-## Conductors
+### Bewley lattice diagram (repeated reflections)
 
-- **Solid:** strong, but stiff and with more skin effect.
-- **Stranded:** flexible. With $x$ layers of equal strands (counting the centre wire as the first), strands $=3x^2-3x+1$ and overall diameter $=(2x-1)d$.
-- **AAC** all aluminium; **AAAC** alloy; **ACSR** aluminium on a steel core, steel for strength and aluminium for current.
+A 100 V step, source resistance 25 Ω, line 50 Ω with one-way time $T$, load 150 Ω.
 
-## What changes L and C
+{{fig:bewley|Each arrow is one wave; add the waves that have arrived to get the voltage.}}
 
-| Increase in | L | C |
-|---|---|---|
-| Length | up | up |
-| Phase spacing | up | down |
-| Conductor radius or bundle size | down | up |
-| Height above ground | (hardly) | down (earth effect weakens) |
-| Unsymmetrical spacing, untransposed | phases become unequal | |
+1. First wave: $100\times50/75=66.7$ V
+2. $\Gamma_{load}=(150-50)/200=+\tfrac12$, $\Gamma_{source}=(25-50)/75=-\tfrac13$
+3. Load voltage: 100 V at $T$, 83.3 V at $3T$, 86.1 V at $5T$
+4. Final: $100\times150/175=85.7$ V
 
-Earth raises capacitance only slightly (a fraction of a percent on high lines). Handy forms:
+### Trapped charge
 
-:::derive
-1. Start: $L=2\times10^{-7}\ln(D/r')$ H/m
-2. Per km and in mH: multiply by $10^6$
-3. Use $\ln x=2.303\log_{10}x$
-4. $L=0.4605\log_{10}(D/r')$ mH/km
-5. Capacitance: same steps with $2\pi\varepsilon_0/\ln(D/r)$
-:::
-
-:::result
-$$L=0.4605\log_{10}\frac{D}{r'}\ \text{mH/km},\qquad C_{an}=\frac{0.02413}{\log_{10}(D/r)}\ \mu\text{F/km},\qquad C_{ab}=\frac{0.01207}{\log_{10}(D/r)}\ \mu\text{F/km}$$
-:::
-
-Capacitance of a single conductor at height $h$ with the return conductor $d$ away, earth included: $C_{an}=\dfrac{2\pi\varepsilon}{\ln\left(\dfrac dr\cdot\dfrac{2h}{\sqrt{4h^2+d^2}}\right)}$.
-
-**Bundling** (usual from about 220–400 kV) raises GMR, lowers surface field, raises the disruptive voltage, lowers L, raises C, lowers $Z_c$ and raises SIL.
-
-## Length classes
-
-Short below 80 km; medium 80 to 160 km in some books and up to 250 km in others; long above that. State which you use.
-
-## Regulation and power-angle facts
-
-For impedance angle $\theta=\tan^{-1}X/R$: maximum regulation at lagging pf angle $\phi=\theta$; zero regulation at **leading** angle $\phi=90^\circ-\theta$. For a line of fixed resistance, the steady-state power limit is greatest when $X=\sqrt3R$.
-
-Short line, $Z\angle\theta$:
-$$P_r=\frac{V_sV_r}{Z}\cos(\theta-\delta)-\frac{V_r^2}{Z}\cos\theta,\qquad Q_r=\frac{V_sV_r}{Z}\sin(\theta-\delta)-\frac{V_r^2}{Z}\sin\theta$$
-
-The maximum $P_r$ occurs at $\delta=\theta$, where $Q_r=-\dfrac{V_r^2}{Z}\sin\theta$: the load must be leading.
-
-## Long line, series form
-
-$$A=D\approx1+\frac{ZY}2,\qquad B\approx Z\left(1+\frac{ZY}6\right),\qquad C\approx Y\left(1+\frac{ZY}6\right)$$
-
-## Waves on the line
-
-Velocity $v=1/\sqrt{LC}$, equal to $c/\sqrt{\mu_r\varepsilon_r}$; lower in cables. $\beta=\omega\sqrt{LC}$ and wavelength $\lambda=2\pi/\beta$ (6000 km at 50 Hz overhead). The instantaneous voltage is a function of both time and distance: the sum of an incident and a reflected wave. A line terminated in $Z_c$ behaves like an infinitely long line: there is no reflected wave.
+Opening a lightly loaded long line interrupts a capacitive current at a current zero, which is a voltage peak. The line can therefore stay charged at about **1 pu peak** (higher with the Ferranti rise). Reclosing against opposite-polarity source voltage can then give surges near 3 pu, which is why closing resistors or controlled switching are used.
 
 ## Key points
 
@@ -371,11 +558,71 @@ Velocity $v=1/\sqrt{LC}$, equal to $c/\sqrt{\mu_r\varepsilon_r}$; lower in cable
 - Larger spacing: $L$ up, $C$ down. Transposition balances the phases and reduces interference.
 - Earth raises capacitance slightly.
 - Short line < 80 km, medium 80–250 km, long > 250 km. $AD-BC=1$; $A=D$ for symmetry.
-- $Z_c=\sqrt{z/y}$: overhead about 400 Ω, cable about 40–60 Ω. SIL $=V^2/Z_c$.
+- $Z_c=\sqrt{z/y}$: overhead about 250–400 Ω, cable about 30–60 Ω. SIL $=V^2/Z_c$.
 - Load below SIL: receiving voltage rises (Ferranti), use shunt reactors. Above SIL: voltage drops, use capacitors.
 - Ferranti rise $\approx V_s\,\omega^2LCl^2/2$. Velocity $\approx3\times10^8$ m/s; 50 Hz wavelength 6000 km.
 
-## Previous-year questions
+## Practice numericals
+
+**1.** Four identical strands of radius $r$ touch each other in a 2 × 2 square. Find the GMR.
+
+:::answer
+Each strand: own GMR $0.7788r$; distances to the others $2r$, $2r$, $2\sqrt2r$.
+
+$$D_s=(0.7788r\cdot2r\cdot2r\cdot2\sqrt2r)^{1/4}=1.723\,r$$
+:::
+
+**2.** A 400 km, 50 Hz line has $R=0.035$ Ω/km and $L=1$ mH/km. Assume it is modelled as nominal π (an approximation at this length). At what load angle is received power maximum?
+
+:::answer
+Maximum when $\cos(\theta_B-\delta)=1$, so $\delta=\theta_B=\angle B$. For nominal π, $B=Z=14+j125.66$ Ω.
+
+$$\delta=\tan^{-1}(125.66/14)=83.64^\circ$$
+:::
+
+**3.** A 400 kV line has $L=1$ mH/km and $C=11.1$ nF/km. Find $Z_c$ and SIL.
+
+:::answer
+$Z_c=\sqrt{10^{-3}/11.1\times10^{-9}}=300$ Ω. SIL $=400^2/300=533$ MW.
+:::
+
+**4.** A lossless 50 Hz line is 300 km long with wave speed $3\times10^5$ km/s. Find the no-load receiving voltage if $V_s=220$ kV.
+
+:::answer
+$\beta l=2\pi(50)(300)/(3\times10^5)=0.314$ rad. $V_r=220/\cos0.314=231.3$ kV.
+:::
+
+**5.** A surge of 100 kV on an overhead line of 400 Ω enters a cable of 50 Ω. Find the transmitted voltage.
+
+:::answer
+$\tau_v=2\times50/450=0.222$, so 22.2 kV. This is why a short cable helps protect equipment.
+:::
+
+**6.** A line measures $Z_{oc}=800\angle-86^\circ$ Ω and $Z_{sc}=200\angle78^\circ$ Ω. Find $Z_c$.
+
+:::answer
+$Z_c=\sqrt{160000\angle-8^\circ}=400\angle-4^\circ$ Ω.
+:::
+
+**7.** 40% series compensation is added to a line. By what factor does the steady-state power limit rise (lossless short line)?
+
+:::answer
+$1/(1-0.4)=1.67$.
+:::
+
+**8.** A lossless line with $X=0.5$ pu and both ends at 1 pu has an SVC holding the midpoint at 1 pu. Find the maximum power and the SVC output at $\delta=60^\circ$.
+
+:::answer
+$P_{max}=2/0.5=4$ pu. $Q_c=(4/0.5)(1-\cos30^\circ)=1.07$ pu.
+:::
+
+**9.** Short line $Z=j0.5$ pu, $V_s=V_r=1$, $\delta=30^\circ$. Find $P_s$ and $Q_s$.
+
+:::answer
+$P_s=\sin30^\circ/0.5=1$ pu. $Q_s=(1-\cos30^\circ)/0.5=+0.268$ pu.
+:::
+
+## Past exam questions (worked)
 
 Questions are reworded; try first.
 
@@ -413,83 +660,6 @@ Note: some printed solutions show $10^{-19}$ F/km in the last line. That is a ty
 **To improve stability.** It reduces $X$, so the same power flows at a smaller $\delta$. (It also increases fault current rather than reducing it.)
 :::
 
-## Practice numericals
-
-**1.** Four identical strands of radius $r$ touch each other in a 2 × 2 square. Find the GMR.
-
-:::answer
-Each strand: own GMR $0.7788r$; distances to the others $2r$, $2r$, $2\sqrt2r$.
-
-$$D_s=(0.7788r\cdot2r\cdot2r\cdot2\sqrt2r)^{1/4}=1.723\,r$$
-:::
-
-**2.** A 400 km, 50 Hz line has $R=0.035$ Ω/km and $L=1$ mH/km, modelled as nominal π. At what load angle is received power maximum?
-
-:::answer
-Maximum when $\cos(\beta-\delta)=1$, so $\delta=\beta=\angle B$. For nominal π, $B=Z=14+j125.66$ Ω.
-
-$$\delta=\tan^{-1}(125.66/14)=83.64^\circ$$
-:::
-
-**3.** A 400 kV line has $L=1$ mH/km and $C=11.1$ nF/km. Find $Z_c$ and SIL.
-
-:::answer
-$Z_c=\sqrt{10^{-3}/11.1\times10^{-9}}=300$ Ω. SIL $=400^2/300=533$ MW.
-:::
-
-**4.** A lossless 50 Hz line is 300 km long with wave speed $3\times10^5$ km/s. Find the no-load receiving voltage if $V_s=220$ kV.
-
-:::answer
-$\beta l=2\pi(50)(300)/(3\times10^5)=0.314$ rad. $V_r=220/\cos0.314=231.3$ kV.
-:::
-
-**5.** A surge of 100 kV on an overhead line of 400 Ω enters a cable of 50 Ω. Find the transmitted voltage.
-
-:::answer
-$\tau_v=2\times50/450=0.222$, so 22.2 kV. This is why a short cable helps protect equipment.
-:::
-
-**6.** A line measures $Z_{oc}=800\angle-86^\circ$ Ω and $Z_{sc}=200\angle78^\circ$ Ω. Find $Z_c$.
-
-:::answer
-$Z_c=\sqrt{160000\angle-8^\circ}=400\angle-4^\circ$ Ω.
-:::
-
-**7.** 40% series compensation is added to a line. By what factor does the steady-state power limit rise (lossless short line)?
-
-:::answer
-$1/(1-0.4)=1.67$.
-:::
-
-## Special problem types
-
-### Reactor needed to hold voltage on no load
-
-:::derive Shunt reactor at the receiving end
-1. Lossless line, reactor $X$ at receiving end
-2. $I_r=V_r/jX$
-3. $V_s=AV_r+BI_r$
-4. $V_s=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$
-:::
-
-:::result For $|V_s|=|V_r|$
-$$X=\frac{Z_c\sin\beta l}{1-\cos\beta l}=\frac{Z_c}{\tan(\beta l/2)},\qquad Q_{reactor}=\frac{V_r^2}{X}$$
-:::
-
-### Trapped charge
-
-Opening a lightly loaded long line interrupts a capacitive current at a current zero, which is a voltage peak. The line can therefore stay charged at about **1 pu peak** (higher with the Ferranti rise). Reclosing against opposite-polarity source voltage can then give surges near 3 pu, which is why closing resistors or controlled switching are used.
-
-### Surge meeting an inductor or capacitor
-
-At the first instant an inductor behaves as an open circuit (voltage **doubles**) and a capacitor as a short (voltage zero). Each then moves to its steady value exponentially, with $\tau=L/Z_c$ or $CZ_c$.
-
-### Feeder with a tapped load
-
-Work from the far end. Add section currents as phasors referred to **one reference**, then add each section's drop $IZ$. If a load pf is given "with respect to the voltage at that point", rotate its current by that point's voltage angle.
-
-## Past exam questions (worked)
-
 <span class="tag">IES 2010</span> A 220 kV, 40 km, three-phase line has 0.15 Ω/km and 1.5923 mH/km per phase. It supplies 381 MVA at 0.8 lagging. Find sending-end voltage, power, regulation and efficiency.
 
 :::answer
@@ -522,12 +692,6 @@ $\beta l=0.6$ rad. $X=400/\tan0.3=1293$ Ω. Rating $=400^2/1293=123.7$ MVAr.
 About 400 MW ($Z_c\approx400$ Ω). With bundles it can be nearer 500–600 MW.
 :::
 
-<span class="tag">IES 2014</span> A single-phase distributor has total loop impedance $0.3+j0.4$ Ω. The far end takes 80 A at 0.8 lagging at 220 V; the mid-point M takes 50 A at 0.707 lagging with respect to its own voltage. Find the sending-end voltage and pf.
-
-:::answer
-$I_1=64-j48$ A. $V_M=220+I_1(0.15+j0.2)=239.2+j5.6$ V. $I_2=50\angle(1.34^\circ-45^\circ)$. Total $I=100.2-j82.5$ A. $V_s=V_M+I(0.15+j0.2)=271.1\angle2.8^\circ$ V, pf $=0.74$ lagging.
-:::
-
 ## Interview questions
 
 **Why is internal inductance independent of radius?**
@@ -553,3 +717,4 @@ Large $C$ means a large charging current, $I_c=\omega CV$ per unit length. Beyon
 :::answer
 No. Short lines can be loaded well above SIL, limited by thermal rating; long lines stay nearer SIL, limited by voltage drop and stability.
 :::
+

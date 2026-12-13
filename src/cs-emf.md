@@ -262,6 +262,73 @@ Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\s
 
 **Magnetic dipole** $m=IA$: far away on the axis $B=\mu_0m/2\pi r^3$, on the equator half of that; the scalar potential $V_m=m\cos\theta/4\pi r^2$ (in amperes).
 
+## Transmission lines (field view) <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
+
+Per unit length: $R$ (conductor loss), $L$ (magnetic storage), $G$ (dielectric leakage), $C$ (electric storage).
+
+:::derive Line equations
+1. $-\dfrac{dV}{dz}=(R+j\omega L)I,\quad-\dfrac{dI}{dz}=(G+j\omega C)V$
+2. Differentiate and substitute: $\dfrac{d^2V}{dz^2}=\gamma^2V$
+3. $V=V^+e^{-\gamma z}+V^-e^{\gamma z}$
+4. $I=(V^+e^{-\gamma z}-V^-e^{\gamma z})/Z_0$
+:::
+
+:::result
+$$\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta,\qquad Z_0=\sqrt{\frac{R+j\omega L}{G+j\omega C}}$$
+**Lossless:** $\alpha=0$, $\beta=\omega\sqrt{LC}$, $v_p=1/\sqrt{LC}$, $Z_0=\sqrt{L/C}$
+**Distortionless:** $R/L=G/C$, giving $\alpha=\sqrt{RG}$, $\beta=\omega\sqrt{LC}$, $Z_0=\sqrt{L/C}$
+**Input impedance (lossless):** $Z_{in}=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}$
+:::
+
+1 neper = 8.686 dB.
+
+| Load or length | $\Gamma$ | VSWR | $Z_{in}$ |
+|---|---|---|---|
+| short | $-1$ | $\infty$ | $jZ_0\tan\beta l$ |
+| open | $+1$ | $\infty$ | $-jZ_0\cot\beta l$ |
+| matched $Z_L=Z_0$ | 0 | 1 | $Z_0$ at any length |
+| $l=\lambda/2$ | | | $Z_L$ (repeats) |
+| $l=\lambda/4$ | | | $Z_0^2/Z_L$ (inverts) |
+| $l=\lambda/8$, short | | | $jZ_0$ |
+
+- $Z_0=\sqrt{Z_{sc}Z_{oc}}$.
+- Along the line $Z_{max}=SZ_0$ at a voltage maximum, $Z_{min}=Z_0/S$; adjacent maxima are $\lambda/2$ apart, maximum to minimum $\lambda/4$.
+- Power delivered $=P_{inc}(1-\lvert\Gamma\rvert^2)$.
+- A short-circuited line shorter than $\lambda/4$ is inductive, an open one capacitive; at $\lambda/4$ the shorted stub behaves as a parallel resonant circuit.
+- **Stub matching:** move to the point where the real part of $Y$ equals $Y_0$, then cancel the susceptance with a shorted or open stub. Shorted stubs are preferred (less radiation).
+- **Smith chart:** normalised $z=Z/Z_0$; centre = matched; upper half inductive; one full turn $=\lambda/2$; clockwise = towards the generator; a quarter wave turns $z$ into $y$.
+- **Switching transient:** the first step launched is $V_sZ_0/(R_s+Z_0)$; it reflects with $\Gamma_L$ at the load and $\Gamma_s$ at the source, each trip taking $l/v_p$.
+
+## Oblique incidence and polarization <span class="tag">GATE</span> <span class="tag">IES</span>
+
+:::result
+**Snell:** $\sqrt{\mu_1\varepsilon_1}\sin\theta_i=\sqrt{\mu_2\varepsilon_2}\sin\theta_t$
+**Critical angle** ($\varepsilon_1>\varepsilon_2$): $\sin\theta_c=\sqrt{\varepsilon_2/\varepsilon_1}$; beyond it, total internal reflection
+**Brewster angle** (parallel polarization only): $\tan\theta_B=\sqrt{\varepsilon_2/\varepsilon_1}$, no reflection
+:::
+
+For $E=E_1\cos(\omega t-\beta z)\hat a_x+E_2\cos(\omega t-\beta z+\phi)\hat a_y$: **linear** if $\phi=0$ or $180^\circ$; **circular** if $E_1=E_2$ and $\phi=\pm90^\circ$; otherwise elliptical. For travel along $+z$, $y$ lagging $x$ by $90^\circ$ is right-hand circular (IEEE sense). A circular wave hitting at the Brewster angle reflects as linear.
+
+## Images, multipoles, curvilinear coordinates <span class="tag">GATE</span> <span class="tag">IES</span>
+
+- **Method of images:** a charge $q$ above a grounded conducting plane is replaced by $-q$ at the mirror point (valid only on the charge's side). Force $q^2/16\pi\varepsilon h^2$. Two planes at angle $\theta$ need $360^\circ/\theta-1$ images.
+- Potential and field fall as: point charge $1/r$, $1/r^2$; dipole $1/r^2$, $1/r^3$; quadrupole $1/r^3$, $1/r^4$.
+- **Continuity:** $\nabla\cdot\mathbf J=-\partial\rho_v/\partial t$. **Conduction = displacement current** when $\sigma=\omega\varepsilon$.
+
+With scale factors $(h_1,h_2,h_3)$: Cartesian $(1,1,1)$, cylindrical $(1,\rho,1)$, spherical $(1,r,r\sin\theta)$.
+
+:::result
+$$\nabla V=\sum\frac{1}{h_i}\frac{\partial V}{\partial u_i}\hat a_i,\qquad\nabla\cdot\mathbf A=\frac1{h_1h_2h_3}\left[\frac{\partial(h_2h_3A_1)}{\partial u_1}+\dots\right]$$
+**Divergence theorem** $\oint\mathbf A\cdot d\mathbf S=\int\nabla\cdot\mathbf A\,dv$; **Stokes** $\oint\mathbf A\cdot d\mathbf l=\int(\nabla\times\mathbf A)\cdot d\mathbf S$
+:::
+
+## Antennas and wave propagation (basics) <span class="tag">IES</span> <span class="tag">ISRO</span>
+
+- Short dipole $R_{rad}=80\pi^2(l/\lambda)^2$ Ω; half-wave dipole 73 Ω, gain 1.64 (2.15 dBi).
+- Friis: $P_r=P_tG_tG_r(\lambda/4\pi d)^2$. Aperture $A_e=G\lambda^2/4\pi$.
+- Ground wave (low frequency), sky wave (HF, reflected by the ionosphere), space wave (VHF up, line of sight).
+- Critical frequency $f_c\approx9\sqrt{N_{max}}$; maximum usable frequency $f_c\sec\phi_i$.
+
 ## Scaling and proportionality
 
 | Change | Effect |

@@ -1,6 +1,6 @@
 # Maths formula sheet
 
-Formulas only.
+Formulas only, for last-day revision. Full chapters with derivations and worked problems: [Linear algebra](ma-linear-algebra.html) · [Calculus](ma-calculus.html) · [Differential equations](ma-differential.html) · [Complex variables](ma-complex.html) · [Probability](ma-probability.html) · [Numerical methods](ma-numerical.html).
 
 ## Linear algebra
 

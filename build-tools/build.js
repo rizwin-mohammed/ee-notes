@@ -3,7 +3,7 @@ const root=path.join(__dirname,'..'), src=path.join(root,'src');
 const md=MD({html:true,typographer:true});
 const figs=require('./figures.js');
 const groups={
- 'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Corona, insulators, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-generation','Generation'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
+ 'Power systems':[['ps-basics','Basics and per unit'],['ps-transmission-lines','Transmission lines'],['ps-cables-corona','Line design, corona, cables, distribution'],['ps-load-flow','Load flow'],['ps-faults','Faults'],['ps-stability','Stability'],['ps-protection','Protection and switchgear'],['ps-generation','Generation'],['ps-operation','Economic operation and control'],['ps-hvdc-facts','HVDC, FACTS, power quality']],
  'Electrical machines':[['em-energy','Energy conversion'],['em-transformers','Transformers'],['em-dc','DC machines'],['em-induction','Induction machines'],['em-synchronous','Synchronous machines']],
  'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics'],['el-microprocessor','Microprocessors'],['el-communication','Communication']],
  'Circuits and systems':[['cs-network','Network theory'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-emf','Electromagnetics'],['cs-materials','Electrical materials']],
@@ -50,7 +50,7 @@ function link(html){let sec='',skip=0,done=new Set();
 for(const [id,title] of pages){
  page=id;let body=render(fs.readFileSync(path.join(src,id+'.md'),'utf8'));
  const toc=[],seen={};
- body=body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_,h,t)=>{let a=slug(t.replace(/<span class="katex[\s\S]*<\/span>/g,' '))||'s';if(seen[a])a+='-'+(++seen[a]);else seen[a]=1;if(h==='h2')toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<${h} id="${a}">${t}</${h}>`});
+ body=body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_,h,t)=>{let a=slug(t.replace(/<span class="tag">[^<]*<\/span>/g,' ').replace(/<span class="katex[\s\S]*<\/span>/g,' '))||'s';if(seen[a])a+='-'+(++seen[a]);else seen[a]=1;if(h==='h2')toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<${h} id="${a}">${t}</${h}>`});
  body=body.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
  let nav=`<a class="${id==='index'?'here':''}" href="index.html">Home</a>`;
  for(const [g,l] of Object.entries(groups)){const open=l.some(p=>p[0]===id)||(id==='index'&&g==='Power systems');

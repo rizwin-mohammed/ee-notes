@@ -40,7 +40,7 @@ Four numbers describe a line: series resistance $R$, series inductance $L$, shun
 - **Stranded:** flexible. With $n$ layers of equal strands (counting the centre wire as the first), strands $=3n^2-3n+1$ and overall diameter $=(2n-1)d$.
 - **AAC** all aluminium; **AAAC** alloy; **ACSR** aluminium on a steel core, steel for strength and aluminium for current.
 
-## Typical line parameters (for sanity checks)
+## Typical line parameters (for sanity checks) <span class="tag">Reference</span>
 
 Approximate positive-sequence values at 50 Hz. Use the data in the question when given.
 
@@ -174,6 +174,12 @@ For capacitance use the same steps with the real radius $r$ in place of $D_s$. P
 
 With unequal spacing, the mutual fluxes from the other two currents do not cancel to one real logarithm. Writing $I_b=a^2I_a$ and $I_c=aI_a$ leaves a term with $j$ in $\lambda_a/I_a$. So each phase has a different, **complex** "inductance": the imaginary part behaves like a resistance that is positive in one phase and negative in another. Result: unequal voltage drops and unbalance.
 
+:::trap Exam trigger: the frequency is doubled
+- $L$ and $C$ do not change (skin effect ignored).
+- $X_L$ doubles and $X_C$ halves.
+- $Z_c$ of a lossless line does not change.
+:::
+
 ## Capacitance
 
 Charge sits on the **surface**, and there is no electric field inside the conductor. So there is no internal term, and the real radius $r$ is used.
@@ -264,12 +270,13 @@ With go and return power conductors $a,b$ and communication wires $1,2$: $M=2\ti
 
 Every line is a two-port: $\;V_s=AV_r+BI_r$, $\;I_s=CV_r+DI_r$. Use per-phase values with $Z=(r+j\omega L)l$ and $Y=j\omega Cl$.
 
-| Model | Typical length | A = D | B | C |
-|---|---|---|---|---|
-| Short | below 80 km | $1$ | $Z$ | $0$ |
-| Nominal π | 80–250 km | $1+\frac{YZ}{2}$ | $Z$ | $Y\left(1+\frac{YZ}{4}\right)$ |
-| Nominal T | 80–250 km | $1+\frac{YZ}{2}$ | $Z\left(1+\frac{YZ}{4}\right)$ | $Y$ |
-| Long | above 250 km | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ |
+| Model | Typical length | A | B | C | D |
+|---|---|---|---|---|---|
+| Short | below 80 km | $1$ | $Z$ | $0$ | $1$ |
+| Nominal π | 80–250 km | $1+\frac{YZ}{2}$ | $Z$ | $Y\left(1+\frac{YZ}{4}\right)$ | $1+\frac{YZ}{2}$ |
+| Nominal T | 80–250 km | $1+\frac{YZ}{2}$ | $Z\left(1+\frac{YZ}{4}\right)$ | $Y$ | $1+\frac{YZ}{2}$ |
+| End condenser | 80–250 km | $1+YZ$ | $Z$ | $Y$ | $1$ |
+| Long | above 250 km | $\cosh\gamma l$ | $Z_c\sinh\gamma l$ | $\dfrac{\sinh\gamma l}{Z_c}$ | $\cosh\gamma l$ |
 
 {{fig:pimodel|}}
 {{fig:tmodel|}}
@@ -280,6 +287,24 @@ Every line is a two-port: $\;V_s=AV_r+BI_r$, $\;I_s=CV_r+DI_r$. Use per-phase va
 3. $V_s=\left(1+\dfrac{YZ}2\right)V_r+ZI_r$
 4. $I_s=I+\dfrac Y2V_s$
 5. $I_s=Y\left(1+\dfrac{YZ}4\right)V_r+\left(1+\dfrac{YZ}2\right)I_r$
+:::
+
+### End-condenser model <span class="tag">PSC / KSEB</span>
+
+{{fig:endc|The simplest medium-line model.}}
+
+:::derive End-condenser constants
+1. Current in the series branch: $I_s=I_r+YV_r$
+2. So $I_s=YV_r+(1)I_r$, giving $C=Y$, $D=1$
+3. $V_s=V_r+ZI_s$
+4. $V_s=(1+YZ)V_r+ZI_r$, giving $A=1+YZ$, $B=Z$
+5. Check: $AD-BC=(1+YZ)-ZY=1$
+:::
+
+:::trap Exam trigger: reciprocity and symmetry
+- $AD-BC=1$ holds for **every** linear, passive, bilateral network, even an unsymmetrical one (end condenser, or line plus transformer in cascade).
+- $A=D$ holds **only** if the network is symmetrical.
+- End-condenser model: reciprocal but **not** symmetrical. On no load, $V_s/V_r=1+YZ$.
 :::
 
 ### Voltage regulation
@@ -351,7 +376,7 @@ $$A=D=\cos\beta l,\quad B=jZ_c\sin\beta l,\quad C=\frac{j\sin\beta l}{Z_c}$$
 
 Typical $Z_c$: overhead about 250–400 Ω, cable about 30–60 Ω.
 
-### Loadability curve (St. Clair)
+### Loadability curve (St. Clair) <span class="tag">GATE</span>
 
 {{fig:stclair|Approximate permissible loading against line length.}}
 
@@ -371,6 +396,20 @@ $$V_r=\frac{V_s}{\cos\beta l}\approx V_s\left(1+\frac{\omega^2LCl^2}{2}\right)$$
 
 Remedy: shunt reactors. It is worse for longer lines, higher frequency and cables.
 
+**With series resistance** the no-load rise is slightly **smaller** than on a lossless line.
+
+### Quarter-wave and half-wave lossless lines <span class="tag">GATE</span>
+
+| | $\beta l=\pi/2$ (quarter wave) | $\beta l=\pi$ (half wave) |
+|---|---|---|
+| Length at 50 Hz | about 1500 km | about 3000 km |
+| $A=D$ | $0$ | $-1$ |
+| $B$ | $jZ_c$ | $0$ |
+| $C$ | $j/Z_c$ | $0$ |
+| Input impedance | $Z_c^2/Z_L$ (inverter) | $Z_L$ (repeats the load) |
+
+An open-circuited quarter-wave line looks like a **short** at the sending end. On a half-wave line $V_s=-V_r$.
+
 ## Power flow
 
 With $V_s\angle\delta$, $V_r\angle0$ and a series reactance $X$:
@@ -388,6 +427,15 @@ $$P_r=\frac{V_sV_r}{X}\sin\delta,\qquad Q_r=\frac{V_sV_r}{X}\cos\delta-\frac{V_r
 :::
 
 $P$ depends mainly on the angle $\delta$, $Q$ mainly on the voltage difference.
+
+### Inductive and resistive line compared <span class="tag">GATE</span>
+
+| Line | $P_r$ | $Q_r$ | What controls what |
+|---|---|---|---|
+| Pure $X$ | $\dfrac{V_sV_r}{X}\sin\delta$ | $\dfrac{V_sV_r\cos\delta-V_r^2}{X}$ | $P$ by $\delta$; $Q$ by $\lvert V_s\rvert-\lvert V_r\rvert$ |
+| Pure $R$ | $\dfrac{V_sV_r\cos\delta-V_r^2}{R}$ | $-\dfrac{V_sV_r}{R}\sin\delta$ | $P$ by $\lvert V_s\rvert-\lvert V_r\rvert$; $Q$ by $-\delta$ |
+
+The roles **swap** on a resistive line.
 
 ### General line: both ends
 
@@ -455,7 +503,7 @@ $$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
 
 Its voltage $-jIX_C$ opposes the inductive drop, so the voltage **jumps up** at the capacitor's location. Placing it mid-line or in two banks keeps the profile within limits.
 
-### Midpoint shunt compensation (SVC or STATCOM)
+### Midpoint shunt compensation (SVC or STATCOM) <span class="tag">GATE</span>
 
 The compensator holds the midpoint at the same voltage $V$ as both ends.
 
@@ -534,7 +582,7 @@ At the first instant an inductor behaves as an open circuit and a capacitor as a
 
 For the two junction cases, the voltage passed into $Z_2$ is $\dfrac{2VZ_2}{Z_1+Z_2}\left(1-e^{-t/\tau}\right)$.
 
-### Bewley lattice diagram (repeated reflections)
+### Bewley lattice diagram (repeated reflections) <span class="tag">GATE</span>
 
 A 100 V step, source resistance 25 Ω, line 50 Ω with one-way time $T$, load 150 Ω.
 
@@ -549,6 +597,15 @@ A 100 V step, source resistance 25 Ω, line 50 Ω with one-way time $T$, load 15
 
 Opening a lightly loaded long line interrupts a capacitive current at a current zero, which is a voltage peak. The line can therefore stay charged at about **1 pu peak** (higher with the Ferranti rise). Reclosing against opposite-polarity source voltage can then give surges near 3 pu, which is why closing resistors or controlled switching are used.
 
+## Overhead line design <span class="tag">PSC / KSEB</span>
+
+The mechanical and economic side of a line is on the line design page, so it is written only once:
+
+- <a class="xref" href="ps-cables-corona.html#sag-and-tension">Sag and tension, unequal supports, ice and wind</a>
+- <a class="xref" href="ps-cables-corona.html#economic-voltage-and-span">Economic voltage (Still's formula) and economic span</a>
+- <a class="xref" href="ps-cables-corona.html#conductor-volume-dc-against-ac">Conductor volume: DC against AC</a>
+- <a class="xref" href="ps-cables-corona.html#line-hardware">Line hardware: ACSR notation, dampers, armour rods, earth wire</a>
+
 ## Key points
 
 - ACSR: steel gives strength, aluminium carries current. Stranded count $3n^2-3n+1$ for $n$ layers.
@@ -561,6 +618,18 @@ Opening a lightly loaded long line interrupts a capacitive current at a current 
 - $Z_c=\sqrt{z/y}$: overhead about 250–400 Ω, cable about 30–60 Ω. SIL $=V^2/Z_c$.
 - Load below SIL: receiving voltage rises (Ferranti), use shunt reactors. Above SIL: voltage drops, use capacitors.
 - Ferranti rise $\approx V_s\,\omega^2LCl^2/2$. Velocity $\approx3\times10^8$ m/s; 50 Hz wavelength 6000 km.
+
+## Scaling and proportionality
+
+| Quantity | Varies as | Quick check |
+|---|---|---|
+| Skin depth $\delta_s$ | $1/\sqrt{f\mu\sigma}$ | $f\times4$: depth halves |
+| $L$, $C$ | independent of $f$ | $f\times2$: $X_L$ doubles, $X_C$ halves |
+| SIL | $V_{LL}^2/Z_c$ | $V\times2$: SIL $\times4$ |
+| Charging $Q_c$ | $fCV_{LL}^2l$ | $V\times2$: $Q_c\times4$ |
+| Ferranti rise $\Delta V$ | $V_s\,f^2l^2LC$ | $l\times2$: rise about $\times4$ |
+| Conductor volume (same $P,l$, loss) | $1/(V^2\cos^2\phi)$ | $V\times2$: one quarter |
+| Sag $S$ | $wl^2/T$ | span $\times2$: sag $\times4$ |
 
 ## Practice numericals
 

@@ -1,4 +1,4 @@
-# Corona, insulators, sag, cables and distribution
+# Line design, corona, insulators, cables and distribution
 
 ## Corona
 
@@ -66,10 +66,81 @@ For static guard-ring cancellation, the ring capacitance to link $p$ of an $n$-d
 
 The exact curve is the catenary $y=\dfrac Tw\left[\cosh\dfrac{wx}{T}-1\right]$.
 
-- **Ice and wind:** $w_{eff}=\sqrt{(w+w_{ice})^2+w_{wind}^2}$. Vertical sag is $S\cos\theta$ with $\tan\theta=w_{wind}/(w+w_{ice})$.
-- **Unequal supports** with height difference $h$: distances of the lowest point from the lower and higher supports are $x_1=\dfrac L2-\dfrac{Th}{wL}$, $x_2=\dfrac L2+\dfrac{Th}{wL}$.
-- Working tension $=$ breaking strength / safety factor (about 2 or more).
-- **Vibration dampers** (Stockbridge) reduce aeolian vibration.
+Working tension $T=\dfrac{\text{ultimate (breaking) strength}}{\text{factor of safety}}$, factor about 2 or more. Span $L$, weight $w$ per metre.
+
+| Supports | Lowest point | Sag |
+|---|---|---|
+| Level | mid-span | $S=wL^2/8T$ |
+| Unequal, height difference $h$ | $x_1=\dfrac L2-\dfrac{Th}{wL}$ from lower, $x_2=\dfrac L2+\dfrac{Th}{wL}$ from higher | $S_1=\dfrac{wx_1^2}{2T}$, $S_2=\dfrac{wx_2^2}{2T}$ |
+
+- $x_1+x_2=L$ and $S_2-S_1=h$.
+- If $x_1$ is negative, the lowest point lies **outside** the span.
+
+### Ice and wind
+
+Conductor diameter $d$, ice thickness $t$, ice weight density $\rho_i$, wind pressure $p$.
+
+1. Ice per metre: $w_i=\rho_i\,\pi t(d+t)$
+2. Wind per metre: $w_w=p\,(d+2t)$
+3. Resultant: $w_t=\sqrt{(w+w_i)^2+w_w^2}$
+4. Angle from vertical: $\tan\theta=w_w/(w+w_i)$
+5. Slant sag: $S=w_tL^2/8T$
+6. Vertical sag: $S_v=S\cos\theta$
+
+:::trap Exam trigger: temperature
+- **Summer:** conductor expands, tension falls, **sag is maximum**.
+- **Winter** (with ice and wind): conductor contracts, **tension is maximum**.
+- A **stringing chart** gives sag and tension against temperature for erection.
+:::
+
+## Economic voltage and span <span class="tag">PSC / KSEB</span>
+
+For the same power, length and efficiency, raising $V$ gives: current $\propto1/V$, conductor volume $\propto1/(V^2\cos^2\phi)$, percentage voltage drop $\propto1/V^2$. But insulators, towers, transformers and switchgear cost more. The **economic voltage** gives the least total cost.
+
+:::result Still's empirical formula
+$$V_{LL}=5.5\sqrt{\frac{L}{1.6}+\frac{P}{150}}\ \text{kV}$$
+$L$ in km, $P$ = total three-phase power in kW. (A book using power per phase writes $3P/150$.)
+:::
+
+**Economic span:** the span giving least cost per km. A longer span needs fewer towers and insulators but taller, stronger towers to keep ground clearance.
+
+The economic **conductor size** is given by Kelvin's law, further down this page.
+
+## Conductor volume: DC against AC <span class="tag">PSC / KSEB</span>
+
+Same power, distance, line loss and material. Two-wire DC with one wire earthed $=1$.
+
+| System | Same maximum voltage to earth | Same maximum voltage between conductors |
+|---|---|---|
+| DC 2-wire, one wire earthed | 1 | 1 |
+| DC 2-wire, midpoint earthed | 0.25 | 1 |
+| 1-phase 2-wire, one wire earthed | $2/\cos^2\phi$ | $2/\cos^2\phi$ |
+| 1-phase 2-wire, midpoint earthed | $0.5/\cos^2\phi$ | $2/\cos^2\phi$ |
+| 3-phase 3-wire | $0.5/\cos^2\phi$ | $1.5/\cos^2\phi$ |
+| 3-phase 4-wire (neutral half area) | $0.583/\cos^2\phi$ | $1.75/\cos^2\phi$ |
+
+:::derive Three-phase 3-wire, same voltage between conductors
+1. DC: $I=P/V_m$, loss $=2I^2\rho L/a_1$
+2. AC line rms voltage $=V_m/\sqrt2$
+3. AC current $=\sqrt2P/(\sqrt3V_m\cos\phi)$
+4. Loss $=3I^2\rho L/a_3=2P^2\rho L/(a_3V_m^2\cos^2\phi)$
+5. Equal losses: $a_3=a_1/\cos^2\phi$
+6. Volume ratio $=3a_3/2a_1=1.5/\cos^2\phi$
+:::
+
+:::trap Exam trigger
+Same voltage between conductors and same pf: a 3-phase 3-wire line needs $1.5/2=75\%$ of the copper of a 1-phase 2-wire line.
+:::
+
+## Line hardware <span class="tag">PSC / KSEB</span>
+
+| Item | Job |
+|---|---|
+| ACSR **30/7** | 30 aluminium strands (current) over 7 steel strands (strength) |
+| Stockbridge damper | damps aeolian (wind) vibration near the clamps |
+| Spacer damper | keeps bundle sub-conductors apart, damps sub-span oscillation |
+| Armour rods | helical rods at the clamp; prevent fatigue and arc damage |
+| Earth (ground) wire | above the phases, shields against direct lightning; shielding angle about 30° |
 
 ## Underground cables
 
@@ -117,6 +188,8 @@ $$\text{fed one end: }V_{drop}=\frac{IR}{2},\qquad\text{fed both ends equal: }V_
 
 :::result
 The economic area makes the annual charge on the area-dependent capital equal to the annual cost of energy lost: $a=\sqrt{P_3/P_2}$.
+
+**Limits of Kelvin's law:** it assumes a constant load and tariff, and ignores voltage drop, corona and minimum mechanical strength.
 :::
 
 ### Feeder with a tapped load

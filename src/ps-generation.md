@@ -97,6 +97,27 @@ Head ranges overlap and differ between books. Specific speed: $N_s=N\sqrt P/H^{5
 
 **Boilers.** *Fire-tube:* hot gas inside tubes, small capacity and pressure. *Water-tube:* water inside tubes, higher pressure and capacity, faster steaming, safer. *Once-through:* supercritical. Furnaces are lined with refractories (fire clay, silica, kaolin) that keep shape and strength when hot.
 
+### Steam turbines, condensers and coal sums <span class="tag">PSC / KSEB</span>
+
+| | Impulse turbine | Reaction turbine |
+|---|---|---|
+| pressure drop | only in the fixed nozzles | in fixed and moving blades |
+| pressure across a moving row | constant | falls |
+| blade shape | symmetrical | aerofoil |
+| speed of steam | very high | moderate |
+
+**Condenser:** turns exhaust steam back into feed water and keeps the back pressure low. In a *surface* condenser steam and cooling water do not mix (condensate is re-used); in a *jet* condenser they do.
+
+**Coal ranks**, rising in carbon and calorific value: peat, lignite, sub-bituminous, bituminous, anthracite.
+
+:::derive Coal burnt per year
+1. Electrical energy $E$ (kWh) $=$ maximum demand $\times$ load factor $\times 8760$
+2. Heat needed $=860E/\eta_{overall}$ kcal
+3. Coal mass $=\text{heat}/\text{calorific value}$
+:::
+
+Example: 100 MW maximum demand, load factor 0.5, $\eta=30\%$, 5000 kcal/kg: $E=4.38\times10^8$ kWh, heat $=1.256\times10^{12}$ kcal, coal $=2.51\times10^8$ kg $\approx251\,000$ t.
+
 ## Nuclear plants
 
 {{fig:nuclear|Indirect cycle: the reactor heats a coolant, which raises steam in a heat exchanger.}}

@@ -186,6 +186,50 @@ The generator behaves like a switched R–L circuit with a slowly changing induc
 | Yg–Δ | from the star-side line to reference; open to the delta-side line |
 | Δ–Δ | open to both lines (current only circulates) |
 
+## Where the sequence reactances of a line come from <span class="tag">GATE</span> <span class="tag">IES</span>
+
+A transposed line: self reactance $X_s$ per phase, mutual $X_m$ between any two.
+
+:::derive
+1. $V_a=j(X_sI_a+X_mI_b+X_mI_c)$
+2. Zero sequence, $I_a=I_b=I_c$: $V_a=j(X_s+2X_m)I_a$
+3. Positive or negative sequence, $I_b+I_c=-I_a$: $V_a=j(X_s-X_m)I_a$
+:::
+
+:::result
+$$X_0=X_s+2X_m,\quad X_1=X_2=X_s-X_m,\qquad X_s=\frac{X_0+2X_1}3,\quad X_m=\frac{X_0-X_1}3$$
+The sequence matrix is diagonal, so the three networks do not couple.
+:::
+
+Example: $X_s=0.6$, $X_m=0.1$ Ω/km gives $X_1=0.5$, $X_0=0.8$ Ω/km.
+
+## Neutral reactor to limit the earth fault <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+A solidly earthed alternator with small $X_0$ gives a **larger** current for a line-to-ground fault than for a three-phase fault. A neutral reactor $X_n$ makes them equal.
+
+:::derive
+1. $I_{3\phi}=E/X_1$
+2. $I_{LG}=3E/(X_1+X_2+X_0+3X_n)$
+3. Set equal: $X_1+X_2+X_0+3X_n=3X_1$
+:::
+
+:::result
+$$X_n=\frac{2X_1-X_2-X_0}{3}\ \ \xrightarrow{X_1=X_2}\ \ X_n=\frac{X_1-X_0}{3}$$
+:::
+
+Example: $X_1=X_2=0.1$, $X_0=0.05$ pu: $X_n=0.0167$ pu.
+
+## Fault on a loaded system <span class="tag">GATE</span>
+
+Load current before the fault can be included in either of two equivalent ways.
+
+| Method | Steps |
+|---|---|
+| **internal EMFs** | find each machine's EMF behind its subtransient (or transient) reactance from the load current: $E_g''=V_t+jI_LX_d''$, motor $E_m''=V_t-jI_LX_d''$; then solve the faulted network with these EMFs |
+| **superposition (Thevenin)** | pure fault current $=V_f/Z_{th}$ with $V_f$ the pre-fault voltage at the fault point; add the pre-fault load current to get each branch current |
+
+The load current changes the **branch** currents; the current **in the fault** itself equals $V_f/Z_{th}$ either way.
+
 ## Key points
 
 | Fault | Sequence networks | Sequences present |

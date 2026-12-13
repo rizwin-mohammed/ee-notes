@@ -90,6 +90,12 @@ Working tension $T=\dfrac{\text{ultimate (breaking) strength}}{\text{factor of s
 - $x_1+x_2=L$ and $S_2-S_1=h$.
 - If $x_1$ is negative, the lowest point lies **outside** the span.
 
+**Length of conductor in a span** (level supports):
+
+$$l=L+\frac{w^2L^3}{24T^2}=L+\frac{8S^2}{3L}$$
+
+Example: $L=300$ m, $S=6$ m: the conductor is only 0.32 m longer than the span, which is why a small temperature change alters the sag so much.
+
 ### Ice and wind
 
 Conductor diameter $d$, ice thickness $t$, ice weight density $\rho_i$, wind pressure $p$.
@@ -180,6 +186,21 @@ Length doubles: capacitance doubles, insulation resistance **halves**.
 - **Dielectric loss:** $P_d=\omega CV^2\tan\delta$ per phase.
 - **Three-core belted cable:** with $C_c$ core-to-core and $C_s$ core-to-sheath, capacitance per phase to neutral $=C_s+3C_c$, and charging current $=\omega(C_s+3C_c)V_{ph}$.
 - Types: PILC, XLPE, oil-filled and gas-pressure cables for EHV.
+
+**Most economical conductor for a given voltage.** With the sheath radius free and the stress limit $g_{max}$:
+
+:::derive
+1. $V=g_{max}\,r\ln(R/r)$
+2. For a given $V$, solve $R=r\,e^{V/(g_{max}r)}$ and minimise $R$
+3. $\dfrac{dR}{dr}=e^{V/(g_{max}r)}\left(1-\dfrac{V}{g_{max}r}\right)=0$
+:::
+
+:::result
+$$r=\frac{V}{g_{max}},\qquad R=e\,r$$
+($V$ and $g_{max}$ both peak, or both rms.)
+:::
+
+Example: 60 kV peak, $g_{max}=4$ kV/mm: $r=15$ mm, $R=40.8$ mm. A larger conductor than the current needs can be got with a hollow core or a lead intersheath over a smaller one.
 
 ## Distribution
 

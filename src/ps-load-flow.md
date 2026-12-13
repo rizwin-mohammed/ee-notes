@@ -147,6 +147,30 @@ With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns
 
 $Y_{bus}$ is sparse; $Z_{bus}$ is full. Load flow uses the first, fault studies the second.
 
+## Network graph and building $Y_{bus}$ from matrices <span class="tag">IES</span> <span class="tag">GATE</span>
+
+Draw each element as a line (**edge**) and each bus as a **node**.
+
+| Term | Meaning (connected graph, $n$ nodes, $e$ edges) |
+|---|---|
+| tree | $n-1$ edges joining all nodes without a loop; its edges are **twigs** |
+| co-tree | the remaining $e-n+1$ edges, the **links** |
+| basic loop | one link plus twigs: there are $e-n+1$ |
+| basic cut set | one twig plus links: there are $n-1$ |
+| bus incidence matrix $A$ | $e\times(n-1)$ (reference node left out); entry $+1$, $-1$ or $0$ by direction |
+
+:::derive Singular transformation
+1. Element voltages from bus voltages: $v=AV_{bus}$
+2. Element currents: $i=[y]\,v$ (primitive admittance matrix)
+3. Current injections: $I_{bus}=A^Ti$
+4. So $I_{bus}=A^T[y]AV_{bus}$
+:::
+
+:::result
+$$Y_{bus}=A^T[y]\,A$$
+With no mutual coupling $[y]$ is diagonal and the result is the familiar inspection rule.
+:::
+
 ## Key points
 
 | Bus | Known | Unknown |

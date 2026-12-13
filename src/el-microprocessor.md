@@ -110,6 +110,21 @@ KEEP: DCR C
 - MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.
 - Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.
 
+## Status signals and timing
+
+| Machine cycle | $IO/\bar M$ | $S_1$ | $S_0$ |
+|---|---|---|---|
+| Opcode fetch | 0 | 1 | 1 |
+| Memory read | 0 | 1 | 0 |
+| Memory write | 0 | 0 | 1 |
+| I/O read | 1 | 1 | 0 |
+| I/O write | 1 | 0 | 1 |
+| Halt | Z (floating) | 0 | 0 |
+
+- $IO/\bar M$ high means an I/O operation, low means memory.
+- PC and SP are 16-bit registers. INTR is the only **non-vectored** interrupt.
+- CALL takes 18 T-states; a **conditional** call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.
+
 ## Past exam questions (worked)
 
 <span class="tag">IES 2010</span> How does the CPU know how many bytes to fetch for an instruction, and when does ALE appear?

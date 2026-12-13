@@ -174,6 +174,20 @@ It is a graphical form of the equivalent circuit: the stator current locus is a 
 - V/f control keeps flux constant below base speed; above it, voltage fixed, flux falls.
 - Reverse rotation by interchanging any two supply leads.
 
+## Starting and power formulas: finer points
+
+- Air-gap power $P_{ag}=3I_2'^2R_2'/s=T_e\omega_s$. Rotor MMF turns at $N_s$ relative to the stator, always.
+- Autotransformer starter, tap $x$: **motor** current is $x$ times the DOL value, **line** current $x^2$, torque $x^2$.
+- Direct on line is used for small motors (often quoted as below about 5 HP). Star–delta needs a motor designed to run in delta.
+
+## Single-phase motor: why it does not start
+
+Forward slip $s_f=s$, backward slip $s_b=2-s$. At standstill both equal 1, so the forward and backward torques are equal and cancel.
+
+Starting torque, lowest to highest: **shaded pole < split phase (resistance start) < capacitor start < capacitor start, capacitor run**.
+
+The last place assumes the capacitor-start capacitor is also used at starting; a single-value (permanent) capacitor-run motor has low starting torque.
+
 ## Practice numericals
 
 **1.** 4-pole 50 Hz motor runs at 1440 rpm with 10 kW air-gap power. Find slip, rotor copper loss and torque.

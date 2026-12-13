@@ -58,6 +58,21 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 - Superconductor: zero resistance, Meissner effect, critical temperature, field and current.
 - Insulation classes: Y 90, A 105, E 120, B 130, F 155, H 180 °C.
 
+## Magnetic materials and insulation class examples
+
+- **Soft:** silicon steel (CRGO, about 3–4% Si for transformers), permalloy, soft ferrites.
+- **Hard:** Alnico, NdFeB, SmCo.
+
+| Class | Max °C | Typical materials |
+|---|---|---|
+| Y | 90 | cotton, silk, paper, not impregnated |
+| A | 105 | the same, impregnated |
+| E | 120 | wire enamels, epoxy resins |
+| B | 130 | mica, glass fibre, asbestos with organic binder |
+| F | 155 | mica, glass fibre with better synthetic binder |
+| H | 180 | silicone elastomer, mica or glass with silicone resin |
+| C | above 180 | mica, porcelain, glass, quartz, PTFE |
+
 ## Interview questions
 
 :::answer

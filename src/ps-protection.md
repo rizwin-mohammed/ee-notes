@@ -170,6 +170,13 @@ Equipment insulation level must exceed the arrester protective level with margin
 - SF₆: high dielectric strength, electronegative. Vacuum: medium voltage. Air blast: fast. Oil: fire risk.
 - Lightning arrester: protects equipment; ground wire: shields the line.
 
+## Exam details on relays and breakers
+
+- **Buchholz relay** is normally fitted on oil transformers above about 500 kVA.
+- **RRRV** at any instant: $\dfrac{dv}{dt}=V_m\omega_n\sin\omega_nt$, largest at $\omega_nt=90^\circ$.
+- **Current chopping** is associated mainly with air-blast and vacuum breakers.
+- **Making capacity** is a peak value; breaking capacity is stated in rms. That is why $2.55=1.8\times\sqrt2$.
+
 ## Practice numericals
 
 **1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find operating time (standard inverse).

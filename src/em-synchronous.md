@@ -186,6 +186,16 @@ The working field is the same whichever member carries the armature. With the fi
 - On an infinite bus: excitation changes reactive power; prime-mover input changes active power.
 - Motor: over-excited draws leading current. It is not self-starting; dampers start it and stop hunting.
 
+## Salient-pole power, V-curves and slip test: finer points
+
+$$P=\frac{E_fV_t}{X_d}\sin\delta+\frac{V_t^2}{2}\left(\frac1{X_q}-\frac1{X_d}\right)\sin2\delta$$
+
+- The second term is **reluctance power**: it exists even with $E_f=0$ and peaks at $\delta=45^\circ$. The total therefore peaks below $90^\circ$.
+- **V-curve:** $I_a$ against $I_f$. **Inverted V-curve:** pf against $I_f$, peaking at unity.
+- Over-excited motor: leading pf, supplies vars. Under-excited: lagging pf, absorbs vars.
+- **Slip test:** field open, low applied voltage, rotor at a small slip.
+- A higher SCR means a longer air gap, smaller $X_s$, more stability, lower regulation, **higher fault current** and higher cost.
+
 ## Practice numericals
 
 **1.** $X_s=0.8$ pu, $R_a=0$, rated current at 0.8 lag. Find regulation.

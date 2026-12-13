@@ -29,7 +29,7 @@ A current-limiting reactor raises $X_{th}$ and lowers the breaker duty.
 
 ## Symmetrical components
 
-Any unbalanced set = positive + negative + zero sequence sets. With $a=1\angle120^\circ$, $1+a+a^2=0$:
+**Fortescue's theorem:** any unbalanced set = positive + negative + zero sequence sets. With $a=1\angle120^\circ$, $1+a+a^2=0$:
 
 $$\begin{bmatrix}V_a\\V_b\\V_c\end{bmatrix}=\begin{bmatrix}1&1&1\\1&a^2&a\\1&a&a^2\end{bmatrix}\begin{bmatrix}V_0\\V_1\\V_2\end{bmatrix},\qquad\begin{bmatrix}V_0\\V_1\\V_2\end{bmatrix}=\frac13\begin{bmatrix}1&1&1\\1&a&a^2\\1&a^2&a\end{bmatrix}\begin{bmatrix}V_a\\V_b\\V_c\end{bmatrix}$$
 

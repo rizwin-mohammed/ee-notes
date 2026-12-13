@@ -232,6 +232,10 @@ A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
 - Functions of $n$ variables: $2^{2^n}$. Self-dual functions: $2^{2^{n-1}}$.
 - XOR of $n$ variables has $2^{n-1}$ minterms and cannot be reduced on a K-map.
 
+## R-2R full scale
+
+For an $n$-bit R-2R ladder driven from $V_{ref}$ with unity gain, the step is $V_{ref}/2^n$ and the full-scale output is $V_{ref}(1-2^{-n})$, one step short of $V_{ref}$.
+
 ## Practice numericals
 
 **1.** Minimise $\sum m(0,2,8,10)$ for 4 variables.

@@ -136,6 +136,60 @@ Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rh
 - LVDT: displacement; strain gauge factor $1+2\nu+$ piezoresistive term; thermocouple: active; RTD (Pt): positive coefficient; thermistor: negative.
 - Energy meter creeping stopped by holes in the disc.
 
+## Errors, meters and damping: exam details
+
+**Combining limiting errors:** for $Y=X_1\pm X_2$ the **absolute** errors add; for $Y=X_1^aX_2^b/X_3^c$ the **percentage** errors add as $\lvert a\rvert\varepsilon_1+\lvert b\rvert\varepsilon_2+\lvert c\rvert\varepsilon_3$.
+
+**Full-scale accuracy trap:** $\pm x\%$ of FSD means an error of $\pm x\times\text{FSD}/M$ per cent at reading $M$. At quarter scale it is 4 times $x$.
+
+| Instrument | Scale | Damping |
+|---|---|---|
+| PMMC | uniform | eddy current |
+| Moving iron | $\theta\propto I^2$ | air |
+| Electrodynamometer | square law for V, I; uniform for power | air |
+| Electrostatic | $\theta\propto V^2$ | air or fluid |
+| Induction energy meter | counts energy | brake magnet (eddy) |
+
+Shunts are made of **manganin** (near-zero temperature coefficient).
+
+**Wattmeter pressure coil:** error angle $\tan\beta=\omega L_p/R_p$; reads **high** on lagging and **low** on leading loads.
+
+**Energy meter creeping** comes from over-compensating friction; two diametrically opposite holes in the disc stop it.
+
+## Bridge conditions and ranges
+
+| Bridge | Detail |
+|---|---|
+| Wheatstone | about 1 Ω to 100 kΩ; balance: products of opposite arms equal |
+| Kelvin double | below 1 Ω; removes lead and contact resistance |
+| Megger | insulation resistance; hand or motor driven DC generator, 500–2500 V |
+| Maxwell L–C | balance independent of frequency |
+| Hay | series R–C arm; balance depends slightly on frequency |
+| Anderson | good for low-Q coils; modified Maxwell with a fixed capacitor |
+| Schering | loss angle $\tan\delta=\omega C_4R_4$ |
+| Wien | $f=1/2\pi RC$ for equal arms; frequency sensitive |
+
+## Instrument transformer errors
+
+$n$ = turns ratio, $I_m$ magnetising and $I_c$ core-loss components, $\delta$ = angle of the secondary burden.
+
+$$R\approx n+\frac{I_c\cos\delta+I_m\sin\delta}{I_s},\qquad\theta\approx\frac{180}{\pi}\cdot\frac{I_m\cos\delta-I_c\sin\delta}{nI_s}\ \text{degrees}$$
+
+With an open secondary the **whole** primary MMF magnetises the core: very high peak voltage and overheating.
+
+## Lissajous shapes, Q-meter and dual-slope DVM
+
+| Equal frequencies and amplitudes, phase | Figure |
+|---|---|
+| $0^\circ$, $360^\circ$ | straight line, 1st and 3rd quadrants |
+| $90^\circ$, $270^\circ$ | circle |
+| $180^\circ$ | straight line, 2nd and 4th quadrants |
+| other | tilted ellipse, $\sin\phi=y_1/y_2$ (axis crossing / maximum) |
+
+**Q-meter:** series resonance. The coil's self-capacitance $C_d$ makes it read low: $Q_{true}=Q_{meas}(1+C_d/C)$.
+
+**Dual-slope DVM:** integrating over a mains period rejects 50 Hz hum, and the result does not depend on the clock frequency or on R and C drift.
+
 ## Practice numericals
 
 **1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.

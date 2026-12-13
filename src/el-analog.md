@@ -186,6 +186,30 @@ Here $V_L$ is the negative saturation level. Virtual short holds only with **neg
 - Oscillation: loop gain 1, phase 0°. RC phase shift needs gain 29; Wien needs 3.
 - Class A 25% (50% transformer), B 78.5%; AB removes crossover distortion.
 
+## Device and circuit formulas often asked
+
+**Zener regulator:** $I_Z=\dfrac{V_{in}-V_Z}{R_s}-I_L$, and it must stay between $I_{Z,min}$ and $I_{Z,max}$.
+
+**Hybrid-π:** $g_m=I_C/V_T$, $r_\pi=\beta/g_m$, $r_o=V_A/I_C$. The **CB** stage has the best high-frequency response because it has no Miller effect.
+
+| n-MOSFET region | Condition | $I_D$ |
+|---|---|---|
+| Cut-off | $V_{GS}<V_t$ | 0 |
+| Triode | $V_{GS}>V_t$, $V_{DS}<V_{GS}-V_t$ | $k_n\left[(V_{GS}-V_t)V_{DS}-\tfrac12V_{DS}^2\right]$ |
+| Saturation | $V_{DS}\ge V_{GS}-V_t$ | $\tfrac12k_n(V_{GS}-V_t)^2(1+\lambda V_{DS})$ |
+
+**LC oscillators:**
+
+$$\text{Hartley: }f_0=\frac1{2\pi\sqrt{(L_1+L_2+2M)C}},\qquad\text{Colpitts: }f_0=\frac1{2\pi\sqrt{L\,\dfrac{C_1C_2}{C_1+C_2}}}$$
+
+**Op-amp input resistance:** inverting $R_{in}=R_1$; non-inverting ideally infinite. **Schmitt trigger** hysteresis $V_H=V_{UT}-V_{LT}$.
+
+**555 astable:**
+
+$$T_{high}=0.693(R_A+R_B)C,\quad T_{low}=0.693R_BC,\quad f=\frac{1.44}{(R_A+2R_B)C},\quad D=\frac{R_A+R_B}{R_A+2R_B}$$
+
+The duty cycle is above 50% unless a diode bypasses $R_B$ during charging.
+
 ## Practice numericals
 
 **1.** $V_{CC}=12$ V, $R_1=40$ k, $R_2=10$ k, $R_E=1$ k, $\beta=100$, $V_{BE}=0.7$. Find $I_C$.

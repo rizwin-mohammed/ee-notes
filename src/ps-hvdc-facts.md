@@ -2,7 +2,7 @@
 
 ## Why HVDC
 
-No charging current or stability limit on distance, two conductors, asynchronous interconnection, fast power control. Costs: converters, harmonic filters, reactive supply. Break-even roughly **500–800 km** overhead, **40–80 km** cable.
+No charging current or stability limit on distance, two conductors, asynchronous interconnection, fast power control. Costs: converters, harmonic filters, reactive supply. Break-even roughly **500–800 km** overhead, **30–80 km** cable (books differ; 50 km is often quoted).
 
 Links: monopolar, bipolar, homopolar, back-to-back.
 
@@ -97,7 +97,7 @@ DFIG rotor power $\approx -sP_s$: it feeds the grid above synchronous speed and 
 ## Key points
 
 - DC advantages: no reactive power or skin effect in the line, asynchronous link, fast control, fewer conductors. Costs: converters, harmonics, reactive demand at terminals, DC breakers.
-- Break-even distance: roughly 500–800 km overhead, 30–50 km cable.
+- Break-even distance: roughly 500–800 km overhead, 30–80 km cable (books differ).
 - Links: monopolar (earth or sea return), bipolar, homopolar, back-to-back.
 - 6-pulse bridge: $V_d=1.35V_{LL}\cos\alpha-3X_cI_d/\pi$. AC harmonics $6k\pm1$, DC $6k$. 12-pulse: $12k\pm1$ and $12k$.
 - Rectifier $\alpha<90^\circ$; inverter $\alpha>90^\circ$.

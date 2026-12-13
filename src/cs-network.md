@@ -205,6 +205,59 @@ At cut-off the output is $0.707$ of the pass-band value ($-3$ dB). **Constant-k*
 - Independent loops $b-n+1$; twigs $n-1$.
 - Delta to star: product of adjacent/sum. Equal resistors: $R_Y=R_\Delta/3$.
 
+## Storage elements, switching and graph matrices
+
+| Element | Law | Stored energy |
+|---|---|---|
+| Inductor | $v=L\,di/dt$ | $\tfrac12Li^2$ |
+| Capacitor | $i=C\,dv/dt$ | $\tfrac12Cv^2$ |
+
+**When the "no jump" rule breaks:** an impulse of voltage can jump $i_L$; an impulse of current can jump $v_C$, as when one capacitor is switched directly across another. Then use **charge conservation**: $\sum C_kv_k(0^-)=\sum C_kv_k(0^+)$. (The general flux form for inductors is $\sum L_ki_k$ unchanged around a loop.)
+
+**Graph matrices** (connected graph, $n$ nodes, $b$ branches): the reduced incidence matrix $A$ has rank $n-1$. Fundamental cut-sets give the $n-1$ independent KCL equations; fundamental loops (tie-sets) give the $b-n+1$ KVL equations. Loop matrix $B$ and cut-set matrix $Q$ satisfy $BQ^T=0$.
+
+**Test source:** with only dependent sources, apply 1 V and measure the current drawn: $R_{th}=1/I_{test}$. **Tellegen** holds even for non-linear and time-varying networks.
+
+## Damping and AC switching
+
+| | Series RLC | Parallel RLC |
+|---|---|---|
+| $\omega_0$ | $1/\sqrt{LC}$ | $1/\sqrt{LC}$ |
+| $\alpha$ | $R/2L$ | $1/2RC$ |
+| $\zeta=\alpha/\omega_0$ | $\dfrac R2\sqrt{C/L}$ | $\dfrac1{2R}\sqrt{L/C}$ |
+
+Under damped ($\zeta<1$) rings at $\omega_d=\omega_0\sqrt{1-\zeta^2}$.
+
+**AC switched onto RL**, $v=V_m\sin(\omega t+\theta)$, $\phi=\tan^{-1}(\omega L/R)$: no DC transient if $\theta=\phi$; the **largest** DC offset ("doubling") if $\theta-\phi=\pm90^\circ$.
+
+## Resonance and coupled coils: extra formulas
+
+Series: $Q_0=\dfrac{\omega_0L}{R}=\dfrac1{\omega_0CR}=\dfrac1R\sqrt{\dfrac LC}$, bandwidth $=R/L$, $|V_L|=|V_C|=Q_0V_s$.
+
+$$\omega_{1,2}=\omega_0\left[\sqrt{1+\frac1{4Q_0^2}}\mp\frac1{2Q_0}\right]$$
+
+**Tank** (coil $R+j\omega L$ in parallel with C): $\omega_0=\sqrt{\dfrac1{LC}-\dfrac{R^2}{L^2}}$, and the impedance at resonance is resistive, the **dynamic impedance** $Z_d=\dfrac{L}{CR}$.
+
+| Coupled coils ($M=k\sqrt{L_1L_2}$, $0\le k\le1$) | $L_{eq}$ |
+|---|---|
+| series aiding | $L_1+L_2+2M$ |
+| series opposing | $L_1+L_2-2M$ |
+| parallel aiding | $\dfrac{L_1L_2-M^2}{L_1+L_2-2M}$ |
+| parallel opposing | $\dfrac{L_1L_2-M^2}{L_1+L_2+2M}$ |
+
+Stored energy $W=\tfrac12L_1i_1^2+\tfrac12L_2i_2^2\pm Mi_1i_2$.
+
+## Balanced three-phase relations
+
+| | Star | Delta |
+|---|---|---|
+| Voltage | $V_L=\sqrt3V_{ph}$; $V_{L}$ leads by $30^\circ$ (RYB) | $V_L=V_{ph}$ |
+| Current | $I_L=I_{ph}$ | $I_L=\sqrt3I_{ph}$; $I_L$ lags by $30^\circ$ (RYB) |
+
+$$P=\sqrt3V_LI_L\cos\phi,\qquad Q=\sqrt3V_LI_L\sin\phi,\qquad S=\sqrt3V_LI_L$$
+
+Balanced impedances: $Z_Y=Z_\Delta/3$. The same three impedances draw 3 times the power in delta.
+
 ## Practice numericals
 
 **1.** A 12 V source with 4 Ω feeds a node with 12 Ω to ground. Find Thevenin equivalent and maximum load power.

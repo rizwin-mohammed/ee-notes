@@ -10,6 +10,8 @@ $$y=x*h,\qquad\text{causal: }h(t)=0\ (t<0),\qquad\text{BIBO stable: }\int|h|\,dt
 
 ## Fourier series and transform
 
+Continuous-time Fourier series (CTFS) and transform (CTFT).
+
 $$x(t)=\sum c_ke^{jk\omega_0t},\qquad c_k=\frac1T\int_Tx(t)e^{-jk\omega_0t}dt$$
 
 Even signal: cosines only. Odd: sines only. Half-wave symmetry: odd harmonics only.
@@ -165,6 +167,62 @@ $z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is t
 - DFT direct $N^2$ complex multiplications; radix-2 FFT $(N/2)\log_2N$, with $\log_2N$ stages.
 - FIR: always stable, can have exact linear phase. IIR: lower order, feedback.
 - Bilinear transform: no aliasing, frequency warping. Impulse invariance: aliasing.
+
+## Memory, convolution length and periodicity
+
+- **Memoryless** LTI system: $h(t)=k\,\delta(t)$, or $h[n]=k\,\delta[n]$.
+- Discrete causal: $h[n]=0$ for $n<0$. Discrete BIBO stable: $\sum|h[n]|<\infty$.
+- Duration of $x*h$: $L_1+L_2$ (continuous), $L_1+L_2-1$ samples (discrete).
+
+## Fourier: coefficients, Parseval and pairs
+
+| Signal | $c_k$ |
+|---|---|
+| real and even | real and even |
+| real and odd | imaginary and odd |
+
+**Parseval (series):** average power $=\sum_k|c_k|^2$.
+
+| $x(t)$ | $X(j\omega)$ |
+|---|---|
+| $\delta(t)$ | $1$ |
+| $1$ | $2\pi\delta(\omega)$ |
+| $u(t)$ | $\pi\delta(\omega)+1/j\omega$ |
+| $e^{-at}u(t)$, $a>0$ | $1/(a+j\omega)$ |
+| $e^{-a\lvert t\rvert}$, $a>0$ | $2a/(a^2+\omega^2)$ |
+| rect of width $\tau$ | $\tau\,\text{sinc}(\omega\tau/2\pi)$, with $\text{sinc}\,x=\sin\pi x/\pi x$ |
+
+**Modulation:** $x(t)\cos\omega_0t\leftrightarrow\tfrac12[X(\omega-\omega_0)+X(\omega+\omega_0)]$.
+
+## Laplace transform: ROC, stability and end values
+
+$X(s)=\int_{-\infty}^{\infty}x(t)e^{-st}dt$. The ROC never contains a pole.
+
+| Signal | ROC |
+|---|---|
+| right sided | $\text{Re}\,s>$ real part of the rightmost pole |
+| left sided | $\text{Re}\,s<$ real part of the leftmost pole |
+| two sided | a vertical strip |
+| finite duration (integrable) | whole s-plane |
+
+Causal **and** stable ⇔ all poles strictly in the left half plane.
+
+$$x(0^+)=\lim_{s\to\infty}sX(s)\ \ (X\text{ strictly proper}),\qquad x(\infty)=\lim_{s\to0}sX(s)$$
+
+The final value holds only if all poles of $sX(s)$ are in the left half plane.
+
+## Z pairs, final value and bandpass sampling
+
+| $x[n]$ | $X(z)$ | ROC |
+|---|---|---|
+| $a^nu[n]$ | $1/(1-az^{-1})$ | $\lvert z\rvert>\lvert a\rvert$ |
+| $-a^nu[-n-1]$ | $1/(1-az^{-1})$ | $\lvert z\rvert<\lvert a\rvert$ |
+
+Same expression, different signals: the ROC is part of the answer.
+
+**Final value:** $x[\infty]=\lim_{z\to1}(1-z^{-1})X(z)$, if all poles of $(1-z^{-1})X(z)$ are inside the unit circle.
+
+**Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
 
 ## Practice numericals
 

@@ -118,6 +118,42 @@ $$S_A=S_L\frac{Z_B}{Z_A+Z_B}\quad(\text{impedances in ohms or on a common base})
 - Delta winding (or tertiary) gives a path for third-harmonic exciting current.
 - Inrush: up to about $2\phi_m$ plus residual; rich in 2nd harmonic; worst when switched at voltage zero.
 
+## Core loss with varying frequency
+
+Steinmetz hysteresis loss $P_h=k_hB_m^xfV_{core}$ ($x\approx1.6$); eddy loss $P_e=k_eB_m^2f^2t^2V_{core}$ ($t$ = lamination thickness).
+
+| Condition | $B_m$ | $P_h$ | $P_e$ |
+|---|---|---|---|
+| $V/f$ constant | constant | $\propto f$ | $\propto f^2$ |
+| $V$ constant, $f$ varies | $\propto1/f$ | $\propto f^{1-x}$ (falls as $f$ rises) | constant |
+
+## Regulation, all-day efficiency and autotransformer split
+
+$$\%VR=\frac{I_2}{V_2}(R_{eq2}\cos\phi_2\pm X_{eq2}\sin\phi_2)\times100\qquad(+\ \text{lag},\ -\ \text{lead})$$
+
+$$\eta_{all\ day}=\frac{\text{kWh output in 24 h}}{\text{kWh output}+24P_i+\sum P_{cu}t}$$
+
+Distribution transformers are designed for low core loss, with maximum efficiency at around half load.
+
+**Autotransformer power split** ($K=V_L/V_H$): transferred **inductively** $=(1-K)S_{auto}$; transferred **conductively** $=K\,S_{auto}$. Copper saved $=K\times$ the two-winding copper.
+
+## Vector groups and parallel operation: essential against desirable
+
+| Group | Meaning |
+|---|---|
+| Yy0, Dd0 | no phase shift |
+| Yy6, Dd6 | $180^\circ$ |
+| Yd1, Dy1 | LV **lags** HV by $30^\circ$ |
+| Yd11, Dy11 | LV **leads** HV by $30^\circ$ |
+
+| Parallel condition | |
+|---|---|
+| same voltage ratio | essential (small differences cause circulating current) |
+| same polarity and phase sequence | essential |
+| same vector group (phase shift) | essential |
+| same per-unit impedance | desirable: load shares in proportion to kVA rating |
+| same $X/R$ | desirable: both work at the same pf |
+
 ## Practice numericals
 
 **1.** A 100 kVA transformer has $P_i=1$ kW, $P_{cu,fl}=1.5625$ kW. Find the load for maximum efficiency and its value at unity pf.

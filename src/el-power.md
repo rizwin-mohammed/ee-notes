@@ -111,6 +111,59 @@ With RL load, control exists only for $\alpha>\phi=\tan^{-1}\omega L/R$. A **cyc
 - Square-wave inverter: no triplens in 3-φ output. 180° mode: three devices conduct; 120° mode: two.
 - PWM moves harmonics to high frequency. SPWM fundamental peak $=m V_{dc}/2$ per leg.
 
+## Device ratings compared
+
+| Device | Gate drive | Blocks | Switching frequency (typical) | Trait |
+|---|---|---|---|---|
+| SCR | current pulse | both polarities (common type) | below about 1 kHz | highest V and I; needs commutation |
+| Power MOSFET | voltage | one polarity | above 100 kHz | $R_{DS(on)}$ has positive temperature coefficient: easy paralleling |
+| IGBT | voltage | mainly one polarity | 5–50 kHz | MOS input with low BJT-like on-state drop |
+| GTO, IGCT | current on and off | depends on type: many are asymmetric or reverse conducting | hundreds of Hz to low kHz | GTO turn-off gain only about 3–5 |
+
+SCR latching current is about 2 to 3 times the holding current.
+
+## Rectifiers: ripple frequency, inversion, overlap and power factor
+
+| Converter | Ripple frequency | Power factor, level load current |
+|---|---|---|
+| 1-φ half wave | $f$ | — |
+| 1-φ semiconverter | $2f$ | displacement factor $\cos(\alpha/2)$; total pf $\dfrac{\sqrt2(1+\cos\alpha)}{\sqrt{\pi(\pi-\alpha)}}$ |
+| 1-φ full converter | $2f$ | $\dfrac{2\sqrt2}{\pi}\cos\alpha=0.9\cos\alpha$ |
+| 3-φ half wave | $3f$ | — |
+| 3-φ bridge | $6f$ | $\dfrac3\pi\cos\alpha=0.955\cos\alpha$ |
+
+- **Inversion:** a full converter returns power to the source for $90^\circ<\alpha<180^\circ$, if the DC side has a source of reversed polarity.
+- **Overlap drop:** 1-φ full converter $\Delta V=\dfrac{2\omega L_s}{\pi}I_d$; 3-φ bridge $\Delta V=\dfrac{3\omega L_s}{\pi}I_d$.
+- Input pf = distortion factor ($I_{s1}/I_s$) × displacement factor ($\cos\phi_1$).
+- 6-pulse bridge line current harmonics are $6k\pm1$ (5, 7, 11, 13), of size $I_1/n$.
+
+:::derive Why the single-phase overlap drop is 2ωLₛI/π
+1. During overlap all devices conduct and the output is zero
+2. Source current must change from $-I_d$ to $+I_d$, a change of $2I_d$
+3. Volt-seconds lost: $L_s\times2I_d$
+4. This happens once per half cycle, $\pi/\omega$ seconds
+5. Average drop $=2L_sI_d\,\omega/\pi$
+:::
+
+**Boost and buck-boost output ripple:** $\Delta V_C=\dfrac{DI_o}{f_sC}$.
+
+## Three-phase inverter values and PWM
+
+| Mode | Devices on | Line voltage rms | Fundamental line rms |
+|---|---|---|---|
+| 180° | 3 | $\sqrt{2/3}\,V_{dc}=0.816V_{dc}$ | $\dfrac{\sqrt6}{\pi}V_{dc}=0.78V_{dc}$ |
+| 120° | 2 | $V_{dc}/\sqrt2=0.707V_{dc}$ | $\dfrac{3}{\sqrt2\pi}V_{dc}=0.675V_{dc}$ |
+
+The 120° mode leaves a gap between the two switches of a leg, so there is no shoot-through risk. Full-bridge square wave: $V_{rms}=V_{dc}$.
+
+**Single-pulse PWM**, pulse width $2d$:
+
+$$V_{on}=\frac{4V_{dc}}{\sqrt2\,n\pi}\sin nd\quad(\text{magnitude, odd }n)$$
+
+Harmonic $n$ vanishes when $nd=\pi$, that is $2d=360^\circ/n$. For the third, $2d=120^\circ$.
+
+**Space vector PWM** uses 6 active and 2 zero vectors. Its largest linear fundamental is $V_{dc}/\sqrt2=0.707V_{dc}$ (line rms), against $0.612V_{dc}$ for sine PWM: $2/\sqrt3$, that is 15.5% more, with lower distortion.
+
 ## Practice numericals
 
 **1.** 230 V, 50 Hz full converter, $\alpha=60^\circ$, constant current 10 A. Find $V_{dc}$, power and pf.

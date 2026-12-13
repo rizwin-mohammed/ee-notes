@@ -48,7 +48,7 @@ Discs would share voltage equally if there were no capacitance to the tower. The
 $$\eta=\frac{V_{total}}{n\times V_{\text{disc nearest line}}}\times100$$
 :::
 
-It falls as the number of discs rises. Improve it by: longer cross-arms (smaller $K$), capacitance grading (larger $C$ near the line), or a guard ring (supplies the tower-leakage current from the line).
+It falls as the number of discs rises. Improve it by: longer cross-arms (smaller $K$), capacitance grading (larger $C$ near the line), or a guard ring (supplies the tower-leakage current from the line; ideal cancellation would give 100% string efficiency).
 
 For static guard-ring cancellation, the ring capacitance to link $p$ of an $n$-disc string is $C_p=\dfrac{pKC}{n-p}$.
 

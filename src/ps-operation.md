@@ -1,5 +1,19 @@
 # Generation, economic operation and control
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $C_i(P_i)$, $IC_i$ | fuel cost (₹/h), incremental cost $dC_i/dP_i$ |
+| $\lambda$ | system incremental cost |
+| $B_{ij}$, $P_L$, $L_i$ | loss coefficients, loss, penalty factor |
+| $R$, $D$, $M=2H$ | droop, load damping, inertia constant |
+| $\Delta f$ | frequency deviation |
+
+## The idea first
+
+Demand changes every second. Economy decides who should carry it (equal incremental cost); control keeps frequency (a matter of real power) and voltage (a matter of reactive power) where they should be.
+
 ## Power stations
 
 | Type | Key relation or fact |
@@ -67,6 +81,20 @@ States: **normal → alert → emergency → in extremis → restorative**. **N�
 - **Optimal power flow** minimises cost subject to full network limits; nodal prices are **locational marginal prices**, differing when lines congest.
 - SCADA and EMS collect data; PMUs give time-synchronised phasors through GPS.
 
+## Economic dispatch with losses
+
+:::derive Coordination equation
+1. Minimise $\sum C_i$ with $\sum P_i=P_D+P_L$
+2. Lagrangian $\sum C_i-\lambda(\sum P_i-P_D-P_L)$
+3. Differentiate by $P_i$: $IC_i-\lambda(1-\partial P_L/\partial P_i)=0$
+:::
+
+:::result
+$$L_i\,IC_i=\lambda,\qquad L_i=\frac1{1-\partial P_L/\partial P_i},\qquad P_L=\sum_i\sum_jP_iB_{ij}P_j,\qquad\frac{\partial P_L}{\partial P_i}=2\sum_jB_{ij}P_j$$
+:::
+
+Without losses $IC_1=IC_2=\dots=\lambda$. A unit at a limit is fixed there and the rest share the remainder.
+
 ## Key points
 
 - Economic dispatch: equal incremental cost $dC_i/dP_i=\lambda$; with losses $\lambda=L_i\,dC_i/dP_i$, $L_i=1/(1-\partial P_L/\partial P_i)$.
@@ -76,6 +104,14 @@ States: **normal → alert → emergency → in extremis → restorative**. **N�
 - Governor = primary control; AGC = secondary (removes the error); dispatch = tertiary.
 - $P$–$f$ loop and $Q$–$V$ loop are nearly independent.
 - ACE $=\Delta P_{tie}+B\,\Delta f$.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| droop halved | unit takes twice the share of a load step |
+| load damping up | smaller steady $\Delta f$ |
+| $H$ doubled | initial rate of frequency fall halved |
 
 ## Practice numericals
 
@@ -132,10 +168,42 @@ $(51.5-f)+0.8(51-f)=2.5$: $f=49.89$ Hz, $P_1=1.61$, $P_2=0.89$ MW.
 After raising: $f=50.11$ Hz, $P_1=1.39$, $P_2=1.11$ MW. To shift load at constant frequency, raise set point 2 and lower set point 1 together.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). $IC_1=0.02P_1+20$, $IC_2=0.04P_2+16$, $P_D=300$ MW, no losses.
+
+:::answer
+$0.02P_1+20=0.04(300-P_1)+16$, $P_1=133.3$, $P_2=166.7$ MW, $\lambda=22.67$.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. $P_L=0.001P_1^2$, plant 1 at 100 MW. Penalty factor.
+
+:::answer
+$\partial P_L/\partial P_1=0.2$, $L_1=1.25$.
+:::
+
 ## Interview questions
 
 **Why does frequency indicate real power balance?**
 
 :::answer
 Any mismatch is taken from or stored in rotor kinetic energy, changing speed everywhere. Voltage is local and follows reactive balance.
+:::
+
+**Why equal incremental cost and not equal load?**
+
+:::answer
+If two units differ in $IC$, moving 1 MW from the dearer to the cheaper saves money.
+:::
+
+**Why does integral control restore frequency when droop cannot?**
+
+:::answer
+Droop needs a steady error to keep the valve open; an integrator stops only at zero error.
+:::
+
+**Why is voltage a local matter and frequency a system one?**
+
+:::answer
+Frequency is common to all synchronous machines; reactive power does not travel well over reactance.
 :::

@@ -1,5 +1,23 @@
 # Fault analysis
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $a=1\angle120^\circ$ | rotation operator |
+| $V_0,V_1,V_2$; $I_0,I_1,I_2$ | sequence components of phase a |
+| $Z_0,Z_1,Z_2$; $Z_n$, $Z_f$ | sequence, neutral and fault impedances |
+| $E$ | pre-fault phase EMF |
+| SCC | short-circuit capacity (MVA) |
+
+Per unit; phase a is the reference; bolted fault unless $Z_f$ is stated.
+
+## The idea first
+
+An unbalanced set of three phasors splits into three balanced sets, each of which sees a simple per-phase network. The type of fault only decides how those three networks are joined.
+
+{{fig:seqnet|The three sequence networks of a generator. The neutral impedance appears as 3Zn in the zero sequence only.}}
+
 ## Three-phase short circuit of a generator
 
 Flux linkage in closed windings cannot change instantly, so induced currents in the damper and field windings oppose the armature flux. The effective reactance is small at first and grows as these currents die.
@@ -159,6 +177,15 @@ On an LG fault in an unearthed or resonant-earthed system, healthy phases can ri
 
 The generator behaves like a switched R–L circuit with a slowly changing inductance. The symmetrical part depends on the reactances; the **DC offset in each phase depends on the instantaneous voltage at the moment of the fault**. The subtransient stage lasts a few cycles, the transient stage some tens of cycles, then the steady state, where $X_d\gg X_d'>X_d''$.
 
+## Transformer zero-sequence equivalents
+
+| Connection | Zero-sequence path |
+|---|---|
+| Yg–Yg | through from one side to the other |
+| Yg–Y, Y–Y, Y–Δ | open |
+| Yg–Δ | from the star-side line to reference; open to the delta-side line |
+| Δ–Δ | open to both lines (current only circulates) |
+
 ## Key points
 
 | Fault | Sequence networks | Sequences present |
@@ -175,6 +202,14 @@ The generator behaves like a switched R–L circuit with a slowly changing induc
 - $I_n=3I_{a0}$.
 - Order: $X''<X'<X_s$. Sub-transient for breaker making current; transient for stability.
 - Current-limiting reactors reduce fault level.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| source and line reactance halved | fault current doubled |
+| two equal infeeds in parallel | fault MVA doubled |
+| $Z_n$ added | only ground-fault current falls |
 
 ## Practice numericals
 
@@ -245,4 +280,22 @@ The neutral carries $3I_0$, so its drop is $3I_0Z_n$. Per phase this looks like 
 
 :::answer
 Negative sequence. Its field rotates backwards, inducing double-frequency current in the rotor. The limit is stated as $I_2^2t=K$.
+:::
+
+**Why does $3Z_n$ appear?**
+
+:::answer
+The neutral carries $3I_0$, so its drop is $3I_0Z_n$ seen by each zero-sequence phase.
+:::
+
+**Why can a line-to-ground fault exceed a three-phase fault?**
+
+:::answer
+At a solidly earthed generator $Z_0<Z_1$, so $3E/(Z_1+Z_2+Z_0)>E/Z_1$.
+:::
+
+**Why is there no zero sequence in a line-to-line fault?**
+
+:::answer
+No current leaves by the ground.
 :::

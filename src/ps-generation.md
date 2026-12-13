@@ -1,5 +1,18 @@
 # Power generation
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $Q_w$, $H_w$, $\eta$ | water discharge (m³/s), head (m), efficiency |
+| $N_s$ | specific speed |
+| CV | calorific value |
+| heat rate | fuel heat per kWh generated |
+
+## The idea first
+
+Nearly every station spins a turbine; they differ in what pushes it and how quickly the push can be changed. Cheap-to-run, slow plants carry the base load; flexible ones carry the peaks.
+
 ## Comparing the main plant types
 
 | | Hydro | Thermal (coal) | Nuclear | Gas turbine |
@@ -155,6 +168,14 @@ $$\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_
 - Thermal cycle: Rankine; gas turbine: Brayton. Economiser heats feed water; air preheater heats air; superheater dries steam.
 - Nuclear: fuel, moderator (slows neutrons), control rods (cadmium, boron absorb them), coolant.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| head doubled, same discharge | power $\times2$ |
+| wind speed doubled | power $\times8$ |
+| rotor diameter doubled | power $\times4$ |
+
 ## Practice numericals
 
 **1.** Head 100 m, flow 50 m³/s, overall efficiency 85%. Find output.
@@ -169,6 +190,26 @@ $9.81\times0.85\times50\times100=41.7$ MW.
 $40\times0.6\times8760=210$ GWh.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">PSC / KSEB</span> Practice. $Q_w=10$ m³/s, head 100 m, efficiency 0.85. Power.
+
+:::answer
+$9.81\times10\times100\times0.85=8338$ kW.
+:::
+
+**B.** <span class="tag">GATE</span> Practice (NAT). A station of 100 MW peak, load factor 0.6. Energy in a year.
+
+:::answer
+$60\times8760=525\,600$ MWh.
+:::
+
+**C.** <span class="tag">IES</span> Practice. Overall efficiency 30%, coal of 20 MJ/kg. Coal per kWh.
+
+:::answer
+$3.6/(0.3\times20)=0.6$ kg.
+:::
+
 ## Interview questions
 
 **Why can a thermal plant not reach 100% efficiency even with no friction?**
@@ -181,4 +222,28 @@ A heat engine must reject heat to a cold sink; the limit is $1-T_c/T_h$.
 
 :::answer
 It is an impulse turbine: the jet's kinetic energy turns it at atmospheric pressure, and water around the runner would only drag it.
+:::
+
+**Why is nuclear plant run at base load?**
+
+:::answer
+Its capital cost is high and fuel cost low, and xenon poisoning hampers fast changes.
+:::
+
+**Why is a surge tank used?**
+
+:::answer
+It absorbs water-hammer and supplies water during sudden load changes.
+:::
+
+**Why does combined cycle raise efficiency?**
+
+:::answer
+The hot gas-turbine exhaust raises steam for a second turbine.
+:::
+
+**Why is a pumped-storage station useful though it loses energy?**
+
+:::answer
+It buys cheap off-peak energy and sells at the peak.
 :::

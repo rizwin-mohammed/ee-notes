@@ -1,5 +1,21 @@
 # Signals and digital signal processing
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $x(t)$, $x[n]$ | continuous and discrete signals |
+| $u$, $\delta$ | unit step, impulse |
+| $h$, $H$ | impulse response, transfer function |
+| $\omega$; $\Omega$ | rad/s; rad/sample |
+| $T_0$, $\omega_0=2\pi/T_0$ | period and fundamental frequency |
+| $f_s$, $N$ | sampling frequency, DFT length |
+| ROC | region of convergence |
+
+## The idea first
+
+Any signal can be built from simple pieces: shifted impulses or complex exponentials. A linear time-invariant system treats each piece the same way, so knowing its response to one impulse, or to every frequency, tells you its response to anything.
+
 ## Signals and systems
 
 Energy signal: finite energy. Power signal: finite average power. $x(at+b)$: shift first, then scale. $\delta(at)=\delta(t)/|a|$, $\int x(t)\delta(t-t_0)dt=x(t_0)$.
@@ -157,6 +173,67 @@ $z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is t
 | left sided, e.g. $-a^nu[-n-1]$ | inside the smallest-magnitude pole |
 | two sided | a ring between poles |
 
+## Convolution, seen
+
+{{fig:convolve|Two rectangles of widths 1 and 2 convolve to a trapezium of width 3.}}
+
+Widths add, areas multiply, and start times add. Equal widths give a triangle.
+
+## The four Fourier representations
+
+| Signal | Tool | Spectrum |
+|---|---|---|
+| continuous, periodic | CTFS $c_k=\dfrac1{T_0}\int_{T_0}x\,e^{-jk\omega_0t}dt$ | lines, not periodic |
+| continuous, aperiodic | CTFT $X(\omega)=\int x\,e^{-j\omega t}dt$ | continuous, not periodic |
+| discrete, periodic | DTFS $c_k=\dfrac1N\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}$ | lines, periodic in $N$ |
+| discrete, aperiodic | DTFT $X(\Omega)=\sum x[n]e^{-j\Omega n}$ | continuous, periodic in $2\pi$ |
+
+**Rule:** sampled in one domain means periodic in the other.
+
+**Duality:** if $x(t)\leftrightarrow X(\omega)$ then $X(t)\leftrightarrow2\pi x(-\omega)$. So a rectangle gives a sinc and a sinc gives a rectangle.
+
+:::derive DTFT of $a^nu[n]$
+1. $X=\sum_{n\ge0}(ae^{-j\Omega})^n$
+2. Geometric series, $\lvert a\rvert<1$
+3. $X=1/(1-ae^{-j\Omega})$
+:::
+
+## Inverse Z-transform and difference equations
+
+| Method | Use |
+|---|---|
+| partial fractions of $X(z)/z$ | standard; choose each term's side from the ROC |
+| long division | first few samples |
+| residues of $X(z)z^{n-1}$ | formal inversion |
+
+For a pole $a$: $\dfrac z{z-a}$ is $a^nu[n]$ if $\lvert z\rvert>\lvert a\rvert$, and $-a^nu[-n-1]$ if $\lvert z\rvert<\lvert a\rvert$. Causal and stable means all poles inside the unit circle.
+
+Difference equation $y[n]-ay[n-1]=x[n]$ gives $H(z)=1/(1-az^{-1})$.
+
+## Sampling and reconstruction
+
+{{fig:aliasing|Aliasing.}}
+
+Lowpass: $f_s>2f_{max}$. A tone $f$ appears at $\lvert f-kf_s\rvert$ folded into $0$ to $f_s/2$. Ideal reconstruction is a sinc interpolator; a zero-order hold multiplies the spectrum by $T_se^{-j\omega T_s/2}\,\mathrm{sinc}$, causing droop.
+
+## DFT, circular convolution and FFT
+
+The DFT samples the DTFT at $\Omega=2\pi k/N$. Multiplying two DFTs gives **circular** convolution. It equals linear convolution when $N\ge L+M-1$ (zero padding).
+
+:::derive Radix-2 decimation in time
+1. Split $x[n]$ into even and odd samples
+2. $X[k]=E[k]+W_N^kO[k]$, $W_N=e^{-j2\pi/N}$
+3. $X[k+N/2]=E[k]-W_N^kO[k]$
+4. Repeat until 2-point transforms
+:::
+
+{{fig:butterfly|4-point FFT, inputs in bit-reversed order.}}
+
+| $N$-point | Complex multiplications | Complex additions |
+|---|---|---|
+| direct DFT | $N^2$ | $N(N-1)$ |
+| radix-2 FFT | $\tfrac N2\log_2N$ | $N\log_2N$ |
+
 ## Key points
 
 - Energy signal: finite energy, zero power. Power signal: finite power.
@@ -224,6 +301,16 @@ Same expression, different signals: the ROC is part of the answer.
 
 **Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
 
+## Scaling and proportionality
+
+| In time | In frequency |
+|---|---|
+| $x(at)$ (compress by $a$) | $\dfrac1{\lvert a\rvert}X(\omega/a)$ (spread by $a$) |
+| delay $t_0$ | phase $-\omega t_0$, magnitude unchanged |
+| multiply by $e^{j\omega_0t}$ | shift by $\omega_0$ |
+| differentiate | multiply by $j\omega$ |
+| $N$ doubled in FFT | work slightly more than doubles |
+
 ## Practice numericals
 
 **1.** A 7 kHz tone sampled at 10 kHz appears at?
@@ -262,10 +349,72 @@ $0.5^nu[n]$; DC gain 2.
 
 **Fourier symmetry:** even signal → cosine terms only; odd → sine only; half-wave symmetry $x(t\pm T/2)=-x(t)$ → odd harmonics only.
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). A 7 kHz tone is sampled at 10 kHz. Apparent frequency?
+
+:::answer
+$10-7=3$ kHz.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. Linear convolution of $\{1,2,3\}$ and $\{1,1\}$; then 3-point circular convolution of $\{1,2,3\}$ and $\{1,1,0\}$.
+
+:::answer
+Linear $\{1,3,5,3\}$. Circular: the 4th term wraps to the first: $\{4,3,5\}$.
+:::
+
+**C.** <span class="tag">IES</span> Practice (NAT). Energy of $e^{-2t}u(t)$.
+
+:::answer
+$\int_0^\infty e^{-4t}dt=0.25$.
+:::
+
+**D.** <span class="tag">GATE</span> Practice (NAT). Multiplications for a 1024-point DFT and FFT.
+
+:::answer
+1 048 576 against $512\times10=5120$.
+:::
+
+**E.** <span class="tag">GATE</span> Practice. $y[n]=0.5y[n-1]+x[n]$. DC gain and gain at $\Omega=\pi$.
+
+:::answer
+$1/(1-0.5)=2$ and $1/1.5=0.667$: a low-pass filter.
+:::
+
+**F.** <span class="tag">ISRO</span> Practice. 4-point DFT of $\{1,0,-1,0\}$.
+
+:::answer
+$\{0,2,0,2\}$.
+:::
+
 ## Interview questions
 
 **Why are FIR filters used when phase matters?**
 
 :::answer
 Symmetric coefficients give the same delay to all frequencies, so the waveform shape is preserved.
+:::
+
+**Why is a causal ideal low-pass filter impossible?**
+
+:::answer
+Its impulse response is a sinc that extends to negative time: it would answer before the input arrives.
+:::
+
+**Why do periodic signals have line spectra?**
+
+:::answer
+Only frequencies that repeat in the same period can be present: multiples of $1/T_0$.
+:::
+
+**Why does truncating a signal smear its spectrum?**
+
+:::answer
+Truncation multiplies by a window, which convolves the spectrum with the window's transform (leakage).
+:::
+
+**Why can an FIR filter have exactly linear phase?**
+
+:::answer
+Symmetric coefficients delay every frequency by the same half-length.
 :::

@@ -2,6 +2,20 @@
 
 Stability is the ability of the system to stay in synchronism and at acceptable voltage and frequency after a disturbance. It is studied as **rotor angle**, **voltage** and **frequency** stability.
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $H$ | inertia constant (MJ/MVA) |
+| $M=GH/180f$ | angular momentum (MJ·s per electrical degree) |
+| $\delta$ | rotor angle in electrical degrees or radians as stated |
+| $P_m$, $P_e$, $P_{max}=EV/X$ | mechanical input, electrical output, peak |
+| $\delta_{cr}$, $t_{cr}$ | critical clearing angle and time |
+
+## The idea first
+
+The rotor is a mass hung on an electrical spring. A disturbance weakens the spring for a moment and the rotor speeds up; stability is whether the energy it gained can be given back before it passes the point of no return.
+
 ## Swing equation
 
 :::derive Derivation
@@ -171,6 +185,14 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
 - Equal area criterion applies to one machine-infinite bus or two machines only.
 - Critical clearing angle is an angle; critical clearing time follows from the swing equation.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| $H$ doubled | $t_{cr}\times\sqrt2$ |
+| $X$ reduced | $P_{max}$ and margin rise |
+| natural frequency | $\propto\sqrt{P_{max}\cos\delta_0/H}$ |
+
 ## Practice numericals
 
 **1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.
@@ -245,4 +267,22 @@ To keep a margin for disturbances; synchronising power falls as δ approaches 90
 
 :::answer
 It applies to one machine against an infinite bus (or two machines), assumes constant mechanical power and voltage behind transient reactance, and ignores damping.
+:::
+
+**Why does fast clearing help?**
+
+:::answer
+It limits the accelerating area and leaves more angle for deceleration.
+:::
+
+**Why can single-pole reclosing help?**
+
+:::answer
+The two healthy phases keep transferring power during the dead time.
+:::
+
+**Why is transient stability limit below steady-state limit?**
+
+:::answer
+A sudden disturbance makes the rotor overshoot, so part of the margin must be kept for the swing.
 :::

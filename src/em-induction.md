@@ -1,5 +1,20 @@
 # Induction machines
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $n_s=120f/P$, $s=(n_s-n)/n_s$ | synchronous speed (rpm), slip |
+| $R_1,X_1,R_2',X_2',X_m$ | per-phase circuit, rotor referred to stator |
+| $P_g$ | air-gap power |
+| $s_m$, $T_{max}$ | slip at and value of maximum torque |
+
+Balanced supply, per-phase star equivalent, friction and windage separate from $P_g$.
+
+## The idea first
+
+Three-phase currents make a field that rotates. The rotor conductors are cut by it, carry induced current and are dragged along. The rotor can never quite catch up, because then nothing would be induced.
+
 ## Rotating field and slip
 
 Three windings spaced 120° with currents 120° apart give
@@ -158,6 +173,18 @@ A delta-connected bank needs one third the capacitance per phase of a star bank 
 
 It is a graphical form of the equivalent circuit: the stator current locus is a circle. From no-load and blocked-rotor tests it gives current, pf, torque, slip, efficiency and maximum values without loading the machine.
 
+## Deep-bar and double-cage rotors
+
+At starting the rotor frequency equals $f$, so current is pushed towards the air-gap side of the slot, where leakage is low. Effective $R_2$ rises and starting torque improves. At running slip the frequency is tiny, current uses the whole bar and $R_2$ is low, so efficiency is good.
+
+| | Outer cage | Inner cage |
+|---|---|---|
+| Resistance | high | low |
+| Leakage reactance | low | high |
+| Carries current mainly | at start | at full speed |
+
+The price is higher leakage, so lower $T_{max}$ and power factor than a simple cage.
+
 ## Key points
 
 - $s=(N_s-N)/N_s$; rotor frequency $sf$; rotor field runs at $N_s$ in space, $sN_s$ relative to the rotor.
@@ -187,6 +214,15 @@ Forward slip $s_f=s$, backward slip $s_b=2-s$. At standstill both equal 1, so th
 Starting torque, lowest to highest: **shaded pole < split phase (resistance start) < capacitor start < capacitor start, capacitor run**.
 
 The last place assumes the capacitor-start capacitor is also used at starting; a single-value (permanent) capacitor-run motor has low starting torque.
+
+## Scaling and proportionality
+
+| Change | $T_{max}$ | $s_m$ | $T_{start}$ |
+|---|---|---|---|
+| voltage $\times k$ | $\times k^2$ | same | $\times k^2$ |
+| $R_2'\times k$ | same | $\times k$ | rises while $s_m<1$ |
+| frequency up, $V/f$ fixed | about same | $\propto1/f$ | falls |
+| rotor copper loss | $=sP_g$ | | |
 
 ## Practice numericals
 
@@ -251,10 +287,42 @@ $s=0.04$, stator frequency 2 Hz. Stator field: 60 rpm w.r.t. stator, opposite to
 Half the input crosses to rotor copper: $P_g=50$ kW. $\omega_s=52.36$ rad/s, so $T=955$ N·m (at the test voltage).
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). 4-pole, 50 Hz motor at 1440 rpm draws air-gap power 10 kW. Rotor copper loss and developed power.
+
+:::answer
+$s=0.04$: 400 W and 9.6 kW.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. $s_m=0.2$, $T_{max}=200$ N·m, stator impedance neglected. Torque at $s=0.04$ and at start.
+
+:::answer
+$2T_m/(s/s_m+s_m/s)$: $400/5.2=76.9$ N·m; start $400/5.2=76.9$ N·m (because $0.04\times1=s_m^2$).
+:::
+
+**C.** <span class="tag">PSC / KSEB</span> Practice. Direct-on-line starting current is 6 times full-load and full-load slip 4%. Starting torque with DOL and with star–delta.
+
+:::answer
+$36\times0.04=1.44$ pu; one third, 0.48 pu.
+:::
+
 ## Interview questions
 
 **Why can an induction motor never run at synchronous speed?**
 
 :::answer
 There would be no relative motion, so no rotor emf, current or torque.
+:::
+
+**Why is the no-load current of an induction motor much larger than a transformer's?**
+
+:::answer
+The flux must cross an air gap, which needs a large magnetising current.
+:::
+
+**Why does a single-phase motor not start by itself?**
+
+:::answer
+Its pulsating field is two equal counter-rotating fields whose torques cancel at standstill.
 :::

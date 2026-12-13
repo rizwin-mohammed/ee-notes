@@ -2,7 +2,41 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Microprocessors · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>Microprocessors</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details open><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="here" href="el-microprocessor.html">Microprocessors</a><a class="sub" href="#8085-essentials">8085 essentials</a><a class="sub" href="#programs-that-are-asked-often">Programs that are asked often</a><a class="sub" href="#interfacing-and-support-chips">Interfacing and support chips</a><a class="sub" href="#8086-essentials">8086 essentials</a><a class="sub" href="#key-points-8085">Key points (8085)</a><a class="sub" href="#status-signals-and-timing">Status signals and timing</a><a class="sub" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Microprocessors (8085 / 8086)</h1>
+<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details open><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="here" href="el-microprocessor.html">Microprocessors</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#8085-essentials">8085 essentials</a><a class="sub" href="#programs-that-are-asked-often">Programs that are asked often</a><a class="sub" href="#interfacing-and-support-chips">Interfacing and support chips</a><a class="sub" href="#8086-essentials">8086 essentials</a><a class="sub" href="#flags-and-addressing-modes">Flags and addressing modes</a><a class="sub" href="#memory-interfacing">Memory interfacing</a><a class="sub" href="#key-points-8085">Key points (8085)</a><a class="sub" href="#status-signals-and-timing">Status signals and timing</a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Microprocessors (8085 / 8086)</h1>
+<h2 id="conventions-and-symbols">Conventions and symbols</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, B, C, D, E, H, L</td>
+<td>registers</td>
+</tr>
+<tr>
+<td>M</td>
+<td>memory byte addressed by HL</td>
+</tr>
+<tr>
+<td>SP, PC</td>
+<td>stack pointer, program counter</td>
+</tr>
+<tr>
+<td>T-state, machine cycle</td>
+<td>one clock period; one bus operation</td>
+</tr>
+<tr>
+<td>H suffix</td>
+<td>hexadecimal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-idea-first">The idea first</h2>
+<p>A microprocessor repeats one loop: fetch an instruction byte, decode it, execute it. Everything else, such as timing, interrupts and interfacing, is about who owns the buses and when.</p>
+<figure><svg viewBox="0 0 600 230" width="600" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="20" y="20" width="110" height="40"/><text stroke="none" x="75" y="45" text-anchor="middle" class="">accumulator</text><rect x="140" y="20" width="70" height="40"/><text stroke="none" x="175" y="45" text-anchor="middle" class="">temp</text><rect x="75" y="85" width="80" height="35"/><text stroke="none" x="115" y="107.5" text-anchor="middle" class="">ALU</text><rect x="75" y="135" width="80" height="30"/><text stroke="none" x="115" y="155" text-anchor="middle" class="">flags</text><line x1="75" y1="60" x2="100" y2="85" /><line x1="175" y1="60" x2="130" y2="85" /><rect x="250" y="20" width="150" height="30"/><text stroke="none" x="325" y="40" text-anchor="middle" class="">instruction register</text><rect x="250" y="60" width="150" height="30"/><text stroke="none" x="325" y="80" text-anchor="middle" class="">decoder</text><rect x="250" y="100" width="150" height="40"/><text stroke="none" x="325" y="125" text-anchor="middle" class="">timing and control</text><rect x="430" y="20" width="150" height="120"/><text stroke="none" x="505" y="85" text-anchor="middle" class=""></text><text stroke="none" x="505" y="40" text-anchor="middle" class="">B   C</text><text stroke="none" x="505" y="62" text-anchor="middle" class="">D   E</text><text stroke="none" x="505" y="84" text-anchor="middle" class="">H   L</text><text stroke="none" x="505" y="106" text-anchor="middle" class="">SP</text><text stroke="none" x="505" y="128" text-anchor="middle" class="">PC</text><line x1="20" y1="190" x2="580" y2="190" stroke-width="5"/><line x1="75" y1="60" x2="75" y2="188" stroke-dasharray="5 4"/><line x1="175" y1="60" x2="175" y2="188" stroke-dasharray="5 4"/><line x1="325" y1="50" x2="325" y2="188" stroke-dasharray="5 4"/><line x1="505" y1="140" x2="505" y2="188" stroke-dasharray="5 4"/><text stroke="none" x="300" y="215" text-anchor="middle" class="">8-bit internal data bus</text></svg><figcaption>8085 block diagram.</figcaption></figure>
 <h2 id="8085-essentials">8085 essentials</h2>
 <p>8-bit data, 16-bit address (64 KB). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> are multiplexed: <strong>ALE</strong> is high in T1 of every machine cycle and latches the low address byte (e.g. into a 74LS373). The first machine cycle fetches the opcode, and decoding it tells the CPU how many more bytes to fetch.</p>
 <div class="scroll"><table>
@@ -119,6 +153,46 @@ KEEP: DCR C
 </ul>
 <h2 id="8086-essentials">8086 essentials</h2>
 <p>16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.</p>
+<h2 id="flags-and-addressing-modes">Flags and addressing modes</h2>
+<p>Flag register bits 7 to 0: S, Z, –, AC, –, P, –, CY. P is set for even parity. INR and DCR leave CY unchanged; DAD affects only CY.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Addressing mode</th>
+<th>Operand is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>immediate</td>
+<td>in the instruction</td>
+<td>MVI A, 32H</td>
+</tr>
+<tr>
+<td>register</td>
+<td>in a register</td>
+<td>MOV A, B</td>
+</tr>
+<tr>
+<td>direct</td>
+<td>at the given address</td>
+<td>LDA 2050H</td>
+</tr>
+<tr>
+<td>register indirect</td>
+<td>at the address in a pair</td>
+<td>MOV A, M; LDAX B</td>
+</tr>
+<tr>
+<td>implied</td>
+<td>fixed by the opcode</td>
+<td>CMA, STC</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="memory-interfacing">Memory interfacing</h2>
+<p>A chip with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> locations uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> address lines; the rest go to a decoder. <strong>Absolute</strong> decoding uses all of them; <strong>partial</strong> decoding leaves some out and creates mirror (fold-back) addresses.</p>
 <h2 id="key-points-8085">Key points (8085)</h2>
 <ul>
 <li>8-bit data, 16-bit address (64 KB). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> multiplexed, latched by ALE.</li>
@@ -183,11 +257,73 @@ KEEP: DCR C
 <li>PC and SP are 16-bit registers. INTR is the only <strong>non-vectored</strong> interrupt.</li>
 <li>CALL takes 18 T-states; a <strong>conditional</strong> call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.</li>
 </ul>
+<h2 id="scaling-and-proportionality">Scaling and proportionality</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one more address line</td>
+<td>memory doubles</td>
+</tr>
+<tr>
+<td>clock halved</td>
+<td>every instruction takes twice as long</td>
+</tr>
+<tr>
+<td>one address line left undecoded</td>
+<td>2 copies of the chip in the map</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="past-exam-questions-worked">Past exam questions (worked)</h2>
 <p><span class="tag">IES 2010</span> How does the CPU know how many bytes to fetch for an instruction, and when does ALE appear?</p>
 
 <details class="answer"><summary>Show answer</summary>
 <p>From the opcode decoded after the first fetch. ALE appears in T1 of each machine cycle and latches <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">A_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p>
+
+</details>
+<h2 id="more-worked-numericals">More worked numericals</h2>
+<p><strong>A.</strong> <span class="tag">PSC / KSEB</span> Practice. 8085 with 6 MHz crystal. Time of MVI A (7 T-states).</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>Clock 3 MHz; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><mn>333</mn><mo>=</mo><mn>2.33</mn></mrow><annotation encoding="application/x-tex">7\times333=2.33</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">333</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.33</span></span></span></span> µs.</p>
+
+</details>
+<p><strong>B.</strong> <span class="tag">GATE</span> Practice. A = 9AH, add 7BH. Result and S, Z, AC, P, CY.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>15H with S 0, Z 0, AC 1, P 0 (three ones), CY 1.</p>
+
+</details>
+<p><strong>C.</strong> <span class="tag">GATE</span> Practice (NAT). A 4 KB chip starts at 2000H. Last address.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>2FFFH.</p>
+
+</details>
+<p><strong>D.</strong> <span class="tag">IES</span> Practice. Number of 1K × 4 chips for 8 KB.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<ol start="16">
+<li></li>
+</ol>
+
+</details>
+<p><strong>E.</strong> <span class="tag">ISRO</span> Practice. Value of A after MVI A,05H; ADD A; SUI 03H.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>07H.</p>
+
+</details>
+<p><strong>F.</strong> <span class="tag">PSC / KSEB</span> Practice. Vector addresses of TRAP, RST 7.5, 6.5, 5.5.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>0024H, 003CH, 0034H, 002CH.</p>
 
 </details>
 <h2 id="interview-questions">Interview questions</h2>
@@ -198,6 +334,30 @@ KEEP: DCR C
 <li>Difference between microprocessor and microcontroller? A microcontroller has memory and I/O on the chip.</li>
 <li>What is a flag? A status bit: S, Z, AC, P, CY in the 8085.</li>
 </ul>
+
+</details>
+<p><strong>Why is the lower address bus multiplexed with data?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It saves pins; ALE latches the address before data appears.</p>
+
+</details>
+<p><strong>Why is TRAP non-maskable?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It is reserved for events that must not be ignored, such as power failure.</p>
+
+</details>
+<p><strong>Why does the stack grow downward?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It lets program and data grow up from low memory while the stack uses the top.</p>
+
+</details>
+<p><strong>Why does PUSH take more T-states than POP?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>Its opcode fetch is extended to 6 T-states to decrement SP first.</p>
 
 </details>
 </main></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>

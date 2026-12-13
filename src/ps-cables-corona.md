@@ -1,5 +1,19 @@
 # Line design, corona, insulators, cables and distribution
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $g$, $g_0$ | potential gradient; air breakdown gradient (about 30 kV/cm peak, 21.2 kV/cm RMS) |
+| $m_0,m_v$ | conductor surface factors |
+| $\delta_a$ | air density factor |
+| $T$, $H$, $w$, $l$, $D_s$ | tension, its horizontal part, weight per metre, span, sag |
+| $r$, $R$ | conductor radius and sheath inner radius of a cable |
+
+## The idea first
+
+This chapter is about the insulation and mechanics that keep a conductor where it is: air breaks down where the field is crowded, insulator strings share voltage unequally, wires hang in a curve, and cable dielectrics are stressed hardest next to the core.
+
 ## Corona
 
 When the electric field at the conductor surface exceeds the breakdown strength of air (about 30 kV/cm peak, **21.1 kV/cm rms** at 25 °C and 76 cm Hg), the air near the surface ionises. You see a violet glow, hear hissing, and smell ozone.
@@ -229,6 +243,16 @@ A system is **effectively earthed** when $X_0/X_1\le3$ and $R_0/X_1\le1$.
 - Corona: disruptive critical voltage rises with radius, spacing and air density. Loss rises with frequency and bad weather.
 - Corona: hiss, violet glow, ozone, loss; but it damps lightning surges.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| span doubled, same tension | sag $\times4$ |
+| tension doubled | sag halved |
+| cable length doubled | capacitance and charging current $\times2$, insulation resistance halved |
+| voltage doubled | dielectric loss $\times4$ |
+| conductor radius up or bundled | gradient and corona loss fall |
+
 ## Practice numericals
 
 **1.** A 3-disc string has $K=0.11$. Find the string efficiency.
@@ -308,4 +332,22 @@ Aluminium carries the current cheaply and lightly; the steel core gives strength
 
 :::answer
 AC testing would need a very large charging current, so a very large test set.
+:::
+
+**Why is the disc nearest the line most stressed?**
+
+:::answer
+Shunt capacitance to the tower draws current that has to pass through the lower discs as well.
+:::
+
+**Why grade a cable?**
+
+:::answer
+Stress falls as $1/x$ from the core; grading spreads it so less insulation is needed.
+:::
+
+**Why is corona sometimes useful?**
+
+:::answer
+It dissipates part of the energy of a travelling surge.
 :::

@@ -1,5 +1,22 @@
 # Control systems
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $G(s)$, $H(s)$ | forward and feedback transfer functions |
+| $T(s)=G/(1+GH)$ | closed loop (negative feedback) |
+| $\zeta$, $\omega_n$, $\omega_d$ | damping ratio, natural and damped frequencies |
+| $K$ | loop gain |
+| $A,B,C,D$ | state-space matrices |
+| GM, PM | gain and phase margins |
+
+Linear time-invariant, single input single output unless stated; unit negative feedback where $H$ is not given.
+
+## The idea first
+
+Feedback measures the result and corrects the difference. It makes a system accurate and tolerant of changes in itself, but the correction arrives with a delay; push too hard and the correction reinforces the error, which is instability.
+
 ## Transfer functions
 
 {{fig:blockfb|Negative feedback loop.}}
@@ -73,6 +90,63 @@ $$\dot x=Ax+Bu,\ y=Cx+Du,\qquad G(s)=C(sI-A)^{-1}B+D,\qquad\phi(t)=e^{At}=\mathc
 
 **Kalman tests.** Controllable if rank $[B\ AB\ \dots\ A^{n-1}B]=n$. Observable if rank of $[C;CA;\dots;CA^{n-1}]=n$. Poles are eigenvalues of $A$.
 
+## Frequency-response plots
+
+{{fig:bode|Bode plot: slopes add, −20 dB/decade per pole and +20 per zero.}}
+
+{{fig:nyquist|Nyquist (polar) plots for two gains.}}
+
+{{fig:rootlocus|Root locus of the same loop.}}
+
+**Polar plot start and end** (minimum phase, type $k$, $n$ poles, $m$ zeros): starts at angle $-90k^\circ$, ends at $-90(n-m)^\circ$ going to the origin. **Nyquist:** $N=P-Z_{cl}$ counts anticlockwise encirclements of $-1$, with $P$ open-loop right-half-plane poles; stability needs $Z_{cl}=0$, so $N=P$.
+
+## Non-minimum phase and transport lag
+
+A zero or pole in the right half plane makes a system **non-minimum phase**: the same magnitude curve comes with extra phase lag, and the step response may first go the wrong way.
+
+Transport lag $e^{-sT}$: magnitude 1, phase $-\omega T$ radians. It leaves the gain crossover unchanged and cuts the phase margin by $\omega_{gc}T$.
+
+:::result
+$$T_{max}=\frac{PM\ \text{(rad)}}{\omega_{gc}}$$
+:::
+
+Padé approximation: $e^{-sT}\approx\dfrac{1-sT/2}{1+sT/2}$, itself non-minimum phase.
+
+## Canonical state-space forms
+
+For $G=\dfrac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$:
+
+| Form | $A$ | $B$, $C$ |
+|---|---|---|
+| controllable | $\begin{bmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{bmatrix}$ | $B=[0,0,1]^T$, $C=[b_0,b_1,b_2]$ |
+| observable | transpose of the above | $B=[b_0,b_1,b_2]^T$, $C=[0,0,1]$ |
+| diagonal (distinct poles) | $\mathrm{diag}(p_i)$ | residues split between $B$ and $C$ |
+| Jordan | blocks for repeated poles | |
+
+Controllable iff $\mathrm{rank}[B\;AB\;\dots\;A^{n-1}B]=n$; observable iff $\mathrm{rank}[C;CA;\dots;CA^{n-1}]=n$. $G(s)=C(sI-A)^{-1}B+D$.
+
+## Pole placement
+
+:::derive State feedback $u=r-Kx$
+1. Closed loop: $\dot x=(A-BK)x+Br$
+2. Write $\lvert sI-A+BK\rvert$ with unknown $K$
+3. Set it equal to the desired polynomial
+4. Match coefficients
+5. Possible for any poles iff $(A,B)$ is controllable
+:::
+
+In controllable form $k_i=\alpha_i-a_i$, where $\alpha_i$ are the desired coefficients. **Ackermann:** $K=[0\dots0\,1]\,M_c^{-1}\,\phi_d(A)$. An **observer** estimates unmeasured states; its poles are placed by the dual design, usually faster than the controller's.
+
+## Compensators at a glance
+
+| | Zero and pole | Gives | Costs |
+|---|---|---|---|
+| lead $\dfrac{1+sT}{1+\alpha sT}$, $\alpha<1$ | zero nearer origin | phase, bandwidth, speed | high-frequency noise |
+| lag $\dfrac{1+sT}{1+\beta sT}$, $\beta>1$ | pole nearer origin | low-frequency gain, accuracy | slower |
+| lag–lead | both | both | two sections |
+
+Maximum lead $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$ at $\omega_m=\dfrac1{T\sqrt\alpha}$.
+
 ## Key points
 
 - Type = poles at origin. Step error $1/(1+K_p)$, ramp $1/K_v$, parabola $1/K_a$.
@@ -119,6 +193,15 @@ PI adds a pole at the origin (removes steady error, less margin). PD adds dampin
 $\Phi(t)=e^{At}$: $\;\Phi(0)=I$, $\;\Phi^{-1}(t)=\Phi(-t)$, $\;\Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2)$. Characteristic equation $\lvert sI-A\rvert=0$.
 
 Observability matrix in the other usual form: $Q_o=[C^T\ A^TC^T\ \dots\ (A^T)^{n-1}C^T]$, rank $n$.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| $K$ up (type 1) | ramp error $\times1/K$, usually less damping |
+| $\omega_n$ doubled, $\zeta$ fixed | all times halved, overshoot same |
+| time constant halved | bandwidth doubled |
+| all poles moved left | faster decay |
 
 ## Practice numericals
 
@@ -186,10 +269,42 @@ $s^4+3s^3+16s^2+(K-20)s+K$. Routh needs $-K^2+79K-1360>0$: $25.35<K<53.65$ (cond
 $\zeta=0.316$, $e_{ss}=0.2$. $d=0.306$, $e_{ss}=0.506$. With gain $K$: $K=64$, $d=0.169$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). $G=1/s(s+1)$ with unity feedback has delay $e^{-sT}$ added. Largest $T$ for stability.
+
+:::answer
+$\omega_{gc}^2(\omega_{gc}^2+1)=1$ gives $\omega_{gc}=0.786$; $PM=90-38.17=51.83^\circ=0.905$ rad; $T_{max}=1.15$ s.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=[0,1]^T$. Find $K$ to place poles at $-4,-5$.
+
+:::answer
+Desired $s^2+9s+20$. $K=[20-2,\;9-3]=[18,\,6]$.
+:::
+
+**C.** <span class="tag">IES</span> Practice. Maximum phase of $(1+s)/(1+0.2s)$.
+
+:::answer
+$\sin\phi_m=0.8/1.2$, $\phi_m=41.8^\circ$ at $\omega=2.24$ rad/s.
+:::
+
 ## Interview questions
 
 **What does a pole in the right half plane mean?**
 
 :::answer
 A term growing with time: the system is unstable.
+:::
+
+**Why is derivative action never used alone?**
+
+:::answer
+It responds only to change, so a constant error is ignored, and it amplifies noise.
+:::
+
+**Why can a right-half-plane zero not be cancelled?**
+
+:::answer
+Cancelling it needs an unstable controller pole; any mismatch leaves a growing mode.
 :::

@@ -2,6 +2,23 @@
 
 This chapter is mainly for <span class="tag">PSC / KSEB</span> and <span class="tag">IES</span> papers.
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\Phi$, $I$, $E$ | luminous flux (lm), intensity (cd), illuminance (lux) |
+| UF, MF | utilisation and maintenance factors |
+| $V_m$, $\alpha_a$, $\beta_r$ | crest speed, acceleration, retardation (traction) |
+| $R_e$, $\rho_s$ | earth electrode resistance, soil resistivity |
+
+## The idea first
+
+Utilisation turns electricity into light, heat, joints and motion. Each has a simple geometric or energy law; safety (earthing and wiring rules) keeps the fault path predictable.
+
+{{fig:lumen|Inverse square and cosine laws.}}
+
+{{fig:speedtime|Speed–time curve of a suburban service.}}
+
 ## Light: terms and laws
 
 | Quantity | Meaning | Unit |
@@ -115,6 +132,16 @@ The 1956 Rules were replaced by the CEA safety regulations of 2010, which were i
 
 **Extra high voltage:** 5.2 m plus 0.3 m for every 33 kV (or part) above 33 kV, but not less than 6.1 m along or across a street.
 
+## Mat (grid) earthing
+
+A substation uses a buried mesh of conductors with rods, bonding all metalwork. It lowers grid resistance and, more important, evens the surface potential so that **step** and **touch** voltages stay safe. Approximate grid resistance (Sverak or Laurent): $R_g\approx\dfrac{\rho_s}{4}\sqrt{\dfrac\pi A}+\dfrac{\rho_s}{L_T}$, with area $A$ and total buried length $L_T$.
+
+| Electrode | Typical use |
+|---|---|
+| pipe | general installations |
+| plate | where soil is moist and space is small |
+| mat | substations and power stations |
+
 ## Key points
 
 - Lux = lumen/m². $E=(I/h^2)\cos^3\theta$.
@@ -123,6 +150,15 @@ The 1956 Rules were replaced by the CEA safety regulations of 2010, which were i
 - Arc welding needs a drooping characteristic.
 - Traction supply in India: 25 kV, 50 Hz, single phase.
 - Pipe earthing is the most common.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| lamp height doubled (below it) | illuminance $\times\tfrac14$ |
+| resistance furnace voltage down 10% | power down 19% |
+| crest speed up on short runs | energy per tonne-km rises |
+| grid area $\times4$ | first term of $R_g$ halved |
 
 ## Practice numericals
 
@@ -142,4 +178,48 @@ $200\times80/(3000\times0.5\times0.8)=13.3$, so use 14.
 
 :::answer
 $72(240-50)/7200=1.9$ km.
+:::
+
+**Why does a discharge lamp need a ballast?**
+
+:::answer
+Its arc has a falling voltage–current characteristic and would run away without a series impedance.
+:::
+
+**Why is DC or low-frequency AC used in traction motors historically?**
+
+:::answer
+Series commutator motors commutate badly at 50 Hz.
+:::
+
+## More worked numericals
+
+**4.** <span class="tag">GATE</span> Practice (NAT). A lamp gives 1256 lm uniformly in all directions. Intensity?
+
+:::answer
+$1256/4\pi=100$ cd.
+:::
+
+**5.** <span class="tag">PSC / KSEB</span> Practice. Resistance oven: 15 kW at 400 V. Power at 360 V.
+
+:::answer
+$15(0.9)^2=12.15$ kW.
+:::
+
+**6.** <span class="tag">IES</span> Practice. Run of 1.5 km in 150 s with no halt included. Average speed. With a 30 s stop, schedule speed?
+
+:::answer
+36 km/h; 30 km/h.
+:::
+
+**7.** <span class="tag">ISRO</span> Practice. A 200 t train accelerates at 2 km/h/s with 10% rotational inertia, level track, no resistance. Tractive effort.
+
+:::answer
+$277.8\times200\times1.1\times2=122.2$ kN.
+:::
+
+**8.** <span class="tag">GATE</span> Practice. Energy to heat 100 kg of water from 20 to 80 °C at 90% efficiency.
+
+:::answer
+$100\times4.187\times60/0.9=27.9$ MJ $=7.75$ kWh.
 :::

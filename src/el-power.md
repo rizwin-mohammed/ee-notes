@@ -1,5 +1,23 @@
 # Power electronics
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\alpha$, $\beta_a=\pi-\alpha$, $\mu$ | firing, advance and overlap angles |
+| $D$, $T$, $f$ | duty ratio, switching period and frequency |
+| $V_m$, $V_{ml}$ | peak phase and peak line voltage |
+| $I_L$, $I_H$ | latching and holding currents (context gives load current) |
+| CCM, DCM | continuous and discontinuous conduction |
+
+Ideal switches unless stated.
+
+## The idea first
+
+A switch that is fully on or fully off wastes almost nothing. Power electronics shapes voltage and current by choosing **when** switches conduct, then filters the result.
+
+{{fig:scrvi|Thyristor V–I characteristic.}}
+
 ## Devices
 
 | Device | Control | Turn-off | Notes |
@@ -88,6 +106,40 @@ $$V_o=V_s\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)}$$
 
 With RL load, control exists only for $\alpha>\phi=\tan^{-1}\omega L/R$. A **cycloconverter** converts AC to lower-frequency AC directly (typically below $f/3$). DC drives: armature control by rectifier or chopper. AC drives: V/f, **vector control** (separate flux and torque currents), direct torque control.
 
+## Waveforms
+
+{{fig:rectwave|Full converter output voltage.}}
+
+{{fig:spwm|Sinusoidal PWM.}}
+
+## Turn-off (commutation) classes
+
+| Class | Name | How current is forced to zero |
+|---|---|---|
+| A | load | resonant load, under damped |
+| B | resonant pulse | LC across the thyristor |
+| C | complementary | firing a second load thyristor |
+| D | auxiliary (impulse) | auxiliary thyristor switches a charged capacitor |
+| E | external pulse | separate source |
+| F | line | AC supply reverses |
+
+## Cuk, resonant and current-source converters
+
+**Cuk:** $V_o=-\dfrac{D}{1-D}V_s$, energy transferred by a capacitor, continuous input and output current. $V_{C1}=V_s/(1-D)$.
+
+**Resonant and soft switching:** an LC tank makes voltage or current pass through zero, so switching at that instant (ZVS or ZCS) removes most switching loss and allows higher frequency, at the price of higher peak stress.
+
+| | Voltage source inverter | Current source inverter |
+|---|---|---|
+| DC link | capacitor | large inductor |
+| Output set | voltage square wave | current square wave |
+| Switches | need antiparallel diodes | need reverse blocking |
+| Short circuit | dangerous | inherently limited |
+
+## Multiple-pulse PWM
+
+With $N$ equal pulses per half cycle, $N=f_c/2f_o$. Harmonics move towards higher order and are easier to filter, but switching loss rises.
+
 ## Key points: devices
 
 - SCR: latching current > holding current. Turn-on by gate, $dv/dt$, temperature, light, forward breakover.
@@ -163,6 +215,14 @@ $$V_{on}=\frac{4V_{dc}}{\sqrt2\,n\pi}\sin nd\quad(\text{magnitude, odd }n)$$
 Harmonic $n$ vanishes when $nd=\pi$, that is $2d=360^\circ/n$. For the third, $2d=120^\circ$.
 
 **Space vector PWM** uses 6 active and 2 zero vectors. Its largest linear fundamental is $V_{dc}/\sqrt2=0.707V_{dc}$ (line rms), against $0.612V_{dc}$ for sine PWM: $2/\sqrt3$, that is 15.5% more, with lower distortion.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| switching frequency doubled | ripple of L and C halved, switching loss doubled |
+| $D$ up (boost) | $V_o=V_s/(1-D)$ rises |
+| SPWM $m_a$ from 0 to 1 | fundamental linear, $m_aV_{dc}$ (full bridge peak) |
 
 ## Practice numericals
 
@@ -290,10 +350,36 @@ $\tau=1.5$ ms, $T=2$ ms. $I_{max}=11\dfrac{1-e^{-1/1.5}}{1-e^{-2/1.5}}=7.27$ A, 
 Current starts at 90° and peaks where $v=E$, at $180^\circ-35.3^\circ=144.7^\circ$. $i=\dfrac{311(0-\cos144.7^\circ)-180(0.954)}{15.71}=5.2$ A.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). Cuk converter, $V_s=12$ V, $D=0.6$. $V_o$ and capacitor voltage.
+
+:::answer
+$-18$ V; 30 V.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. Boost, $V_s=24$ V, $V_o=60$ V. $D$.
+
+:::answer
+0.6.
+:::
+
 ## Interview questions
 
 **Why does a semiconverter give better power factor than a full converter?**
 
 :::answer
 Freewheeling keeps the source current zero during part of the cycle and shifts its fundamental closer to the voltage (displacement angle $\alpha/2$).
+:::
+
+**Why is a snubber needed?**
+
+:::answer
+It limits $dv/dt$ that could turn a thyristor on by capacitive current.
+:::
+
+**Why does a thyristor need line or forced commutation?**
+
+:::answer
+The gate loses control after turn-on; only reducing current below holding turns it off.
 :::

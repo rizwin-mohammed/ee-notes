@@ -1,5 +1,21 @@
 # Transformers
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $E_1,E_2$; $N_1,N_2$ | induced EMFs, turns; $a=N_1/N_2$ |
+| $R_{01},X_{01}$; $Z_{pu}$ | total series impedance referred to side 1; per unit |
+| $R_c,X_m$ | core-loss resistance, magnetising reactance |
+| $P_i,P_{cu}$ | iron loss, full-load copper loss |
+| $x$ | load as a fraction of rated |
+
+Quantities are per phase and RMS. Subscript 2′ means referred to the primary.
+
+## The idea first
+
+Two coils share one alternating flux. The flux is fixed by the applied voltage and frequency, not by the load. Load current in the secondary is matched by an equal and opposite ampere-turn drawn by the primary, so the flux hardly changes.
+
 ## EMF equation
 
 With $\phi=\phi_m\sin\omega t$: $e=-N\,d\phi/dt$, peak $N\omega\phi_m$, so
@@ -100,6 +116,22 @@ $$S_A=S_L\frac{Z_B}{Z_A+Z_B}\quad(\text{impedances in ohms or on a common base})
 
 **Inrush:** switching at voltage zero can push flux to about $2\phi_m$ plus residual, saturating the core.
 
+## Exact and approximate equivalent circuits
+
+| Circuit | What is kept | Use |
+|---|---|---|
+| exact T | $R_1,X_1$, shunt branch, $R_2',X_2'$ | accurate study |
+| approximate | shunt branch moved to the supply terminals | numericals; small error since $I_0$ is a few percent |
+| series only | $R_{01}+jX_{01}$ | regulation and fault current |
+
+Phasor order for lagging load: $V_2'$ reference; $I_2'$ lags by $\phi_2$; $E_1=V_2'+I_2'Z_2'$; flux lags $E_1$ by $90^\circ$ with the induced-EMF sign taken as a drop; $I_0$ leads the flux slightly; $I_1=I_0+I_2'$; $V_1=E_1+I_1Z_1$.
+
+Sumpner (back-to-back) test: two identical units, primaries in parallel on rated voltage (draws $2P_i$), secondaries in opposition with a low voltage circulating full current (supplies $2P_{cu}$). Full-load heating with only the losses supplied.
+
+## Inrush and harmonics
+
+Switching at a voltage zero needs a flux of nearly $2\phi_m$ plus any remanence; the core saturates and draws a large one-sided current rich in **second** harmonic. Normal magnetising current is rich in **third** harmonic. A delta winding gives triplen currents a path, keeping the flux and EMF sinusoidal.
+
 ## Key points
 
 - $E/N=4.44f\phi_m$ is the same in every winding. $\phi_m\propto V/f$.
@@ -153,6 +185,18 @@ Distribution transformers are designed for low core loss, with maximum efficienc
 | same vector group (phase shift) | essential |
 | same per-unit impedance | desirable: load shares in proportion to kVA rating |
 | same $X/R$ | desirable: both work at the same pf |
+
+## Scaling and proportionality
+
+Same materials and densities, all linear dimensions $\times k$:
+
+| Quantity | Scales as |
+|---|---|
+| EMF per turn | $k^2$ |
+| rating | $k^4$ |
+| losses (at same $J$, $B$) | $k^3$ |
+| losses as a fraction of rating | $1/k$: large units are more efficient |
+| load $x$ | copper loss $\propto x^2$, iron loss fixed |
 
 ## Practice numericals
 
@@ -239,6 +283,38 @@ $P_{cu,fl}=1200$ W. $\eta=21650/(21650+1450)=93.72\%$.
 33 kVA. Per unit: $I_1=50$ A, $I_2=25$ A, copper $=98.8+83.4=182$ W, core $=220^2/240=202$ W. $\eta=8800/9184=95.8\%$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">PSC / KSEB</span> Practice. 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW. Efficiency at full load 0.8 pf and load for maximum efficiency.
+
+:::answer
+$80/82.5=96.97\%$; $x=\sqrt{1/1.5}=0.816$, that is 81.6 kVA.
+:::
+
+**B.** <span class="tag">GATE</span> Practice (NAT). $R_{pu}=0.01$, $X_{pu}=0.05$. Full-load regulation at 0.8 lag and 0.8 lead.
+
+:::answer
+$0.008+0.030=3.8\%$; $0.008-0.030=-2.2\%$.
+:::
+
+**C.** <span class="tag">GATE</span> Practice. Two units in parallel, 300 kVA at $j0.04$ pu and 600 kVA at $j0.05$ pu, share 750 kVA.
+
+:::answer
+Admittance ratings $300/0.04=7500$, $600/0.05=12000$. Shares 288 kVA and 462 kVA.
+:::
+
+**D.** <span class="tag">ISRO</span> Practice. Two 100 kVA units in open delta. Capacity?
+
+:::answer
+$\sqrt3\times100=173.2$ kVA, 57.7% of the 300 kVA closed delta.
+:::
+
+**E.** <span class="tag">IES</span> Practice. A 20 kVA, 2000/200 V unit is connected as a 2200/200 V step-down autotransformer (series winding 200 V, common 2000 V). Rating?
+
+:::answer
+Series winding current $=100$ A, so input is $2200\times100=220$ kVA.
+:::
+
 ## Interview questions
 
 **Why is the SC test done on the HV side?**
@@ -251,4 +327,16 @@ Rated current there is small and the required voltage (5–10% of rated) is conv
 
 :::answer
 Flux rises, the core may saturate, magnetising current and core loss rise. V/f must be limited.
+:::
+
+**Why is the rating in kVA?**
+
+:::answer
+Iron loss depends on voltage and copper loss on current, neither on power factor.
+:::
+
+**Why is iron loss measured on the LV side and copper loss on the HV side?**
+
+:::answer
+Rated voltage is easier on LV; rated current is smaller on HV.
 :::

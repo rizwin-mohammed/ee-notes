@@ -1,5 +1,22 @@
 # Digital electronics
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\bar A$ | complement of A |
+| $\Sigma m$, $\Pi M$, $d$ | minterms, maxterms, don't cares |
+| PI, EPI | prime and essential prime implicant |
+| $Q,Q^+$ | present and next state |
+| $V_{OH},V_{OL},V_{IH},V_{IL}$ | logic levels |
+| $t_{pd}$ | propagation delay |
+
+Positive logic unless stated.
+
+## The idea first
+
+Digital circuits keep only two levels, so noise smaller than the margin is wiped out at every gate. Combinational logic depends on the present inputs; sequential logic also remembers.
+
 ## Numbers and codes
 
 $r$'s complement $=r^n-N$. In $n$-bit two's complement the range is $-2^{n-1}$ to $2^{n-1}-1$. Overflow: carry into the sign bit differs from carry out. **Gray code:** $G_i=B_{i+1}\oplus B_i$. BCD addition: add 0110 when a digit exceeds 9. Excess-3 is self-complementing.
@@ -174,6 +191,32 @@ It reports the position of the highest active input; V says whether any is activ
 
 A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
 
+## Karnaugh maps up to five variables
+
+{{fig:kmap|Four-variable map of Σm(0,2,5,7,8,10,13,15).}}
+
+Group $1,2,4,8,\dots$ adjacent cells; edges wrap. A **prime implicant** cannot be enlarged; an **essential** one covers a 1 that no other covers. Use don't cares only when they enlarge a group.
+
+**Five variables:** two 4-variable maps, $A=0$ and $A=1$, side by side. Cells in the same position are adjacent, so a group present in both maps drops $A$.
+
+## Comparators, demultiplexers and hazards
+
+For 1 bit: $A>B=A\bar B$, $A<B=\bar AB$, $A=B=A\odot B$. For $n$ bits, equality is the AND of the bitwise XNORs; greater is decided at the highest unequal bit. 7485 is a cascadable 4-bit comparator.
+
+A **demultiplexer** routes one input to one of $2^n$ outputs; a decoder with its enable used as data is a demultiplexer.
+
+A **static-1 hazard** is a momentary 0 when one input changes and two different groups hand over. Cure: add the consensus term that overlaps them: $AB+\bar AC$ needs $BC$.
+
+## Logic families: figures of merit
+
+$$NM_H=V_{OH}-V_{IH},\quad NM_L=V_{IL}-V_{OL},\quad\text{fan-out}=\min\left(\frac{I_{OH}}{I_{IH}},\frac{I_{OL}}{I_{IL}}\right),\quad PDP=P_{avg}\,t_{pd}$$
+
+| Family | Speed | Power | Noise margin |
+|---|---|---|---|
+| standard TTL | about 10 ns | about 10 mW per gate | 0.4 V |
+| CMOS | depends on supply and load | very low static; dynamic $C V^2 f$ | largest |
+| ECL | fastest, about 1–2 ns | highest | smallest |
+
 ## Key points: minimum universal gates
 
 | To make | 2-input NAND | 2-input NOR |
@@ -235,6 +278,15 @@ A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
 ## R-2R full scale
 
 For an $n$-bit R-2R ladder driven from $V_{ref}$ with unity gain, the step is $V_{ref}/2^n$ and the full-scale output is $V_{ref}(1-2^{-n})$, one step short of $V_{ref}$.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| CMOS frequency doubled | dynamic power $\times2$ |
+| CMOS supply halved | dynamic power $\times\tfrac14$, slower |
+| flash ADC one more bit | comparators about double ($2^n-1$) |
+| SAR ADC one more bit | one more clock |
 
 ## Practice numericals
 
@@ -303,10 +355,42 @@ From $Q=0$: $Q^+=L$. From $Q=1$: $Q^+=M$. So $T=L\bar Q+\bar MQ$.
 HA1 adds A, B; HA2 adds its sum to $C_{in}$. Sum from HA2; $C_{out}$ = OR of both carries.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice. Minimise $\Sigma m(0,2,5,7,8,10,13,15)$.
+
+:::answer
+$BD+\bar B\bar D$.
+:::
+
+**B.** <span class="tag">GATE</span> Practice (NAT). TTL with $V_{OH}=2.4$, $V_{IH}=2.0$, $V_{IL}=0.8$, $V_{OL}=0.4$ V. Noise margins.
+
+:::answer
+Both 0.4 V.
+:::
+
+**C.** <span class="tag">ISRO</span> Practice. $I_{OL}=16$ mA, $I_{IL}=1.6$ mA, $I_{OH}=400$ µA, $I_{IH}=40$ µA. Fan-out.
+
+:::answer
+10.
+:::
+
 ## Interview questions
 
 **Why is CMOS preferred?**
 
 :::answer
 Almost no current flows except while switching, noise margins are large and it scales well.
+:::
+
+**Why are NAND gates preferred to NOR in CMOS?**
+
+:::answer
+The series transistors in NAND are n-type, which conduct better than series p-types.
+:::
+
+**Why does a ripple counter limit the clock rate?**
+
+:::answer
+Delays of all stages add before the count is valid.
 :::

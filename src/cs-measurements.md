@@ -1,5 +1,19 @@
 # Measurements and instrumentation
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $A_m$, $A_t$ | measured and true values |
+| FSD | full-scale deflection |
+| GAC | guaranteed accuracy class (% of FSD) |
+| $T_d$, $T_c$ | deflecting and controlling torques |
+| $\sigma$ | standard deviation |
+
+## The idea first
+
+An instrument must disturb the quantity as little as possible and turn it into something readable. Three torques act on a pointer: deflecting, controlling and damping. Bridges avoid reading a deflection at all: they compare and wait for zero.
+
 ## Errors and statistics
 
 Gross, systematic and random errors. **Accuracy** is closeness to truth; **precision** is repeatability.
@@ -125,6 +139,41 @@ Deflection $d=\dfrac{lLV_d}{2dV_a}$ (plate length $l$, separation $d$, screen di
 
 Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rho}{\epsilon}$. LVDT: displacement. Thermocouple (Seebeck), RTD (linear, platinum), thermistor (sensitive, non-linear, negative coefficient). Piezoelectric: dynamic force only. Hall effect: flux and contactless current.
 
+## Thermal instruments
+
+| Type | Principle | Features |
+|---|---|---|
+| hot wire | heated wire sags | true RMS, sluggish, zero drift |
+| thermocouple | heater plus junction driving a PMMC | true RMS up to radio frequencies, poor overload |
+
+Scale is square law. They read the same on DC and AC of any waveform.
+
+## Phantom loading
+
+To test a high-current meter, the pressure coil is fed from rated voltage and the current coil from a separate low-voltage high-current source. The meter sees full "load" while the power drawn is only the losses.
+
+## Potentiometers
+
+{{fig:potentiometer|A null method: at balance no current is drawn from the unknown.}}
+
+| Type | Use |
+|---|---|
+| DC (Crompton) | calibrate voltmeters, ammeters (with standard resistor), wattmeters; measure resistance |
+| AC polar (Drysdale) | magnitude and phase, using a phase shifter |
+| AC coordinate (Gall–Tinsley) | in-phase and quadrature components |
+
+Standardise first against a standard cell; then $E_x=E_s\,l_x/l_s$.
+
+## Time, frequency and phase measurement
+
+| Quantity | Method |
+|---|---|
+| frequency (digital) | count input cycles during a fixed gate time; error ±1 count |
+| period | count clock pulses during one input cycle; better at low frequency |
+| phase | Lissajous pattern, or time between zero crossings $360\,\Delta t/T$ |
+
+{{fig:dualslope|Dual-slope conversion: the result depends on a ratio of times.}}
+
 ## Key points
 
 - PMMC: DC, average, uniform scale. Moving iron: AC and DC, rms, cramped scale. Dynamometer: transfer instrument, wattmeter. Induction: AC only, energy meter.
@@ -190,6 +239,16 @@ With an open secondary the **whole** primary MMF magnetises the core: very high 
 
 **Dual-slope DVM:** integrating over a mains period rejects 50 Hz hum, and the result does not depend on the clock frequency or on R and C drift.
 
+## Scaling and proportionality
+
+| Instrument | Deflection |
+|---|---|
+| PMMC | $\propto I$ (average) |
+| moving iron | $\propto I^2\,dL/d\theta$ |
+| electrodynamometer wattmeter | $\propto VI\cos\phi$ |
+| voltmeter range $\times m$ | series resistance $(m-1)R_m$ |
+| ammeter range $\times m$ | shunt $R_m/(m-1)$ |
+
 ## Practice numericals
 
 **1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.
@@ -244,10 +303,42 @@ Mean 539.25 V, average deviation 5.75 V, $s=6.54$ V, probable error $0.6745s=4.4
 $\tfrac12(25)(3-\theta/2)=25\theta$, so $\theta=1.2$ rad.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). A 100 µA, 1 kΩ movement is made into a 10 V voltmeter and a 10 mA ammeter. Resistances?
+
+:::answer
+Series $99$ kΩ; shunt $1000/99=10.1$ Ω.
+:::
+
+**B.** <span class="tag">PSC / KSEB</span> Practice. A counter reads with 1 s gate at 50 Hz. Worst error, and using period mode with a 1 MHz clock?
+
+:::answer
+±1 count in 50: 2%. Period mode: ±1 in 20 000: 0.005%.
+:::
+
+**C.** <span class="tag">ISRO</span> Practice. Slide-wire balances the 1.0186 V cell at 101.86 cm and an unknown at 76.0 cm.
+
+:::answer
+0.760 V.
+:::
+
 ## Interview questions
 
 **Why is a moving-coil meter useless on AC?**
 
 :::answer
 The torque reverses every half cycle and its average is zero.
+:::
+
+**Why is a null method more accurate than a deflection method?**
+
+:::answer
+It does not depend on the detector's calibration and draws no current at balance.
+:::
+
+**Why does a dual-slope DVM reject mains hum?**
+
+:::answer
+Integrating over a whole number of mains periods averages it to zero.
 :::

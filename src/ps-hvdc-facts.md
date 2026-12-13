@@ -1,5 +1,18 @@
 # HVDC, FACTS, power quality and renewables
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\alpha$, $\gamma$, $\mu$ | firing, extinction and overlap angles (converter use) |
+| $V_d$, $I_d$ | DC voltage and current |
+| $X_c$ | commutating reactance |
+| TCSC, SVC, STATCOM, UPFC | series, shunt and combined compensators |
+
+## The idea first
+
+DC has no frequency, so it has no reactive power on the line and no angle limit; the price is costly converters at both ends. FACTS devices use the same switches to change a line's effective impedance, voltage or angle quickly.
+
 ## Why HVDC
 
 No charging current or stability limit on distance, two conductors, asynchronous interconnection, fast power control. Costs: converters, harmonic filters, reactive supply. Break-even roughly **500–800 km** overhead, **30–80 km** cable (books differ; 50 km is often quoted).
@@ -94,6 +107,10 @@ DFIG rotor power $\approx -sP_s$: it feeds the grid above synchronous speed and 
 
 **Grid-following** inverters lock to the grid with a PLL and inject current. **Grid-forming** inverters set voltage and frequency and can give inertia-like support.
 
+## Subsynchronous resonance
+
+A series capacitor gives the line an electrical resonance at $f_r=f_0\sqrt{X_C/X_L}$, below system frequency. The rotor sees it as $f_0-f_r$. If this matches a torsional mode of the turbine shaft, oscillation builds up and can break the shaft. Remedies: TCSC control, blocking filters, damping controllers, limiting the degree of compensation.
+
 ## Key points
 
 - DC advantages: no reactive power or skin effect in the line, asynchronous link, fast control, fewer conductors. Costs: converters, harmonics, reactive demand at terminals, DC breakers.
@@ -104,6 +121,14 @@ DFIG rotor power $\approx -sP_s$: it feeds the grid above synchronous speed and 
 - Normal control: rectifier holds current, inverter holds extinction angle.
 - TCSC, SSSC: series. SVC, STATCOM: shunt. UPFC: both (controls $P$, $Q$ and $V$).
 - STATCOM current holds at low voltage; SVC output falls as $V^2$.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| $\alpha$ from 0 to $90^\circ$ | $V_d$ from maximum to zero |
+| $\alpha>90^\circ$ | $V_d$ negative: inversion |
+| compensation $X_C/X_L=0.25$ | $f_r=0.5f_0$ |
 
 ## Practice numericals
 
@@ -119,10 +144,60 @@ $1.35\times200\times0.966=260.8$ kV; drop $=3\times10\times1/\pi=9.5$ kV. $V_d=2
 $\sqrt{5}/10=22.4\%$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). Six-pulse bridge, $V_{LL}=200$ kV, $\alpha=30^\circ$, no overlap.
+
+:::answer
+$1.35\times200\times0.866=233.8$ kV.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. Line $X_L=100$ Ω, series capacitor 36 Ω at 50 Hz. Electrical resonance and torsional frequency seen.
+
+:::answer
+$50\sqrt{0.36}=30$ Hz; $50-30=20$ Hz.
+:::
+
+**C.** <span class="tag">IES</span> Practice. $P_{max}$ rise with 40% series compensation.
+
+:::answer
+$1/(1-0.4)=1.667$ times.
+:::
+
+**D.** <span class="tag">ISRO</span> Practice. Power on a bipole at ±500 kV, 2 kA.
+
+:::answer
+$2\times500\times2=2000$ MW.
+:::
+
+**E.** <span class="tag">PSC / KSEB</span> Practice. Lowest AC and DC side harmonics of a 12-pulse converter.
+
+:::answer
+AC: 11th and 13th; DC: 12th.
+:::
+
 ## Interview questions
 
 **Why does an LCC converter always absorb reactive power?**
 
 :::answer
 Firing delay and overlap make the AC current lag the voltage, at both rectifier and inverter.
+:::
+
+**Why does the converter absorb reactive power?**
+
+:::answer
+Delayed firing and overlap make the AC current lag the voltage.
+:::
+
+**Why is DC preferred for long cables?**
+
+:::answer
+There is no steady charging current to use up the cable's rating.
+:::
+
+**Why is STATCOM better than SVC at low voltage?**
+
+:::answer
+It behaves as a current source, while SVC output falls as $V^2$.
 :::

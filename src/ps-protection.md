@@ -1,5 +1,19 @@
 # Protection and switchgear
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| CT, PT | current and potential transformers |
+| PSM, TMS | plug setting multiplier, time multiplier setting |
+| $Z_R$ | relay reach impedance |
+| RRRV | rate of rise of restriking voltage |
+| $L,C$ | source-side inductance and capacitance seen by a breaker |
+
+## The idea first
+
+Protection answers two questions: is there a fault, and is it mine? Instrument transformers give a safe copy of current and voltage; each relay compares it with a rule, and breakers then isolate as little as possible.
+
 ## Qualities of protection
 
 **Selectivity** (trip only the faulty part), **speed**, **sensitivity** (see the smallest fault), **reliability** (dependability and security), and simplicity/economy. **Primary** protection acts first; **backup** acts if it fails. Unit protection covers a defined zone (differential); non-unit does not (overcurrent, distance).
@@ -177,6 +191,15 @@ Equipment insulation level must exceed the arrester protective level with margin
 - **Current chopping** is associated mainly with air-blast and vacuum breakers.
 - **Making capacity** is a peak value; breaking capacity is stated in rms. That is why $2.55=1.8\times\sqrt2$.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| TMS doubled | operating time doubled |
+| natural frequency $1/2\pi\sqrt{LC}$ up | RRRV up |
+| current chopped $i$ | voltage $i\sqrt{L/C}$ |
+| distance relay reach vs arc resistance | impedance relay most affected on short lines; reactance relay unaffected |
+
 ## Practice numericals
 
 **1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find operating time (standard inverse).
@@ -237,4 +260,22 @@ It captures free electrons, has high dielectric strength, cools the arc well and
 
 :::answer
 The arc is carried only by metal vapour and can become unstable at low current. Contact materials such as Cu-Cr are chosen to limit this.
+:::
+
+**Why must a CT secondary never be opened?**
+
+:::answer
+The primary current then only magnetises the core, giving a very high voltage and heating.
+:::
+
+**Why does resistance switching help?**
+
+:::answer
+A resistor across the contacts damps the oscillation and lowers the peak and rate of rise.
+:::
+
+**Why is breaking a small inductive current risky?**
+
+:::answer
+The arc may be chopped before current zero, trapping magnetic energy that appears as voltage.
 :::

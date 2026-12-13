@@ -1,5 +1,21 @@
 # Microprocessors (8085 / 8086)
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| A, B, C, D, E, H, L | registers |
+| M | memory byte addressed by HL |
+| SP, PC | stack pointer, program counter |
+| T-state, machine cycle | one clock period; one bus operation |
+| H suffix | hexadecimal |
+
+## The idea first
+
+A microprocessor repeats one loop: fetch an instruction byte, decode it, execute it. Everything else, such as timing, interrupts and interfacing, is about who owns the buses and when.
+
+{{fig:arch8085|8085 block diagram.}}
+
 ## 8085 essentials
 
 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ are multiplexed: **ALE** is high in T1 of every machine cycle and latches the low address byte (e.g. into a 74LS373). The first machine cycle fetches the opcode, and decoding it tells the CPU how many more bytes to fetch.
@@ -100,6 +116,22 @@ KEEP: DCR C
 
 16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.
 
+## Flags and addressing modes
+
+Flag register bits 7 to 0: S, Z, –, AC, –, P, –, CY. P is set for even parity. INR and DCR leave CY unchanged; DAD affects only CY.
+
+| Addressing mode | Operand is | Example |
+|---|---|---|
+| immediate | in the instruction | MVI A, 32H |
+| register | in a register | MOV A, B |
+| direct | at the given address | LDA 2050H |
+| register indirect | at the address in a pair | MOV A, M; LDAX B |
+| implied | fixed by the opcode | CMA, STC |
+
+## Memory interfacing
+
+A chip with $2^n$ locations uses $n$ address lines; the rest go to a decoder. **Absolute** decoding uses all of them; **partial** decoding leaves some out and creates mirror (fold-back) addresses.
+
 ## Key points (8085)
 
 - 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ multiplexed, latched by ALE.
@@ -125,6 +157,14 @@ KEEP: DCR C
 - PC and SP are 16-bit registers. INTR is the only **non-vectored** interrupt.
 - CALL takes 18 T-states; a **conditional** call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| one more address line | memory doubles |
+| clock halved | every instruction takes twice as long |
+| one address line left undecoded | 2 copies of the chip in the map |
+
 ## Past exam questions (worked)
 
 <span class="tag">IES 2010</span> How does the CPU know how many bytes to fetch for an instruction, and when does ALE appear?
@@ -133,10 +173,72 @@ KEEP: DCR C
 From the opcode decoded after the first fetch. ALE appears in T1 of each machine cycle and latches $A_0$–$A_7$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">PSC / KSEB</span> Practice. 8085 with 6 MHz crystal. Time of MVI A (7 T-states).
+
+:::answer
+Clock 3 MHz; $7\times333=2.33$ µs.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. A = 9AH, add 7BH. Result and S, Z, AC, P, CY.
+
+:::answer
+15H with S 0, Z 0, AC 1, P 0 (three ones), CY 1.
+:::
+
+**C.** <span class="tag">GATE</span> Practice (NAT). A 4 KB chip starts at 2000H. Last address.
+
+:::answer
+2FFFH.
+:::
+
+**D.** <span class="tag">IES</span> Practice. Number of 1K × 4 chips for 8 KB.
+
+:::answer
+16.
+:::
+
+**E.** <span class="tag">ISRO</span> Practice. Value of A after MVI A,05H; ADD A; SUI 03H.
+
+:::answer
+07H.
+:::
+
+**F.** <span class="tag">PSC / KSEB</span> Practice. Vector addresses of TRAP, RST 7.5, 6.5, 5.5.
+
+:::answer
+0024H, 003CH, 0034H, 002CH.
+:::
+
 ## Interview questions
 
 :::answer
 - Why is the lower address bus multiplexed? To save pins.
 - Difference between microprocessor and microcontroller? A microcontroller has memory and I/O on the chip.
 - What is a flag? A status bit: S, Z, AC, P, CY in the 8085.
+:::
+
+**Why is the lower address bus multiplexed with data?**
+
+:::answer
+It saves pins; ALE latches the address before data appears.
+:::
+
+**Why is TRAP non-maskable?**
+
+:::answer
+It is reserved for events that must not be ignored, such as power failure.
+:::
+
+**Why does the stack grow downward?**
+
+:::answer
+It lets program and data grow up from low memory while the stack uses the top.
+:::
+
+**Why does PUSH take more T-states than POP?**
+
+:::answer
+Its opcode fetch is extended to 6 T-states to decrement SP first.
 :::

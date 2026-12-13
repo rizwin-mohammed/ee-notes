@@ -1,5 +1,20 @@
 # Basics: complex power, per unit, load factors
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $S=P+jQ=VI^*$ | complex power; $Q>0$ for lagging load |
+| $V$, $I$ | RMS phasors |
+| pu, $S_b$, $V_b$, $Z_b$ | per unit and its bases |
+| MD, LF, DF, PCF | maximum demand, load, diversity, plant capacity factors |
+
+Three-phase bases are three-phase MVA and line-to-line kV.
+
+## The idea first
+
+Real power does useful work; reactive power only shuttles energy to and from magnetic and electric fields, yet it loads every conductor. Per unit removes turns ratios so a whole network with many voltage levels solves like one circuit.
+
 ## Instantaneous, real and reactive power
 
 With $v=V_m\sin\omega t$ and $i=I_m\sin(\omega t-\phi)$, and $V,I$ rms:
@@ -251,6 +266,14 @@ Reactive power has the same form with its own three coefficients.
 - Same length, power and loss, conductor volume $\propto1/(V^2\cos^2\phi)$.
 - $Z_{pu}$ is proportional to MVA base and inversely to kV² base.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| pf from $\cos\phi_1$ to $\cos\phi_2$ at same $P$ | line loss $\times(\cos\phi_1/\cos\phi_2)^2$ |
+| new base MVA | $Z_{pu}\times S_{new}/S_{old}$ |
+| new base kV | $Z_{pu}\times(V_{old}/V_{new})^2$ |
+
 ## Practice numericals
 
 **1.** Base impedance for 100 MVA, 11 kV?
@@ -329,4 +352,22 @@ No net work over a cycle. It still causes current, so it causes $I^2R$ loss and 
 
 :::answer
 Constant instantaneous power, a naturally rotating field, and less conductor material for the same power.
+:::
+
+**Why do utilities penalise low power factor?**
+
+:::answer
+The same kW needs more current, so more kVA of plant, more loss and more voltage drop.
+:::
+
+**Why is diversity factor never below 1?**
+
+:::answer
+The system peak cannot exceed the sum of individual peaks, which equals it only if all peak together.
+:::
+
+**Why does per unit remove the transformer from the diagram?**
+
+:::answer
+With bases in the turns ratio, the referred impedance has the same pu value on both sides.
 :::

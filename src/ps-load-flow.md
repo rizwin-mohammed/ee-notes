@@ -2,6 +2,26 @@
 
 Load flow finds every bus voltage and angle, and from them line flows and losses, for a given loading in steady state. It is non-linear because powers, not currents, are specified.
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $Y_{ik}=G_{ik}+jB_{ik}$ | element of the bus admittance matrix |
+| $V_i\angle\delta_i$ | bus voltage |
+| $P_i,Q_i$ | net **injected** power (generation minus load) |
+| $J$ | Jacobian |
+| $Z_{bus}$ | inverse of $Y_{bus}$ |
+
+Balanced three-phase network in per unit, one-phase representation.
+
+## The idea first
+
+Loads are given as powers, not impedances, so the network equations become non-linear. Load flow guesses the voltages, computes how far the powers miss, corrects and repeats.
+
+## A worked Ybus
+
+{{fig:ybus|Three buses with line admittances in pu.}}
+
 ## Bus admittance matrix
 
 - $Y_{ii}$ = sum of all admittances connected to bus $i$ (including line charging and shunts).
@@ -116,6 +136,17 @@ Bad data is detected by a chi-square test on $J$ (degrees of freedom = measureme
 
 With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns: angles at all $N-1$ non-slack buses and magnitudes at the $M$ PQ buses, so the number of simultaneous equations is $N+M-1$.
 
+## Z-bus building
+
+| Modification | New $Z_{bus}$ |
+|---|---|
+| new bus to reference through $z_b$ | add a row and column of zeros with diagonal $z_b$ |
+| new bus from old bus $k$ through $z_b$ | copy row and column $k$; diagonal $Z_{kk}+z_b$ |
+| old bus $k$ to reference | add as above, then eliminate the new row (Kron) |
+| between old buses $j,k$ | $Z-\dfrac{(Z_{col\,j}-Z_{col\,k})(Z_{row\,j}-Z_{row\,k})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$ |
+
+$Y_{bus}$ is sparse; $Z_{bus}$ is full. Load flow uses the first, fault studies the second.
+
 ## Key points
 
 | Bus | Known | Unknown |
@@ -130,6 +161,14 @@ With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns
 - Gauss-Seidel: linear convergence, iterations grow with size. Newton-Raphson: quadratic, iterations nearly independent of size. FDLF: constant matrices, fastest per iteration.
 - PV bus hitting a Q limit is treated as PQ.
 - Acceleration factor about 1.6.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| number of buses up | Newton iterations about same; Gauss–Seidel iterations grow |
+| all line impedances $\times k$ | $Y_{bus}\times1/k$, $Z_{bus}\times k$ |
+| DC load flow: injections $\times k$ | angles and flows $\times k$ |
 
 ## Practice numericals
 
@@ -158,6 +197,26 @@ $Y_{22}=-j5$, $Y_{21}=j5$. Injection is $-0.5-j0.2$, so $(P-jQ)/V_2^*=-0.5+j0.2$
 $V_2=(-0.5+j0.2-j5)/(-j5)=0.96-j0.10$ pu.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice. For the three-bus figure find $Y_{22}$ and $Y_{33}$.
+
+:::answer
+$Y_{22}=-j14$, $Y_{33}=-j9$.
+:::
+
+**B.** <span class="tag">GATE</span> Practice (NAT). Two buses, $X=0.1$ pu, both 1.0 pu, bus 2 load $P=1$ pu (DC load flow). Angle of bus 2.
+
+:::answer
+$\delta_2=-0.1$ rad $=-5.73^\circ$.
+:::
+
+**C.** <span class="tag">IES</span> Practice. A 100-bus system has 1 slack and 20 PV buses. Size of the Newton Jacobian.
+
+:::answer
+$99+79=178$ square.
+:::
+
 ## Interview questions
 
 **Why do we need a slack bus?**
@@ -170,4 +229,22 @@ Total generation must equal load plus losses, and losses are unknown beforehand.
 
 :::answer
 $R/X$ is high, so $P$ and $Q$ are strongly coupled to both magnitude and angle.
+:::
+
+**Why is a slack bus needed?**
+
+:::answer
+Losses are unknown before solving, so one generator must be left free to balance them; it also sets the angle reference.
+:::
+
+**Why can P–Q be decoupled?**
+
+:::answer
+In high-voltage lines $X\gg R$, so $P$ follows angle and $Q$ follows voltage magnitude.
+:::
+
+**Why is Gauss–Seidel accelerated?**
+
+:::answer
+Information moves one bus per iteration, so over-relaxing by about 1.6 speeds it up.
 :::

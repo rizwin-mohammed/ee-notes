@@ -1,5 +1,22 @@
 # Electrical and electronic materials
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\rho$, $\sigma$, $\alpha_T$ | resistivity, conductivity, temperature coefficient |
+| $\varepsilon_r$, $\tan\delta_d$ | relative permittivity, loss tangent |
+| $\mu_r$, $H_c$, $B_r$ | permeability, coercivity, remanence |
+| $T_c$, $H_c$ (superconductor) | critical temperature and field |
+
+## The idea first
+
+A material's use follows from how its charges and atomic magnets respond to a field: free to drift (conductor), only able to shift (dielectric), or able to line up together (magnet).
+
+{{fig:polarise|Permittivity falls as slower polarisation mechanisms drop out.}}
+
+{{fig:bh|Hysteresis loop: narrow for cores, wide for permanent magnets.}}
+
 ## Conduction
 
 :::derive
@@ -73,10 +90,93 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 | H | 180 | silicone elastomer, mica or glass with silicone resin |
 | C | above 180 | mica, porcelain, glass, quartz, PTFE |
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| metal heated | resistivity rises, roughly linearly |
+| semiconductor heated | resistivity falls |
+| 8–10 °C above class temperature | insulation life roughly halved |
+| superconductor $H_c$ | $H_0[1-(T/T_c)^2]$ |
+
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). Copper winding 10 Ω at 20 °C, $\alpha_{20}=0.00393$. At 75 °C?
+
+:::answer
+$10(1+0.00393\times55)=12.16$ Ω.
+:::
+
+**B.** <span class="tag">IES</span> Practice. $H_0=0.08$ T, $T_c=7.2$ K. Critical field at 4.2 K.
+
+:::answer
+$0.08[1-(4.2/7.2)^2]=0.0528$ T.
+:::
+
+**C.** <span class="tag">PSC / KSEB</span> Practice. $\tan\delta_d=0.002$, $C=1$ µF at 1 kV, 50 Hz. Dielectric loss.
+
+:::answer
+$V^2\omega C\tan\delta_d=10^6\times314\times10^{-6}\times0.002=0.628$ W.
+:::
+
+**D.** <span class="tag">ISRO</span> Practice. Hysteresis loop area 200 J/m³ per cycle, 50 Hz, core volume $10^{-3}$ m³.
+
+:::answer
+10 W.
+:::
+
+**E.** <span class="tag">GATE</span> Practice. Wire of 1.7×10⁻⁸ Ω·m, 100 m, 1 mm². Resistance.
+
+:::answer
+1.7 Ω.
+:::
+
+**F.** <span class="tag">PSC / KSEB</span> Practice. Temperature limits of classes Y, A, E, B, F, H.
+
+:::answer
+90, 105, 120, 130, 155, 180 °C.
+:::
+
+**G.** <span class="tag">IES</span> Practice. $\varepsilon_r=5$. Polarisation at $E=10^6$ V/m.
+
+:::answer
+$\varepsilon_0(5-1)E=35.4$ µC/m².
+:::
+
+**H.** <span class="tag">ISRO</span> Practice. A material has $\mu_r=0.99999$. Class?
+
+:::answer
+Diamagnetic.
+:::
+
 ## Interview questions
 
 :::answer
 - Why is silicon preferred to germanium? Lower leakage, higher temperature, a good oxide.
 - Why are ferrites used at high frequency? High resistivity keeps eddy loss low.
 - Why are transformer laminations silicon steel? Higher resistivity and less hysteresis loss.
+:::
+
+**Why is silicon steel used for cores?**
+
+:::answer
+Silicon raises resistivity (less eddy loss) and narrows the loop.
+:::
+
+**Why does a ferromagnet lose magnetism above the Curie point?**
+
+:::answer
+Thermal agitation overcomes the alignment within domains.
+:::
+
+**Why is aluminium used for overhead lines?**
+
+:::answer
+It gives more conductance per kilogram and per rupee than copper.
+:::
+
+**Why is SF6 a good insulant?**
+
+:::answer
+It captures free electrons, stopping avalanches.
 :::

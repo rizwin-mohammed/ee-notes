@@ -2,6 +2,36 @@
 
 Every motor, generator, relay and instrument is one idea: energy passes between an electrical system and a mechanical system **through a coupling field**. The field is normally magnetic rather than electric, because at practical field strengths air can store far more energy magnetically: about $B^2/2\mu_0\approx1$ MJ/m³ at 1.6 T against $\tfrac12\varepsilon_0E^2\approx40$ J/m³ at breakdown (3 MV/m), a ratio of roughly 25,000.
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\lambda=N\phi$ | flux linkage (Wb-turns) |
+| $\mathcal F=NI$, $\mathcal R$ | MMF (AT), reluctance (AT/Wb) |
+| $W_f$, $W_f'$ | field energy, co-energy |
+| $T_e$, $\theta_r$ | electromagnetic torque, rotor position |
+
+Positive force or torque acts in the direction of increasing $x$ or $\theta_r$. Field energy formulas with $\tfrac12$ assume a linear (unsaturated) circuit.
+
+## The idea first
+
+A machine converts energy through its magnetic field. Force arises wherever moving a part would change the field's ability to link current: the iron is pulled so as to lower the reluctance seen by the winding.
+
+## Magnetic circuits and core loss
+
+| Electric | Magnetic |
+|---|---|
+| EMF $V$ | MMF $NI$ |
+| current $I$ | flux $\phi$ |
+| resistance $l/\sigma A$ | reluctance $\mathcal R=l/\mu A$ |
+| $V=IR$ | $NI=\phi\mathcal R$ |
+
+$L=N^2/\mathcal R$. An air gap $l_g$ usually dominates the reluctance, which makes $L$ nearly linear. Fringing increases the effective gap area; stacking factor reduces the iron area.
+
+$$P_h=k_hfB_m^{x},\ x\approx1.6,\qquad P_e=k_ef^2B_m^2t^2,\qquad P_h+P_e=Af+Bf^2\ \text{at constant }B_m$$
+
+{{fig:bh|Hysteresis loop.}}
+
 ## Energy balance
 
 :::derive Conservation of energy
@@ -77,6 +107,12 @@ Here $D$ is the bore diameter and $L$ the core length. The **torque angle** $\de
 
 $$T=\frac{\pi}{2}\left(\frac P2\right)^2\phi_{res}F_r\sin\delta_r$$
 
+## Field energy and co-energy in one picture
+
+{{fig:coenergy|Areas above and below the magnetisation curve.}}
+
+$F=+\partial W_f'/\partial x\,\rvert_i=-\partial W_f/\partial x\,\rvert_\lambda$. Both give the same force, with or without saturation.
+
 ## Key points
 
 - Force acts to reduce reluctance, to increase inductance, and to increase co-energy at constant current.
@@ -85,6 +121,59 @@ $$T=\frac{\pi}{2}\left(\frac P2\right)^2\phi_{res}F_r\sin\delta_r$$
 - Reluctance torque exists with single excitation only if inductance varies with position.
 - Steady average torque needs stator and rotor fields stationary relative to each other, with equal pole numbers.
 - $\theta_{elec}=(P/2)\theta_{mech}$.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| current doubled (linear) | force and energy $\times4$ |
+| air gap doubled, current fixed | $L$ about halved, force about $\times\tfrac14$ |
+| frequency doubled, $B_m$ fixed | $P_h\times2$, $P_e\times4$ |
+| turns doubled | $L\times4$ |
+
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). $N=500$, $I=2$ A, core reluctance negligible, gap 1 mm, area 10 cm². Flux and $L$?
+
+:::answer
+$\mathcal R=10^{-3}/(4\pi\times10^{-7}\times10^{-3})=7.96\times10^5$. $\phi=1000/\mathcal R=1.257$ mWb; $L=N^2/\mathcal R=0.314$ H.
+:::
+
+**B.** <span class="tag">GATE</span> Practice (NAT). Force on the pole face in A (one gap).
+
+:::answer
+$B=1.257$ T; $F=B^2A/2\mu_0=628$ N.
+:::
+
+**C.** <span class="tag">IES</span> Practice. $L(x)=2/x$ mH ($x$ in m), $I=3$ A. Force at $x=0.1$ m.
+
+:::answer
+$F=\tfrac12I^2\,dL/dx=-\tfrac12(9)(2\times10^{-3}/0.01)=-0.9$ N (towards smaller $x$).
+:::
+
+**D.** <span class="tag">GATE</span> Practice. Core loss is 52 W at 40 Hz and 90 W at 60 Hz with constant $B_m$. Split at 50 Hz.
+
+:::answer
+$P/f=A+Bf$: 1.3 and 1.5, so $B=0.01$, $A=0.9$. At 50 Hz: hysteresis 45 W, eddy 25 W.
+:::
+
+**E.** <span class="tag">PSC / KSEB</span> Practice. $L_s=0.2$, $L_r=0.1$ H, $M=0.1\cos\theta_r$ H, $i_s=10$ A, $i_r=5$ A, $\theta_r=30^\circ$. Torque?
+
+:::answer
+$T_e=-i_si_r(0.1)\sin\theta_r=-2.5$ N·m, towards alignment.
+:::
+
+**F.** <span class="tag">ISRO</span> Practice. $\lambda=0.2\sqrt i$ Wb. Co-energy at $i=4$ A.
+
+:::answer
+$\int_0^4 0.2\sqrt i\,di=0.2\times\tfrac23\times8=1.067$ J.
+:::
+
+**G.** <span class="tag">GATE</span> Practice. For F, find the field energy.
+
+:::answer
+$\lambda i-W_f'=0.4\times4-1.067=0.533$ J.
+:::
 
 ## Interview questions
 
@@ -98,4 +187,16 @@ Most of the MMF and nearly all the stored energy are in the gap, because its rel
 
 :::answer
 No. No inductance changes with position, so every derivative is zero.
+:::
+
+**Why does an air gap help a choke?**
+
+:::answer
+It stores most of the energy and keeps the iron out of saturation, so $L$ stays steady.
+:::
+
+**Why is a steady average torque possible only at certain speeds?**
+
+:::answer
+Stator and rotor fields must be stationary relative to each other, otherwise the torque alternates and averages to zero.
 :::

@@ -1,5 +1,23 @@
 # Analog electronics
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $V_T=kT/q$ | thermal voltage, about 26 mV at 300 K (not a threshold) |
+| $V_{th}$ | MOSFET threshold voltage |
+| $I_{CQ}$, $V_{CEQ}$ | operating point |
+| $g_m,r_\pi,r_e,r_o$ | small-signal parameters |
+| $\beta$, $\alpha$ | BJT current gains |
+
+Capital subscripts for DC, small letters for signal. Coupling capacitors are shorts at mid-band.
+
+## The idea first
+
+A transistor is a valve: a small control signal shapes a large current drawn from the supply. Bias chooses the resting point; the signal then swings around it, and the straight-line approximation there gives the small-signal model.
+
+{{fig:diodevi|Diode characteristic and its temperature shift.}}
+
 ## Diodes
 
 $$I=I_s\left(e^{V/\eta V_T}-1\right),\qquad V_T=\frac{kT}q\approx26\ \text{mV},\qquad r_d=\frac{\eta V_T}{I}$$
@@ -173,6 +191,48 @@ $$f_H'=f_H\sqrt{2^{1/n}-1}$$
 
 Here $V_L$ is the negative saturation level. Virtual short holds only with **negative** feedback, so never apply it to a Schmitt trigger.
 
+## Thermal runaway
+
+Collector heating raises $I_{CO}$ and lowers $V_{BE}$, which raises $I_C$ and heats further. Stability factor $S=\partial I_C/\partial I_{CO}$: fixed bias $1+\beta$; voltage divider $\dfrac{(1+\beta)(R_{th}+R_E)}{R_{th}+(1+\beta)R_E}$. Condition for safety: $\partial P_C/\partial T_j<1/\theta_{ja}$, met if $V_{CE}<V_{CC}/2$.
+
+## BJT frequency response
+
+| Band | Limited by |
+|---|---|
+| low | coupling and bypass capacitors (emitter bypass usually dominates) |
+| mid | resistive, flat gain |
+| high | $C_\pi$, $C_\mu$ (Miller) |
+
+:::result
+$$C_{in}=C_\pi+C_\mu(1+g_mR_L'),\qquad f_\beta=\frac1{2\pi r_\pi(C_\pi+C_\mu)},\qquad f_T=\frac{g_m}{2\pi(C_\pi+C_\mu)}\approx\beta f_\beta$$
+:::
+
+## MOSFET stages
+
+{{fig:mosfet|Output characteristics; the boundary is VDS = VGS − Vth.}}
+
+$I_D=\dfrac{k_n}2(V_{GS}-V_{th})^2(1+\lambda_c V_{DS})$, $g_m=\sqrt{2k_nI_D}=2I_D/V_{ov}$, $r_o=1/\lambda_cI_D$.
+
+| Stage | Gain | Input R | Output R | Use |
+|---|---|---|---|---|
+| CS | $-g_m(R_D\parallel r_o)$ | very high | $R_D\parallel r_o$ | voltage gain |
+| CS with $R_S$ | $\approx-R_D/(R_S+1/g_m)$ | very high | higher | linearity |
+| CG | $+g_mR_D$ | $1/g_m$ | $R_D$ | high frequency |
+| CD (follower) | $\dfrac{g_mR_S}{1+g_mR_S}$ | very high | $1/g_m\parallel R_S$ | buffer |
+
+## Current mirrors
+
+| Mirror | Output current | Output resistance |
+|---|---|---|
+| simple BJT | $\dfrac{I_{ref}}{1+2/\beta}$ | $r_o$ |
+| Wilson | error about $2/\beta^2$ | about $\beta r_o/2$ |
+| Widlar | small currents: $V_T\ln(I_{ref}/I_o)=I_oR_E$ | raised by $R_E$ |
+| MOSFET | $(W/L)$ ratio times $I_{ref}$ | $r_o$ |
+
+## Precision rectifier
+
+An op-amp with the diode inside the feedback loop behaves as an ideal diode: the knee is divided by the open-loop gain, so millivolt signals are rectified. Full wave: a half-wave stage followed by a summer weighting it by 2 gives $\lvert v_i\rvert$.
+
 ## Key points
 
 - Si drop 0.7 V, Ge 0.3 V; drop falls about 2.5 mV/°C; reverse current doubles per 10 °C.
@@ -209,6 +269,15 @@ $$\text{Hartley: }f_0=\frac1{2\pi\sqrt{(L_1+L_2+2M)C}},\qquad\text{Colpitts: }f_
 $$T_{high}=0.693(R_A+R_B)C,\quad T_{low}=0.693R_BC,\quad f=\frac{1.44}{(R_A+2R_B)C},\quad D=\frac{R_A+R_B}{R_A+2R_B}$$
 
 The duty cycle is above 50% unless a diode bypasses $R_B$ during charging.
+
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| $I_C$ doubled | $g_m\times2$, $r_\pi$, $r_e$ halved |
+| MOSFET $I_D\times4$ | $g_m\times2$ |
+| feedback factor $1+A\beta$ | gain ÷, bandwidth × by it |
+| temperature +1 °C | $V_{BE}$ about −2 mV |
 
 ## Practice numericals
 
@@ -277,10 +346,42 @@ $V_{in}=15\times\frac{50}{150}=5$ mV. $V_o=\sqrt{2\times8}=4$ V. Gain $=800$.
 $A_v=-g_m(r_d\parallel R_D)=-4\times7.5=-30$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). $I_C=1.3$ mA, $\beta=100$, $R_C=2$ kΩ, $C_\mu=2$ pF. $g_m$ and Miller capacitance.
+
+:::answer
+$g_m=50$ mS; $2(1+100)=202$ pF.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. $k_n=2$ mA/V², $I_D=1$ mA, $R_D=5$ kΩ, $r_o$ large. CS gain.
+
+:::answer
+$g_m=2$ mS, gain $-10$.
+:::
+
+**C.** <span class="tag">IES</span> Practice. Simple mirror, $\beta=50$, $I_{ref}=1.04$ mA.
+
+:::answer
+$1.04/1.04=1.00$ mA.
+:::
+
 ## Interview questions
 
 **What is the Miller effect?**
 
 :::answer
 A capacitance $C$ between input and output of an inverting stage of gain $-A$ appears at the input as $C(1+A)$, cutting the bandwidth.
+:::
+
+**Why does the emitter resistor stabilise the bias?**
+
+:::answer
+A rise in current raises the emitter voltage, reducing $V_{BE}$.
+:::
+
+**Why is the CC stage used as a buffer?**
+
+:::answer
+High input and low output resistance avoid loading either side.
 :::

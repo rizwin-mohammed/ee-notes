@@ -1,5 +1,24 @@
 # Electromagnetics
 
+## Conventions and symbols
+
+| Symbol | Meaning (SI) |
+|---|---|
+| $\mathbf E,\mathbf D$ | electric field (V/m), flux density (C/m²) |
+| $\mathbf H,\mathbf B$ | magnetic field (A/m), flux density (T) |
+| $\rho_v,\rho_s,\rho_l$ | volume, surface, line charge density |
+| $\mathbf J$, $\mathbf K$ | volume and surface current density |
+| $\varepsilon=\varepsilon_0\varepsilon_r$, $\mu=\mu_0\mu_r$, $\sigma$ | permittivity, permeability, conductivity |
+| $\gamma=\alpha+j\beta$ | propagation constant |
+| $\delta_s$ | skin depth (not a load angle) |
+| $\tan\delta_d$ | dielectric loss tangent |
+
+Media are linear and isotropic unless stated. $\varepsilon_0=8.854\times10^{-12}$ F/m, $\mu_0=4\pi\times10^{-7}$ H/m.
+
+## The idea first
+
+Charges are the sources of $\mathbf E$; currents are the sources of $\mathbf H$. A changing field of one kind creates the other, and that mutual creation lets energy travel as a wave with no wire. Symmetry is what makes most exam problems one line: choose a surface or loop on which the field is constant.
+
 ## Electrostatics
 
 Starting with **Coulomb's** law and **Gauss's** law.
@@ -73,6 +92,76 @@ $$v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\mu/\varepsilon}\approx377\ \
 
 Lossy medium: $\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$. Good conductor: skin depth $\delta=1/\sqrt{\pi f\mu\sigma}$. Reflection at normal incidence $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$.
 
+## Coordinate systems
+
+| | Cartesian $(x,y,z)$ | Cylindrical $(\rho,\phi,z)$ | Spherical $(r,\theta,\phi)$ |
+|---|---|---|---|
+| Length element | $dx,dy,dz$ | $d\rho,\ \rho\,d\phi,\ dz$ | $dr,\ r\,d\theta,\ r\sin\theta\,d\phi$ |
+| Volume | $dx\,dy\,dz$ | $\rho\,d\rho\,d\phi\,dz$ | $r^2\sin\theta\,dr\,d\theta\,d\phi$ |
+| Laplacian of $V(\text{radial})$ | $V''$ | $\dfrac1\rho(\rho V')'$ | $\dfrac1{r^2}(r^2V')'$ |
+
+## Field formulas by symmetry
+
+| Source | Field |
+|---|---|
+| point charge $Q$ | $E=Q/4\pi\varepsilon r^2$ |
+| infinite line $\rho_l$ | $E=\rho_l/2\pi\varepsilon\rho$ |
+| infinite sheet $\rho_s$ | $E=\rho_s/2\varepsilon$ (independent of distance) |
+| charged conducting sphere, radius $a$ | 0 inside, $Q/4\pi\varepsilon r^2$ outside |
+| uniformly charged solid sphere | $Qr/4\pi\varepsilon a^3$ inside |
+| infinite straight current $I$ | $H=I/2\pi\rho$ |
+| finite straight wire | $H=\dfrac I{4\pi\rho}(\cos\theta_1-\cos\theta_2)$ |
+| centre of circular loop, radius $a$ | $H=I/2a$; on the axis $\dfrac{Ia^2}{2(a^2+z^2)^{3/2}}$ |
+| long solenoid | $H=nI$ inside |
+| toroid | $H=NI/2\pi\rho$ inside, 0 outside |
+
+:::derive Poisson and Laplace
+1. $\nabla\cdot\mathbf D=\rho_v$
+2. $\mathbf D=\varepsilon\mathbf E=-\varepsilon\nabla V$
+3. For uniform $\varepsilon$: $\nabla^2V=-\rho_v/\varepsilon$
+4. Charge free: $\nabla^2V=0$
+5. Uniqueness: one solution fits the boundary values
+:::
+
+## Boundary conditions
+
+{{fig:boundary|What is continuous across an interface.}}
+
+$$E_{t1}=E_{t2},\quad D_{n1}-D_{n2}=\rho_s,\quad B_{n1}=B_{n2},\quad H_{t1}-H_{t2}=K$$
+
+With no surface charge the field lines refract as $\tan\theta_1/\tan\theta_2=\varepsilon_1/\varepsilon_2$, angles measured from the normal. At a perfect conductor: $E_t=0$, $D_n=\rho_s$.
+
+:::trap Exam trigger: air gap in a dielectric
+$D_n$ is the same, so the field is $\varepsilon_r$ times **larger** in the air void. That is why voids discharge first in cables.
+:::
+
+## Forces and inductance
+
+Lorentz: $\mathbf F=Q(\mathbf E+\mathbf u\times\mathbf B)$. On a conductor $\mathbf F=I\,\mathbf l\times\mathbf B$. Parallel wires: $F/l=\mu_0I_1I_2/2\pi d$, attracting for like directions. Magnetic pressure in a gap $B^2/2\mu_0$.
+
+| Geometry | $L$ | $C$ |
+|---|---|---|
+| coaxial, per metre ($a<b$) | $\dfrac\mu{2\pi}\ln\dfrac ba$ | $\dfrac{2\pi\varepsilon}{\ln(b/a)}$ |
+| two-wire, per metre (radius $r$, spacing $D\gg r$), external | $\dfrac\mu\pi\ln\dfrac Dr$ | $\dfrac{\pi\varepsilon}{\ln(D/r)}$ |
+| solenoid, length $l$ | $\mu N^2A/l$ | |
+| toroid, mean radius $\rho_m$ | $\mu N^2A/2\pi\rho_m$ | |
+
+Internal inductance of a round wire is $\mu/8\pi$ per metre at low frequency. For a lossless line $LC=\mu\varepsilon$ (external $L$).
+
+## Loss tangent and wave regimes
+
+$$\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)},\qquad\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\tan\delta_d=\frac\sigma{\omega\varepsilon}$$
+
+| Regime | Test | $\alpha$ | $\beta$ |
+|---|---|---|---|
+| perfect dielectric | $\sigma=0$ | 0 | $\omega\sqrt{\mu\varepsilon}$ |
+| low loss | $\tan\delta_d\ll1$ | $\dfrac\sigma2\sqrt{\mu/\varepsilon}$ | $\omega\sqrt{\mu\varepsilon}$ |
+| good conductor | $\tan\delta_d\gg1$ | $\sqrt{\pi f\mu\sigma}$ | same as $\alpha$ |
+
+{{fig:emwave|Attenuation in a lossy medium.}}
+
+Skin depth $\delta_s=1/\alpha$. Poynting vector $\mathbf S=\mathbf E\times\mathbf H$; time average $\tfrac12\mathrm{Re}(\mathbf E\times\mathbf H^*)$ for peak phasors.
+
 ## Key points
 
 - $\nabla\cdot D=\rho$, $\nabla\cdot B=0$, $\nabla\times E=-\partial B/\partial t$, $\nabla\times H=J+\partial D/\partial t$.
@@ -145,6 +234,16 @@ $$v=\frac{c}{\sqrt{\mu_r\varepsilon_r}},\quad c=3\times10^8\ \text{m/s},\qquad\e
 
 Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\sigma\gg\omega\varepsilon$. Time-average power density $P_{avg}=\tfrac12\text{Re}(\mathbf E\times\mathbf H^*)$, which is $|E_0|^2/2\eta$ in a lossless medium.
 
+## Scaling and proportionality
+
+| Change | Effect |
+|---|---|
+| distance doubled: point, line, sheet field | $\times\tfrac14$, $\times\tfrac12$, unchanged |
+| turns doubled (same core) | $L\times4$ |
+| dielectric slab fills capacitor, battery connected | $C\times\varepsilon_r$, $Q\times\varepsilon_r$, energy $\times\varepsilon_r$ |
+| same, battery removed first | $C\times\varepsilon_r$, $V$ and energy $\times1/\varepsilon_r$ |
+| frequency $\times4$ in a good conductor | $\delta_s$ halves |
+
 ## Practice numericals
 
 **1.** Skin depth of copper ($\sigma=5.8\times10^7$ S/m) at 50 Hz?
@@ -192,10 +291,72 @@ $$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\
 $P=Np=3.6\times10^{-8}$ C/m². $\varepsilon_r=1+P/\varepsilon_0E=1.041$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). Skin depth of copper ($\sigma=5.8\times10^7$ S/m) at 50 Hz.
+
+:::answer
+$1/\sqrt{\pi(50)(4\pi\times10^{-7})(5.8\times10^7)}=9.35$ mm.
+:::
+
+**B.** <span class="tag">PSC / KSEB</span> Practice. Force per metre between conductors 0.5 m apart carrying 1000 A each.
+
+:::answer
+$2\times10^{-7}\times10^6/0.5=0.4$ N/m.
+:::
+
+**C.** <span class="tag">GATE</span> Practice (NAT). Coaxial cable $b/a=3$, $\varepsilon_r=2.3$. Find $C$ per metre and $Z_0$.
+
+:::answer
+$C=2\pi(8.854\times10^{-12})(2.3)/\ln3=116.5$ pF/m; $Z_0=60\ln3/\sqrt{2.3}=43.5$ Ω.
+:::
+
+**D.** <span class="tag">IES</span> Practice. $\mathbf E$ in medium 1 ($\varepsilon_r=1$) makes $60^\circ$ with the normal; medium 2 has $\varepsilon_r=3$. Angle in medium 2?
+
+:::answer
+$\tan\theta_2=3\tan60^\circ=5.196$, $\theta_2=79.1^\circ$.
+:::
+
+**E.** <span class="tag">ISRO</span> Practice. A plane wave in free space has $E_{rms}=10$ V/m. Power density?
+
+:::answer
+$E^2/\eta_0=100/377=0.265$ W/m².
+:::
+
+**F.** <span class="tag">GATE</span> Practice. $V=10x^2$ V in a region with $\varepsilon=\varepsilon_0$. Charge density?
+
+:::answer
+$\rho_v=-\varepsilon_0\nabla^2V=-20\varepsilon_0=-177$ pC/m³.
+:::
+
 ## Interview questions
 
 **What is the meaning of zero divergence of B?**
 
 :::answer
 Flux lines close on themselves; there are no isolated magnetic poles.
+:::
+
+**Why is there no field inside a conductor in electrostatics?**
+
+:::answer
+Any field would move the free charges until their own field cancelled it.
+:::
+
+**Why did Maxwell need the displacement current?**
+
+:::answer
+Ampère's law with conduction current alone gives different answers for two surfaces on the same loop round a charging capacitor, and violates continuity.
+:::
+
+**Why are transformer cores laminated?**
+
+:::answer
+Changing flux drives eddy currents; thin insulated sheets shorten their paths and cut the loss as thickness squared.
+:::
+
+**Why does AC resistance exceed DC resistance?**
+
+:::answer
+Current crowds into a skin of depth $\delta_s$, reducing the useful area.
 :::

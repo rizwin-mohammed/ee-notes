@@ -1,5 +1,20 @@
 # DC machines
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $E_a=K\phi\omega$, $T=K\phi I_a$ | generated EMF, torque; $K=PZ/2\pi A$ |
+| $P$, $Z$, $A$ | poles, armature conductors, parallel paths |
+| $R_a$, $R_f$, $R_{se}$ | armature, shunt field, series field resistance |
+| $N$, $\omega$ | speed in rpm, rad/s |
+
+Motor: $V=E_a+I_aR_a$ (+ brush drop). Generator: $E_a=V+I_aR_a$. Linear magnetisation is assumed only where stated.
+
+## The idea first
+
+One machine, two roles. Conductors moving in a field generate an EMF; the same conductors carrying current feel a force. The commutator keeps the current under each pole in the same direction, turning AC in the coil into DC at the terminals.
+
 ## EMF and torque
 
 :::derive Derivation
@@ -134,6 +149,25 @@ Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resist
 
 **Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
 
+## Ward-Leonard control and electric braking
+
+A motor–generator set feeds the armature of the working motor from a generator whose field is varied and reversed. It gives smooth speed control from near zero in both directions at full torque, with regeneration. The thyristor converter is the static version.
+
+| Braking | Method | Energy goes to | Note |
+|---|---|---|---|
+| regenerative | $E_a>V$ | supply | only above the no-load speed (or with reduced $V$) |
+| dynamic (rheostatic) | disconnect armature, close on $R$ | resistor | torque dies with speed |
+| plugging | reverse armature supply | resistor, plus supply input | $I=(V+E_a)/(R_a+R)$; disconnect at zero speed |
+
+Keep the field excited during braking. Series motors need the field or armature connections handled so that the field current keeps its direction.
+
+## Testing large machines
+
+| Test | Needs | Gives | Limitation |
+|---|---|---|---|
+| Swinburne | no-load run | efficiency at any load | ignores stray load loss and temperature rise; not for series motors |
+| Hopkinson | two identical coupled machines | full-load heating, commutation | needs a matched pair |
+
 ## Key points: armature winding
 
 - A conductor is one coil side of one turn. A coil of $T$ turns has $2T$ conductors, so $Z=2CT$ ($C$ = coils = commutator segments).
@@ -171,6 +205,15 @@ Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resist
 - Series motor: $T\propto I_a^2$ unsaturated, $\propto I_a$ saturated; never run on no load.
 - Armature voltage control: below base speed, constant torque. Field weakening: above base speed, constant power.
 - Swinburne: shunt and compound only, no-load test. Hopkinson: two identical machines, full-load conditions at loss power only. Retardation: rotational losses. Field test: two series motors.
+
+## Scaling and proportionality
+
+| Motor | Speed | Torque |
+|---|---|---|
+| armature voltage control ($\phi$ fixed) | $\propto E_a$ | constant for rated $I_a$ |
+| field weakening | $\propto1/\phi$ | $\propto\phi$: constant power |
+| series motor, unsaturated | $\propto1/I_a$ | $\propto I_a^2$ |
+| lap to wave ($A$ from $P$ to 2) | | EMF $\times P/2$, current rating $\times2/P$, power same |
 
 ## Practice numericals
 
@@ -236,10 +279,42 @@ Rated torque means 40 A. Start: $240/40-0.3=5.7$ Ω. At 1000 rpm: $E=228\times2/
 $E=195$ V, $P=4875$ W, $T=155$ N·m. At 200 rpm $I=25\times\tfrac23=16.67$ A and $E=195\times\tfrac23\times\tfrac23=86.7$ V. $R=(220-86.7)/16.67-1=7$ Ω. Power $=1444$ W.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm. Speed at the same torque with 2 Ω added.
+
+:::answer
+$E_1=210$, $E_2=220-50=170$. $N=1000\times170/210=809.5$ rpm.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. The motor of A is plugged at 1000 rpm with current limited to 40 A. External resistance?
+
+:::answer
+$(220+210)/40=10.75$, so $R=10.25$ Ω.
+:::
+
+**C.** <span class="tag">PSC / KSEB</span> Practice. 4-pole lap armature, 480 conductors, 0.03 Wb, 1000 rpm. EMF, and EMF if wave wound.
+
+:::answer
+$\phi ZNP/60A$: lap $240$ V, wave $480$ V.
+:::
+
 ## Interview questions
 
 **Why never start a series motor without load?**
 
 :::answer
 Current and flux become very small, so speed must rise dangerously to build the back emf.
+:::
+
+**Why is a series motor never run unloaded?**
+
+:::answer
+With little current the flux is tiny, so the speed needed to build back EMF becomes dangerously high.
+:::
+
+**Why do interpoles carry armature current?**
+
+:::answer
+The reactance voltage to be cancelled is proportional to it.
 :::

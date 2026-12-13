@@ -2,7 +2,36 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Generation · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>Generation</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav><a class="" href="index.html">Home</a><details open><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="here" href="ps-generation.html">Generation</a><a class="sub" href="#comparing-the-main-plant-types">Comparing the main plant types</a><a class="sub" href="#hydroelectric-plants">Hydroelectric plants</a><a class="sub" href="#thermal-steam-plants">Thermal (steam) plants</a><a class="sub" href="#nuclear-plants">Nuclear plants</a><a class="sub" href="#gas-turbine-and-combined-cycle">Gas turbine and combined cycle</a><a class="sub" href="#economics">Economics</a><a class="sub" href="#key-points">Key points</a><a class="sub" href="#practice-numericals">Practice numericals</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="" href="el-microprocessor.html">Microprocessors</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Power generation</h1>
+<div class="wrap"><nav><a class="" href="index.html">Home</a><details open><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="here" href="ps-generation.html">Generation</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#comparing-the-main-plant-types">Comparing the main plant types</a><a class="sub" href="#hydroelectric-plants">Hydroelectric plants</a><a class="sub" href="#thermal-steam-plants">Thermal (steam) plants</a><a class="sub" href="#nuclear-plants">Nuclear plants</a><a class="sub" href="#gas-turbine-and-combined-cycle">Gas turbine and combined cycle</a><a class="sub" href="#economics">Economics</a><a class="sub" href="#key-points">Key points</a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#practice-numericals">Practice numericals</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details><summary>Electronics</summary><a class="" href="el-power.html">Power electronics</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="" href="el-microprocessor.html">Microprocessors</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Power generation</h1>
+<h2 id="conventions-and-symbols">Conventions and symbols</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">Q_w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">H_w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span></span></span></span></td>
+<td>water discharge (m³/s), head (m), efficiency</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">N_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>specific speed</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>calorific value</td>
+</tr>
+<tr>
+<td>heat rate</td>
+<td>fuel heat per kWh generated</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-idea-first">The idea first</h2>
+<p>Nearly every station spins a turbine; they differ in what pushes it and how quickly the push can be changed. Cheap-to-run, slow plants carry the base load; flexible ones carry the peaks.</p>
 <h2 id="comparing-the-main-plant-types">Comparing the main plant types</h2>
 <div class="scroll"><table>
 <thead>
@@ -331,6 +360,29 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>Thermal cycle: Rankine; gas turbine: Brayton. Economiser heats feed water; air preheater heats air; superheater dries steam.</li>
 <li>Nuclear: fuel, moderator (slows neutrons), control rods (cadmium, boron absorb them), coolant.</li>
 </ul>
+<h2 id="scaling-and-proportionality">Scaling and proportionality</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>head doubled, same discharge</td>
+<td>power <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\times2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">2</span></span></span></span></td>
+</tr>
+<tr>
+<td>wind speed doubled</td>
+<td>power <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\times8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">8</span></span></span></span></td>
+</tr>
+<tr>
+<td>rotor diameter doubled</td>
+<td>power <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\times4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">4</span></span></span></span></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="practice-numericals">Practice numericals</h2>
 <p><strong>1.</strong> Head 100 m, flow 50 m³/s, overall efficiency 85%. Find output.</p>
 
@@ -344,6 +396,25 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>×</mo><mn>0.6</mn><mo>×</mo><mn>8760</mn><mo>=</mo><mn>210</mn></mrow><annotation encoding="application/x-tex">40\times0.6\times8760=210</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8760</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">210</span></span></span></span> GWh.</p>
 
 </details>
+<h2 id="more-worked-numericals">More worked numericals</h2>
+<p><strong>A.</strong> <span class="tag">PSC / KSEB</span> Practice. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>w</mi></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">Q_w=10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> m³/s, head 100 m, efficiency 0.85. Power.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.81</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>100</mn><mo>×</mo><mn>0.85</mn><mo>=</mo><mn>8338</mn></mrow><annotation encoding="application/x-tex">9.81\times10\times100\times0.85=8338</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9.81</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.85</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8338</span></span></span></span> kW.</p>
+
+</details>
+<p><strong>B.</strong> <span class="tag">GATE</span> Practice (NAT). A station of 100 MW peak, load factor 0.6. Energy in a year.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>×</mo><mn>8760</mn><mo>=</mo><mn>525</mn><mtext> </mtext><mn>600</mn></mrow><annotation encoding="application/x-tex">60\times8760=525\,600</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8760</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">525</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">600</span></span></span></span> MWh.</p>
+
+</details>
+<p><strong>C.</strong> <span class="tag">IES</span> Practice. Overall efficiency 30%, coal of 20 MJ/kg. Coal per kWh.</p>
+
+<details class="answer"><summary>Show answer</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0.3</mn><mo>×</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">3.6/(0.3\times20)=0.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3.6/</span><span class="mopen">(</span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span> kg.</p>
+
+</details>
 <h2 id="interview-questions">Interview questions</h2>
 <p><strong>Why can a thermal plant not reach 100% efficiency even with no friction?</strong></p>
 
@@ -355,6 +426,30 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 
 <details class="answer"><summary>Show answer</summary>
 <p>It is an impulse turbine: the jet’s kinetic energy turns it at atmospheric pressure, and water around the runner would only drag it.</p>
+
+</details>
+<p><strong>Why is nuclear plant run at base load?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>Its capital cost is high and fuel cost low, and xenon poisoning hampers fast changes.</p>
+
+</details>
+<p><strong>Why is a surge tank used?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It absorbs water-hammer and supplies water during sudden load changes.</p>
+
+</details>
+<p><strong>Why does combined cycle raise efficiency?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>The hot gas-turbine exhaust raises steam for a second turbine.</p>
+
+</details>
+<p><strong>Why is a pumped-storage station useful though it loses energy?</strong></p>
+
+<details class="answer"><summary>Show answer</summary>
+<p>It buys cheap off-peak energy and sells at the peak.</p>
 
 </details>
 </main></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>

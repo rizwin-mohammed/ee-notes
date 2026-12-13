@@ -1,5 +1,21 @@
 # Synchronous machines
 
+## Conventions and symbols
+
+| Symbol | Meaning |
+|---|---|
+| $E_f$, $V$ | excitation EMF, terminal phase voltage |
+| $X_s$; $X_d,X_q$ | synchronous reactance; direct and quadrature axis values |
+| $\delta$ | load (power) angle between $E_f$ and $V$ |
+| $\phi$ | power-factor angle |
+| $k_p,k_d$ | pitch and distribution factors |
+
+Generator convention: $E_f=V+I_a(R_a+jX_s)$. Motor: $V=E_f+I_a(R_a+jX_s)$. Per phase.
+
+## The idea first
+
+A DC-excited rotor drags a field round at exactly the speed of the stator field. The two fields lock like magnets joined by a spring; the stretch of the spring is the load angle, and it grows with load until the lock breaks.
+
 ## EMF equation
 
 :::derive
@@ -163,6 +179,25 @@ The working field is the same whichever member carries the armature. With the fi
 - Zero-sequence reactance depends strongly on the **coil pitch**.
 - Large, low-speed drives (roughly above 300 kW) often favour synchronous motors over induction motors: better pf and efficiency.
 
+## Regulation methods compared
+
+| Method | Data | Treats armature reaction as | Regulation found |
+|---|---|---|---|
+| EMF (synchronous impedance) | OCC, SCC | a reactance drop | pessimistic (too high) |
+| MMF (ampere-turn) | OCC, SCC | a field MMF | optimistic (too low) |
+| ZPF (Potier) | OCC, SCC, zero-pf curve | separates leakage reactance and reaction MMF | most accurate for cylindrical rotors |
+| two-reaction | $X_d,X_q$ | resolved into d and q | needed for salient poles |
+
+**Short-circuit ratio** = field current for rated voltage on open circuit ÷ field current for rated current on short circuit $=1/X_{s,pu}$ (saturated). High SCR: bigger, costlier machine with a longer air gap, better stability and regulation, higher fault current. Turbo-alternators: about 0.5–0.7; hydro: about 1–1.5.
+
+**Slip test:** rotor driven near synchronous speed, field open, reduced balanced voltage on the stator. $X_d=V_{max}/I_{min}$, $X_q=V_{min}/I_{max}$.
+
+## Synchronising and hunting
+
+Conditions: same phase sequence, voltage, frequency and phase. Damper bars give induction torque that damps oscillation about $\delta$, start a synchronous motor, and reduce negative-sequence heating.
+
+Synchronising power per phase $P_{sy}=\dfrac{E_fV}{X_s}\cos\delta$ per electrical radian. Natural hunting frequency $f_n=\dfrac1{2\pi}\sqrt{\dfrac{K_s}{J_m}}$ with $K_s$ the synchronising torque per mechanical radian and $J_m$ the inertia.
+
 ## Key points: harmonics
 
 - $n$th harmonic EMF $=4.44\,(nf)\,\phi_nT\,k_{pn}k_{dn}$.
@@ -195,6 +230,15 @@ $$P=\frac{E_fV_t}{X_d}\sin\delta+\frac{V_t^2}{2}\left(\frac1{X_q}-\frac1{X_d}\ri
 - Over-excited motor: leading pf, supplies vars. Under-excited: lagging pf, absorbs vars.
 - **Slip test:** field open, low applied voltage, rotor at a small slip.
 - A higher SCR means a longer air gap, smaller $X_s$, more stability, lower regulation, **higher fault current** and higher cost.
+
+## Scaling and proportionality
+
+| On an infinite bus | Changes |
+|---|---|
+| more excitation | reactive power output (and current), $\delta$ falls; $P$ same |
+| more prime-mover power | $P$ and $\delta$ rise |
+| $E_f$ up 10% | $P_{max}$ up 10% |
+| speed (hence $f$) on a stand-alone machine | $E_f\propto f\phi$ |
 
 ## Practice numericals
 
@@ -256,10 +300,42 @@ For unity pf: $I=340$ A, $E=\sqrt{6351^2+(340\times12)^2}=7550$ V per phase, $\d
 $I=2419$ A. $\tan\delta=\dfrac{IX_q\cos\phi}{V+IX_q\sin\phi}$, $\delta=16.7^\circ$. $I_d=I\sin(\delta+\phi)=1946$ A. $E=V\cos\delta+I_dX_d=9368$ V. $P=35.2$ MW, regulation $54.5\%$.
 :::
 
+## More worked numericals
+
+**A.** <span class="tag">GATE</span> Practice (NAT). $E_f=1.6$, $V=1$, $X_s=1.2$ pu. $\delta$ and $Q$ delivered at $P=0.8$.
+
+:::answer
+$\sin\delta=0.8\times1.2/1.6=0.6$, $\delta=36.87^\circ$. $Q=(E_fV\cos\delta-V^2)/X_s=(1.28-1)/1.2=0.233$ pu.
+:::
+
+**B.** <span class="tag">GATE</span> Practice. $X_d=1.0$, $X_q=0.6$, $E_f=1.5$, $V=1$, $\delta=30^\circ$. Power.
+
+:::answer
+$1.5\sin30+\tfrac12(1/0.6-1)\sin60=0.75+0.289=1.039$ pu.
+:::
+
+**C.** <span class="tag">PSC / KSEB</span> Practice. Pitch and distribution factors: coil span 150°, 2 slots per pole per phase, slot angle 30°.
+
+:::answer
+$k_p=\cos15^\circ=0.966$; $k_d=\sin30^\circ/(2\sin15^\circ)=0.966$.
+:::
+
 ## Interview questions
 
 **Why is the armature on the stator?**
 
 :::answer
 High voltage and current are easier to insulate and tap from a stationary winding; only the low-power field needs slip rings.
+:::
+
+**Why does an over-excited motor take leading current?**
+
+:::answer
+It has more rotor MMF than the flux needs, so the stator current must oppose the excess: it exports lagging vars.
+:::
+
+**Why is SCR related to stability?**
+
+:::answer
+High SCR means low $X_s$, so a larger $P_{max}$ and stiffer synchronising power.
 :::

@@ -7,10 +7,10 @@ Built for quick revision before GATE, PSC electrical and PhD interview questions
 | Group | Chapters |
 |---|---|
 | Power systems | [Generation](ps-generation.html) · [Basics](ps-basics.html) · [Transmission lines](ps-transmission-lines.html) · [Corona, cables, distribution](ps-cables-corona.html) · [Load flow](ps-load-flow.html) · [Faults](ps-faults.html) · [Stability](ps-stability.html) · [Protection](ps-protection.html) · [Operation and control](ps-operation.html) · [HVDC and FACTS](ps-hvdc-facts.html) |
-| Utilisation | [Lighting, heating, traction, earthing, rules](el-utilization.html) |
-| Machines | [Energy conversion](em-energy.html) · [Transformers](em-transformers.html) · [DC](em-dc.html) · [Induction](em-induction.html) · [Synchronous](em-synchronous.html) |
+| Utilisation | [Batteries](el-batteries.html) · [Lighting, heating, traction, earthing, rules](el-utilization.html) |
+| Machines | [Energy conversion](em-energy.html) · [Transformers](em-transformers.html) · [DC](em-dc.html) · [Induction](em-induction.html) · [Synchronous](em-synchronous.html) · [Special motors](em-special.html) |
 | Electronics | [Power](el-power.html) · [Analog](el-analog.html) · [Digital](el-digital.html) · [Microprocessors](el-microprocessor.html) · [Communication](el-communication.html) |
-| Circuits and systems | [Circuit theorems](cs-network.html) · [Transients](cs-transients.html) · [Resonance](cs-resonance.html) · [Two-port](cs-twoport.html) · [Three-phase](cs-threephase.html) · [Control](cs-control.html) · [Signals and DSP](cs-signals.html) · [Measurements](cs-measurements.html) · [Electromagnetics](cs-emf.html) · [Materials](cs-materials.html) |
+| Circuits and systems | [Circuit theorems](cs-network.html) · [AC fundamentals](cs-ac.html) · [Transients](cs-transients.html) · [Resonance](cs-resonance.html) · [Two-port](cs-twoport.html) · [Three-phase](cs-threephase.html) · [Control](cs-control.html) · [Signals and DSP](cs-signals.html) · [Measurements](cs-measurements.html) · [Transducers](cs-transducers.html) · [Electromagnetics](cs-emf.html) · [Materials](cs-materials.html) |
 | Maths | [Linear algebra](ma-linear-algebra.html) · [Calculus](ma-calculus.html) · [Differential equations](ma-differential.html) · [Complex variables](ma-complex.html) · [Probability](ma-probability.html) · [Numerical methods](ma-numerical.html) · [Formula sheet](maths.html) |
 
 ## How to use a chapter

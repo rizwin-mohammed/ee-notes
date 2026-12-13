@@ -279,6 +279,47 @@ $$NM_H=V_{OH}-V_{IH},\quad NM_L=V_{IL}-V_{OL},\quad\text{fan-out}=\min\left(\fra
 
 For an $n$-bit R-2R ladder driven from $V_{ref}$ with unity gain, the step is $V_{ref}/2^n$ and the full-scale output is $V_{ref}(1-2^{-n})$, one step short of $V_{ref}$.
 
+## Gate behaviour that is asked <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+
+| Point | Fact |
+|---|---|
+| XOR as a controlled inverter | $A\oplus0=A$, $A\oplus1=\bar A$ |
+| XOR with itself | $A\oplus A\oplus\dots$ ($n$ times) $=A$ if $n$ is odd, $0$ if even |
+| if $A\oplus B=C$ | then $A\oplus C=B$, $B\oplus C=A$, $A\oplus B\oplus C=0$ |
+| AND–OR two level | same as NAND–NAND; OR–AND same as NOR–NOR |
+| unused inputs | AND, NAND: tie to 1 or to a used input. OR, NOR: tie to 0 or to a used input |
+| open (floating) input | TTL reads 1; ECL reads 0; CMOS must never be left open |
+| ring oscillator of $N$ (odd) inverters | $T=2Nt_{pd}$ |
+
+**Higher-order decoders from 2:4** (all with enables): 4:16 needs 5; 6:64 needs 21; 8:256 from 4:16 needs 17.
+
+**Ripple counter direction** (toggle flip-flops, each clocked from the previous one):
+
+| Clock edge | taken from $Q$ | taken from $\bar Q$ |
+|---|---|---|
+| negative | up | down |
+| positive | down | up |
+
+$t_{clk}\ge n\,t_{pd,FF}$ for ripple; synchronous: $t_{clk}\ge t_{pd,FF}+t_{logic}+t_{setup}$.
+
+## Parity and Hamming code <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
+
+One parity bit (XOR of the data) detects any odd number of errors and corrects none. **Hamming code** corrects one bit: $r$ check bits for $m$ data bits need
+
+:::result
+$$2^r\ge m+r+1$$
+:::
+
+Check bits sit at positions $1,2,4,8\ldots$; bit $2^i$ gives even parity over all positions whose number has bit $i$ set. On reception recompute: the syndrome is the position of the wrong bit (0 = no error). Minimum distance $d$ detects $d-1$ errors and corrects $\lfloor(d-1)/2\rfloor$.
+
+:::derive Example: data 1011 in the (7,4) code
+1. Positions 3, 5, 6, 7 take the data $1,0,1,1$
+2. $p_1$ (positions 3,5,7): $1\oplus0\oplus1=0$
+3. $p_2$ (positions 3,6,7): $1\oplus1\oplus1=1$
+4. $p_4$ (positions 5,6,7): $0\oplus1\oplus1=0$
+5. Code word, positions 1 to 7: **0110011**
+:::
+
 ## Scaling and proportionality
 
 | Change | Effect |

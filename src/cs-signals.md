@@ -301,6 +301,39 @@ Same expression, different signals: the ROC is part of the answer.
 
 **Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
 
+## Properties that questions are built on <span class="tag">GATE</span>
+
+| Fact | Statement |
+|---|---|
+| area in time | $\int x(t)dt=X(0)$ |
+| area in frequency | $\int X(\omega)d\omega=2\pi x(0)$ |
+| orthogonal signals | powers (or energies) simply add: sinusoids of different frequencies give $P=\sum A_k^2/2$ |
+| sum of sinusoids periodic? | every frequency ratio rational; $\omega_0=$ HCF of the frequencies, $T=2\pi/\omega_0$ |
+| sampling function $\text{Sa}(t)=\sin t/t$ | area $\pi$, energy $\pi$ |
+| $\text{sinc}(t)=\text{Sa}(\pi t)$ | area 1, energy 1 |
+| impulse scaling | $\delta(at-b)=\dfrac1{\lvert a\rvert}\delta(t-b/a)$ |
+| sifting | $\int_{t_1}^{t_2}x(t)\delta(t-t_0)dt=x(t_0)$ if $t_0$ is inside the limits, else 0 |
+| step response | $s(t)=\int h$, so $h=ds/dt$; for any LTI system, differentiating the input differentiates the output |
+
+A DC offset does not change which symmetry the **AC part** has: remove the average first, then test for even, odd or half-wave symmetry.
+
+## Distortionless transmission <span class="tag">GATE</span> <span class="tag">IES</span>
+
+The output must be a scaled, delayed copy: $y(t)=kx(t-t_0)$.
+
+:::result
+$$H(j\omega)=ke^{-j\omega t_0}$$
+Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$), over the band the signal occupies.
+:::
+
+**Why both:** unequal gains change the mix of the frequency components (amplitude distortion); unequal delays $-\angle H/\omega$ shift them against each other (phase distortion). Group delay is $-d\angle H/d\omega$.
+
+## Time scaling in discrete time <span class="tag">GATE</span>
+
+- $x[Mn]$ (decimation) keeps every $M$th sample: information is **lost**, unlike continuous-time compression.
+- $x[n/L]$ (expansion) inserts $L-1$ zeros between samples: nothing is lost.
+- With a shift and a scale together, **shift first, then scale**.
+
 ## Scaling and proportionality
 
 | In time | In frequency |

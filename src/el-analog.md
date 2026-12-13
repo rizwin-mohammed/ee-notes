@@ -270,6 +270,68 @@ $$T_{high}=0.693(R_A+R_B)C,\quad T_{low}=0.693R_BC,\quad f=\frac{1.44}{(R_A+2R_B
 
 The duty cycle is above 50% unless a diode bypasses $R_B$ during charging.
 
+## Junction physics, special diodes <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
+
+:::result
+**Mass action:** $np=n_i^2$ (in equilibrium, any doping). **Einstein:** $\dfrac{D_n}{\mu_n}=\dfrac{D_p}{\mu_p}=V_T=\dfrac{kT}q\approx\dfrac{T}{11600}$ V
+**Built-in potential:** $V_0=V_T\ln\dfrac{N_AN_D}{n_i^2}$ **Charge balance:** $N_Ax_p=N_Dx_n$
+**Depletion width:** $W=\sqrt{\dfrac{2\varepsilon(V_0+V_R)}{q}\left(\dfrac1{N_A}+\dfrac1{N_D}\right)}$, capacitance $C_j=\varepsilon A/W$
+**Diode resistance:** static $V/I$; dynamic $r_d=\eta V_T/I$
+:::
+
+- The depletion layer spreads mostly into the **lightly doped** side (charge balance).
+- **Mobility against field:** constant at low field ($v\propto E$), falls about as $E^{-1/2}$ in the middle range and as $1/E$ at high field, where velocity saturates near $10^7$ cm/s.
+
+| Diode | Key idea | Use |
+|---|---|---|
+| Schottky | metal–semiconductor, majority carriers, no storage time, low drop (about 0.3 V) | fast switching, TTL, high frequency |
+| tunnel | both sides very heavily doped; negative resistance region; $I_P/I_V$ large | microwave oscillator, fast switch |
+| varactor | reverse-biased capacitance controlled by voltage | tuning |
+| photodiode | reverse biased, current proportional to light | detection |
+| LED | forward biased, direct band gap; colour set by $E_g$ | indication, lighting |
+
+## Transistor small-signal formulas <span class="tag">GATE</span> <span class="tag">IES</span>
+
+**h-parameter model** (any configuration, load $R_L$):
+
+:::result
+$$A_I=\frac{-h_f}{1+h_oR_L},\qquad Z_i=h_i+h_rA_IR_L,\qquad A_V=\frac{A_IR_L}{Z_i},\qquad Y_o=h_o-\frac{h_fh_r}{h_i+R_S}$$
+:::
+
+With the source resistance included, $A_{VS}=A_V\dfrac{Z_i}{Z_i+R_S}$.
+
+| (approximate) | CE | CB | CC |
+|---|---|---|---|
+| input resistance | medium, $r_\pi$ | very low, $r_e$ | high, $r_\pi+(1+\beta)R_E$ |
+| output resistance | high | very high | very low, $(r_\pi+R_S)/(1+\beta)$ |
+| voltage gain | high, inverting | high, non-inverting | just under 1 |
+| current gain | $\beta$ | $\alpha<1$ | $1+\beta$ |
+| phase shift | $180^\circ$ | $0^\circ$ | $0^\circ$ |
+| Miller effect | strong, limits bandwidth | none, good at high frequency | small |
+
+$g_m=I_C/V_T$, $r_\pi=\beta/g_m$, $r_e=V_T/I_E$. **Early voltage:** $I_C=I_Se^{V_{BE}/V_T}(1+V_{CE}/V_A)$. Thermal resistance $\theta=(T_J-T_A)/P_D$; thermally stable if $\partial P_C/\partial T_J<1/\theta$.
+
+## Identifying the feedback topology <span class="tag">GATE</span>
+
+1. **Output side:** make $v_o=0$. If the feedback signal vanishes, voltage was sampled (shunt); otherwise current (series).
+2. **Input side:** feedback returned to the **same** node as the signal is shunt mixing; to a different terminal in the loop (the other input, the emitter or source) is series mixing.
+
+| Circuit | Feedback |
+|---|---|
+| op-amp non-inverting, emitter follower | voltage series |
+| op-amp inverting, collector-to-base resistor | voltage shunt |
+| unbypassed emitter or source resistor (CE, CS) | current series |
+
+## All-pass filter <span class="tag">GATE</span>
+
+Op-amp with equal resistors at the inverting side, and $R$–$C$ to the non-inverting input:
+
+:::result
+$$\frac{V_o}{V_i}=\frac{1-j\omega RC}{1+j\omega RC},\qquad\lvert A\rvert=1,\qquad\phi=-2\tan^{-1}\omega RC$$
+:::
+
+Gain is 1 at every frequency; only the phase moves ($0$ to $-180^\circ$, lagging). Interchange $R$ and $C$ for leading phase.
+
 ## Scaling and proportionality
 
 | Change | Effect |

@@ -56,6 +56,50 @@ $$F=\frac{SNR_i}{SNR_o},\qquad F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}$$
 
 Gains and noise figures must be **ratios**, not dB. Thermal noise power $=kTB$; noise temperature $T_e=(F-1)T_0$. Superheterodyne: IF 455 kHz for AM, image frequency $f_s+2f_{IF}$.
 
+## Why modulate, and the AM family <span class="tag">GATE</span> <span class="tag">IES</span>
+
+Shifting audio to a high frequency gives a practical antenna length (about $\lambda/4$), longer range, and many stations in one medium (frequency-division multiplexing).
+
+| Type | Bandwidth | Power sent | Detection | Use |
+|---|---|---|---|---|
+| DSB with carrier | $2f_m$ | $P_c(1+m^2/2)$, efficiency at most 33 % | envelope | broadcast |
+| DSB-SC | $2f_m$ | sidebands only | synchronous (coherent) | stereo, colour |
+| SSB | $f_m$ | one sideband | synchronous | point-to-point |
+| VSB | slightly above $f_m$ | one sideband plus a trace | | television picture |
+
+- **Modulators:** square-law ($i=av+bv^2$ from a diode or FET), switching, balanced (suppresses the carrier).
+- **Envelope detector:** $1/f_c\ll RC$, and to avoid **diagonal clipping**
+$$RC\le\frac{\sqrt{1-m^2}}{m\,\omega_m}$$
+Too large an $RC$ cannot follow the falling envelope; too small leaves carrier ripple. $m>1$ (over-modulation) also distorts.
+
+## FM details
+
+| | narrowband ($\beta\ll1$) | wideband |
+|---|---|---|
+| bandwidth | $2f_m$ | $2(\beta+1)f_m$ (Carson) |
+| sidebands | one pair | infinitely many, amplitudes are Bessel functions $J_n(\beta)$ |
+
+Total FM power stays $A_c^2/2$. Wideband FM is made directly (reactance modulator, VCO) or indirectly (Armstrong: narrowband then frequency multiplication, which multiplies $\Delta f$). **Pre-emphasis** boosts high audio frequencies before modulation and **de-emphasis** restores them after, because FM noise rises with frequency (time constant 50 or 75 µs).
+
+## Superheterodyne receiver <span class="tag">IES</span>
+
+RF amplifier → mixer with local oscillator → IF amplifier → detector → audio amplifier. All tuning is done at the front; the gain and selectivity come from the fixed IF (455 kHz for AM, 10.7 MHz for FM).
+
+:::result
+$$f_{LO}=f_s+f_{IF},\qquad f_{image}=f_s+2f_{IF},\qquad\alpha=\sqrt{1+Q^2\rho^2},\quad\rho=\frac{f_{im}}{f_s}-\frac{f_s}{f_{im}}$$
+:::
+
+The oscillator is kept above the signal so the tuning capacitor needs a smaller range. Image rejection is done before the mixer.
+
+## Delta modulation, multiplexing, matched filter <span class="tag">GATE</span> <span class="tag">IES</span>
+
+- **Delta modulation** sends one bit per sample: step up or down. **Slope overload** is avoided if $\Delta f_s\ge\max\lvert dm/dt\rvert$, so for a sine $A_m\le\Delta f_s/2\pi f_m$. Too large a step gives granular noise; adaptive DM varies the step.
+- **TDM** shares time (needs synchronisation); **FDM** shares frequency (needs guard bands).
+- **Matched filter:** $h(t)=s(T-t)$; maximum output SNR $=2E/N_0$, depending only on signal energy, not shape.
+- Random signal: mean² is the d.c. power, variance the a.c. power; total power $=R(0)=\int S(f)df$. Autocorrelation and power spectral density are a Fourier pair.
+- Noise across an $RC$ circuit: $v_{rms}=\sqrt{kT/C}$, independent of $R$. Open-circuit resistor noise $\sqrt{4kTBR}$.
+- **Central limit theorem:** a sum of many independent random quantities tends to Gaussian.
+
 ## Key points
 
 - AM: bandwidth $2f_m$, power $P_c(1+m^2/2)$; SSB uses $f_m$.

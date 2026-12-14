@@ -647,21 +647,86 @@ Its $Q_r$ is $Q_0$, strongly negative: the receiving end must supply leading (ca
 | Used for | Power limit, stability | Voltage support at heavy load | Ferranti at light load |
 | Watch for | Subsynchronous resonance | Output falls as $V^2$ | — |
 
-### Series and shunt compensation
+### Series and shunt compensation <span class="tag">GATE</span> <span class="tag">IES</span>
 
-For series compensation of degree $k=X_C/X_L$:
+**Starting point (uncompensated, lossless).** Per km: series reactance $x=\omega L$, shunt susceptance $b=\omega C$.
 
-$$P=\frac{V_sV_r}{X_L(1-k)}\sin\delta$$
+:::derive The three base quantities
+1. $Z_c=\sqrt{L/C}$. Multiply top and bottom by $\omega$: $Z_c=\sqrt{\dfrac{\omega L}{\omega C}}=\sqrt{\dfrac xb}$
+2. $\beta=\omega\sqrt{LC}=\sqrt{\omega L\cdot\omega C}=\sqrt{xb}$ per km
+3. $SIL=V^2/Z_c$
+:::
 
-For a lossless line with series capacitor degree $k_{se}=X_C/X_L$ and **shunt reactor** degree $k_{sh}=B_L/B_C$ (for shunt capacitors use $1+k_{sh}$ in place of $1-k_{sh}$):
+So compensation only has to tell us the **new $x'$ and $b'$**.
 
-$$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})(1-k_{sh})}$$
+#### Series capacitor
 
-Series capacitors raise SIL; shunt reactors lower it. Series compensation with $k$ usually 0.25–0.7 can resonate with turbine shaft modes at
+:::derive $Z_c'$, $\beta'l$, SIL and power
+1. Degree of compensation $k_{se}=X_C/X_L$, where $X_L=xl$
+2. The capacitor voltage opposes the inductor voltage: $X'=X_L-X_C=X_L(1-k_{se})$
+3. Spread evenly, per km: $x'=x(1-k_{se})$
+4. Shunt side is untouched: $b'=b$
+5. $Z_c'=\sqrt{\dfrac{x'}{b'}}=\sqrt{\dfrac{x(1-k_{se})}{b}}=Z_c\sqrt{1-k_{se}}$
+6. $\beta'l=\sqrt{x'b'}\,l=\sqrt{x(1-k_{se})\,b}\,l=\beta l\sqrt{1-k_{se}}$
+7. $SIL'=\dfrac{V^2}{Z_c'}=\dfrac{SIL}{\sqrt{1-k_{se}}}$
+8. Short line power: $P=\dfrac{V_sV_r}{X'}\sin\delta=\dfrac{V_sV_r}{X_L(1-k_{se})}\sin\delta$
+:::
 
-$$f_{er}=f_0\sqrt{X_C/X_{L,total}}$$
+$Z_c$ falls, the line becomes electrically **shorter**, SIL and power limit **rise**.
 
-(subsynchronous resonance).
+#### Shunt reactor
+
+:::derive $Z_c'$, $\beta'l$ and SIL
+1. Degree of compensation $k_{sh}=B_L/B_C$, where $B_C=bl$
+2. Reactor current is opposite to charging current: $B'=B_C-B_L=B_C(1-k_{sh})$
+3. Spread evenly, per km: $b'=b(1-k_{sh})$
+4. Series side is untouched: $x'=x$
+5. $Z_c'=\sqrt{\dfrac{x}{b(1-k_{sh})}}=\dfrac{Z_c}{\sqrt{1-k_{sh}}}$
+6. $\beta'l=\sqrt{x\,b(1-k_{sh})}\,l=\beta l\sqrt{1-k_{sh}}$
+7. $SIL'=\dfrac{V^2}{Z_c'}=SIL\sqrt{1-k_{sh}}$
+:::
+
+$Z_c$ rises, SIL **falls** to match the light load, so the Ferranti rise reduces.
+
+#### Shunt capacitor
+
+:::derive Same steps, susceptance adds
+1. Let $k_{sc}=B_{added}/B_C$
+2. Added capacitor is in the same direction as line capacitance: $b'=b(1+k_{sc})$
+3. $Z_c'=\sqrt{\dfrac{x}{b(1+k_{sc})}}=\dfrac{Z_c}{\sqrt{1+k_{sc}}}$
+4. $\beta'l=\beta l\sqrt{1+k_{sc}}$
+5. $SIL'=SIL\sqrt{1+k_{sc}}$
+:::
+
+$Z_c$ falls and SIL **rises** (good at heavy load), but the line becomes electrically **longer**.
+
+#### Both together
+
+:::derive
+1. $x'=x(1-k_{se})$ and $b'=b(1-k_{sh})$
+2. $Z_c'=\sqrt{x'/b'}$ and $\beta'l=\sqrt{x'b'}\,l$ give the result below
+3. For shunt capacitors replace $(1-k_{sh})$ by $(1+k_{sc})$
+:::
+
+:::result
+$$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})(1-k_{sh})},\qquad SIL'=SIL\sqrt{\frac{1-k_{sh}}{1-k_{se}}}$$
+:::
+
+| Compensation | $Z_c'$ | $\beta'l$ | SIL |
+|---|---|---|---|
+| series capacitor | falls | falls | rises |
+| shunt reactor | rises | falls | falls |
+| shunt capacitor | falls | rises | rises |
+
+**Example, 50 % of each.** Series capacitor: $Z_c'=0.707Z_c$, $\beta'l=0.707\beta l$, SIL $\times1.41$. Shunt reactor: $Z_c'=1.41Z_c$, $\beta'l=0.707\beta l$, SIL $\times0.707$. Shunt capacitor: $Z_c'=0.816Z_c$, $\beta'l=1.22\beta l$, SIL $\times1.22$.
+
+Series compensation, with $k$ usually 0.25 to 0.7, can resonate with turbine shaft modes (subsynchronous resonance).
+
+:::derive Electrical resonant frequency
+1. At frequency $f$: $X_L(f)=X_L\,f/f_0$ and $X_C(f)=X_C\,f_0/f$
+2. Resonance: $X_L\,f_{er}/f_0=X_C\,f_0/f_{er}$
+3. $f_{er}=f_0\sqrt{X_C/X_L}$, with $X_L$ the total series inductive reactance of the circuit
+:::
 
 ### Where a series capacitor sits
 
@@ -677,7 +742,9 @@ The compensator holds the midpoint at the same voltage $V$ as both ends.
 3. Each half has angle $\delta/2$
 4. $P=\dfrac{V^2}{X/2}\sin\dfrac\delta2=\dfrac{2V^2}{X}\sin\dfrac\delta2$
 5. Maximum $=2V^2/X$, at $\delta=180^\circ$
-6. Compensator output: $Q_c=\dfrac{4V^2}{X}\left(1-\cos\dfrac\delta2\right)$
+6. First half delivers to the midpoint $Q=\dfrac{V^2}{X/2}\cos\dfrac\delta2-\dfrac{V^2}{X/2}$, which is negative: it takes $\dfrac{2V^2}{X}\left(1-\cos\dfrac\delta2\right)$ from the midpoint
+7. Second half, as a sending end, draws the same amount from the midpoint
+8. Compensator supplies both: $Q_c=\dfrac{4V^2}{X}\left(1-\cos\dfrac\delta2\right)$
 :::
 
 ### Sizing a shunt capacitor at the load

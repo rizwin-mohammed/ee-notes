@@ -764,8 +764,22 @@ The compensator holds the midpoint at the same voltage $V$ as both ends.
 4. $V_s=V_r\left(\cos\beta l+\dfrac{Z_c}{X}\sin\beta l\right)$
 :::
 
+:::derive Reactor value for equal end voltages
+1. $\lvert V_s\rvert=\lvert V_r\rvert$, so the bracket equals 1: $\cos\beta l+\dfrac{Z_c}X\sin\beta l=1$
+2. $\dfrac{Z_c}X\sin\beta l=1-\cos\beta l$
+3. $X=Z_c\,\dfrac{\sin\beta l}{1-\cos\beta l}$
+4. Half-angle: $\sin\beta l=2\sin\dfrac{\beta l}2\cos\dfrac{\beta l}2$
+5. Half-angle: $1-\cos\beta l=2\sin^2\dfrac{\beta l}2$
+6. Divide: cancel 2 and one $\sin\dfrac{\beta l}2$
+7. $X=Z_c\,\dfrac{\cos(\beta l/2)}{\sin(\beta l/2)}=\dfrac{Z_c}{\tan(\beta l/2)}$
+:::
+
 :::result For $|V_s|=|V_r|$
 $$X=\frac{Z_c\sin\beta l}{1-\cos\beta l}=\frac{Z_c}{\tan(\beta l/2)},\qquad Q_{reactor}=\frac{V_r^2}{X}$$
+:::
+
+:::trap $Z_c/\tan$, not $Z_c\tan$
+Check with a very short line: there is almost no charging current, so the reactor should be very weak, that is $X$ very large. $Z_c/\tan(\beta l/2)\to\infty$ is right; $Z_c\tan(\beta l/2)\to0$ would be a short circuit. Example: 300 km, $\beta l=18^\circ$, $Z_c=400$ Ω gives $X=400/\tan9^\circ=2526$ Ω.
 :::
 
 ## Travelling waves

@@ -9,6 +9,9 @@ const groups={
  'Electronics':[['el-power','Power electronics'],['el-analog','Analog electronics'],['el-digital','Digital electronics'],['el-microprocessor','Microprocessors'],['el-communication','Communication']],
  'Circuits and systems':[['cs-network','Circuit laws and theorems'],['cs-ac','AC fundamentals'],['cs-transients','Transients'],['cs-resonance','Resonance, coupling and filters'],['cs-twoport','Two-port networks'],['cs-threephase','Three-phase circuits'],['cs-control','Control systems'],['cs-signals','Signals and DSP'],['cs-measurements','Measurements'],['cs-transducers','Transducers and sensors'],['cs-emf','Electromagnetics'],['cs-materials','Electrical materials']],
  'Mathematics':[['ma-linear-algebra','Linear algebra'],['ma-calculus','Calculus and vector calculus'],['ma-differential','Differential equations'],['ma-complex','Complex variables'],['ma-probability','Probability and statistics'],['ma-numerical','Numerical methods'],['maths','Formula sheet (last day)']]};
+// version stamp so browsers never pair a new page with an old saved style or script
+const ver=f=>require('crypto').createHash('md5').update(fs.readFileSync(path.join(root,f))).digest('hex').slice(0,8);
+const cssV=ver('assets/style.css'),jsV=ver('assets/app.js');
 const has=id=>fs.existsSync(path.join(src,id+'.md'));
 const slug=t=>t.replace(/@@M\d+@@|<[^>]+>|&\w+;/g,' ').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const terms=require('./terms.js');
@@ -60,7 +63,7 @@ for(const [id,title] of pages){
   nav+=`<details${open?' open':''}><summary>${g}</summary>`+l.map(([p,t])=>has(p)?`<a class="${p===id?'here':''}" href="${p}.html">${t}</a>${p===id?toc.join(''):''}`:`<span class="soon">${t} (coming)</span>`).join('')+'</details>'}
  fs.writeFileSync(path.join(root,id+'.html'),`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css?v=${cssV}"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>${title}</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav>${nav}</nav><main>${body}</main>${aside}</div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>`);
+<div class="wrap"><nav>${nav}</nav><main>${body}</main>${aside}</div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js?v=${jsV}"></script></body></html>`);
  console.log(id,'ok');}

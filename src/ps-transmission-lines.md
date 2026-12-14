@@ -329,13 +329,18 @@ For a short line, approximately $\;\%VR\approx\dfrac{I_r(R\cos\phi\pm X\sin\phi)
 
 {{fig:element|A short element dx. Distance x is measured from the receiving end.}}
 
-:::derive Derivation
-1. $dV=Iz\,dx$ and $dI=Vy\,dx$
-2. So $\dfrac{dV}{dx}=zI$ and $\dfrac{dI}{dx}=yV$
-3. Differentiate: $\dfrac{d^2V}{dx^2}=\gamma^2V$, with $\gamma^2=zy$
-4. Solution: $V=K_1\cosh\gamma x+K_2\sinh\gamma x$
-5. At $x=0$: $K_1=V_r$
-6. Also $zI_r=K_2\gamma$, so $K_2=I_rZ_c$
+:::derive Long line equations, every step
+1. Element $dx$ has series impedance $z\,dx$ and shunt admittance $y\,dx$
+2. Voltage rises towards the source by the series drop: $dV=Iz\,dx$
+3. Current rises by the shunt current: $dI=Vy\,dx$
+4. So $\dfrac{dV}{dx}=zI$ and $\dfrac{dI}{dx}=yV$
+5. Differentiate the first and use the second: $\dfrac{d^2V}{dx^2}=z\dfrac{dI}{dx}=zyV$
+6. Put $\gamma^2=zy$. The solution is $V=C_1e^{\gamma x}+C_2e^{-\gamma x}$
+7. Group as $V=K_1\cosh\gamma x+K_2\sinh\gamma x$ (same thing, easier at $x=0$)
+8. At $x=0$, $V=V_r$: since $\cosh0=1$, $\sinh0=0$, $K_1=V_r$
+9. Also $\dfrac{dV}{dx}=zI$. At $x=0$: $K_2\gamma=zI_r$
+10. $\dfrac z\gamma=\dfrac z{\sqrt{zy}}=\sqrt{\dfrac zy}=Z_c$, so $K_2=I_rZ_c$
+11. $I=\dfrac1z\dfrac{dV}{dx}$ then gives the current equation
 :::
 
 :::result
@@ -400,15 +405,96 @@ Remedy: shunt reactors. It is worse for longer lines, higher frequency and cable
 
 ### Quarter-wave and half-wave lossless lines <span class="tag">GATE</span>
 
-| | $\beta l=\pi/2$ (quarter wave) | $\beta l=\pi$ (half wave) |
-|---|---|---|
-| Length at 50 Hz | about 1500 km | about 3000 km |
-| $A=D$ | $0$ | $-1$ |
-| $B$ | $jZ_c$ | $0$ |
-| $C$ | $j/Z_c$ | $0$ |
-| Input impedance | $Z_c^2/Z_L$ (inverter) | $Z_L$ (repeats the load) |
+**Start: make the long line lossless.**
 
-An open-circuited quarter-wave line looks like a **short** at the sending end. On a half-wave line $V_s=-V_r$.
+:::derive Lossless line equations
+1. $r=0$, $g=0$, so $z=j\omega L$ and $y=j\omega C$ (per unit length)
+2. $\gamma=\sqrt{j\omega L\cdot j\omega C}=j\omega\sqrt{LC}=j\beta$
+3. $Z_c=\sqrt{j\omega L/j\omega C}=\sqrt{L/C}$, a pure resistance
+4. $\cosh j\theta=\dfrac{e^{j\theta}+e^{-j\theta}}2=\cos\theta$
+5. $\sinh j\theta=\dfrac{e^{j\theta}-e^{-j\theta}}2=j\sin\theta$
+6. Put these in the long line equations with $x=l$:
+7. $V_s=V_r\cos\beta l+jZ_cI_r\sin\beta l$
+8. $I_s=I_r\cos\beta l+j\dfrac{V_r}{Z_c}\sin\beta l$
+:::
+
+**Why these lengths are called quarter and half wave.**
+
+:::derive Electrical length at 50 Hz
+1. Wave speed on an overhead line $v=1/\sqrt{LC}\approx3\times10^8$ m/s
+2. Wavelength $\lambda=v/f=3\times10^8/50=6000$ km
+3. Phase constant $\beta=2\pi/\lambda$, so $\beta l=360^\circ\times l/6000$ km, that is $6^\circ$ per 100 km
+4. Quarter wave: $\beta l=90^\circ$, so $l=1500$ km
+5. Half wave: $\beta l=180^\circ$, so $l=3000$ km
+:::
+
+**Input impedance for any length** (load $Z_L=V_r/I_r$):
+
+:::derive
+1. $Z_{in}=\dfrac{V_s}{I_s}=\dfrac{V_r\cos\beta l+jZ_cI_r\sin\beta l}{I_r\cos\beta l+j(V_r/Z_c)\sin\beta l}$
+2. Divide top and bottom by $I_r$: $\dfrac{Z_L\cos\beta l+jZ_c\sin\beta l}{\cos\beta l+j(Z_L/Z_c)\sin\beta l}$
+3. Multiply top and bottom by $Z_c$
+:::
+
+:::result
+$$Z_{in}=Z_c\,\frac{Z_L\cos\beta l+jZ_c\sin\beta l}{Z_c\cos\beta l+jZ_L\sin\beta l}$$
+:::
+
+#### Quarter-wave line
+
+:::derive $\beta l=90^\circ$
+1. $\cos90^\circ=0$, $\sin90^\circ=1$
+2. $V_s=jZ_cI_r$ and $I_s=jV_r/Z_c$
+3. So $A=D=0$, $B=jZ_c$, $C=j/Z_c$
+4. $Z_{in}=Z_c\dfrac{jZ_c}{jZ_L}=\dfrac{Z_c^2}{Z_L}$
+:::
+
+What it means:
+
+- **Impedance inverter.** A small load looks large from the source and a large load looks small.
+- $I_r=-jV_s/Z_c$: with a fixed source voltage the **load current is fixed**, whatever the load. The line acts as a constant current source.
+- $V_r=-jZ_cI_s$: the load voltage is set by the source current.
+
+| Load | From line 2 | At the sending end |
+|---|---|---|
+| open, $I_r=0$ | $V_s=0$ unless $V_r\to\infty$ | looks like a **short**; with a stiff source $V_r$ grows without limit (extreme Ferranti) |
+| short, $V_r=0$ | $I_s=0$ | looks like an **open** |
+| $Z_L=Z_c$ | $V_s=jV_r$ | matched: same magnitude, $90^\circ$ apart |
+| $L$ | $Z_c^2/j\omega L$ | looks capacitive |
+
+#### Half-wave line
+
+:::derive $\beta l=180^\circ$
+1. $\cos180^\circ=-1$, $\sin180^\circ=0$
+2. $V_s=-V_r$ and $I_s=-I_r$
+3. So $A=D=-1$, $B=C=0$
+4. $Z_{in}=\dfrac{V_s}{I_s}=\dfrac{V_r}{I_r}=Z_L$
+:::
+
+What it means:
+
+- The line **repeats** the load: same magnitudes, $180^\circ$ reversed.
+- No regulation and no Ferranti rise at the far end, at any load: $\lvert V_r\rvert=\lvert V_s\rvert$.
+- The **middle** of the line is not safe. Put $x=l/2$ ($\beta x=90^\circ$): $V_m=jZ_cI_r$. At unity power factor $\lvert V_m\rvert/\lvert V_r\rvert=Z_cI_r/V_r=P/SIL$. At twice SIL the midpoint is at 2 pu; at no load it is 0.
+
+#### Why: the reflected wave view
+
+The load is felt at the input only through the reflected wave, which travels there and back, a distance $2l$. Quarter wave: the round trip is $180^\circ$, so the reflection returns **inverted** (open looks like short). Half wave: the round trip is $360^\circ$, so it returns **unchanged** (open looks like open).
+
+#### Power limit and length
+
+:::derive
+1. Lossless line: $B=jZ_c\sin\beta l$
+2. So $P=\dfrac{\lvert V_s\rvert\lvert V_r\rvert}{Z_c\sin\beta l}\sin\delta$
+3. With rated voltage at both ends, $\lvert V\rvert^2/Z_c=SIL$
+4. $P_{max}=SIL/\sin\beta l$
+:::
+
+| Length | $\beta l$ | $P_{max}$ |
+|---|---|---|
+| 300 km | $18^\circ$ | $3.24\times$ SIL |
+| 600 km | $36^\circ$ | $1.70\times$ SIL |
+| 1500 km | $90^\circ$ | $1.00\times$ SIL |
 
 ## Power flow
 
@@ -437,34 +523,112 @@ $P$ depends mainly on the angle $\delta$, $Q$ mainly on the voltage difference.
 
 The roles **swap** on a resistive line.
 
-### General line: both ends
+### General line: both ends <span class="tag">GATE</span> <span class="tag">IES</span>
 
-$A=D=\lvert A\rvert\angle\theta_A$ and $B=\lvert B\rvert\angle\theta_B$.
+**The assumption (only notation):**
+
+| Quantity | Written as | Meaning |
+|---|---|---|
+| $V_r$ | $\lvert V_r\rvert\angle0$ | reference |
+| $V_s$ | $\lvert V_s\rvert\angle\delta$ | $\delta$ = angle by which the sending voltage leads |
+| $A=D$ | $\lvert A\rvert\angle\theta_A$ | $\theta_A$ small, a few degrees |
+| $B$ | $\lvert B\rvert\angle\theta_B$ | $\theta_B$ near the impedance angle, $70^\circ$ to $85^\circ$ |
+
+Some books write $\alpha=\theta_A$ and $\beta=\theta_B$.
+
+:::derive Receiving end, line by line
+1. Two-port equation: $V_s=AV_r+BI_r$
+2. Make the unknown current the subject: $I_r=\dfrac{V_s}{B}-\dfrac{AV_r}{B}$
+3. Divide the phasors (divide magnitudes, subtract angles):
+4. $I_r=\dfrac{\lvert V_s\rvert}{\lvert B\rvert}\angle(\delta-\theta_B)-\dfrac{\lvert A\rvert\lvert V_r\rvert}{\lvert B\rvert}\angle(\theta_A-\theta_B)$
+5. Complex power: $S_r=V_rI_r^*=\lvert V_r\rvert I_r^*$
+6. Conjugate reverses every angle of the current:
+7. $I_r^*=\dfrac{\lvert V_s\rvert}{\lvert B\rvert}\angle(\theta_B-\delta)-\dfrac{\lvert A\rvert\lvert V_r\rvert}{\lvert B\rvert}\angle(\theta_B-\theta_A)$
+8. Multiply by $\lvert V_r\rvert$:
+9. $S_r=\dfrac{\lvert V_s\rvert\lvert V_r\rvert}{\lvert B\rvert}\angle(\theta_B-\delta)-\dfrac{\lvert A\rvert\lvert V_r\rvert^2}{\lvert B\rvert}\angle(\theta_B-\theta_A)$
+10. Real part ($\cos$) is $P_r$, imaginary part ($\sin$) is $Q_r$
+:::
+
+:::why Where does the angle $\theta_B-\delta$ come from?
+The current driven by $V_s$ passes through $B$, so it has angle $\delta-\theta_B$: the voltage angle $\delta$, pulled back by the impedance angle $\theta_B$. Power angle is voltage angle minus current angle: $0-(\delta-\theta_B)=\theta_B-\delta$. The conjugate in $VI^*$ does exactly this subtraction.
+:::
 
 :::result Receiving end
 $$P_r=\frac{|V_s||V_r|}{|B|}\cos(\theta_B-\delta)-\frac{|A||V_r|^2}{|B|}\cos(\theta_B-\theta_A)$$
 $$Q_r=\frac{|V_s||V_r|}{|B|}\sin(\theta_B-\delta)-\frac{|A||V_r|^2}{|B|}\sin(\theta_B-\theta_A)$$
 :::
 
-:::result Sending end
-$$P_s=\frac{|D||V_s|^2}{|B|}\cos(\theta_B-\theta_A)-\frac{|V_s||V_r|}{|B|}\cos(\theta_B+\delta)$$
-$$Q_s=\frac{|D||V_s|^2}{|B|}\sin(\theta_B-\theta_A)-\frac{|V_s||V_r|}{|B|}\sin(\theta_B+\delta)$$
+:::derive Sending end, line by line
+1. Reverse equation: $V_r=DV_s-BI_s$
+2. So $I_s=\dfrac{DV_s}{B}-\dfrac{V_r}{B}$
+3. $I_s=\dfrac{\lvert D\rvert\lvert V_s\rvert}{\lvert B\rvert}\angle(\theta_D+\delta-\theta_B)-\dfrac{\lvert V_r\rvert}{\lvert B\rvert}\angle(-\theta_B)$
+4. $S_s=V_sI_s^*$, with $V_s=\lvert V_s\rvert\angle\delta$
+5. In the first term $\delta$ cancels; in the second it adds
+6. $S_s=\dfrac{\lvert D\rvert\lvert V_s\rvert^2}{\lvert B\rvert}\angle(\theta_B-\theta_D)-\dfrac{\lvert V_s\rvert\lvert V_r\rvert}{\lvert B\rvert}\angle(\theta_B+\delta)$
 :::
 
-Line loss $=P_s-P_r$.
+:::result Sending end
+$$P_s=\frac{|D||V_s|^2}{|B|}\cos(\theta_B-\theta_D)-\frac{|V_s||V_r|}{|B|}\cos(\theta_B+\delta)$$
+$$Q_s=\frac{|D||V_s|^2}{|B|}\sin(\theta_B-\theta_D)-\frac{|V_s||V_r|}{|B|}\sin(\theta_B+\delta)$$
+:::
 
-Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\theta_B=\theta$.
+Line loss $=P_s-P_r$. With line-to-line voltages in kV and $B$ in ohms, the answers are **three-phase** MW and MVAr.
 
-### Maximum power and the circle diagram
+Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\theta_B=\theta$. Lossless short line, $B=X\angle90^\circ$: the equations reduce to $\dfrac{V_sV_r}X\sin\delta$ and $\dfrac{V_sV_r\cos\delta-V_r^2}X$.
+
+### Power circle diagram, step by step <span class="tag">GATE</span> <span class="tag">IES</span>
+
+**Why it is a circle.** Line 9 above is (fixed phasor) + (phasor of fixed length, changing angle).
+
+:::derive Equation of the receiving-end circle
+1. With $\lvert V_s\rvert$, $\lvert V_r\rvert$ fixed, only $\delta$ can change
+2. Put $P_0=-\dfrac{\lvert A\rvert\lvert V_r\rvert^2}{\lvert B\rvert}\cos(\theta_B-\theta_A)$, $Q_0$ the same with $\sin$, and $R=\dfrac{\lvert V_s\rvert\lvert V_r\rvert}{\lvert B\rvert}$
+3. $P_r-P_0=R\cos(\theta_B-\delta)$
+4. $Q_r-Q_0=R\sin(\theta_B-\delta)$
+5. Square and add; $\cos^2+\sin^2=1$ removes $\delta$
+6. $(P_r-P_0)^2+(Q_r-Q_0)^2=R^2$: a circle, centre $(P_0,Q_0)$, radius $R$
+:::
+
+**Worked figure:** $A=0.95\angle0.8^\circ$, $B=100\angle75^\circ$ Ω, both ends 220 kV.
+
+{{fig:circlebuild|Receiving-end circle drawn to scale for the example. Each value of δ is one point on it.}}
+
+**How to draw it:**
+
+1. Draw $P$ (horizontal) and $Q$ (vertical) axes; choose one MVA scale for both.
+2. Centre: length $\lvert A\rvert V_r^2/\lvert B\rvert=0.95\times220^2/100=459.8$ MVA, at angle $\theta_B-\theta_A=74.2^\circ$, drawn **downwards and to the left** because of the minus sign. So $(P_0,Q_0)=(-125.2,\,-442.4)$.
+3. Radius: $V_sV_r/\lvert B\rvert=484$ MVA. Draw the circle.
+4. From the centre draw a horizontal reference. The radius at angle $\theta_B-\delta$ above it gives the operating point.
+
+**How the point moves with $\delta$:**
+
+| $\delta$ | radius angle $\theta_B-\delta$ | $P_r$ (MW) | $Q_r$ (MVAr) |
+|---|---|---|---|
+| $0^\circ$ | $75^\circ$ | $0.1$ | $+25$ |
+| $30^\circ$ | $45^\circ$ | $217$ | $-100$ |
+| $35.8^\circ$ | $39.2^\circ$ | $250$ | $-137$ |
+| $75^\circ=\theta_B$ | $0^\circ$ | $359$ (maximum) | $-442$ |
+
+Increasing $\delta$ turns the radius **clockwise**. $P_r$ is largest when the radius is horizontal, $\theta_B-\delta=0$. Beyond that $P_r$ falls although $\delta$ rises, so this is the steady-state stability limit.
 
 $$P_{r,max}=\frac{|V_s||V_r|}{|B|}-\frac{|A||V_r|^2}{|B|}\cos(\theta_B-\theta_A)\quad\text{at }\delta=\theta_B$$
 
-At that point the load must be leading.
+Its $Q_r$ is $Q_0$, strongly negative: the receiving end must supply leading (capacitive) VArs there.
 
-{{fig:circle|Receiving-end power circle for fixed voltages.}}
+**Reading a load from the diagram:**
 
-- Centre: $-\dfrac{|A||V_r|^2}{|B|}\angle(\theta_B-\theta_A)$
-- Radius: $\dfrac{|V_s||V_r|}{|B|}$
+:::derive Load 250 MW at 0.8 lagging, both ends held at 220 kV
+1. Load point: $P=250$, $Q=250\tan36.87^\circ=187.5$ (above the axis)
+2. The line can deliver only points **on the circle** at this voltage
+3. At $P=250$: $484\cos(75^\circ-\delta)=250+125.2$, so $\delta=35.8^\circ$
+4. Line delivers $Q_r=484\sin39.2^\circ-442.4=-136.7$
+5. Compensator supplies the vertical gap: $187.5-(-136.7)=$ **324 MVAr** capacitive
+6. Sending end: $P_s=125.2-484\cos110.8^\circ=297$ MW, loss $47$ MW
+:::
+
+- Without the compensator the circle cannot pass through the load point, so $V_r$ falls until a smaller circle does.
+- **Sending-end circle:** centre $(+125.2,+442.4)$ here, same radius $R$; $S_s$ lies at angle $\theta_B+\delta$ *subtracted* from the centre, so it turns anticlockwise as $\delta$ rises, and $P_s$ is largest at $\delta=180^\circ-\theta_B$.
+- **Changing $\lvert V_s\rvert$** with $V_r$ fixed: same centre, different radius (concentric circles).
 
 **Fixed resistance, which $X$ gives the most power?**
 

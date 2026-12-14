@@ -50,8 +50,10 @@ function link(html){let sec='',skip=0,done=new Set();
   return x}).join('');}
 for(const [id,title] of pages){
  page=id;let body=render(fs.readFileSync(path.join(src,id+'.md'),'utf8'));
- const toc=[],seen={};
- body=body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_,h,t)=>{let a=slug(t.replace(/<span class="tag">[^<]*<\/span>/g,' ').replace(/<span class="katex[\s\S]*<\/span>/g,' '))||'s';if(seen[a])a+='-'+(++seen[a]);else seen[a]=1;if(h==='h2')toc.push(`<a class="sub" href="#${a}">${t}</a>`);return `<${h} id="${a}">${t}</${h}>`});
+ const toc=[],side=[],seen={};
+ body=body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_,h,t)=>{let a=slug(t.replace(/<span class="tag">[^<]*<\/span>/g,' ').replace(/<span class="katex[\s\S]*<\/span>/g,' '))||'s';if(seen[a])a+='-'+(++seen[a]);else seen[a]=1;if(h==='h2')toc.push(`<a class="sub" href="#${a}">${t}</a>`);side.push(`<a class="${h}" href="#${a}">${t.replace(/<span class="tag">[^<]*<\/span>/g,'')}</a>`);return `<${h} id="${a}">${t}</${h}>`});
+ if(id==='index')body=body.replace('</h1>','</h1>\n<div id="resume" hidden></div>');
+ const aside=id==='index'||!side.length?'':`<aside class="toc"><p>On this page</p>${side.join('')}</aside>`;
  body=body.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
  let nav=`<a class="${id==='index'?'here':''}" href="index.html">Home</a>`;
  for(const [g,l] of Object.entries(groups)){const open=l.some(p=>p[0]===id)||(id==='index'&&g==='Power systems');
@@ -60,5 +62,5 @@ for(const [id,title] of pages){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>${title}</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav>${nav}</nav><main>${body}</main></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>`);
+<div class="wrap"><nav>${nav}</nav><main>${body}</main>${aside}</div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js"></script></body></html>`);
  console.log(id,'ok');}

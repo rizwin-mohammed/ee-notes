@@ -62,21 +62,55 @@ Ionisation needs some distance to build up. It is not enough for the air just to
 
 Types: pin (up to 33 kV), suspension (higher voltages, discs added as needed), strain (dead ends), shackle (low voltage).
 
-{{fig:insulator|Each link also has a capacitance KC to the earthed tower.}}
-
 Discs would share voltage equally if there were no capacitance to the tower. The charging current of $KC$ must also pass through the lower discs, so the disc next to the **line** takes the most voltage.
 
-:::derive Voltage distribution
-1. Number discs from the cross-arm
-2. KCL: $\omega CV_{n+1}=\omega CV_n+\omega KC(V_1+\dots+V_n)$
-3. Cancel $\omega C$: $V_{n+1}=V_n+K(V_1+\dots+V_n)$
-4. $V_2=(1+K)V_1$
-5. $V_3=(1+3K+K^2)V_1$
+:::why Why the disc next to the line takes the most voltage
+Each metal link between discs forms a small capacitor $KC$ with the earthed tower. Charging current leaks to earth through it. The current enters the string at the line end. At every node some of it leaks to earth, so less and less is left to continue down the string. The disc next to the line carries the full current and the disc next to the tower carries the least. A capacitor with more current through it has more voltage across it, so $V_1<V_2<\dots<V_n$.
+
+If there were no capacitance to earth ($K=0$), the same current would flow in every disc and all would share the voltage equally.
+:::
+
+{{fig:strcircuit|Disc 1 is at the tower end; disc 4 is at the line end. Each node leaks current i to earth through KC.}}
+
+{{fig:strbars|Voltage across each disc as a share of the total. The line-end disc is most stressed.}}
+
+:::derive Voltage across each disc
+1. Each disc has capacitance $C$. Each link has capacitance $KC$ to earth, where $K$ is a pure number (typically 0.1 to 0.2).
+2. Number discs $1,2,\dots,n$ from the **tower** end. Disc $k$ has voltage $V_k$.
+3. Node $k$ is the link below disc $k$. Its voltage above earth is $S_k=V_1+V_2+\dots+V_k$.
+4. The capacitor $KC$ at node $k$ has $S_k$ across it, so it takes the leakage current $i_k=\omega KC\,S_k$.
+5. Current in disc $k$ is $I_k=\omega C\,V_k$.
+6. Current flows from the line towards the tower. At node $k$, the current $I_{k+1}$ arriving through disc $k+1$ splits into the leak $i_k$ to earth and the current $I_k$ that continues through disc $k$. KCL: $I_{k+1}=I_k+i_k$.
+7. Substitute: $\omega C\,V_{k+1}=\omega C\,V_k+\omega KC\,(V_1+\dots+V_k)$.
+8. Cancel $\omega C$: $V_{k+1}=V_k+K\,(V_1+\dots+V_k)$.
+9. All the currents are capacitive and in phase, so the voltages add arithmetically: $V=V_1+V_2+\dots+V_n$.
+:::
+
+:::derive Applying it to a 3-disc string
+1. Take $V_1$ as the reference unit.
+2. $k=1$: $V_2=V_1+K\,V_1=(1+K)V_1$
+3. $k=2$: $V_3=V_2+K(V_1+V_2)$
+4. Put in $V_2$: $V_3=(1+K)V_1+K\,(2+K)V_1$
+5. Expand: $V_3=(1+3K+K^2)V_1$
+6. Total: $V=V_1+(1+K)V_1+(1+3K+K^2)V_1=(3+4K+K^2)\,V_1$
+7. So $V_1=\dfrac{V}{3+4K+K^2}$, and $V_2$ and $V_3$ follow from steps 2 and 5.
 :::
 
 :::result String efficiency
-$$\eta=\frac{V_{total}}{n\times V_{\text{disc nearest line}}}\times100$$
+$$\eta=\frac{V_{total}}{n\times V_{\text{disc nearest line}}}\times100\%$$
+For 3 discs: $\eta=\dfrac{3+4K+K^2}{3\,(1+3K+K^2)}$. For 2 discs: $\eta=\dfrac{2+K}{2\,(1+K)}$.
 :::
+
+:::why What string efficiency means
+The worst disc takes $V_n$. If the voltage were shared equally, every disc would take $V/n$, and the string would be rated by its weakest disc. The disc rating is set by $V_n$ but the string total is only $V$, so the string uses only $V/(nV_n)$ of what $n$ discs could withstand. A higher efficiency means fewer wasted discs. $\eta=100\%$ only when $K=0$.
+:::
+
+**Example:** 3 discs, $K=0.2$, 33 kV across the whole string.
+
+- $V_1=33/(3+0.8+0.04)=8.59$ kV
+- $V_2=1.2\times8.59=10.31$ kV
+- $V_3=1.64\times8.59=14.09$ kV (check: $8.59+10.31+14.09=33$ kV)
+- $\eta=33/(3\times14.09)=78.0\%$
 
 It falls as the number of discs rises. Improve it by: longer cross-arms (smaller $K$), capacitance grading (larger $C$ near the line), or a guard ring (supplies the tower-leakage current from the line; ideal cancellation would give 100% string efficiency).
 

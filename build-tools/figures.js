@@ -187,3 +187,13 @@ exports.bewley=(()=>{let b=L(90,40,90,330)+L(430,40,430,330)+T(90,20,'source  Γ
  [['+66.7',90,40,430,90],['+33.3',430,90,90,140],['−11.1',90,140,430,190],['−5.6',430,190,90,240],['+1.9',90,240,430,290]].forEach(([t,x1,y1,x2,y2])=>{b+=arr(x1,y1,x2,y2,'acc')+T((x1+x2)/2,(y1+y2)/2-9,t,'tacc')});
  [['0',40],['2T',140],['4T',240]].forEach(([t,y])=>b+=T(60,y+5,t));[['T : 100',90],['3T : 83.3',190],['5T : 86.1',290]].forEach(([t,y])=>b+=T(445,y+5,t,'','start'));return svg(540,345,b+T(260,335,'time runs downwards; final value 85.7 V'))})();
 exports.endc=svg(440,170,dot2(20,40)+T(20,28,'V_s')+L(20,40,100,40)+zb(100,25,90,'Z')+L(190,40,390,40)+dot2(390,40)+T(390,28,'V_r')+L(300,40,300,65)+zb(270,65,60,'Y')+L(300,95,300,130)+L(20,130,390,130)+dot2(20,130)+dot2(390,130)+T(220,160,'all shunt admittance lumped at the receiving end'));
+exports.strcircuit=(()=>{const ys=[30,100,170,240,310];let b=L(60,20,60,320,'stroke-width="3"')+L(60,30,300,30,'stroke-width="3"')+T(24,12,'tower and cross-arm, 0 V','','start')+L(300,310,300,330,'class="red" stroke-width="3"')+T(312,326,'line conductor, V','tred','start');
+ for(let k=1;k<=4;k++){const y1=ys[k-1],y2=ys[k];b+=cap(300,y1,y2)+T(272,(y1+y2)/2+4,'I'+'₁₂₃₄'[k-1],'','end')+T(330,(y1+y2)/2+4,'disc '+k+': C, V'+'₁₂₃₄'[k-1],k==4?'tred':'','start');}
+ for(let k=1;k<=3;k++){const y=ys[k];b+=dot(300,y)+L(300,y,208,y)+L(208,y-16,208,y+16)+L(196,y-16,196,y+16)+L(196,y,60,y)+T(202,y-24,'KC')+arr(236,y+14,236,y+36,'acc')+T(246,y+30,'i'+'₁₂₃'[k-1],'tacc','start')+T(312,y-6,'node '+k,'','start');}
+ b+=T(70,352,'leak at node k:  i_k = ωKC (V₁+…+V_k)','tacc','start');
+ return svg(520,360,b)})();
+exports.strbars=(()=>{const K=0.1,n=5;const V=[1],S=[1];for(let i=1;i<n;i++){V.push(V[i-1]+K*S[i-1]);S.push(S[i-1]+V[i])}
+ const tot=S[n-1],sc=300/V[n-1];let b=T(250,16,'K = 0.1, five discs, equal share would be 20% each');
+ const x0=110;b+=L(x0,26,x0,26+n*40+4)+L(x0+tot/n*sc,26,x0+tot/n*sc,26+n*40+4,dash)+T(x0+tot/n*sc,26+n*40+20,'equal share');
+ V.forEach((v,i)=>{const y=30+i*40,w=v*sc,last=i==n-1;b+=`<rect x="${x0}" y="${y}" width="${w}" height="28" stroke="none" style="fill:var(${last?'--red':'--acc'});fill-opacity:.28"/>`+L(x0,y,x0+w,y,last?'class="red"':'class="acc"')+L(x0,y+28,x0+w,y+28,last?'class="red"':'class="acc"')+T(x0-8,y+19,'V'+'₁₂₃₄₅'[i]+(i==0?' (by tower)':last?' (by line)':''),'','end')+T(x0+w+8,y+19,(v/tot*100).toFixed(1)+'%  ('+v.toFixed(3)+' V₁)','','start')});
+ return svg(560,26+n*40+34,b.replace('x0-8','x0-8'))})();

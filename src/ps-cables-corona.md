@@ -6,7 +6,7 @@
 |---|---|
 | $g$, $g_0$ | potential gradient; air breakdown gradient (about 30 kV/cm peak, 21.2 kV/cm RMS) |
 | $m_0,m_v$ | conductor surface factors |
-| $\delta_a$ | air density factor |
+| $\delta$ | air density factor |
 | $T$, $H$, $w$, $l$, $D_s$ | tension, its horizontal part, weight per metre, span, sag |
 | $r$, $R$ | conductor radius and sheath inner radius of a cable |
 
@@ -33,6 +33,22 @@ $$P_c=\frac{241\times10^{-5}}{\delta}(f+25)\sqrt{\frac rD}\,(V_{ph}-V_d)^2\ \tex
 :::
 
 $b$ is pressure in cm Hg, $t$ in °C; $m_0=1$ for smooth polished wire and about 0.8–0.87 for stranded.
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $g_0$ | gradient at which air breaks down at 76 cm Hg and 25 °C | kV/cm: 30 peak, 21.2 RMS |
+| $V_d$ | disruptive critical voltage: air at the surface starts to ionise, no glow yet | kV RMS, phase to neutral |
+| $V_v$ | visual critical voltage: the glow can be seen | kV RMS, phase to neutral |
+| $r$, $D$ | conductor radius, spacing between conductors | cm |
+| $\delta$ | air density factor, equal to 1 at 76 cm Hg and 25 °C | none |
+| $m_0$, $m_v$ | surface factors; $m_v$ is 1 polished, 0.72 local and 0.82 general corona on rough wire | none |
+| $P_c$ | fair-weather corona loss ($f$ in Hz) | kW/km/phase |
+
+:::why Why is V_v higher than V_d?
+Ionisation needs some distance to build up. It is not enough for the air just touching the conductor to reach $g_0$: the gradient must reach $g_0$ a little way out, at about $0.3\sqrt{r/\delta}$ cm from the surface. So the surface gradient, and the voltage, must be higher by the factor $1+0.3/\sqrt{\delta r}$.
+
+**Example:** $r=1$ cm, $D=400$ cm, $\delta=1$, $m_0=0.85$, $m_v=0.72$. Then $V_d=108$ kV and $V_v=119$ kV per phase. The corona loss formula uses $V_d$, not $V_v$.
+:::
 
 | To reduce corona | Why it works |
 |---|---|

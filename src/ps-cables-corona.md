@@ -7,7 +7,7 @@
 | $g$, $g_0$ | potential gradient; air breakdown gradient (about 30 kV/cm peak, 21.2 kV/cm RMS) |
 | $m_0,m_v$ | conductor surface factors |
 | $\delta$ | air density factor |
-| $T$, $H$, $w$, $l$, $D_s$ | tension, its horizontal part, weight per metre, span, sag |
+| $T$, $w$, $L$, $S$ | tension at the lowest point (horizontal, the same everywhere in the span), weight per metre, span, sag |
 | $r$, $R$ | conductor radius and sheath inner radius of a cable |
 
 ## The idea first
@@ -114,19 +114,78 @@ The worst disc takes $V_n$. If the voltage were shared equally, every disc would
 
 It falls as the number of discs rises. Improve it by: longer cross-arms (smaller $K$), capacitance grading (larger $C$ near the line), or a guard ring (supplies the tower-leakage current from the line; ideal cancellation would give 100% string efficiency).
 
-For static guard-ring cancellation, the ring capacitance to link $p$ of an $n$-disc string is $C_p=\dfrac{pKC}{n-p}$.
+### Guard ring: static cancellation
+
+A **guard ring** is a metal ring round the line end of the string, connected to the line conductor. It forms a capacitor $C_p$ between the ring and each metal link $p$. That capacitor feeds current straight from the line into the link, in place of the current the link would otherwise draw from the discs nearer the line.
+
+:::why Why a ring evens out the voltages
+Unequal voltages come from the leak to earth at each link. The discs nearer the line carry the leak current of the links beyond them. If the ring supplies exactly that leak current to each link, no extra current has to flow through the discs. Then every disc carries the same current $I$, so every disc has the same voltage $V/n$.
+:::
+
+{{fig:guardring|Four discs, three links. The ring feeds each link the same current that leaks to earth through KC.}}
+
+:::derive Ring capacitance for equal sharing
+1. String of $n$ discs, each $C$. Total voltage to earth $V$ (line at $V$, tower at 0).
+2. Links numbered $p=1,2,\dots,n-1$ from the tower. Each link has $KC$ to earth.
+3. Aim: each disc takes $V/n$.
+4. So the potential of link $p$ above earth is $\dfrac{pV}{n}$, since $p$ discs lie between it and the tower.
+5. Leak to earth at link $p$: $i_e=\omega KC\cdot\dfrac{pV}{n}$
+6. The ring capacitor $C_p$ joins link $p$ to the line. Voltage across it: $V-\dfrac{pV}{n}=\dfrac{(n-p)V}{n}$
+7. Current the ring feeds into link $p$: $i_r=\omega C_p\cdot\dfrac{(n-p)V}{n}$
+8. KCL at link $p$: (current arriving from disc $p+1$) + $i_r$ = (current leaving through disc $p$) + $i_e$
+9. Equal sharing means the same current in disc $p+1$ and disc $p$. These cancel, leaving $i_r=i_e$.
+10. $\omega C_p\dfrac{(n-p)V}{n}=\omega KC\dfrac{pV}{n}$
+11. Cancel $\omega V/n$: $C_p(n-p)=pKC$
+12. $\boxed{C_p=\dfrac{pKC}{n-p}}$
+:::
+
+| String | Ring capacitances needed |
+|---|---|
+| $n=3$ | $C_1=\tfrac12KC$, $C_2=2KC$ |
+| $n=4$ | $C_1=\tfrac13KC$, $C_2=KC$, $C_3=3KC$ |
+
+**Check, $n=3$, $K=0.2$:** $C_1=0.1C$, $C_2=0.4C$. With the line at 1 per unit, the links sit at $u_1=\tfrac13$ and $u_2=\tfrac23$.
+
+- Link 1: in from disc 2 is $C\cdot\tfrac13$, plus ring $0.1C\cdot\tfrac23=0.0667C$. Out through disc 1 is $C\cdot\tfrac13$, plus earth $0.2C\cdot\tfrac13=0.0667C$. Balanced.
+- Link 2: in $C\cdot\tfrac13+0.4C\cdot\tfrac13=0.4667C$. Out $C\cdot\tfrac13+0.2C\cdot\tfrac23=0.4667C$. Balanced.
+
+So all three discs take exactly one third and $\eta=100\%$. Without the ring, the same string gives 78.0% (worked above).
+
+:::trap Why a ring cannot do this perfectly
+- $C_p$ grows as $p$ approaches $n$ (the factor $n-p$ in the denominator gets small). The link next to the line needs the largest ring capacitance, because it has the most leak but the least voltage across its ring capacitor.
+- A real ring can only supply that large capacitance to the bottom one or two links, so it improves the line-end disc most and gives about 90 to 95%, not 100%.
+- The result ignores the ring's own capacitance to earth and to the other links. It is the **static** (ideal) cancellation condition.
+:::
 
 ## Sag and tension
 
-{{fig:sag|Level supports.}}
+{{fig:sagxy|Level supports. Origin O at the lowest point; x is measured along the span and y upward, to a point P on the conductor.}}
 
-:::derive Parabolic sag
-1. Lowest point as origin
-2. Load on length $x$ is $wx$, acting at $x/2$
-3. Moments: $Ty=wx\cdot x/2$
-4. So $y=wx^2/2T$
-5. At $x=L/2$: $S=wL^2/8T$
+:::derive Parabolic sag (level supports)
+1. Put the origin O at the lowest point. $x$ is horizontal, $y$ is the height above O. Take any point P $(x,y)$ on the conductor.
+2. Take the piece of conductor from O to P as a free body. Three forces act on it.
+3. At O the tangent is horizontal, so the pull of the rest of the conductor is a horizontal force $T$.
+4. The weight of the piece is $w\times(\text{its length})$. The sag is small, so the length is almost $x$. Weight $=wx$, acting at the middle, a distance $x/2$ from P horizontally.
+5. At P the pull $T_P$ is along the tangent, at angle $\theta$ to the horizontal.
+6. Horizontal balance: $T_P\cos\theta=T$
+7. Vertical balance: $T_P\sin\theta=wx$
+8. Divide: $\tan\theta=\dfrac{wx}{T}$. This is the slope $dy/dx$ at P.
+9. Take moments about P. $T_P$ passes through P, so it gives none. $T$ acts at O, a vertical distance $y$ below P, so its moment is $Ty$. The weight $wx$ is $x/2$ from P horizontally, so its moment is $wx\cdot\dfrac x2$.
+10. Equate: $Ty=\dfrac{wx^2}{2}$, so $\boxed{y=\dfrac{wx^2}{2T}}$
+11. Check with step 8: integrating $\dfrac{dy}{dx}=\dfrac{wx}{T}$ gives the same $y=\dfrac{wx^2}{2T}$.
+12. At the support, $x=\dfrac L2$ and $y=S$: $\boxed{S=\dfrac{wL^2}{8T}}$
 :::
+
+:::derive Tension at the support
+1. At the support $x=L/2$, so the vertical pull is $wL/2$ and the horizontal pull is $T$.
+2. $T_s=\sqrt{T^2+\left(\dfrac{wL}{2}\right)^2}$
+3. Expand for small $wL/2T$: $T_s\approx T+\dfrac{w^2L^2}{8T}$
+4. But $S=\dfrac{wL^2}{8T}$, so $T_s\approx T+wS$
+:::
+
+The tension is largest at the supports and smallest (horizontal) at the lowest point. Since $wS$ is small beside $T$, most books use one symbol $T$ for both.
+
+The parabola is accurate while the sag is under about 5% of the span. For longer spans use the catenary.
 
 The exact curve is the catenary $y=\dfrac Tw\left[\cosh\dfrac{wx}{T}-1\right]$.
 
@@ -137,8 +196,51 @@ Working tension $T=\dfrac{\text{ultimate (breaking) strength}}{\text{factor of s
 | Level | mid-span | $S=wL^2/8T$ |
 | Unequal, height difference $h$ | $x_1=\dfrac L2-\dfrac{Th}{wL}$ from lower, $x_2=\dfrac L2+\dfrac{Th}{wL}$ from higher | $S_1=\dfrac{wx_1^2}{2T}$, $S_2=\dfrac{wx_2^2}{2T}$ |
 
-- $x_1+x_2=L$ and $S_2-S_1=h$.
-- If $x_1$ is negative, the lowest point lies **outside** the span.
+### Supports at different heights
+
+{{fig:sagunequal|Support B is h higher than A. The lowest point O is nearer the lower support A. S₁ and S₂ are measured down from each support to O.}}
+
+Both supports lie on the same parabola, with its lowest point O somewhere between them. Treat each half as a level-span half: measure $x$ from O and use $y=wx^2/2T$ for each support.
+
+:::derive Where the lowest point is
+1. $x_1$ and $x_2$ are the horizontal distances from O to the lower support A and the higher support B.
+2. They fill the span: $x_1+x_2=L$
+3. Sag below A: $S_1=\dfrac{wx_1^2}{2T}$. Sag below B: $S_2=\dfrac{wx_2^2}{2T}$.
+4. B is higher by $h$, and both are measured down to the same point O, so $S_2-S_1=h$.
+5. Substitute: $\dfrac{w}{2T}\left(x_2^2-x_1^2\right)=h$
+6. Factorise: $(x_2-x_1)(x_2+x_1)=\dfrac{2Th}{w}$
+7. Put $x_1+x_2=L$: $x_2-x_1=\dfrac{2Th}{wL}$
+8. Add and subtract with step 2:
+   $x_2=\dfrac L2+\dfrac{Th}{wL}$, and $x_1=\dfrac L2-\dfrac{Th}{wL}$
+:::
+
+:::why Why the lowest point shifts towards the lower support
+The sag grows as the square of the distance from O ($S\propto x^2$). The higher support is farther above O, so it must be farther from O sideways. The lower support is closer to O. For level supports $h=0$, and both distances equal $L/2$.
+:::
+
+**Example:** $L=250$ m, $h=6$ m, $w=15$ N/m, $T=20\,000$ N.
+
+- Level-span sag would be $wL^2/8T=5.86$ m.
+- $Th/(wL)=20000\times6/(15\times250)=32$ m
+- $x_1=125-32=93$ m and $x_2=125+32=157$ m
+- $S_1=15\times93^2/(2\times20000)=3.24$ m
+- $S_2=15\times157^2/(2\times20000)=9.24$ m
+- Check: $S_2-S_1=6.00$ m $=h$ ✓
+
+For ground clearance, the lowest point of the conductor is at (height of lower support) $-\,S_1$.
+
+### When the lowest point falls outside the span
+
+{{fig:sagoutside|When h is large, the parabola's lowest point lies beyond A. The conductor rises all the way from A to B.}}
+
+:::derive Condition
+1. The lowest point is outside the span when $x_1<0$.
+2. $x_1=\dfrac L2-\dfrac{Th}{wL}<0$
+3. So $\dfrac{Th}{wL}>\dfrac L2$, which gives $h>\dfrac{wL^2}{2T}=4\times\dfrac{wL^2}{8T}$
+4. That is, $h$ is more than **four times the level-span sag**.
+:::
+
+In this case the conductor rises all the way from A to B, so A is the lowest actual point. The formulas still work with $x_1$ negative: $S_1=wx_1^2/2T$ is the (virtual) drop from A to the lowest point of the continued parabola, and $x_2=L+|x_1|$. The conductor at A is not horizontal, so the pull on the lower support has an **upward** component and the conductor tries to lift the insulator string.
 
 **Length of conductor in a span** (level supports):
 

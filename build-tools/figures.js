@@ -197,3 +197,39 @@ exports.strbars=(()=>{const K=0.1,n=5;const V=[1],S=[1];for(let i=1;i<n;i++){V.p
  const x0=110;b+=L(x0,26,x0,26+n*40+4)+L(x0+tot/n*sc,26,x0+tot/n*sc,26+n*40+4,dash)+T(x0+tot/n*sc,26+n*40+20,'equal share');
  V.forEach((v,i)=>{const y=30+i*40,w=v*sc,last=i==n-1;b+=`<rect x="${x0}" y="${y}" width="${w}" height="28" stroke="none" style="fill:var(${last?'--red':'--acc'});fill-opacity:.28"/>`+L(x0,y,x0+w,y,last?'class="red"':'class="acc"')+L(x0,y+28,x0+w,y+28,last?'class="red"':'class="acc"')+T(x0-8,y+19,'V'+'₁₂₃₄₅'[i]+(i==0?' (by tower)':last?' (by line)':''),'','end')+T(x0+w+8,y+19,(v/tot*100).toFixed(1)+'%  ('+v.toFixed(3)+' V₁)','','start')});
  return svg(560,26+n*40+34,b.replace('x0-8','x0-8'))})();
+exports.guardring=(()=>{const ys=[30,100,170,240,310];let b=L(60,20,60,320,'stroke-width="3"')+L(60,30,300,30,'stroke-width="3"')+T(24,12,'tower, 0 V','','start')+L(300,310,470,310,'class="red" stroke-width="3"')+L(470,100,470,310,'class="red" stroke-width="3"')+T(484,190,'guard ring,','tred','start')+T(484,206,'at line V','tred','start')+T(312,326,'line conductor, V','tred','start');
+ for(let k=1;k<=4;k++){const y1=ys[k-1],y2=ys[k];b+=cap(300,y1,y2)+T(272,(y1+y2)/2+4,'I','','end')+T(330,(y1+y2)/2+4,'V/n','','start');}
+ for(let k=1;k<=3;k++){const y=ys[k];b+=dot(300,y)+L(300,y,208,y)+L(208,y-16,208,y+16)+L(196,y-16,196,y+16)+L(196,y,60,y)+T(202,y-24,'KC')+arr(170,y+9,120,y+9,'acc')+T(145,y+24,'i_e','tacc')
+  +L(300,y,380,y)+L(380,y-16,380,y+16)+L(392,y-16,392,y+16)+L(392,y,470,y)+T(386,y-24,'C'+'₁₂₃'[k-1],'tred')+arr(450,y+9,410,y+9,'red')+T(430,y+24,'i_r','tred')+T(312,y-8,'link '+k,'','start');}
+ b+=T(70,344,'earth leak  i_e = ωKC·pV/n   (arrow: node to tower)','tacc','start')+T(70,360,'ring supply  i_r = ωC_p·(n−p)V/n   (arrow: ring to node)','tred','start');
+ return svg(580,372,b)})();
+const par=(x0,y0,k,a,c,cls,ex='')=>{const pts=[];for(let X=a;X<=c;X+=5)pts.push((X)+' '+(y0-k*(X-x0)*(X-x0)).toFixed(1));pts.push(c+' '+(y0-k*(c-x0)*(c-x0)).toFixed(1));return `<path d="M${pts.join('L')}" class="${cls}" stroke-width="2.5" ${ex}/>`};
+exports.sagxy=(()=>{const k=110/44100,yv=160,X=x=>280+x,Y=x=>yv-k*x*x;
+ let b=L(70,40,70,270,'stroke-width="3"')+L(490,40,490,270,'stroke-width="3"')+L(70,50,525,50,dash)+par(280,yv,k,70,490,'')+par(280,yv,k,280,380,'acc','')
+ +dot(280,yv)+T(280,206,'O  lowest point','','middle')+L(280,yv,380,yv,dash)+L(380,Y(100),380,yv,dash)+dot(380,Y(100))+T(392,152,'P (x, y)','','start')
+ +arr(330,170,281,170)+arr(330,170,379,170)+T(330,186,'x')
+ +arr(364,148,364,137)+arr(364,148,364,159)+T(356,152,'y','','end')
+ +arr(280,yv,226,yv,'acc')+T(246,176,'T','tacc')+arr(380,Y(100),428,Y(100)-24,'acc')+T(436,Y(100)-26,'T_P','tacc','start')
+ +arr(330,86,330,Y(50)-4,'red')+T(330,78,'weight  w·x  (acts at x/2)','tred');
+ [-160,-110,-60].forEach(x=>b+=arr(X(x),Y(x)-38,X(x),Y(x)-8,'red'));b+=T(170,84,'w per metre','tred');
+ b+=arr(515,105,515,51)+arr(515,105,515,159)+T(525,109,'S','','start')
+ +arr(280,252,71,252)+arr(280,252,489,252)+T(280,246,'span L')+T(70,34,'support')+T(490,34,'support');
+ return svg(540,280,b)})();
+exports.sagunequal=(()=>{const k=70/50400,xo=220,yA=120,yv=yA+k*150*150,yB=50;const Y=X=>yv-k*(X-xo)*(X-xo);
+ let b=L(70,yA,70,270,'stroke-width="3"')+L(490,yB,490,270,'stroke-width="3"')+L(70,yA,520,yA,dash)+L(70,yB,520,yB,dash)+par(xo,yv,k,70,490,'')
+ +dot(70,yA)+dot(490,yB)+T(70,yA-12,'A  (lower support)','','start')+T(490,yB-12,'B  (higher support)','','end')
+ +dot(xo,yv)+T(xo+8,yv+20,'lowest point O','','start')+L(xo,yv,xo,225,dash)
+ +arr(100,136,100,yA+1)+arr(100,136,100,yv)+T(92,142,'S₁','','end')
+ +arr(445,100,445,yB+1)+arr(445,100,445,yv)+T(437,104,'S₂','','end')
+ +arr(515,85,515,yB+1)+arr(515,85,515,yA-1)+T(525,89,'h','','start')
+ +arr(145,222,71,222)+arr(145,222,xo-1,222)+T(145,216,'x₁')+arr(355,222,xo+1,222)+arr(355,222,489,222)+T(355,216,'x₂')
+ +arr(280,256,71,256)+arr(280,256,489,256)+T(280,250,'span L = x₁ + x₂')+T(xo-30,yv+16,'T','tacc')+arr(xo,yv,xo-50,yv,'acc');
+ return svg(560,276,b)})();
+exports.sagoutside=(()=>{const k=150/226800,xo=10,yB=50,yA=200;const yv=yA+k*60*60;
+ let b=L(70,yA,70,270,'stroke-width="3"')+L(490,yB,490,270,'stroke-width="3"')+L(10,yv,520,yv,dash)+L(70,yB,520,yB,dash)+par(xo,yv,k,10,70,'',dash)+par(xo,yv,k,70,490,'')
+ +dot(70,yA)+dot(490,yB)+T(80,226,'A (lower support) is the lowest actual point','','start')+T(490,yB-12,'B','','end')
+ +dot(xo,yv)+T(xo+4,yv-34,'virtual lowest point','','start')+T(xo+4,yv-18,'(x₁ is negative)','','start')+L(xo,yv,xo,262,dash)
+ +arr(515,125,515,yB+1)+arr(515,125,515,yA-1)+T(525,129,'h','','start')
+ +arr(250,258,11,258)+arr(250,258,489,258)+T(250,252,'x₂ = L + |x₁|  (from the virtual point)')
+ +arr(280,284,71,284)+arr(280,284,489,284)+T(280,278,'span L');
+ return svg(560,296,b)})();

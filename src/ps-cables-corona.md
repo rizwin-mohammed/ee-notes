@@ -176,6 +176,20 @@ So all three discs take exactly one third and $\eta=100\%$. Without the ring, th
 12. At the support, $x=\dfrac L2$ and $y=S$: $\boxed{S=\dfrac{wL^2}{8T}}$
 :::
 
+:::why Why the weight wx acts at x/2, not at x
+The weight is spread along the piece from O to P. It is not hanging from one point.
+
+- A weight spread evenly along a length acts at the **midpoint** of that length, like a ruler balancing at its middle. The midpoint is $x/2$ from P.
+- If the whole weight hung at P, it would have no lever arm about P, and the moment equation would give zero.
+
+**Check by adding small pieces.** A piece $dx'$ at distance $x'$ from O weighs $w\,dx'$. Its lever arm about P is $(x-x')$.
+
+1. Total moment about P: $\displaystyle\int_0^x w\,(x-x')\,dx'$
+2. $=w\left[xx'-\dfrac{x'^2}{2}\right]_0^x$
+3. $=w\left(x^2-\dfrac{x^2}{2}\right)=\dfrac{wx^2}{2}$
+4. And $wx\cdot\dfrac x2=\dfrac{wx^2}{2}$, the same.
+:::
+
 :::derive Tension at the support
 1. At the support $x=L/2$, so the vertical pull is $wL/2$ and the horizontal pull is $T$.
 2. $T_s=\sqrt{T^2+\left(\dfrac{wL}{2}\right)^2}$

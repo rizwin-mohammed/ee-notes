@@ -294,24 +294,89 @@ The economic **conductor size** is given by Kelvin's law, further down this page
 
 ## Conductor volume: DC against AC <span class="tag">PSC / KSEB</span>
 
-Same power, distance, line loss and material. Two-wire DC with one wire earthed $=1$.
+**The question:** to deliver the same power $P$ over the same length $L$, with the same line loss $W$, how much conductor metal does each system need? Less metal means a cheaper line.
 
-| System | Same maximum voltage to earth | Same maximum voltage between conductors |
-|---|---|---|
-| DC 2-wire, one wire earthed | 1 | 1 |
-| DC 2-wire, midpoint earthed | 0.25 | 1 |
-| 1-phase 2-wire, one wire earthed | $2/\cos^2\phi$ | $2/\cos^2\phi$ |
-| 1-phase 2-wire, midpoint earthed | $0.5/\cos^2\phi$ | $2/\cos^2\phi$ |
-| 3-phase 3-wire | $0.5/\cos^2\phi$ | $1.5/\cos^2\phi$ |
-| 3-phase 4-wire (neutral half area) | $0.583/\cos^2\phi$ | $1.75/\cos^2\phi$ |
+**The rule that keeps the comparison fair:** the insulation of every system is built for the same peak voltage $V_m$. The table gives the volume of metal for each system, divided by the volume for the first system. That first system is **DC, 2 wires, one wire earthed**, so it equals 1.
 
-:::derive Three-phase 3-wire, same voltage between conductors
-1. DC: $I=P/V_m$, loss $=2I^2\rho L/a_1$
-2. AC line rms voltage $=V_m/\sqrt2$
-3. AC current $=\sqrt2P/(\sqrt3V_m\cos\phi)$
-4. Loss $=3I^2\rho L/a_3=2P^2\rho L/(a_3V_m^2\cos^2\phi)$
-5. Equal losses: $a_3=a_1/\cos^2\phi$
-6. Volume ratio $=3a_3/2a_1=1.5/\cos^2\phi$
+{{fig:volsys|The six systems. In the first table, V_m is the peak voltage of a live wire to earth.}}
+
+| System | Wires | Same max voltage **to earth** | Same max voltage **between wires** |
+|---|---|---|---|
+| DC, one wire earthed | 2 | 1 | 1 |
+| DC, mid-point earthed | 2 | 0.25 | 1 |
+| 1-φ AC, one wire earthed | 2 | $2/\cos^2\phi$ | $2/\cos^2\phi$ |
+| 1-φ AC, mid-point earthed | 2 | $0.5/\cos^2\phi$ | $2/\cos^2\phi$ |
+| 3-φ AC, 3-wire | 3 | $0.5/\cos^2\phi$ | $1.5/\cos^2\phi$ |
+| 3-φ AC, 4-wire (neutral half area) | 4 | $0.583/\cos^2\phi$ | $1.75/\cos^2\phi$ |
+
+:::why Where cos²φ and the 2 come from
+- DC power is $P=V\,I$ with $V=V_m$. AC power is $P=V_{rms}\,I\cos\phi$ with $V_{rms}=V_m/\sqrt2$.
+- So the same power needs an AC current larger by $\sqrt2/\cos\phi$ than DC at the same peak voltage.
+- Loss is $I^2R$, so for the same loss the AC area must be larger by $2/\cos^2\phi$. That is the factor $2/\cos^2\phi$ in the 1-φ row.
+- DC has no $\cos\phi$ because its power factor is always 1.
+:::
+
+**One method for every row** (use these four steps each time):
+
+1. From the system, find the voltage that drives each load path, then the current $I$ from $P$.
+2. Write the loss in terms of $I$, wire area $a$, $\rho$ and $L$, and set it equal to $W$. Solve for $a$.
+3. Volume = (number of current-carrying wires) $\times\,a\,\times L$.
+4. Divide by the reference volume.
+
+:::derive Step 0: the reference (DC, 2 wires, one earthed)
+1. Live wire at $+V_m$, return wire at earth. The load sees $V_m$.
+2. $I_0=P/V_m$
+3. Loss in two wires: $W=2I_0^2\rho L/a_0$
+4. $a_0=\dfrac{2I_0^2\rho L}{W}=\dfrac{2P^2\rho L}{V_m^2W}$
+5. Volume $=2a_0L$. Call this $1$.
+:::
+
+:::derive DC, mid-point earthed (same voltage to earth)
+1. Wires at $+V_m$ and $-V_m$. The load sees $2V_m$.
+2. $I=P/2V_m=I_0/2$
+3. Loss: $W=2I^2\rho L/a$, so $a=a_0/4$ (the current is half, loss goes as $I^2$)
+4. Both systems have two wires, so the volume ratio $=a/a_0=\boxed{0.25}$
+5. Same voltage **between wires**: the load sees $V_m$, so nothing changes and the ratio is $1$.
+:::
+
+:::derive 1-φ AC, one wire earthed (same voltage to earth)
+1. Live wire has peak $V_m$, so the load sees $V_m/\sqrt2$ rms.
+2. $I=\dfrac{P}{(V_m/\sqrt2)\cos\phi}=\dfrac{\sqrt2P}{V_m\cos\phi}=\dfrac{\sqrt2}{\cos\phi}I_0$
+3. Loss $W=2I^2\rho L/a$, so $a=\dfrac{2}{\cos^2\phi}a_0$ (current squared gives the 2)
+4. Two wires in both, so ratio $=\boxed{2/\cos^2\phi}$
+5. Same voltage between wires gives the same load voltage, so the ratio is the same.
+:::
+
+:::derive 1-φ AC, mid-point earthed (same voltage to earth)
+1. Wires at $\pm V_m$ peak to earth, so peak between wires is $2V_m$ and the load sees $2V_m/\sqrt2=\sqrt2V_m$ rms.
+2. $I=\dfrac{P}{\sqrt2V_m\cos\phi}=\dfrac{I_0}{\sqrt2\cos\phi}$
+3. $a=\dfrac{a_0}{2\cos^2\phi}$
+4. Two wires, so ratio $=\boxed{0.5/\cos^2\phi}$
+5. Same voltage between wires: the load sees $V_m/\sqrt2$, as in the previous row, so the ratio is $2/\cos^2\phi$.
+:::
+
+:::derive 3-φ AC, 3-wire (same voltage to earth)
+1. Each phase wire has peak $V_m$ to earth (earthed star point), so phase voltage is $V_m/\sqrt2$ rms.
+2. $P=3V_{ph}I\cos\phi$, so $I=\dfrac{P}{3(V_m/\sqrt2)\cos\phi}=\dfrac{\sqrt2P}{3V_m\cos\phi}$
+3. Loss in three wires: $W=3I^2\rho L/a$, so $a=\dfrac{a_0}{3\cos^2\phi}$
+4. Volume $=3aL$, reference volume $=2a_0L$
+5. Ratio $=\dfrac{3a}{2a_0}=\boxed{\dfrac{0.5}{\cos^2\phi}}$
+:::
+
+:::derive 3-φ AC, 3-wire (same voltage between wires)
+1. Line-to-line peak is $V_m$, so line voltage is $V_m/\sqrt2$ rms.
+2. $P=\sqrt3V_LI\cos\phi$, so $I=\dfrac{\sqrt2P}{\sqrt3V_m\cos\phi}$
+3. Loss $=3I^2\rho L/a_3=\dfrac{2P^2\rho L}{a_3V_m^2\cos^2\phi}$
+4. Equate to $W$: $a_3=\dfrac{a_0}{\cos^2\phi}$
+5. Ratio $=\dfrac{3a_3}{2a_0}=\boxed{\dfrac{1.5}{\cos^2\phi}}$
+:::
+
+:::derive 3-φ AC, 4-wire (neutral half area)
+1. Phase wires are the same as for 3-wire, so each has area $a$.
+2. In a balanced load the neutral carries no current, so it only adds metal. Its area is $a/2$.
+3. Volume $=(3+\tfrac12)aL=3.5\,aL$
+4. Same voltage to earth: ratio $=\dfrac{3.5a}{2a_0}=\dfrac{3.5}{6\cos^2\phi}=\boxed{\dfrac{0.583}{\cos^2\phi}}$
+5. Same voltage between wires: ratio $=\dfrac{3.5}{2\cos^2\phi}=\boxed{\dfrac{1.75}{\cos^2\phi}}$
 :::
 
 :::trap Exam trigger
@@ -330,20 +395,74 @@ Same voltage between conductors and same pf: a 3-phase 3-wire line needs $1.5/2=
 
 ## Underground cables
 
-{{fig:cable|Single-core cable.}}
+**Symbols and units**
 
-:::derive Stress and capacitance
-1. Gradient: $g(x)=q/2\pi\varepsilon x$
-2. Voltage: $V=\dfrac{q}{2\pi\varepsilon}\ln\dfrac Rr$
-3. Remove $q$: $g(x)=\dfrac{V}{x\ln(R/r)}$
-4. Maximum at $x=r$
-5. To minimise it, maximise $r\ln(R/r)$
-6. Derivative: $\ln(R/r)-1=0$, so $R/r=e$
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $r$ | radius of the conductor | m (or cm) |
+| $R$ | inner radius of the earthed sheath | same unit as $r$ |
+| $x$ | distance from the cable axis, between $r$ and $R$ | same unit as $r$ |
+| $q$ | charge on the conductor per metre of length (the sheath has $-q$) | C/m |
+| $\varepsilon$ | permittivity of the insulation, $\varepsilon_0\varepsilon_r$ | F/m |
+| $V$ | peak voltage between conductor and sheath | V |
+| $g(x)$ | electric stress (gradient, field strength) at distance $x$ | V/m or kV/cm |
+
+{{fig:cable|Single-core cable. Charge +q per metre on the conductor, −q on the sheath. The field E points outward and weakens with distance.}}
+
+:::derive Stress at distance x (Gauss's law)
+1. Imagine a cylinder of radius $x$ and length 1 m, coaxial with the cable, inside the insulation (the dashed ring).
+2. The conductor inside it holds charge $q$ per metre. So the charge enclosed is $q$.
+3. Gauss's law: flux out of the cylinder $=$ charge enclosed. The flux density $D$ is the same all round, pointing outward.
+4. The flat ends have no flux. The curved surface has area $2\pi x\times1$.
+5. So $D\times2\pi x=q$, which gives $D=\dfrac{q}{2\pi x}$
+6. Field strength (stress) $=D/\varepsilon$: $\boxed{g(x)=\dfrac{q}{2\pi\varepsilon x}}$
+7. The stress falls as $1/x$. It is largest at the conductor surface and smallest at the sheath.
+:::
+
+:::derive Voltage, and removing q
+1. The voltage between conductor and sheath is the sum of stress over distance, from $x=r$ to $x=R$: $V=\int_r^R g\,dx$
+2. Put in $g$: $V=\dfrac{q}{2\pi\varepsilon}\int_r^R\dfrac{dx}{x}$
+3. $\int\dfrac{dx}{x}=\ln x$, so $V=\dfrac{q}{2\pi\varepsilon}\ln\dfrac Rr$
+4. We know $V$, but we do not know $q$. Solve step 3 for the unknown group: $\dfrac{q}{2\pi\varepsilon}=\dfrac{V}{\ln(R/r)}$
+5. Put it into $g(x)=\dfrac{q}{2\pi\varepsilon}\cdot\dfrac1x$:
+6. $\boxed{g(x)=\dfrac{V}{x\,\ln(R/r)}}$
+:::
+
+:::derive Maximum stress, capacitance, insulation resistance
+1. Maximum stress is at the smallest $x$, which is $x=r$: $g_{max}=\dfrac{V}{r\ln(R/r)}$
+2. Minimum stress is at $x=R$: $g_{min}=\dfrac{V}{R\ln(R/r)}$
+3. Ratio: $g_{max}/g_{min}=R/r$
+4. Capacitance per metre $=q/V$. From the voltage derivation, $q=\dfrac{2\pi\varepsilon V}{\ln(R/r)}$
+5. $\boxed{C=\dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}\ \text{F/m}}$
+6. Insulation resistance. Cut the insulation into thin shells. A shell at radius $x$ and thickness $dx$, length $l$, has area $2\pi xl$ and resistance $dR=\dfrac{\rho\,dx}{2\pi xl}$
+7. The shells are in series, so add them: $R_{ins}=\dfrac{\rho}{2\pi l}\int_r^R\dfrac{dx}{x}=\dfrac{\rho}{2\pi l}\ln\dfrac Rr$
+:::
+
+:::derive Best conductor radius (least maximum stress)
+1. Fix the voltage $V$ and the sheath radius $R$. We choose the conductor radius $r$.
+2. $g_{max}=\dfrac{V}{r\ln(R/r)}$. We want this as small as possible.
+3. That means making the bottom, $f(r)=r\ln(R/r)$, as large as possible.
+4. Differentiate: $\dfrac{df}{dr}=\ln\dfrac Rr+r\cdot\left(-\dfrac1r\right)=\ln\dfrac Rr-1$
+5. Set to zero: $\ln\dfrac Rr=1$, so $\boxed{\dfrac Rr=e=2.718}$
+6. Check it is a maximum: $\dfrac{d^2f}{dr^2}=-\dfrac1r<0$ ✓
+7. At this optimum, $g_{max}=\dfrac Vr$
+:::
+
+:::why Why a thicker conductor does not always help
+Making $r$ larger lowers the stress at the surface, but it also leaves less insulation to take the voltage, because the sheath is fixed at $R$. These two effects balance when $R/r=e$. Beyond that point, the thinner insulation wins and the stress rises again.
 :::
 
 :::result
-$$g_{max}=\frac{V}{r\ln(R/r)},\qquad\frac Rr=e\ \text{(optimum)},\qquad C=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}\ \text{F/m},\qquad R_{ins}=\frac{\rho}{2\pi l}\ln\frac Rr$$
+$$g(x)=\frac{V}{x\ln(R/r)},\quad g_{max}=\frac{V}{r\ln(R/r)},\quad\frac Rr=e\ \text{(optimum)},\quad C=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}\ \text{F/m},\quad R_{ins}=\frac{\rho}{2\pi l}\ln\frac Rr$$
 :::
+
+**Example:** $V=33$ kV peak, $r=1$ cm, $R=3$ cm, $\varepsilon_r=3.5$.
+
+- $\ln(R/r)=\ln3=1.0986$
+- $g_{max}=33/(1\times1.0986)=30.0$ kV/cm
+- $g_{min}=33/(3\times1.0986)=10.0$ kV/cm, one third, since $R/r=3$
+- $C=\dfrac{2\pi\times8.854\times10^{-12}\times3.5}{1.0986}=1.77\times10^{-10}$ F/m $=0.177$ µF/km
+- With the sheath fixed at 3 cm, the best $r=3/e=1.104$ cm gives $g_{max}=33/1.104=29.9$ kV/cm. That is only slightly better than 30.0, because the curve is flat near its minimum.
 
 Length doubles: capacitance doubles, insulation resistance **halves**.
 

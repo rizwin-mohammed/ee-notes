@@ -80,7 +80,17 @@ exports.insulator=(()=>{let b=L(60,20,60,220,'stroke-width="3"')+L(60,30,200,30,
  [0,1,2].forEach(i=>{const y=50+i*50;b+=`<ellipse cx="200" cy="${y+12}" rx="34" ry="11"/>`+L(200,y+23,200,y+38)+dot(200,y+38);if(i<2)b+=L(62,y+38,100,y+38,dash)+cap(0,0,0).replace(/.*/,'')+L(100,y+31,100,y+45)+L(108,y+31,108,y+45)+L(108,y+38,197,y+38,dash)+T(104,y+25,'KC');b+=T(250,y+17,'disc C,  V'+['₁','₂','₃'][i],'','start')});
  return svg(420,240,b+L(200,30,200,50)+T(200,225,'line conductor','tacc'))})();
 exports.sag=svg(520,190,L(60,30,60,170,'stroke-width="3"')+L(460,30,460,170,'stroke-width="3"')+'<path d="M60 40Q260 180 460 40" class="acc" stroke-width="2.5"/>'+L(60,40,460,40,dash)+arr(260,75,260,42)+arr(260,75,260,108)+T(275,80,'S (sag)','','start')+arr(200,175,61,175)+arr(320,175,459,175)+T(260,180,'span L')+T(150,125,'weight w per metre'));
-exports.cable=svg(460,230,C(120,115,100,'stroke-width="3"')+C(120,115,35)+C(120,115,65,`class="acc" ${dash}`)+dot(120,115)+arr(120,115,166,69,'acc')+T(153,68,'x','tacc')+arr(120,115,85,115)+T(103,108,'r')+arr(120,115,120,214)+T(132,180,'R','','start')+T(250,80,'conductor at voltage V','','start')+T(250,115,'field g(x) = V / (x ln R/r)','','start')+T(250,150,'earthed sheath, radius R','','start'));
+exports.cable=(()=>{const cx=150,cy=130;let b=C(cx,cy,110,'stroke-width="3"')+C(cx,cy,36,'stroke-width="2"')+C(cx,cy,70,`class="acc" ${dash}`)+dot(cx,cy)
+ +arr(cx,cy,cx-35,cy)+T(cx-18,cy-8,'r')+arr(cx,cy,cx+49,cy-49,'acc')+T(cx+60,cy-56,'x','tacc')+arr(cx,cy,cx,cy+109)+T(cx+8,cy+84,'R','','start')
+ +T(cx-8,cy+26,'+q','','end')+T(cx,12,'earthed sheath, radius R, charge −q','','middle');
+ [0,120,240].forEach(d=>{const a=d*Math.PI/180,c=Math.cos(a),s2=Math.sin(a);b+=arr(cx+40*c,cy+40*s2,cx+64*c,cy+64*s2,'red')});
+ b+=T(cx+86,cy+8,'E','tred','start')+T(8,252,'dashed ring: Gauss cylinder of radius x and length 1 m','tacc','start');
+ const X0=350,Y0=200;b+=L(X0,40,X0,Y0)+L(X0,Y0,X0+230,Y0)+T(X0+120,Y0+40,'x  (distance from the axis)','','middle')+T(X0-8,48,'g','','end')
+ +L(X0+72,Y0,X0+72,Y0+6)+T(X0+72,Y0+20,'r')+L(X0+220,Y0,X0+220,Y0+6)+T(X0+220,Y0+20,'R');
+ const pts=[];for(let x=36;x<=110;x+=2)pts.push((X0+x*2)+' '+(Y0-5400/x).toFixed(1));
+ b+=`<path d="M${pts.join('L')}" class="acc" stroke-width="3"/>`+dot(X0+72,Y0-150)+dot(X0+220,Y0-49)
+ +T(X0+82,Y0-156,'g_max = V / (r ln R/r)','tacc','start')+T(X0+215,Y0-26,'g_min = V / (R ln R/r)','tacc','end')+T(X0+120,22,'stress g falls as 1/x','','middle');
+ return svg(590,262,b)})();
 exports.pdelta=(()=>{const X=d=>60+d*2.2,Y=p=>210-p*150;const c=(k,cls,extra='')=>`<path d="M`+[...Array(91)].map((_,i)=>`${X(i*2)} ${Y(k*Math.sin(i*2*Math.PI/180))}`).join('L')+`" class="${cls}" stroke-width="2.2" ${extra}/>`;
  const d0=30,dc=75,dm=180-Math.asin(.6/.9)*180/Math.PI,pm=.6;
  let a1=`M${X(d0)} ${Y(pm)}L${X(dc)} ${Y(pm)}`+[...Array(10)].map((_,i)=>{const d=dc-i*5;return `L${X(d)} ${Y(.3*Math.sin(d*Math.PI/180))}`}).join('')+'Z';
@@ -233,3 +243,16 @@ exports.sagoutside=(()=>{const k=150/226800,xo=10,yB=50,yA=200;const yv=yA+k*60*
  +arr(250,258,11,258)+arr(250,258,489,258)+T(250,252,'x₂ = L + |x₁|  (from the virtual point)')
  +arr(280,284,71,284)+arr(280,284,489,284)+T(280,278,'span L');
  return svg(560,296,b)})();
+
+exports.volsys=(()=>{const P=(ox,oy,title,w,note,earth)=>{let r=`<rect x="${ox}" y="${oy}" width="200" height="150" fill="none" stroke="currentColor" stroke-opacity=".25" rx="6"/>`+T(ox+100,oy+18,title,'','middle');
+  w.forEach(q=>{r+=L(ox+24,oy+q.y,ox+116,oy+q.y,q.e?'class="acc" stroke-width="3"':'stroke-width="3"')+T(ox+124,oy+q.y+4,q.t,q.e?'tacc':'','start')});
+  if(earth==='mid'){r+=L(ox+24,oy+w[0].y,ox+24,oy+w[1].y)+dot(ox+24,oy+(w[0].y+w[1].y)/2)+L(ox+24,oy+(w[0].y+w[1].y)/2,ox+10,oy+(w[0].y+w[1].y)/2)+L(ox+10,oy+(w[0].y+w[1].y)/2-6,ox+10,oy+(w[0].y+w[1].y)/2+6)+L(ox+6,oy+(w[0].y+w[1].y)/2-3,ox+6,oy+(w[0].y+w[1].y)/2+3)}
+  else if(earth){const y=oy+earth;r+=L(ox+40,y,ox+40,y+8)+L(ox+32,y+8,ox+48,y+8)+L(ox+35,y+12,ox+45,y+12)+L(ox+38,y+16,ox+42,y+16)}
+  return r+T(ox+100,oy+140,note,'tacc','middle')};
+ let b=P(0,0,'DC, one wire earthed',[{y:50,t:'+V_m'},{y:90,t:'0',e:1}],'between wires: V_m',90)
+ +P(204,0,'DC, mid-point earthed',[{y:50,t:'+V_m'},{y:90,t:'−V_m'}],'between wires: 2V_m','mid')
+ +P(408,0,'1-φ AC, one wire earthed',[{y:50,t:'V_m'},{y:90,t:'0',e:1}],'between wires: V_m',90)
+ +P(0,160,'1-φ AC, mid-point earthed',[{y:50,t:'V_m'},{y:90,t:'V_m'}],'between wires: 2V_m','mid')
+ +P(204,160,'3-φ AC, 3-wire',[{y:44,t:'V_m'},{y:70,t:'V_m'},{y:96,t:'V_m'}],'between wires: √3 V_m')
+ +P(408,160,'3-φ AC, 4-wire',[{y:40,t:'V_m'},{y:62,t:'V_m'},{y:84,t:'V_m'},{y:106,t:'0',e:1}],'neutral: half-area wire',106);
+ return svg(612,342,b+T(306,334,'V_m = peak voltage of a live wire to earth. For AC the rms value is V_m/√2.','','middle'))})();

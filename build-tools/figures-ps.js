@@ -544,3 +544,247 @@ exports.lfinertia=(()=>{const p=P(60,30,400,190,0,5,-7.5,.2);let b=p.axes('t (s)
  [[2,'red'],[4,'acc'],[8,'']].forEach(([H,c])=>{const sl=-.1*50/(2*H);b+=L(p.X(0),p.Y(0),p.X(5),p.Y(sl*5),`class="${c}" stroke-width="2.2"`)+T(p.X(5)+6,p.Y(sl*5)+4,'H = '+H+' s ('+sl.toFixed(3)+' Hz/s)',c=='red'?'tred':c=='acc'?'tacc':'','start')});
  b+=T(60,252,'loss of 0.1 pu of generation at t = 0, no governor yet:','','start')+T(60,272,'df/dt = − ΔP f₀ / (2H)  (rate of change of frequency)','tacc','start');
  return svg(700,285,b)})();
+
+// ---------- Protection and switchgear ----------
+const cb=(x,y)=>rect(x-7,y-7,14,14,'','',0.0).replace('rx="5"','rx="1"')+`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="currentColor" stroke="none" style="fill-opacity:.85"/>`;
+const gen=(x,y,s='G')=>circ(x,y,15)+T(x,y+5,s);
+exports.pzones=(()=>{let b=L(30,110,640,110)+gen(55,110)+cb(95,110)+bus(130,110,0).replace('<rect','<rect').replace('width="0"','width="6"').replace(`y="${107}"`,'y="85"').replace('height="6"','height="50"')
+ +cb(165,110)+circ(205,110,14)+circ(222,110,14)+cb(258,110)+`<rect x="287" y="85" width="6" height="50" fill="currentColor" stroke="none"/>`+cb(320,110)+L(320,110,520,110)+cb(520,110)+`<rect x="547" y="85" width="6" height="50" fill="currentColor" stroke="none"/>`+cb(580,110)+arr(610,110,640,110,'red');
+ const z=(x1,x2,y1,y2,t,c)=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" rx="12" class="${c}" ${dash} style="fill:none"/>`+T((x1+x2)/2,y2+14,t,c=='red'?'tred':'tacc');
+ b+=z(35,110,50,150,'generator','')+z(118,182,62,138,'bus','red')+z(190,276,50,150,'transformer','')+z(282,336,62,138,'bus','red')+z(306,540,40,160,'line','')+z(532,596,62,138,'bus','red')
+  +T(340,200,'Neighbouring zones overlap at every circuit breaker (square), so no part of the system is left unprotected.','','middle')+T(340,220,'Each zone is tripped by its own breakers only: the faulty part is isolated and the rest stays on.','','middle');
+ return svg(680,232,b)})();
+exports.ctsat=(()=>{const a=P(60,30,300,70,0,720,-1.4,1.4),b2=P(60,140,300,70,0,720,-6,6);const c=Math.PI/180;
+ let s=T(60,20,'core flux (limited by saturation)','tacc','start')+a.axes('θ (deg)','')+a.curve(t=>Math.max(-1,Math.min(1,5*Math.sin(t*c))),'acc',0,720)+L(a.X(0),a.Y(1),a.X(720),a.Y(1),dash)+L(a.X(0),a.Y(-1),a.X(720),a.Y(-1),dash)+T(a.X(720)+8,a.Y(1)+4,'+φ_sat','','start')
+ +T(60,130,'induced voltage across the open secondary','tred','start')+b2.axes('θ (deg)','')+b2.curve(t=>Math.abs(5*Math.sin(t*c))<1?5*Math.cos(t*c)*1.0:0,'red',0,720)
+ +T(b2.X(360)+10,b2.Y(5.5),'tall narrow spikes (kV) at each flux zero','tred','start');
+ return svg(560,235,s)})();
+exports.ctphasor=(()=>{const o=[70,180],pt=(l,a)=>[o[0]+l*Math.cos(a*Math.PI/180),o[1]-l*Math.sin(a*Math.PI/180)];
+ const A=pt(260,0),al=35,Ic=[18*Math.cos(al*Math.PI/180),-18*Math.sin(al*Math.PI/180)],Im=[50*Math.cos((al-90)*Math.PI/180),-50*Math.sin((al-90)*Math.PI/180)];
+ const B=[A[0]+Ic[0],A[1]+Ic[1]],Cc=[B[0]+Im[0],B[1]+Im[1]];
+ let s=arr(o[0],o[1],A[0],A[1],'acc')+T((o[0]+A[0])/2,o[1]+16,'K_n I_s','tacc')
+  +arr(A[0],A[1],B[0],B[1],'red')+arr(B[0],B[1],Cc[0],Cc[1],'red')+arr(A[0],A[1],Cc[0],Cc[1],'')+arr(o[0],o[1],Cc[0],Cc[1],'')
+  +T(Cc[0]+8,Cc[1]+14,'I_p','','start')+T((A[0]+Cc[0])/2+16,(A[1]+Cc[1])/2+8,'I_e','','start')+T(B[0]+10,B[1]-4,'I_c','tred','start')+T(Cc[0]+12,(B[1]+Cc[1])/2+22,'I_m','tred','start')
+  +L(o[0],o[1],o[0]+150*Math.cos(al*Math.PI/180),o[1]-150*Math.sin(al*Math.PI/180),dash+' class="acc"')+T(o[0]+156*Math.cos(al*Math.PI/180),o[1]-156*Math.sin(al*Math.PI/180),'E (flux ⟂ below)','tacc','start')
+  +T(o[0]+60,o[1]-14,'α','tacc')+T(300,45,'burden angle α: E leads I_s','tacc','start')+T(300,65,'I_c in phase with E, I_m lags E by 90°','tred','start')+T(300,85,'I_p = K_n I_s + I_e','','start')+T(300,105,'ratio error ≈ −(I_c cos α + I_m sin α) / I_p','','start')+T(300,125,'phase error ≈ (I_m cos α − I_c sin α) / I_p','','start');
+ return svg(640,200,s)})();
+exports.induction=(()=>{let b=L(40,170,300,170,'stroke-width="5"')+T(170,196,'aluminium disc (rotates)','','middle')
+ +L(80,60,80,150)+L(80,60,220,60)+L(220,60,220,150)+L(80,150,110,150)+L(80,150,80,150)+L(190,150,220,150)
+ +`<path d="M108 80a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12" /><path d="M150 40" />`+rect(188,96,22,40,'')+T(199,92,'shading','','middle')+T(199,146,'ring','','middle')
+ +arr(95,120,95,160,'acc')+T(70,122,'φ₁','tacc','end')+arr(205,120,205,160,'red')+T(232,122,'φ₂ (lags)','tred','start')+T(150,52,'electromagnet carrying the current coil','','middle')
+ +arr(340,120,440,120,'acc')+T(450,124,'φ₁','tacc','start')+arr(340,120,408,166,'red')+T(414,176,'φ₂','tred','start')+`<path d="M385 120A45 45 0 0 1 380 140" />`+T(400,138,'θ','','start')
+ +T(340,40,'torque  T ∝ φ₁ φ₂ sin θ','tacc','start')+T(340,62,'(largest at θ = 90°)','','start')+T(340,86,'eddy currents in the disc interact','','start')+T(340,104,'with the fluxes to give a driving torque','','start');
+ return svg(620,210,b)})();
+exports.idmt=(()=>{const p=P(60,26,420,200,1,20,0,10);
+ const si=x=>.14/(Math.pow(x,.02)-1),vi=x=>13.5/(x-1),ei=x=>80/(x*x-1),lt=x=>120/(x-1);
+ let b=p.axes('PSM','t (s) at TMS = 1')+p.curve(si,'acc',1.2,20)+p.curve(vi,'red',1.2,20)+p.curve(ei,'',1.2,20)+p.curve(lt,'acc',1.2,20).replace('class="acc"','class="acc" stroke-dasharray="3 4"')
+ +T(p.X(20)+8,p.Y(si(20))+4,'standard inverse','tacc','start')+T(p.X(20)+8,p.Y(vi(20))+4,'very inverse','tred','start')+T(p.X(20)+8,p.Y(ei(20))+4,'extremely inverse','','start')+T(p.X(14),p.Y(7.5),'long-time inverse (dotted)','tacc','start');
+ return svg(640,265,b)})();
+exports.grading=(()=>{let b=L(30,50,600,50)+T(30,36,'source','','start');
+ [[110,'A'],[270,'B'],[430,'C']].forEach(([x,n],i)=>{b+=cb(x,50)+T(x,34,n,'tacc')+L(x,57,x,170,dash)});
+ b+=T(580,70,'load','','end')+arr(560,50,600,50,'red')+T(600,34,'fault','tred')+L(600,50,600,50);
+ const base=205,h=[[110,1.1],[270,.7],[430,.3]];h.forEach(([x,t],i)=>{b+=`<rect x="${x-30}" y="${base-t*100}" width="60" height="${t*100}" rx="3" style="fill:currentColor;fill-opacity:.12"/>`+T(x,base-t*100-6,t.toFixed(1)+' s','tacc')});
+ b+=L(60,base,500,base)+arr(215,base-30,215,base-70,'red')+T(222,base-48,'grading margin 0.4 s','tred','start')+T(540,base-70,'nearer the source:','','start')+T(540,base-52,'slower, because it','','start')+T(540,base-34,'is the back-up','','start')+T(300,base+22,'operating time of each relay for a fault just beyond C','','middle');
+ return svg(660,235,b)})();
+exports.rxall=(()=>{const o=[110,230],pt=(l,a)=>[o[0]+l*Math.cos(a*Math.PI/180),o[1]-l*Math.sin(a*Math.PI/180)];
+ const zl=pt(170,75);let b=arr(o[0]-20,o[1],o[0]+330,o[1])+T(o[0]+336,o[1]+4,'R','','start')+arr(o[0],o[1]+10,o[0],20)+T(o[0]+6,16,'X','','start')
+ +arr(o[0],o[1],zl[0],zl[1],'acc')+T(zl[0]+8,zl[1]+4,'line Z_L','tacc','start')
+ +circ(o[0],o[1],100,'')+T(o[0]-104,o[1]-96,'impedance','','end')
+ +(()=>{const c=pt(95,75);return circ(c[0],c[1],95,'red')+T(c[0]+100,c[1]-30,'mho','tred','start')})()
+ +L(o[0]-60,o[1]-120,o[0]+260,o[1]-120,'class="acc" stroke-dasharray="6 4"')+T(o[0]+264,o[1]-116,'reactance','tacc','start')
+ +`<ellipse cx="${o[0]+230}" cy="${o[1]-30}" rx="50" ry="26" style="fill:currentColor;fill-opacity:.12" stroke="none"/>`+T(o[0]+230,o[1]-27,'load','','middle')+T(o[0]+230,o[1]-14,'(low φ)','','middle')
+ +T(40,265,'All three are circles or lines on the R–X plane. The mho circle passes through the origin and is directional.','','start');
+ return svg(640,275,b)})();
+exports.diffsch=(()=>{const pn=(x0,t,ext)=>{let b=T(x0+130,16,t,'tacc')+`<rect x="${x0+70}" y="60" width="120" height="70" rx="6" ${dash} style="fill:none"/>`+T(x0+130,98,'protected','','middle')+T(x0+130,114,'element','','middle')
+  +L(x0,95,x0+70,95)+L(x0+190,95,x0+260,95)+circ(x0+55,95,9)+circ(x0+205,95,9)+T(x0+55,78,'CT₁','','middle')+T(x0+205,78,'CT₂','','middle')
+  +L(x0+55,104,x0+55,170)+L(x0+205,104,x0+205,170)+L(x0+55,170,x0+205,170)+rect(x0+105,155,50,30,'OC')+T(x0+130,205,'operating coil','','middle')
+  +arr(x0+8,85,x0+40,85,'red');
+  if(ext){b+=arr(x0+215,85,x0+250,85,'red')+arr(x0+66,125,x0+66,150,'acc')+arr(x0+194,150,x0+194,125,'acc')+T(x0+130,235,'external fault: the secondary currents circulate','tacc','middle')+T(x0+130,252,'through the pilot loop, little or no current in OC','tacc','middle')}
+  else b+=arr(x0+250,85,x0+218,85,'red')+arr(x0+66,125,x0+66,150,'acc')+arr(x0+194,125,x0+194,150,'acc')+T(x0+130,235,'internal fault: both sides feed the fault,','tred','middle')+T(x0+130,252,'the currents add in OC and the relay operates','tred','middle');
+  return b};
+ return svg(640,262,pn(10,'through (external) fault',true)+pn(340,'internal fault',false))})();
+exports.diffbias=(()=>{const p=P(60,26,360,200,0,10,0,6);const K=.3,I0=.3;let b=p.axes('restraint current  |I₁+I₂|/2','operating current  |I₁−I₂|')
+ +p.curve(x=>K*x+I0,'red',0,10)+L(p.X(0),p.Y(I0),p.X(10),p.Y(I0),dash)+T(p.X(.1),p.Y(I0)+14,'I₀ (minimum pick-up)','','start')
+ +T(p.X(2),p.Y(5),'OPERATE','tred')+T(p.X(7),p.Y(1.1),'RESTRAIN','tacc')+T(p.X(5),p.Y(K*5+I0)-20,'slope K (bias)','tred','start')
+ +T(p.X(.3),p.Y(5.6),'unequal CT saturation on a heavy through fault','','start')+T(p.X(.3),p.Y(5.2),'needs more spill current to trip','','start');
+ return svg(520,265,b)})();
+exports.tfdiff=(()=>{const tri=(x,y)=>`<path d="M${x} ${y-14}L${x+16} ${y+12}L${x-16} ${y+12}Z"/>`;
+ let b=rect(150,40,130,70,'Δ – Y')+T(215,78,'transformer','','middle')+T(140,66,'Y','tacc','end')+T(290,66,'Δ','tacc','start')
+  +L(60,60,150,60)+L(60,90,150,90)+T(30,76,'HV','','end')+L(280,60,370,60)+L(280,90,370,90)+T(400,76,'LV','','start')
+  +circ(100,60,7)+circ(100,90,7)+circ(330,60,7)+circ(330,90,7)
+  +L(100,67,100,150)+L(330,97,330,150)+tri(100,170)+T(100,206,'CTs connected in Δ','tacc','middle')+`<path d="M330 150L330 170M330 170L312 185M330 170L348 185"/>`+T(330,206,'CTs connected in Y','tacc','middle')
+  +L(116,170,200,170)+L(200,170,200,150)+rect(200,140,110,36,'differential relay')
+  +T(215,238,'Δ on the star side advances the currents by 30° and removes zero sequence;','','middle')+T(215,256,'Y on the delta side leaves them as they are: the secondary currents match.','','middle');
+ return svg(440,268,b)})();
+exports.inrush=(()=>{const a=P(60,26,440,80,0,25,-.2,3.2),b2=P(60,140,440,80,0,25,0,3);const dd=t=>1.6*Math.exp(-t/18);
+ const fl=t=>-Math.cos(t)+dd(t);let s=T(60,20,'core flux: offset by residual flux and switching instant','tacc','start')+a.axes('t (rad)','').replace(/\(rad\)/,'')+a.curve(t=>fl(t)+1.0,'acc',0,25)+L(a.X(0),a.Y(2),a.X(25),a.Y(2),dash)+T(a.X(25)+8,a.Y(2)+4,'φ_sat','','start')
+ +T(60,134,'magnetising current: pulses of one polarity only','tred','start')+b2.axes('t','')+b2.curve(t=>Math.max(0,(fl(t)+1.0-2)*3),'red',0,25)+T(b2.X(8),b2.Y(2.7),'peaks 5 to 10 times rated current,','','start')+T(b2.X(8),b2.Y(2.3),'rich in 2nd harmonic, decay in seconds','','start');
+ return svg(620,235,s)})();
+exports.buchholz=(()=>{let b=rect(40,110,200,100,'')+T(140,175,'transformer tank (oil)','','middle')+rect(80,125,60,45,'core','','0.15')+rect(200,35,110,40,'conservator')+L(260,75,260,95)+L(260,95,170,110)
+ +`<rect x="195" y="88" width="46" height="22" rx="4" style="fill:var(--bg)"/>`+T(218,102,'relay','','middle')+L(170,110,195,100)+L(215,110,170,110).replace(/.*/,'')
+ +T(330,100,'gas rises from the tank','','start')+T(330,118,'toward the conservator','','start')+arr(155,118,175,108,'red')
+ +T(330,150,'slow gas: top float tips → alarm','tacc','start')+T(330,168,'oil surge (heavy fault): lower flap','tred','start')+T(330,186,'is pushed → trip','tred','start');
+ return svg(560,225,b)})();
+exports.genneutral=(()=>{let b=T(70,16,'stator winding','','middle')+L(70,24,70,180,'stroke-width="3"')+T(86,40,'line terminal','','start')+L(70,180,70,200)+rect(45,200,50,24,'R_n')+gnd(70,224)+T(120,212,'neutral resistor','','start')
+ +dot(70,110,'red')+T(86,108,'fault at fraction p of the winding from the neutral','tred','start').replace('x="86"','x="84"').replace('y="108"','y="120"')+arr(70,110,70,110,'red')
+ +`<path d="M70 110L130 110" stroke-dasharray="5 4" class="red"/>`+T(140,106,'','');
+ const p=P(330,34,230,150,0,1,0,1.1);b+=p.axes('p','I_f / (V_ph/R_n)')+L(p.X(0),p.Y(0),p.X(1),p.Y(1),'class="red" stroke-width="2.5"')+L(p.X(0),p.Y(.3),p.X(1),p.Y(.3),dash)+L(p.X(.3),p.Y(0),p.X(.3),p.Y(.3),dash)
+  +T(p.X(1)+6,p.Y(.3)+4,'pick-up','','start')+T(p.X(.3),p.Y(0)+16,'p_min','tred')+T(p.X(.05),p.Y(.7),'fault current falls linearly','','start')+T(p.X(.05),p.Y(.62),'towards the neutral','','start')+T(p.X(.05),p.Y(.14),'unprotected zone','tred','start');
+ return svg(620,250,b)})();
+exports.rrrvckt=(()=>{let b=circ(50,110,16)+T(50,114,'~')+L(50,94,50,60)+L(50,60,100,60)+`<path d="M100 60a9 9 0 0 1 18 0a9 9 0 0 1 18 0a9 9 0 0 1 18 0a9 9 0 0 1 18 0"/>`+T(154,44,'L','','middle')+L(172,60,260,60)+dot(220,60)
+ +L(220,60,220,100)+L(206,100,234,100)+L(206,108,234,108)+L(220,108,220,130)+gnd(220,130)+T(250,106,'C','','start')
+ +L(260,60,320,60)+rect(300,48,40,24,'CB')+L(340,60,400,60)+L(400,60,400,130)+gnd(400,130)+L(50,126,50,150)+gnd(50,150)
+ +T(400,48,'fault','tred','start')+T(150,170,'source voltage V_m sin ωt, system inductance L, capacitance C to earth on the source side','','start');
+ return svg(560,185,b)})();
+exports.rrrv=(()=>{const c=Math.PI/180;const a=P(60,26,420,80,0,720,-1.2,1.2);let s=T(60,18,'(a) source voltage and fault current (lags by almost 90°)','tacc','start')+a.axes('θ (deg)','')+a.curve(t=>Math.sin(t*c),'acc',0,720)+a.curve(t=>-Math.cos(t*c),'red',0,720)
+ +dot(a.X(90),a.Y(0),'')+T(a.X(90),a.Y(0)+16,'current zero','','middle')+L(a.X(90),a.Y(0),a.X(90),a.Y(1),dash)+T(a.X(90)+6,a.Y(1)+4,'V_m','','start');
+ const b=P(60,160,420,80,0,3,0,2.2);const wn=2*Math.PI;s+=T(60,152,'(b) after current zero, the voltage across the breaker (time axis expanded)','tred','start')+b.axes('t / T_n','')
+  +b.curve(t=>1-Math.exp(-t/2.2)*Math.cos(wn*t),'red',0,3)+L(b.X(0),b.Y(1),b.X(3),b.Y(1),dash)+L(b.X(.5),b.Y(0),b.X(.5),b.Y(1.9),dash)+T(b.X(3)+8,b.Y(1)+4,'V_m','','start')+T(b.X(.5)+6,b.Y(2.05),'peak = 2V_m at t = π√(LC)','','start')+L(b.X(0),b.Y(0),b.X(.25),b.Y(1.0),'class="acc" stroke-width="1.4"')+T(b.X(.28),b.Y(.45),'maximum RRRV = V_m/√(LC)','tacc','start');
+ return svg(660,260,s)})();
+exports.slepian=(()=>{const p=P(60,26,360,190,0,10,0,2.4);let b=p.axes('time after current zero','voltage')+p.curve(t=>.15+.18*t,'',0,10)+p.curve(t=>1-Math.cos(t*.65),'red',0,4.8)+p.curve(t=>1-Math.cos(t*.4),'acc',0,7.8)+p.curve(t=>1-Math.cos(t*.65),'red',0,0.0)
+ +T(p.X(4.8)+4,p.Y(1.9),'fast recovery: restrikes','tred','start')+T(p.X(7.8)+4,p.Y(1.9),'slow recovery: interrupts','tacc','start')+T(p.X(7),p.Y(1.5)+60,'dielectric strength of the gap','','start')+T(p.X(1.2),p.Y(2.3),'if the recovery voltage exceeds the strength at any instant, the arc restrikes','','start');
+ return svg(640,245,b)})();
+exports.chop=(()=>{const c=Math.PI/180;const a=P(60,26,420,70,0,100,-1.2,1.2),b2=P(60,140,420,70,0,100,-1.2,1.2);const ch=40;
+ let s=T(60,18,'(a) small inductive current chopped before its natural zero','tacc','start')+a.axes('t','')+a.curve(t=>t<=ch?Math.sin(t*c*3.6):0,'acc',0,100)+L(a.X(ch),a.Y(Math.sin(ch*c*3.6)),a.X(ch),a.Y(0),'class="red" stroke-width="3"')+T(a.X(ch)+8,a.Y(Math.sin(ch*c*3.6))+4,'i_ch','tred','start')
+ +T(60,132,'(b) trapped energy ½Li² is exchanged with C: v = i_ch √(L/C)','tred','start')+b2.axes('t','')+b2.curve(t=>t<ch?0:Math.exp(-(t-ch)/40)*Math.cos((t-ch)*.4),'red',0,100).replace('class="red"','class="red"')
+ +T(b2.X(ch)+8,b2.Y(1.05),'peak i_ch√(L/C)','tred','start');
+ return svg(600,225,s)})();
+exports.sf6puffer=(()=>{let b=rect(40,60,220,70,'')+T(150,52,'cylinder (moves with the contact)','','middle')+L(260,95,330,95,'stroke-width="5"')+T(330,80,'moving contact','','start')
+ +L(40,95,0,95)+L(100,60,100,130)+T(100,150,'fixed piston','','middle')+rect(200,82,40,26,'nozzle')+arr(150,78,198,90,'acc')+T(160,160,'gas compressed by the motion','tacc','middle')
+ +circ(222,95,5,'red')+T(222,70,'arc','tred','middle')+arr(235,110,285,150,'red')+T(290,166,'gas blast cools the arc','tred','start')+L(300,95,340,95).replace(/.*/,'')
+ +T(380,100,'SF₆ captures free electrons','','start')+T(380,118,'(electronegative), so the gap','','start')+T(380,136,'recovers strength very fast','','start');
+ return svg(620,180,b)})();
+exports.vacuum=(()=>{let b=rect(60,30,80,140,'')+T(100,22,'ceramic/glass envelope, about 10⁻⁶ torr','','middle')+L(100,10,100,70,'stroke-width="5"')+T(110,50,'fixed contact','','start').replace('x="110"','x="150"')
+ +L(100,90,100,170,'stroke-width="5"')+T(150,140,'moving contact','','start')+`<path d="M82 170L118 170M82 176L118 176M82 182L118 182"/>`+T(150,182,'bellows','','start')+rect(70,70,60,24,'').replace(/<text.*/,'')
+ +T(150,84,'arc in metal vapour,','','start').replace('x="150"','x="220"')+T(220,102,'condenses on the shield at','','start')+T(220,120,'current zero: very fast recovery','','start')+T(150,74,'','');
+ return svg(520,195,b)})();
+exports.inscoord=(()=>{const p=P(60,26,380,190,0,100,0,2.6);let b=p.axes('t (µs)','voltage (pu)')+p.curve(t=>3.4*(Math.exp(-t/60)-Math.exp(-t/1.2)),'red',0,100)
+ +p.curve(t=>Math.min(1.2,3.4*(Math.exp(-t/60)-Math.exp(-t/1.2))),'acc',0,100)+L(p.X(0),p.Y(1.2),p.X(100),p.Y(1.2),dash)+L(p.X(0),p.Y(1.6),p.X(100),p.Y(1.6),dash)
+ +T(p.X(100)+8,p.Y(1.2)+4,'arrester protective level','tacc','start')+T(p.X(100)+8,p.Y(1.6)+4,'equipment BIL','','start')+arr(p.X(80),p.Y(1.2)+2,p.X(80),p.Y(1.6)-2,'').replace(/.*/,'')
+ +T(p.X(40),p.Y(2.3),'incoming surge (red)','tred','start')+T(p.X(40),p.Y(1.0)+6,'clipped by arrester (blue)','tacc','start')+T(p.X(2),p.Y(1.4),'margin','','start');
+ return svg(660,250,b)})();
+
+// ---- protection figure fixes ----
+const Zp=(x0,y0,w,h,xa,xb,ya,yb)=>{const p=P(x0,y0,w,h,xa,xb,ya,yb);
+ p.axes0=(xl,yl='')=>arr(x0,p.Y(0),x0+w+8,p.Y(0))+arr(x0,y0+h,x0,y0-8)+T(x0+w+12,p.Y(0)+5,xl,'','start')+T(x0+8,y0-6,yl,'','start');
+ p.fine=(f,c,a=xa,b=xb,n=1200)=>path(Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return[p.X(x),p.Y(Math.max(ya,Math.min(yb,f(x))))]}),c);return p};
+const genc=(x,y,s='G')=>`<circle cx="${x}" cy="${y}" r="15" style="fill:var(--bg)"/>`+T(x,y+5,s);
+exports.pzones=(()=>{const barv=x=>`<rect x="${x}" y="85" width="6" height="50" fill="currentColor" stroke="none"/>`;
+ let b=L(30,110,650,110)+genc(55,110)+cb(95,110)+barv(130)+cb(165,110)+circ(205,110,14)+circ(222,110,14)+cb(258,110)+barv(287)+cb(320,110)+cb(520,110)+barv(547)+cb(580,110)+arr(610,110,650,110,'red');
+ const z=(x1,x2,y1,y2,t,c,above)=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" rx="12" class="${c}" ${dash} style="fill:none"/>`+T((x1+x2)/2,above?y1-6:y2+14,t,c=='red'?'tred':'tacc');
+ b+=z(35,110,50,150,'generator','')+z(118,182,62,138,'bus','red',true)+z(190,276,50,150,'transformer','')+z(282,336,62,138,'bus','red',true)+z(306,540,40,160,'line','')+z(532,596,62,138,'bus','red',true)
+  +T(340,196,'Neighbouring zones overlap at every circuit breaker (square):','','middle')+T(340,214,'no part of the system is left unprotected.','','middle')+T(340,238,'Each zone trips only its own breakers, so the rest stays on.','','middle');
+ return svg(690,250,b)})();
+exports.ctsat=(()=>{const a=Zp(60,36,330,70,0,720,-1.4,1.4),b2=Zp(60,150,330,70,0,720,-6,6);const c=Math.PI/180;
+ let s=T(60,22,'core flux (limited by saturation)','tacc','start')+a.axes0('θ (deg)','')+a.fine(t=>Math.max(-1,Math.min(1,5*Math.sin(t*c))),'acc',0,720,1440)+L(a.X(0),a.Y(1),a.X(720),a.Y(1),dash)+L(a.X(0),a.Y(-1),a.X(720),a.Y(-1),dash)+T(a.X(720)+8,a.Y(1)+4,'±φ_sat','','start')
+ +T(60,136,'induced voltage across the open secondary: e = dφ/dt','tred','start')+b2.axes0('θ (deg)','')+b2.fine(t=>Math.abs(5*Math.sin(t*c))<1?5*Math.cos(t*c):0,'red',0,720,1440)
+ +T(60,234,'tall narrow spikes (many kV) at every flux zero crossing','tred','start');
+ return svg(620,246,s)})();
+exports.ctphasor=(()=>{const o=[70,120],pt=(l,a)=>[o[0]+l*Math.cos(a*Math.PI/180),o[1]-l*Math.sin(a*Math.PI/180)];
+ const A=pt(260,0),al=35,Ic=[18*Math.cos(al*Math.PI/180),-18*Math.sin(al*Math.PI/180)],Im=[50*Math.cos((al-90)*Math.PI/180),-50*Math.sin((al-90)*Math.PI/180)];
+ const B=[A[0]+Ic[0],A[1]+Ic[1]],Cc=[B[0]+Im[0],B[1]+Im[1]];
+ let s=arr(o[0],o[1],A[0],A[1],'acc')+T((o[0]+A[0])/2,o[1]-8,'K_n I_s','tacc')
+  +arr(A[0],A[1],B[0],B[1],'red')+arr(B[0],B[1],Cc[0],Cc[1],'red')+arr(A[0],A[1],Cc[0],Cc[1],'')+arr(o[0],o[1],Cc[0],Cc[1],'')
+  +T(Cc[0]-14,Cc[1]+22,'I_p','','end')+T(A[0]-8,A[1]+34,'I_e','','end')+T(B[0]+10,B[1]-4,'I_c','tred','start')+T(B[0]+22,B[1]+28,'I_m','tred','start')
+  +L(o[0],o[1],o[0]+130*Math.cos(al*Math.PI/180),o[1]-130*Math.sin(al*Math.PI/180),'class="acc" stroke-dasharray="5 4"')+T(o[0]+138*Math.cos(al*Math.PI/180),o[1]-138*Math.sin(al*Math.PI/180),'E','tacc','start')
+  +T(o[0]+72,o[1]-20,'α','tacc')+T(400,30,'burden angle α: E leads I_s','tacc','start')+T(400,52,'I_c in phase with E, I_m lags E by 90°','tred','start')+T(400,78,'I_p = K_n I_s + I_e','','start')+T(400,100,'ratio error ≈ −(I_c cos α + I_m sin α)/I_p','','start')+T(400,122,'phase error ≈ (I_m cos α − I_c sin α)/I_p','','start');
+ return svg(700,190,s)})();
+exports.induction=(()=>{let b=L(40,170,300,170,'stroke-width="5"')+T(170,196,'aluminium disc (rotates)','','middle')
+ +L(80,60,80,150)+L(80,60,220,60)+L(220,60,220,150)+L(80,150,110,150)+L(190,150,220,150)
+ +`<path d="M108 80a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12" />`+rect(210,96,20,40,'')+T(240,112,'shading','','start')+T(240,128,'ring','','start')
+ +arr(95,120,95,160,'acc')+T(88,128,'φ₁','tacc','end')+arr(195,120,195,160,'red')+T(188,128,'φ₂ (lags)','tred','end')+T(150,50,'electromagnet carrying the current coil','','middle')
+ +arr(340,120,440,120,'acc')+T(450,124,'φ₁','tacc','start')+arr(340,120,408,166,'red')+T(414,176,'φ₂','tred','start')+`<path d="M385 120A45 45 0 0 1 380 140" />`+T(400,138,'θ','','start')
+ +T(340,40,'torque  T ∝ φ₁ φ₂ sin θ','tacc','start')+T(340,62,'(largest at θ = 90°)','','start')+T(340,86,'eddy currents in the disc interact','','start')+T(340,104,'with the fluxes to give a driving torque','','start');
+ return svg(620,210,b)})();
+exports.idmt=(()=>{const p=P(60,26,420,200,1,20,0,10);
+ const si=x=>.14/(Math.pow(x,.02)-1),vi=x=>13.5/(x-1),ei=x=>80/(x*x-1);
+ let b=p.axes('PSM','')+T(60,16,'operating time t (s) at TMS = 1','','start')+p.curve(si,'acc',1.5,20)+p.curve(vi,'red',1.2,20)+p.curve(ei,'',1.2,20)
+ +L(p.X(10),p.Y(9.2),p.X(11.2),p.Y(9.2),'class="acc" stroke-width="2.5"')+T(p.X(11.6),p.Y(9.2)+4,'standard inverse','tacc','start')+L(p.X(10),p.Y(8.4),p.X(11.2),p.Y(8.4),'class="red" stroke-width="2.5"')+T(p.X(11.6),p.Y(8.4)+4,'very inverse','tred','start')+L(p.X(10),p.Y(7.6),p.X(11.2),p.Y(7.6),'stroke-width="2.5"')+T(p.X(11.6),p.Y(7.6)+4,'extremely inverse','','start');
+ return svg(640,265,b)})();
+exports.grading=(()=>{let b=L(30,60,640,60)+T(30,44,'source','','start');
+ const base=215,h=[[120,1.1,'A'],[290,.7,'B'],[460,.3,'C']];
+ h.forEach(([x,t,n])=>{b+=cb(x,60)+T(x,44,'relay '+n,'tacc')+L(x,67,x,base-t*100-18,dash)+`<rect x="${x-30}" y="${base-t*100}" width="60" height="${t*100}" rx="3" style="fill:currentColor;fill-opacity:.12"/>`+T(x,base-t*100-6,t.toFixed(1)+' s','tacc')});
+ b+=L(60,base,560,base)+arr(205,base-70,205,base-108,'red')+T(214,base-92,'margin 0.4 s','tred','start')+arr(600,90,600,64,'red')+T(600,106,'fault','tred')+T(600,122,'beyond C','tred')
+ +T(60,base+24,'Operating time of each relay for the fault shown:','','start')+T(60,base+42,'the one nearer the source is slower because it is the back-up.','','start');
+ return svg(700,262,b)})();
+exports.rxall=(()=>{const o=[140,230],pt=(l,a)=>[o[0]+l*Math.cos(a*Math.PI/180),o[1]-l*Math.sin(a*Math.PI/180)];
+ const zl=pt(170,75);let b=arr(o[0]-20,o[1],o[0]+330,o[1])+T(o[0]+336,o[1]+4,'R','','start')+arr(o[0],o[1]+4,o[0],20)+T(o[0]+6,16,'X','','start')
+ +arr(o[0],o[1],zl[0],zl[1],'acc')+T(zl[0]+8,zl[1]+4,'line Z_L','tacc','start')
+ +`<path d="M${o[0]-100} ${o[1]}A100 100 0 0 1 ${o[0]+100} ${o[1]}"/>`+T(o[0]-130,o[1]+20,'impedance circle','','start')
+ +(()=>{const c=pt(95,75);return circ(c[0],c[1],95,'red')+T(c[0]+100,c[1]-46,'mho','tred','start')})()
+ +L(o[0]-60,o[1]-130,o[0]+260,o[1]-130,'class="acc" stroke-dasharray="6 4"')+T(o[0]+264,o[1]-126,'reactance','tacc','start')
+ +`<ellipse cx="${o[0]+230}" cy="${o[1]-30}" rx="50" ry="26" style="fill:currentColor;fill-opacity:.12" stroke="none"/>`+T(o[0]+230,o[1]-27,'load','','middle')+T(o[0]+230,o[1]-14,'(low φ)','','middle')
+ +T(30,262,'Circles and a line on the R–X plane. The mho circle passes through','','start')+T(30,280,'the origin, so it is directional.','','start');
+ return svg(640,292,b)})();
+exports.diffsch=(()=>{const pn=(x0,t,ext)=>{let b=T(x0+130,16,t,'tacc')+`<rect x="${x0+70}" y="50" width="120" height="70" rx="6" ${dash} style="fill:none"/>`+T(x0+130,88,'protected','','middle')+T(x0+130,104,'element','','middle')
+  +L(x0,95,x0+70,95)+L(x0+190,95,x0+260,95)+circ(x0+55,95,9)+circ(x0+205,95,9)+T(x0+55,72,'CT₁','','middle')+T(x0+205,72,'CT₂','','middle')
+  +L(x0+55,104,x0+55,170)+L(x0+205,104,x0+205,170)+L(x0+55,170,x0+205,170)+rect(x0+105,155,50,30,'OC')+T(x0+130,205,'operating coil','','middle')
+  +arr(x0+8,85,x0+40,85,'red');
+  if(ext){b+=arr(x0+215,85,x0+250,85,'red')+arr(x0+66,125,x0+66,150,'acc')+arr(x0+194,150,x0+194,125,'acc')+T(x0+130,232,'external fault: secondary currents','tacc','middle')+T(x0+130,250,'circulate in the pilot loop;','tacc','middle')+T(x0+130,268,'almost nothing flows in OC','tacc','middle')}
+  else b+=arr(x0+250,85,x0+218,85,'red')+arr(x0+66,125,x0+66,150,'acc')+arr(x0+194,125,x0+194,150,'acc')+T(x0+130,232,'internal fault: both ends feed it,','tred','middle')+T(x0+130,250,'the currents add in OC','tred','middle')+T(x0+130,268,'and the relay operates','tred','middle');
+  return b};
+ return svg(640,280,pn(10,'through (external) fault',true)+pn(340,'internal fault',false))})();
+exports.diffbias=(()=>{const p=P(60,26,360,200,0,10,0,6);const K=.3,I0=.3;let b=p.axes('restraint','operating current |I₁−I₂|')
+ +p.curve(x=>K*x+I0,'red',0,10)+L(p.X(0),p.Y(I0),p.X(10),p.Y(I0),dash)+T(p.X(6.2),p.Y(I0)-6,'I₀ (minimum pick-up)','','start')
+ +T(p.X(2),p.Y(4.5),'OPERATE','tred')+T(p.X(7.6),p.Y(1.0),'RESTRAIN','tacc')+T(p.X(5.4),p.Y(K*5.4+I0)-22,'slope K (bias)','tred','start')
+ +T(60,250,'restraint current = |I₁ + I₂| / 2. Unequal CT saturation on','','start')+T(60,268,'a heavy through fault creates spill current, so the pick-up','','start')+T(60,286,'is raised in proportion to the through current.','','start');
+ return svg(600,298,b)})();
+exports.tfdiff=(()=>{const tri=(x,y)=>`<path d="M${x} ${y-14}L${x+16} ${y+12}L${x-16} ${y+12}Z"/>`;
+ let b=rect(150,40,130,70,'Y – Δ')+T(140,66,'Y','tacc','end')+T(290,66,'Δ','tacc','start')
+  +L(60,60,150,60)+L(60,90,150,90)+T(30,76,'HV','','end')+L(280,60,370,60)+L(280,90,370,90)+T(400,76,'LV','','start')
+  +circ(100,60,7)+circ(100,90,7)+circ(330,60,7)+circ(330,90,7)
+  +L(100,97,100,150)+L(330,97,330,150)+tri(100,170)+T(100,206,'CTs connected in Δ','tacc','middle')+`<path d="M330 150L330 170M330 170L312 185M330 170L348 185"/>`+T(330,206,'CTs connected in Y','tacc','middle')
+  +L(116,170,190,170)+L(270,158,270,170)+rect(190,152,130,36,'differential relay')
+  +T(20,238,'Δ-connected CTs on the star side shift the currents by 30°','','start')+T(20,256,'and remove zero sequence; Y-connected CTs on the delta side','','start')+T(20,274,'leave them as they are, so the two secondary currents match','','start')+T(20,292,'for load and external faults.','','start');
+ return svg(560,304,b)})();
+exports.inrush=(()=>{const a=Zp(60,30,440,80,0,25,-.2,3.2),b2=Zp(60,150,440,80,0,25,0,3);const dd=t=>1.6*Math.exp(-t/18);
+ const fl=t=>-Math.cos(t)+dd(t);let s=T(60,20,'core flux: offset by residual flux and the switching instant','tacc','start')+a.axes('t','')+a.fine(t=>fl(t)+1.0,'acc',0,25)+L(a.X(0),a.Y(2),a.X(25),a.Y(2),dash)+T(a.X(25)+8,a.Y(2)+4,'φ_sat','','start')
+ +T(60,140,'magnetising current: pulses of one polarity only','tred','start')+b2.axes('t','')+b2.fine(t=>Math.max(0,(fl(t)+1.0-2)*3),'red',0,25)
+ +T(60,252,'Peaks 5 to 10 times rated current, rich in 2nd harmonic,','','start')+T(60,270,'and they die away over seconds.','','start');
+ return svg(620,282,s)})();
+exports.buchholz=(()=>{let b=rect(40,120,200,100,'')+T(190,200,'tank (oil)','','middle')+rect(70,135,60,45,'core','','0.15')+rect(130,20,150,36,'conservator')
+ +L(90,120,90,38)+L(90,38,130,38)+rect(70,70,40,28,'relay')+arr(60,112,60,90,'red')+T(52,104,'gas','tred','end')
+ +T(300,90,'gas from an internal fault rises','','start')+T(300,108,'through the pipe to the conservator','','start')
+ +T(300,140,'slow gas: top float tips → alarm','tacc','start')+T(300,158,'oil surge (heavy fault): lower flap','tred','start')+T(300,176,'is pushed → trip','tred','start');
+ return svg(560,235,b)})();
+exports.genneutral=(()=>{let b=T(70,16,'stator winding','','middle')+L(70,40,70,175,'stroke-width="3"')+T(86,50,'line terminal','','start')+L(70,175,70,200)+rect(45,200,50,24,'R_n')+gnd(70,224)+T(110,216,'neutral resistor','','start')
+ +dot(70,125,'red')+T(86,129,'fault: fraction p of the winding','tred','start')+T(86,145,'measured from the neutral','tred','start');
+ const p=P(380,34,230,150,0,1,0,1.1);b+=p.axes('p','I_f / (V_ph/R_n)')+L(p.X(0),p.Y(0),p.X(1),p.Y(1),'class="red" stroke-width="2.5"')+L(p.X(0),p.Y(.3),p.X(1),p.Y(.3),dash)+L(p.X(.3),p.Y(0),p.X(.3),p.Y(.3),dash)
+  +T(p.X(1)+6,p.Y(.3)+4,'pick-up','','start')+T(p.X(.3),p.Y(0)+16,'p_min','tred')+T(p.X(.4),p.Y(.12),'I_f = p V_ph / R_n','','start')+T(p.X(0),p.Y(0)+36,'faults nearer the neutral than','tred','start')+T(p.X(0),p.Y(0)+54,'p_min are not seen','tred','start');
+ return svg(680,275,b)})();
+exports.rrrvckt=(()=>{let b=circ(50,110,16)+T(50,114,'~')+L(50,94,50,60)+L(50,60,100,60)+`<path d="M100 60a9 9 0 0 1 18 0a9 9 0 0 1 18 0a9 9 0 0 1 18 0a9 9 0 0 1 18 0"/>`+T(154,44,'L','','middle')+L(172,60,260,60)+dot(220,60)
+ +L(220,60,220,100)+L(206,100,234,100)+L(206,108,234,108)+L(220,108,220,130)+gnd(220,130)+T(250,106,'C','','start')
+ +L(260,60,320,60)+rect(300,48,40,24,'CB')+L(340,60,400,60)+L(400,60,400,130)+gnd(400,130)+L(50,126,50,150)+gnd(50,150)
+ +T(410,96,'fault','tred','start')+T(30,190,'Source voltage V_m sin ωt, system inductance L,','','start')+T(30,208,'capacitance C to earth on the source side of the breaker.','','start');
+ return svg(560,220,b)})();
+exports.rrrv=(()=>{const c=Math.PI/180;const a=Zp(60,36,420,80,0,720,-1.2,1.2);let s=T(60,20,'(a) source voltage (blue) and fault current (red, lags by almost 90°)','tacc','start')+a.axes0('θ (deg)','')+a.fine(t=>Math.sin(t*c),'acc',0,720,800)+a.fine(t=>-Math.cos(t*c),'red',0,720,800)
+ +dot(a.X(90),a.Y(0),'')+T(a.X(90)+8,a.Y(0)+16,'current zero','','start')+L(a.X(90),a.Y(0),a.X(90),a.Y(1),dash)+T(a.X(90)+6,a.Y(1)-4,'V_m','','start');
+ const b=Zp(60,180,420,90,0,3,0,2.4);const wn=2*Math.PI;s+=T(60,164,'(b) voltage across the breaker just after current zero (time expanded)','tred','start')+b.axes0('t / T_n','')
+  +b.fine(t=>1-Math.exp(-t/2.2)*Math.cos(wn*t),'red',0,3)+L(b.X(0),b.Y(1),b.X(3),b.Y(1),dash)+L(b.X(.5),b.Y(0),b.X(.5),b.Y(1.95),dash)+T(b.X(3)+8,b.Y(1)+4,'V_m','','start')+T(b.X(.5)+8,b.Y(2.2),'peak 2V_m at t = π√(LC)','','start')+L(b.X(0),b.Y(0),b.X(.22),b.Y(1.0),'class="acc" stroke-width="1.6"')+T(b.X(1.1),b.Y(1.8),'steepest slope: maximum RRRV = V_m/√(LC)','tacc','start');
+ return svg(660,290,s)})();
+exports.slepian=(()=>{const p=P(60,26,420,190,0,10,0,2.4);let b=p.axes('time after current zero','voltage')+p.curve(t=>.15+.18*t,'',0,10)+p.curve(t=>1-Math.cos(t*.65),'red',0,4.8)+p.curve(t=>1-Math.cos(t*.4),'acc',0,7.8)
+ +T(p.X(4.6),p.Y(2.18),'fast recovery: restrikes','tred','end')+T(p.X(8.2),p.Y(2.0),'slow recovery: interrupts','tacc','start')+T(p.X(6.4),p.Y(.8),'dielectric strength of the gap','','start')
+ +T(60,246,'If the recovery voltage exceeds the gap strength at any instant, the arc restrikes.','','start');
+ return svg(680,260,b)})();
+exports.chop=(()=>{const c=Math.PI/180;const a=Zp(60,36,420,70,0,100,-1.2,1.2),b2=Zp(60,170,420,80,0,100,-1.5,1.5);const ch=40;
+ let s=T(60,20,'(a) small inductive current chopped before its natural zero','tacc','start')+a.axes0('t','')+a.fine(t=>t<=ch?Math.sin(t*c*3.6):0,'acc',0,100)+L(a.X(ch),a.Y(Math.sin(ch*c*3.6)),a.X(ch),a.Y(0),'class="red" stroke-width="3"')+T(a.X(ch)+8,a.Y(Math.sin(ch*c*3.6))+4,'i_ch','tred','start')
+ +T(60,152,'(b) trapped energy ½Li² moves into C: v = i_ch √(L/C)','tred','start')+b2.axes0('t','')+b2.fine(t=>t<ch?0:Math.exp(-(t-ch)/40)*Math.cos((t-ch)*.4),'red',0,100)
+ +T(b2.X(ch)+10,b2.Y(1.3),'peak i_ch √(L/C)','tred','start');
+ return svg(600,265,s)})();
+exports.sf6puffer=(()=>{let b=L(20,95,150,95,'stroke-width="5"')+T(80,80,'fixed contact','','middle')
+ +`<path d="M150 95l6-8l6 16l6-16l6 16l6-8"/>`+T(168,124,'arc','tred','middle')
+ +rect(190,55,160,80,'')+rect(190,82,40,26,'nozzle')+L(350,95,430,95,'stroke-width="5"')+T(415,122,'moving contact rod','','middle')+T(270,45,'moving cylinder (moves right to open)','','middle')
+ +L(310,55,310,135,'stroke-width="3"')+T(310,152,'fixed piston','','middle')+arr(300,70,238,88,'acc')
+ +T(255,182,'gas squeezed between cylinder and piston','tacc','middle')+T(255,200,'blows through the nozzle across the arc','tacc','middle')
+ +T(470,100,'SF₆ captures free electrons,','','start')+T(470,118,'so the gap recovers strength','','start')+T(470,136,'very fast after current zero','','start');
+ return svg(700,215,b)})();
+exports.vacuum=(()=>{let b=rect(100,30,100,150,'')+L(150,10,150,100,'stroke-width="5"')+L(150,110,150,195,'stroke-width="5"')+rect(125,92,50,20,'')+T(150,106,'arc','tred','middle')
+ +`<path d="M130 195L170 195M130 201L170 201M130 207L170 207"/>`
+ +T(230,40,'ceramic or glass envelope,','','start')+T(230,56,'pressure about 10⁻⁶ torr','','start')+T(230,100,'arc burns in metal vapour,','','start')+T(230,118,'which condenses on a shield','','start')+T(230,136,'at current zero: fast recovery','','start')
+ +T(230,170,'fixed contact above, moving contact below','','start')+T(230,190,'with a bellows to keep the seal','','start');
+ return svg(540,215,b)})();
+exports.inscoord=(()=>{const p=P(60,26,380,190,0,100,0,2.6);const sg=t=>2.7*(Math.exp(-t/60)-Math.exp(-t/1.2));let b=p.axes('t (µs)','voltage (pu)')+p.curve(sg,'red',0,100)
+ +p.curve(t=>Math.min(1.2,sg(t)),'acc',0,100)+L(p.X(0),p.Y(1.2),p.X(100),p.Y(1.2),dash)+L(p.X(0),p.Y(1.6),p.X(100),p.Y(1.6),dash)
+ +T(p.X(100)+8,p.Y(1.2)+4,'arrester protective level','tacc','start')+T(p.X(100)+8,p.Y(1.6)+4,'equipment BIL','','start')+arr(p.X(86),p.Y(1.2),p.X(86),p.Y(1.6),'')+arr(p.X(86),p.Y(1.6),p.X(86),p.Y(1.2),'')+T(p.X(86)-8,p.Y(1.4)+4,'margin','','end')
+ +T(p.X(30),p.Y(2.3),'incoming surge (red)','tred','start')+T(p.X(30),p.Y(.5),'clipped by the arrester (blue)','tacc','start');
+ return svg(680,250,b)})();

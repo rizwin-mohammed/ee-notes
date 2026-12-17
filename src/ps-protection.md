@@ -1,146 +1,267 @@
 # Protection and switchgear
 
+Protection is the part of a power system that must work *rarely but perfectly*. This page builds it from the bottom up: instrument transformers that give a safe copy of the system quantities, relays that turn them into a decision, and circuit breakers that carry out the decision. Every characteristic is derived from first principles. Fault currents come from the [Faults](ps-faults.html) page, and the voltage rises that breakers and arresters must handle from [Transmission lines](ps-transmission-lines.html) and [Cables and corona](ps-cables-corona.html).
+
 ## Conventions and symbols
 
-| Symbol | Meaning |
-|---|---|
-| CT, PT | current and potential transformers |
-| PSM, TMS | plug setting multiplier, time multiplier setting |
-| $Z_R$ | relay reach impedance |
-| RRRV | rate of rise of restriking voltage |
-| $L,C$ | source-side inductance and capacitance seen by a breaker |
+| Symbol | Meaning | Unit |
+|---|---|---|
+| CT, PT (VT), CVT | current, potential and capacitor voltage transformers | – |
+| $K_n$ | nominal CT ratio (e.g. 400/5 gives $K_n=80$) | – |
+| $I_p$, $I_s$, $I_e$ | primary, secondary and exciting currents of a CT | A |
+| PSM | plug setting multiplier $=$ fault current seen by relay ÷ pick-up current | – |
+| TMS | time multiplier setting | – |
+| $Z_R$ | relay reach (impedance setting) | Ω |
+| $L$, $C$ | source-side inductance and capacitance seen by a breaker | H, F |
+| $V_m$ | peak of the phase voltage | kV |
+| RRRV | rate of rise of restriking (recovery) voltage | kV/µs |
+| BIL | basic insulation level (lightning impulse withstand) | kV |
+
+Tags used below: <span class="tag">GATE</span>, <span class="tag">PSC / KSEB</span>, <span class="tag">IES</span>, <span class="tag">ISRO</span>.
 
 ## The idea first
 
-Protection answers two questions: is there a fault, and is it mine? Instrument transformers give a safe copy of current and voltage; each relay compares it with a rule, and breakers then isolate as little as possible.
+Protection answers two questions: *is there a fault?* and *is it in my zone?* Instrument transformers give a safe, scaled copy of current and voltage. Each relay compares that copy with a rule and, if the rule is violated, sends a trip signal. The circuit breaker then opens and clears the fault, taking out as little of the system as possible.
 
-## Qualities of protection
+{{fig:pzones|The system is divided into overlapping protection zones. Every zone is bounded by circuit breakers so that a fault inside it is isolated and the rest keeps running.}}
 
-**Selectivity** (trip only the faulty part), **speed**, **sensitivity** (see the smallest fault), **reliability** (dependability and security), and simplicity/economy. **Primary** protection acts first; **backup** acts if it fails. Unit protection covers a defined zone (differential); non-unit does not (overcurrent, distance).
+### Qualities of protection
+
+- **Selectivity**: trip only the faulty part.
+- **Speed**: clear the fault before equipment is damaged or stability is lost (see [Stability](ps-stability.html)).
+- **Sensitivity**: detect the smallest fault current that matters.
+- **Reliability**: *dependability* (it operates when it should) and *security* (it does not operate when it should not).
+- Simplicity and economy.
+
+**Primary** protection acts first; **backup** acts if the primary fails. **Unit protection** covers a defined zone only (differential). **Non-unit protection** has no sharp boundary and is graded by time or distance (overcurrent, distance).
 
 ## Instrument transformers
 
 | | CT | PT / CVT |
 |---|---|---|
-| Connection | in series | in parallel |
-| Secondary | 5 A or 1 A | 110 V |
+| Connection | in series with the line | in parallel |
+| Secondary | 5 A or 1 A | 110 V (line) or 63.5 V (phase) |
 | Never | open the secondary | short the secondary |
-| Error cause | exciting current | winding impedance and burden |
+| Main error cause | exciting current | winding impedance and burden |
 
-:::derive Why an open CT secondary is dangerous
-1. Normally secondary AT cancel almost all primary AT
-2. Open the secondary: cancellation is lost
-3. Whole primary current magnetises the core
-4. Core saturates
-5. A very high peaked voltage appears: danger
+### CT ratio and phase error (derived)
+
+{{fig:ctphasor|Phasor diagram of a current transformer. The exciting current $I_e$ makes the primary current differ from $K_nI_s$ in size and angle.}}
+
+:::derive CT errors
+1. A CT with turns ratio $N_s/N_p=K_n$ would give exactly $I_p=K_nI_s$ if the core needed no magnetising current. In practice some primary ampere-turns are used to magnetise the core: $I_p=K_nI_s+I_e$ (vectors, all referred to the primary)
+2. The secondary current drives the burden (the connected load plus winding): the induced emf is $E=I_sZ_s$. For an inductive burden of angle $\alpha$, $E$ leads $I_s$ by $\alpha$
+3. The exciting current has two parts: the core-loss component $I_c$, in phase with $E$, and the magnetising component $I_m$, lagging $E$ by $90^\circ$
+4. Resolve $I_e$ along $K_nI_s$: $\;I_{e\parallel}=I_c\cos\alpha+I_m\sin\alpha$. Perpendicular component (leading): $\;I_{e\perp}=I_c\sin\alpha-I_m\cos\alpha$
+5. Ratio error $=\dfrac{K_nI_s-I_p}{I_p}\approx-\dfrac{I_c\cos\alpha+I_m\sin\alpha}{I_p}$. The CT reads **low**
+6. Phase error $\delta\approx\dfrac{I_m\cos\alpha-I_c\sin\alpha}{I_p}$ radians (secondary leads the primary)
+7. $I_m$ and $I_c$ grow with $E$ and with core saturation, so errors are small only while the burden is light and the core is unsaturated
 :::
 
-Ratio error $=\dfrac{K_nI_s-I_p}{I_p}\times100$. Protection CTs (class 5P, PS) must not saturate at fault current; metering CTs should saturate early.
+Protection CTs are rated by *accuracy limit factor* and class, for example **5P20, 15 VA**: error not more than 5% (composite) up to 20 times rated current with a 15 VA burden. At 5 A secondary this is $Z_b=15/5^2=0.6\ \Omega$. Metering CTs are designed to saturate early (protecting the meters). **Class PS** CTs are specified by knee-point voltage $V_k\ge I_f(R_{ct}+R_b)$ for use in differential schemes.
 
-## Electromagnetic relays
+### Why an open CT secondary is dangerous (derived)
 
-**Induction disc torque:** two fluxes displaced by angle $\theta$ give
+{{fig:ctsat|With the secondary open, the flux is driven into saturation. The induced voltage is the slope of the flux, so it is nearly zero while the core is saturated and has tall narrow spikes at each flux zero crossing.}}
 
-$$T\propto\phi_1\phi_2\sin\theta$$
+:::derive Open-circuited CT
+1. In normal operation the secondary ampere-turns almost cancel the primary ampere-turns, so the net magnetising force is small, the flux is small, and the secondary emf is only $I_sZ_s$ (a few volts)
+2. If the secondary is opened, $I_s=0$ and the secondary can no longer oppose the primary: the whole primary current acts as magnetising current
+3. The flux tries to rise to a very large value and saturates the core. The flux becomes flat-topped
+4. The induced voltage is $e=N_s\,\dfrac{d\phi}{dt}$. It is almost zero while the flux is flat, but at each zero crossing of the flux the slope is enormous, so $e$ has narrow spikes of several kilovolts
+5. These spikes endanger the insulation and personnel; the core also overheats from the large flux. The secondary of a live CT must therefore be shorted before the burden is disconnected
+:::
 
-:::derive
-1. Relay force $\propto$ (flux)²
-2. Current coil: $K_1I^2$
-3. Voltage coil: $K_2V^2$
-4. Both interacting: $K_3VI\cos(\theta-\tau)$
-5. Spring: $K_4$
-6. Each relay type keeps only some terms (a model)
+### Voltage transformers
+
+A **PT** is an ordinary transformer with a small burden. At 132 kV and above a **capacitor voltage transformer (CVT)** is cheaper: a capacitor divider gives an intermediate voltage, which a small transformer steps down.
+
+:::derive CVT divider and tuning
+1. Capacitors $C_1$ (to line) and $C_2$ (to earth) in series: $V_2=V_1\dfrac{C_1}{C_1+C_2}$ ($C_2$ is the larger capacitance, so it carries the smaller voltage, and the tap is taken across it)
+2. Any burden current drawn from the tap causes a drop across the Thevenin impedance of the divider, which is capacitive. A tuning reactor $L$ in series with the output is chosen to cancel that reactance at 50 Hz, so the ratio does not depend on the burden
+3. The Thevenin source seen at the tap has capacitance $C_1+C_2$ (the two in parallel)
+4. Resonance: $\omega^2L(C_1+C_2)=1$, i.e. $L=\dfrac{1}{\omega^2(C_1+C_2)}$
+5. The same capacitors serve **power-line carrier communication** and carrier protection signals
+:::
+
+## Relay fundamentals
+
+### The induction disc (derived)
+
+{{fig:induction|An induction relay element. Two fluxes displaced in time and space act on eddy currents they induce in the disc.}}
+
+:::derive Torque from two fluxes
+1. Let the two fluxes through the disc be $\phi_1=\phi_{1m}\sin\omega t$ and $\phi_2=\phi_{2m}\sin(\omega t-\theta)$ ($\phi_2$ lags by $\theta$, for instance because it passes through a shading ring)
+2. The disc is a thin conducting sheet. Each flux induces eddy currents proportional to its rate of change: $i_1\propto\dfrac{d\phi_1}{dt}=\omega\phi_{1m}\cos\omega t$ and $i_2\propto\omega\phi_{2m}\cos(\omega t-\theta)$
+3. Force on the disc is flux times the eddy current from the other pole: $F\propto\phi_1i_2-\phi_2i_1$ (the two pole forces act in opposite directions around the disc axis)
+4. Average of $\sin\omega t\cos(\omega t-\theta)$ over a cycle is $\tfrac12\sin\theta$. The average of $\sin(\omega t-\theta)\cos\omega t$ is $-\tfrac12\sin\theta$
+5. $T\propto\omega\phi_{1m}\phi_{2m}\big[\tfrac12\sin\theta-(-\tfrac12\sin\theta)\big]=\omega\phi_{1m}\phi_{2m}\sin\theta$
+6. So the torque is $T\propto\phi_1\phi_2\sin\theta$: zero if the fluxes are in phase, maximum at $90^\circ$. This is why the disc turns in the direction of the *lagging* flux
+:::
+
+### The universal torque equation (derived)
+
+:::derive Combining current and voltage coils
+1. An attracted-armature (electromagnet) relay has a force proportional to the square of the total flux
+2. If one coil carries current $I$ (flux $\propto I$) and another carries a voltage $V$ (flux $\propto V$, which lags $V$ by almost $90^\circ$ in a coil), the total flux is a phasor sum. Its square, averaged over a cycle, is $K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)$, where $\theta$ is the angle between $V$ and $I$ and $\tau$ is a constant set by the design (the "maximum torque angle")
+3. A control spring contributes a constant $K_4$ (opposing operation)
 :::
 
 :::result Universal torque equation
 $$T=K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)+K_4$$
+Operation occurs when $T>0$. Each relay type uses only some of the terms. Signs of $K_2$ and $K_4$ are made negative where they should oppose operation.
 :::
+
+:::derive Characteristics of each relay
+1. **Overcurrent**: keep $K_1I^2$ and the spring: $K_1I^2-K_4>0$ gives $I>\sqrt{K_4/K_1}$, the pick-up current
+2. **Directional**: keep $K_3VI\cos(\theta-\tau)>0$: operates when the current's angle relative to the voltage lies within $\pm90^\circ$ of $\tau$ (power flows the "forward" way)
+3. **Impedance**: $K_1I^2-K_2V^2>0$. Divide by $I^2$ and write $Z=V/I$: $\;K_1>K_2Z^2$, i.e. $|Z|<\sqrt{K_1/K_2}=Z_{set}$. A **circle centred at the origin** in the R–X plane
+4. **Mho** (admittance): $K_3VI\cos(\theta-\tau)-K_2V^2>0$. Divide by $VI$: $K_3\cos(\theta-\tau)>K_2\dfrac VI$, so $\;|Z|<\dfrac{K_3}{K_2}\cos(\theta-\tau)$. That is a circle through the origin whose diameter makes angle $\tau$ with the R-axis (the polar equation of such a circle). Inherently directional
+5. **Reactance**: $K_1I^2-K_3VI\cos(\theta-90^\circ)>0$, and $\cos(\theta-90^\circ)=\sin\theta$. Divide by $I^2$: $K_1>K_3Z\sin\theta=K_3X$, so $X<K_1/K_3$: a horizontal straight line in the R–X plane, unaffected by resistance
+:::
+
+{{fig:rxall|The three distance characteristics on the R–X plane, with the line impedance and a heavy-load region.}}
 
 | Relay | Terms kept | Operates when |
 |---|---|---|
 | Overcurrent | $K_1$, spring | $I>I_{pickup}$ |
 | Directional | $K_3$ | power flows one way |
 | Impedance | $+I^2$, $-V^2$ | $\lvert Z\rvert<Z_{set}$ |
-| Reactance | $+I^2$, $-VI$ (τ = 90°) | $X<X_{set}$ |
-| Mho | $+VI$, $-V^2$ | inside circle through origin |
+| Reactance | $+I^2$, $-VI\sin\theta$ | $X<X_{set}$ |
+| Mho | $+VI$, $-V^2$ | $Z$ inside the circle through the origin |
 
 ## Overcurrent relays
 
-$$\text{PSM}=\frac{\text{fault current in primary}}{\text{plug setting current}\times\text{CT ratio}},\qquad t=t_{\text{curve at TMS=1}}\times\text{TMS}$$
+$$\text{PSM}=\frac{\text{fault current in the relay coil}}{\text{pick-up (plug setting) current}}=\frac{I_{fault}/K_n}{I_{plug}},\qquad t=t_{\text{curve at TMS 1}}\times\text{TMS}$$
 
-:::derive
-1. These curves are standard definitions (IEC 60255)
-2. Not derived from a circuit
-3. Shape imitates heating
-4. $t\propto1/(\text{PSM}^\alpha-1)$; $\alpha=2$ matches $I^2t$
+**Plug setting** (PS) changes the pick-up current (by selecting the number of coil turns, typically 50% to 200% in 25% steps). **Time multiplier setting** scales the operating time (by changing the disc travel). The pick-up is chosen above the maximum load current (about 125–150% of it) and below the minimum fault current.
+
+{{fig:idmt|Standard inverse-definite-minimum-time curves. All of them fall with PSM and flatten at a finite minimum.}}
+
+:::derive IDMT curves
+1. The shape follows the heating of a conductor: $I^2t\approx$ constant would give $t\propto1/I^2$, the *extremely inverse* shape
+2. The IEC 60255 family is written as $\;t=\text{TMS}\times\dfrac{k}{\text{PSM}^{\alpha}-1}$
+3. The "$-1$" makes the time infinite at PSM $=1$ (no operation at pick-up)
+4. Constants: standard inverse $k=0.14$, $\alpha=0.02$; very inverse $k=13.5$, $\alpha=1$; extremely inverse $k=80$, $\alpha=2$; long-time inverse $k=120$, $\alpha=1$
 :::
 
-:::result IEC standard inverse (IDMT)
+:::result IEC standard inverse
 $$t=\text{TMS}\times\frac{0.14}{\text{PSM}^{0.02}-1}$$
-Very inverse: $13.5/(\text{PSM}-1)$. Extremely inverse: $80/(\text{PSM}^2-1)$.
+Very inverse $13.5/(\text{PSM}-1)$; extremely inverse $80/(\text{PSM}^2-1)$.
 :::
 
-Grading margin between successive relays is about 0.3–0.4 s.
+### Reset and grading
 
-### Relay terms and radial feeder grading <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
+- **Pick-up** is the least actuating quantity that makes the relay operate; **reset (drop-off)** is the level at which it returns. Reset ratio $=$ reset ÷ pick-up (about 0.9 for induction relays).
+- Required TMS $=$ required time ÷ time on the TMS 1 curve at the same PSM.
 
-- **Pick-up value:** the least actuating quantity at which the relay operates. **Reset (drop-off) value:** the level at which it returns. Reset ratio = reset/pick-up, a little below 1 (about 0.9 for induction disc relays; lower for attracted armature types).
-- **Plug setting** changes the pick-up current (turns of the coil); **time multiplier setting** changes the disc travel, so it scales the time. Required TMS = required time ÷ time on the TMS = 1 curve at the same PSM.
+{{fig:grading|Time grading of three relays on a radial feeder. Each relay nearer the source is set slower by the grading margin.}}
+
+:::derive Grading margin
+1. The relay nearer the source (A) is the backup for the one downstream (B). A must not trip before B has had time to clear the fault
+2. Time for B to clear: relay operating time $t_B$ plus the breaker opening time (about 0.1 s for a 5-cycle breaker)
+3. Add the **overshoot** of A (its disc still turns after the fault is cleared, about 0.05–0.1 s), the errors of both relays (about 7% each of the operating time) and a safety margin
+4. Total: typically $\Delta t\approx0.3$–$0.5$ s for electromechanical relays, less for numerical relays
+5. $t_A=t_B+\Delta t$ at the highest fault current that flows through both
+:::
 
 | Grading | Setting | Weakness |
 |---|---|---|
-| time graded (definite time) | same current, time largest near the source | heaviest faults, near the source, are cleared slowest |
-| current graded (instantaneous) | higher pick-up near the source | fault currents at the two ends of a section are nearly equal, so zones are uncertain |
-| time–current graded (IDMT) | inverse curves with a grading margin | best compromise; used on radial feeders |
+| time (definite time) | same current setting, time largest near source | the heaviest faults, near the source, are cleared slowest |
+| current (instantaneous) | pick-up higher near source | fault current at the two ends of a short section is nearly equal, so zones are uncertain |
+| time–current (IDMT) | inverse curves with a grading margin | best compromise; used on radial feeders |
 
-The relay **farthest** from the source is set fastest. A ring main or parallel feeders need **directional** relays as well.
+The relay **farthest** from the source is set fastest. Ring mains and parallel feeders also need **directional** overcurrent relays.
 
 :::derive Example: setting two IDMT relays
-1. Downstream relay B: PSM 10, TMS 0.1: $t_B=0.1\times\dfrac{0.14}{10^{0.02}-1}=0.30$ s
-2. Margin 0.4 s: relay A must take 0.70 s for the same fault
-3. If A sees PSM 8: time at TMS 1 is $0.14/(8^{0.02}-1)=3.30$ s
-4. TMS of A $=0.70/3.30=0.21$
+1. Downstream relay B: PSM 10, TMS 0.1: $t_B=0.1\times\dfrac{0.14}{10^{0.02}-1}=0.1\times2.97=0.30$ s
+2. With a margin of 0.4 s, relay A must take $0.70$ s for the same fault
+3. If A sees PSM 8: time at TMS 1 is $0.14/(8^{0.02}-1)=3.29$ s
+4. TMS of A $=0.70/3.29=0.21$
 :::
 
 ## Distance protection
 
-{{fig:zones|Stepped zones of relay at A.}}
+A distance relay measures $Z=V/I$ at its location. For a fault on a uniform line, $Z$ is proportional to the distance to the fault, so the relay's reach is the same in ohms, whatever the source strength.
 
-- Zone 1: 80–90% of the line, instantaneous.
-- Zone 2: the rest plus up to 50% of the next, about 0.3–0.5 s.
-- Zone 3: backup, about 1 s.
+:::derive Relay reach in secondary ohms
+1. Primary impedance of the protected line section: $Z_p=V_p/I_p$
+2. The relay sees $V_s=V_p/K_{PT}$ and $I_s=I_p/K_n$ (CT ratio $K_n$, PT ratio $K_{PT}$)
+3. $Z_s=\dfrac{V_s}{I_s}=Z_p\cdot\dfrac{K_n}{K_{PT}}$
+:::
 
-{{fig:rx|Characteristics on the R–X plane.}}
+Example: a 100 km line, $0.4\ \Omega$/km, $Z_p=40\ \Omega$. Zone 1 at 80%: $32\ \Omega$. With CT 1000/5 ($K_n=200$) and PT 132 kV/110 V ($K_{PT}=1200$): $Z_s=32\times200/1200=5.33\ \Omega$.
+
+{{fig:zones|Stepped distance zones of the relay at A.}}
+
+- **Zone 1**: 80–90% of the line, instantaneous (the margin allows for CT/PT errors, so the relay never reaches into the next line).
+- **Zone 2**: the rest of the line plus up to 50% of the next one, about 0.3–0.5 s.
+- **Zone 3**: backup, covers the next line fully, about 1 s.
 
 | Relay | Use | Weakness |
 |---|---|---|
-| Reactance | short lines; ignores arc resistance | not directional |
-| Mho | long lines; directional, resists power swings | under-reaches on arc resistance |
-| Impedance | medium lines | needs a directional unit |
+| Reactance | short lines; ignores arc resistance | not directional (needs a directional unit) |
+| Mho | long lines; directional, resists power swings | under-reaches when arc resistance is high |
+| Impedance | medium lines | needs a directional unit, affected by arc resistance |
 
-**Under-reach** with infeed from another source between relay and fault. Power swings may enter the zones; blinders and swing blocking are used.
+:::derive Under-reach due to infeed
+1. Source A is at the relay; line $A$–$J$ has impedance $Z_1$ and line $J$–$F$ to the fault has $Z_2$. A second source at junction $J$ feeds a current $I_2$ into the fault in addition to $I_1$ from A
+2. Voltage at the relay: $V_A=I_1Z_1+(I_1+I_2)Z_2$
+3. Apparent impedance: $Z_{app}=\dfrac{V_A}{I_1}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$
+4. This is larger than the true $Z_1+Z_2$, so the fault appears farther away: the relay **under-reaches**. Example $Z_1=10$, $Z_2=20$, $I_2/I_1=0.5$: true 30 Ω, apparent 40 Ω
+:::
+
+**Arc resistance** adds to $R$ and pushes the apparent impedance sideways; a reactance relay (a horizontal line) ignores it. **Power swings** make $Z$ move slowly across the R–X plane; blinders and out-of-step blocking prevent tripping. **Load encroachment:** under heavy load at low voltage $Z_{load}=V^2/S^*$ can fall inside a mho zone 3 and trip a healthy line (for 132 kV and 100 MVA, $Z_{load}\approx174\ \Omega$). Remedies: load blinders, lens or quadrilateral characteristics.
 
 ## Differential protection
 
-Compares currents at both ends of the protected zone (Merz-Price).
+{{fig:diffsch|Merz–Price circulating-current protection. For an external fault the CT secondary currents circulate and cancel; for an internal fault they add in the operating coil.}}
 
-:::derive Percentage bias
-1. Heavy external fault: CTs saturate unequally
-2. Spill current flows in the operating coil
-3. Restraining coil carries the average current
-4. Pickup rises with through current
-5. So the relay stays stable
+Compare the currents entering and leaving the protected element. If $I_1-I_2\ne0$, current is leaking inside the zone, so there is a fault.
+
+:::derive Why the bias (restraint) is needed
+1. On a heavy external fault the CTs carry very large currents. Their exciting currents differ (the two cores saturate differently), so $I_{s1}\ne I_{s2}$
+2. The difference, **spill current**, flows in the operating coil although there is no internal fault
+3. Spill current grows with the through current. A fixed pick-up would have to be set above the worst spill, and would make the relay insensitive to small internal faults
+4. A **restraining coil** carries the average (through) current $|I_1+I_2|/2$
+5. The relay operates only if $|I_1-I_2|>K\dfrac{|I_1+I_2|}{2}+I_0$. The pick-up therefore rises with the through current ($K$ is the percentage bias, 10–50%) and is small ($I_0$) at light load
 :::
+
+{{fig:diffbias|Operating characteristic of a percentage-biased differential relay.}}
 
 :::result Operate when
 $$|I_1-I_2|>K\frac{|I_1+I_2|}{2}+I_0$$
 :::
 
-**Transformer differential:** CTs are connected in Δ on the Y side and Y on the Δ side to correct the 30° shift and block zero sequence. **Magnetising inrush** is rich in **second harmonic**, used for restraint; over-fluxing gives fifth harmonic.
+### Transformer differential
 
-**Buchholz relay:** gas-operated, in the pipe between tank and conservator of oil transformers. Slow gas gives an alarm; an oil surge trips.
+{{fig:tfdiff|CT connections for a star–delta transformer. They correct the $30^\circ$ phase shift and the zero-sequence current difference.}}
 
-## Generator and busbar protection
+:::derive CT ratio selection for a 30 MVA 132/33 kV Y–Δ transformer
+1. Line currents: HV $I_Y=\dfrac{30\times10^6}{\sqrt3\times132\,000}=131.2$ A. LV $I_\Delta=\dfrac{30\times10^6}{\sqrt3\times33\,000}=524.9$ A
+2. The Δ side of the transformer has line currents $30^\circ$ out of phase with the Y side. To compensate, connect the CTs on the **Y side in Δ** and the CTs on the **Δ side in Y**. A Δ connection of CTs also traps zero-sequence current, so an external earth fault on the star side does not cause a false trip
+3. Choose the LV CT ratio first: $600/5$ ($K_\Delta=120$): secondary current $524.9/120=4.37$ A
+4. The Δ-connected CTs on the HV side produce a line current $\sqrt3$ times their secondary current. For the same 4.37 A: CT secondary $=4.37/\sqrt3=2.53$ A, so $K_Y=131.2/2.53=52$ (a 260/5 CT)
+5. In general: CT ratio on the Δ-connected side is $\dfrac{1}{\sqrt3}$ of what the line current alone would suggest
+:::
+
+**Magnetising inrush** appears when the transformer is energised. If it is switched on at a voltage zero with residual flux, the flux is the integral of voltage and starts offset.
+
+{{fig:inrush|Inrush current. The offset flux drives the core into saturation for part of each cycle, producing large unidirectional current pulses.}}
+
+:::derive Size of the inrush
+1. Voltage $v=V_m\sin\omega t$ switched on at $t=0$. Flux $\phi=\int v\,dt=\dfrac{V_m}{\omega}(1-\cos\omega t)+\phi_r$, where $\phi_r$ is the residual flux
+2. The steady-state peak flux is $\phi_m=V_m/\omega$. The flux now swings from $\phi_r$ up to $2\phi_m+\phi_r$
+3. Transformers are designed with the normal peak just below the knee ($\approx1.1$–$1.2\,\phi_{rated}$). Reaching $2\phi_m+\phi_r$ drives the core deep into saturation, where the magnetising current jumps by a factor of 10 or more
+4. The current is then a train of narrow pulses of one polarity, large (5 to 10 times full load), decaying over many cycles
+5. Such a wave has a strong **second harmonic** (15–60% of the fundamental). The differential relay is restrained when the 2nd-harmonic share is above about 15%. Over-fluxing (excess V/f) instead gives **5th** harmonic
+:::
+
+{{fig:buchholz|A Buchholz relay in the pipe between the transformer tank and the conservator.}}
+
+**Buchholz relay:** gas-operated, fitted in the pipe between tank and conservator of oil transformers above about 500 kVA. Slow gas from a minor fault tips the top float (alarm); an oil surge from a severe fault pushes the lower flap (trip). It detects only *internal* faults, including those below oil level that other protection may miss.
+
+## Generator, motor and busbar protection
 
 | Fault or condition | Protection |
 |---|---|
@@ -148,32 +269,69 @@ $$|I_1-I_2|>K\frac{|I_1+I_2|}{2}+I_0$$
 | Stator earth fault | earth-fault relay on neutral; 100% schemes use third harmonic |
 | Rotor earth fault | DC or AC injection |
 | Loss of excitation | offset mho |
-| Unbalanced load | negative sequence relay |
-| Prime mover failure (motoring) | reverse power |
+| Unbalanced load | negative-sequence relay |
+| Prime-mover failure (motoring) | reverse power |
 | Out of step | impedance trajectory |
-| Busbar | high-impedance differential |
+| Busbar | high-impedance or biased differential |
+| Motor overload | thermal relay |
+| Motor single-phasing | negative-sequence relay |
 
-A resistance-earthed star winding cannot be protected for 100% of its turns by differential: the unprotected fraction near the neutral is $p=\dfrac{I_{pickup}R_n}{V_{ph}}$.
+{{fig:genneutral|Earth-fault protection of a resistance-earthed generator winding. The fault current falls to zero near the neutral, so a fraction of the winding is unprotected.}}
 
-**Static and numerical relays** use amplitude or phase comparators, or digitise signals and extract phasors by DFT. Advantages: low burden, self-check, multiple functions, event records.
+:::derive Unprotected fraction of the winding
+1. A fault at a fraction $p$ of the winding measured from the neutral sees only the voltage of that part: $pV_{ph}$
+2. Neglecting the winding impedance, the fault current is limited by the neutral resistor: $I_f=\dfrac{pV_{ph}}{R_n}$
+3. The relay picks up when $I_f\ge I_{pk}$ (primary pick-up current)
+4. The faults not seen are those with $p<p_{min}=\dfrac{I_{pk}R_n}{V_{ph}}$. This is the **unprotected fraction** near the neutral
+:::
+
+Example: 11 kV generator, $R_n=10\ \Omega$, primary pick-up 200 A: $p_{min}=\dfrac{200\times10}{6351}=31.5\%$.
+
+**Static and numerical relays** replace the electromagnetic torque by amplitude or phase comparators, or digitise the signals and compute phasors by DFT. Advantages: low burden, self-checking, many functions in one device, event records, communication.
 
 ## Circuit breakers
 
-The arc is extinguished at a current zero, if the gap recovers dielectric strength faster than the recovery voltage rises.
+The arc is extinguished at a **current zero**. After that, the voltage across the opening contacts rises (the *recovery voltage*). The arc re-ignites unless the gap recovers its dielectric strength faster than the recovery voltage rises.
 
-:::derive Restriking voltage
-1. Fault interrupted at current zero
-2. Source is then at its peak $V_m$
-3. Capacitor charges through $L$
-4. $v_c=V_m\left(1-\cos\dfrac{t}{\sqrt{LC}}\right)$
-5. Peak $=2V_m$
+### The restriking transient (derived)
+
+{{fig:rrrvckt|Simplified circuit seen by a breaker. $L$ is the source inductance and $C$ the capacitance to earth on the source side.}}
+
+:::derive Restriking voltage and RRRV
+1. Before the current zero the arc voltage is small and the capacitor is almost uncharged. The fault current in an inductive circuit lags the source voltage by almost $90^\circ$, so when the current is zero the source voltage is at its **peak** $V_m$
+2. After the current is interrupted, $L$ and $C$ form a series circuit driven by the source: $\;L\dfrac{di}{dt}+v_C=V_m$ with $i=C\dfrac{dv_C}{dt}$
+3. Substitute: $LC\dfrac{d^2v_C}{dt^2}+v_C=V_m$. Initial conditions $v_C(0)=0$ and $\dfrac{dv_C}{dt}(0)=0$ (current is zero)
+4. Solution: $\;v_C=V_m\Big(1-\cos\dfrac{t}{\sqrt{LC}}\Big)=V_m(1-\cos\omega_nt)$ with $\omega_n=\dfrac1{\sqrt{LC}}$
+5. Peak when $\cos\omega_nt=-1$: $v_{max}=2V_m$ at $t=\pi\sqrt{LC}$. Natural frequency $f_n=\dfrac1{2\pi\sqrt{LC}}$
+6. Rate of rise: $\dfrac{dv_C}{dt}=V_m\omega_n\sin\omega_nt$. Maximum at $\omega_nt=90^\circ$: $\;\text{RRRV}_{max}=\dfrac{V_m}{\sqrt{LC}}$. Average to the peak: $\dfrac{2V_m}{\pi\sqrt{LC}}$
 :::
+
+{{fig:rrrv|Source voltage and current, and the expanded restriking voltage across the breaker after current zero.}}
 
 :::result
-Peak $=2V_m$ at $t=\pi\sqrt{LC}$. Natural frequency $f_n=\dfrac1{2\pi\sqrt{LC}}$. Maximum RRRV $=\dfrac{V_m}{\sqrt{LC}}$. RRRV depends on $L$ and $C$ of the system.
+Peak $=2V_m$ at $t=\pi\sqrt{LC}$. $f_n=\dfrac1{2\pi\sqrt{LC}}$. $\text{RRRV}_{max}=\dfrac{V_m}{\sqrt{LC}}$; average RRRV $=\dfrac{2V_m}{\pi\sqrt{LC}}$.
 :::
 
-**Current chopping** (small inductive current broken before zero): $\;v=i_{ch}\sqrt{L/C}$. **Resistance switching** damps the transient; critical damping needs $R=\tfrac12\sqrt{L/C}$.
+In practice resistance damps the oscillation so the peak is about $1.4$–$1.6\,V_m$. The first pole to clear a three-phase unearthed fault sees $1.5$ times the phase voltage. The **active recovery voltage** is $V_m\sin\phi$ at the instant of current zero ($\phi$ = angle of the fault current), so **low-power-factor faults** are the hardest to interrupt.
+
+### Re-striking: the race
+
+{{fig:slepian|Slepian's view: the arc re-strikes if the recovery voltage rises above the dielectric strength of the gap at any instant.}}
+
+Two models explain it. **Slepian**: a race between dielectric recovery and recovery voltage. **Cassie–Mayr**: energy balance, heat generated in the arc versus heat removed.
+
+### Current chopping and resistance switching (derived)
+
+{{fig:chop|A small inductive current interrupted before its natural zero traps magnetic energy in $L$.}}
+
+:::derive Chopping voltage and damping resistor
+1. A current $i_{ch}$ is forced to zero at the instant of chopping, so the energy $\tfrac12Li_{ch}^2$ is trapped in the inductance
+2. That energy goes into the capacitance (neglecting loss and the earlier charge on $C$): $\tfrac12Li_{ch}^2=\tfrac12Cv^2$
+3. $v=i_{ch}\sqrt{\dfrac LC}$. For a transformer magnetising current (large $L$, small $C$) this can reach many times the rated voltage
+4. A resistor $R$ in parallel with the contacts damps the oscillation. The circuit is critically damped when $R=\tfrac12\sqrt{L/C}$. Below that value the transient is non-oscillatory and the rate of rise is limited
+:::
+
+### Interrupting media
 
 | Breaker | Medium | Typical use |
 |---|---|---|
@@ -182,60 +340,61 @@ Peak $=2V_m$ at $t=\pi\sqrt{LC}$. Natural frequency $f_n=\dfrac1{2\pi\sqrt{LC}}$
 | SF₆ | electronegative gas | 33 kV to UHV |
 | Vacuum | vacuum | 3.3–33 kV |
 
-### How the arc is put out
+| Breaker | Points asked |
+|---|---|
+| oil | the arc splits the oil into gas, mostly hydrogen (about 70%), which cools well; minimum-oil uses oil only for arc control, porcelain for insulation |
+| air blast | blast independent of current, fast, but prone to current chopping; needs a compressor |
+| SF₆ | electronegative gas captures electrons; puffer type compresses gas by the contact motion; about 2.5–3 times the strength of air at equal pressure; strong greenhouse gas |
+| vacuum | pressure of order $10^{-6}$ torr; arc is metal vapour that condenses at current zero; short gap, little maintenance, current chopping with poor contact material |
+
+{{fig:sf6puffer|A puffer-type SF₆ interrupter. The motion of the contacts compresses gas that is blown across the arc.}}
+
+{{fig:vacuum|A vacuum interrupter.}}
+
+### Arc extinction methods
 
 | Method | Idea | Used in |
 |---|---|---|
-| **high resistance** | raise arc resistance until the current cannot be sustained: lengthen it, cool it, split it into series arcs, constrain its cross-section | DC and low-voltage AC (air-break, arc chutes) |
-| **current zero** | let the current reach its natural zero and stop the arc re-striking | all high-voltage AC breakers |
+| high resistance | raise arc resistance until the current cannot be sustained: lengthen, cool, split it into series arcs, constrain its cross-section | DC and low-voltage AC (air-break, arc chutes) |
+| current zero | let the current reach its natural zero and stop re-striking | all high-voltage AC breakers |
 
-Two views of re-striking: **Slepian** (race between dielectric recovery and recovery voltage) and **Cassie–Mayr** (energy balance: heat generated against heat removed).
+**Voltage words.** The *restriking (transient recovery) voltage* is the high-frequency transient just after current zero; the *recovery voltage* is the power-frequency voltage that remains.
 
-**Voltage words:** the *restriking (transient recovery) voltage* is the high-frequency transient just after current zero; the *recovery voltage* is the power-frequency voltage that remains. The instantaneous value of the latter at interruption is the *active recovery voltage*, $V_m\sin\phi$, so **low-power-factor** faults are the hardest.
+**Auto-reclosing:** most overhead faults are transient (lightning, birds). Reclosing after a short dead time restores supply; on EHV lines single-pole reclosing keeps the two healthy phases in step.
 
-:::result
-$$\text{average RRRV}=\frac{\text{peak restriking voltage}}{\text{time to reach it}}=\frac{2V_m}{\pi\sqrt{LC}},\qquad\text{maximum}=\frac{V_m}{\sqrt{LC}}$$
+### Ratings
+
+:::derive Breaking and making capacity
+1. Symmetrical breaking capacity (MVA) $=\sqrt3\,V_{line}\,I_{sym,rms}$
+2. The first half-cycle of a fault is asymmetrical (DC offset), at most about $1.8\times$ the rms symmetrical value in rms terms; its peak is $\sqrt2\times1.8=2.55$ times the rms symmetrical current
+3. Making capacity (peak) $=2.55\,I_{sym}$. Breaking capacity is stated in rms; making capacity is a peak value
+4. Short-time current rating: the rms current the breaker can carry closed for 1 or 3 s without damage
 :::
 
-| Breaker | Points asked |
-|---|---|
-| oil | arc splits the oil into gas, mostly hydrogen (about 70%), which cools well; minimum-oil uses oil only for arc control, porcelain for insulation |
-| air blast | arc quenched by a blast independent of the current: fast, but prone to current chopping; needs a compressor |
-| SF₆ | electronegative gas captures electrons; puffer type compresses gas by the contact movement; about 2.5–3 times the strength of air at equal pressure |
-| vacuum | very low pressure (order of $10^{-6}$ torr); arc is metal vapour that condenses at current zero; short gap, little maintenance |
+Example: a 33 kV, 1500 MVA breaker: $I_{sym}=\dfrac{1500}{\sqrt3\times33}=26.2$ kA; making current $=2.55\times26.2=66.9$ kA (peak); short-time rating 26.2 kA for 1 or 3 s.
 
-**Auto-reclosing:** most overhead faults are transient, so reclosing after a short dead time restores supply; on EHV lines single-pole reclosing keeps the two healthy phases in step.
+**Fuse:** acts on its $I^2t$. High-rupturing-capacity (HRC) fuses melt in less than a quarter cycle on heavy faults and limit the current before its first peak (**cut-off current**).
 
-**Ratings:** breaking capacity $=\sqrt3VI_{sym}$; making current $=2.55\times I_{sym}$ (rms symmetrical), that is $1.8\sqrt2$; short-time current for 1 or 3 s. Recovery voltage factors: first pole to clear is **1.5** for an unearthed three-phase fault.
+## Insulation coordination and surge arresters
 
-**Rating example.** A three-phase breaker rated 33 kV, 1500 MVA: symmetrical breaking current $=1500/(\sqrt3\times33)=26.2$ kA; making current $=2.55\times26.2=66.9$ kA (peak); short-time rating 26.2 kA for the stated 1 s or 3 s.
+{{fig:inscoord|A lightning surge is clipped by the arrester to its protective level, which stays below the insulation level of the equipment (BIL) by a margin.}}
 
-**Fuse:** acts on its $I^2t$; HRC fuses limit the current before its first peak.
+Equipment insulation is specified by the **basic insulation level (BIL)**: the crest of a standard lightning impulse wave (1.2 µs rise to crest, 50 µs decay to half) it must withstand, plus a switching-impulse level (250/2500 µs). The arrester's **protective level** (the highest voltage it lets through, at the rated discharge current) must be below the BIL with a margin of about 15–20%.
 
-## Insulation coordination
-
-Equipment insulation level must exceed the arrester protective level with margin: BIL (lightning, 1.2/50 µs wave) and switching level (250/2500 µs). **Metal oxide (ZnO) arresters** are gapless and are placed as close to the equipment as possible. Overhead **earth wires** shield against direct strokes; low tower footing resistance reduces back-flashover.
+**Metal-oxide (ZnO) arresters** have a very non-linear V–I characteristic: practically an insulator at normal voltage, a good conductor at surge voltage. They are gapless and are placed as close to the protected equipment as possible. Overhead **earth wires** shield lines against direct strokes; low tower footing resistance reduces back-flashover.
 
 ## Key points
 
-- Relay qualities: selectivity, speed, sensitivity, reliability, discrimination.
+- Qualities: selectivity, speed, sensitivity, reliability.
 - Distance relays: impedance (medium lines), reactance (short lines, unaffected by arc resistance), mho (long lines, inherently directional, least affected by power swing).
-- IDMT: PSM = fault current/(CT ratio × plug setting); time = curve time × TMS.
-- Differential: unit protection. Percentage bias copes with CT mismatch; 2nd harmonic restraint for inrush.
-- Buchholz: oil-filled transformers with conservator, internal faults only.
+- IDMT: PSM $=$ fault current ÷ (CT ratio × plug setting); $t=$ curve time × TMS.
+- Differential: unit protection; percentage bias copes with unequal CT saturation; second-harmonic restraint for inrush.
 - Never open a CT secondary under load.
-- Breaker: restriking voltage is the transient; recovery voltage is power frequency. RRRV maximum $\approx V_m\omega_n$; natural frequency $1/(2\pi\sqrt{LC})$.
-- Current chopping: small inductive currents; voltage $i\sqrt{L/C}$. Resistance switching damps it; critical $R=\tfrac12\sqrt{L/C}$.
+- Restriking: $v=V_m(1-\cos\omega_nt)$, peak $2V_m$, $\text{RRRV}_{max}=V_m/\sqrt{LC}$, $f_n=1/(2\pi\sqrt{LC})$.
+- Current chopping: $v=i\sqrt{L/C}$; critical damping $R=\tfrac12\sqrt{L/C}$.
 - Making capacity $=2.55\times$ symmetrical breaking current.
-- SF₆: high dielectric strength, electronegative. Vacuum: medium voltage. Air blast: fast. Oil: fire risk.
-- Lightning arrester: protects equipment; ground wire: shields the line.
-
-## Exam details on relays and breakers
-
-- **Buchholz relay** is normally fitted on oil transformers above about 500 kVA.
-- **RRRV** at any instant: $\dfrac{dv}{dt}=V_m\omega_n\sin\omega_nt$, largest at $\omega_nt=90^\circ$.
-- **Current chopping** is associated mainly with air-blast and vacuum breakers.
-- **Making capacity** is a peak value; breaking capacity is stated in rms. That is why $2.55=1.8\times\sqrt2$.
+- SF₆: electronegative, high dielectric strength. Vacuum: medium voltage. Air blast: fast. Oil: fire risk.
+- Arrester protects equipment; earth wire shields the line.
 
 ## Scaling and proportionality
 
@@ -244,39 +403,38 @@ Equipment insulation level must exceed the arrester protective level with margin
 | TMS doubled | operating time doubled |
 | natural frequency $1/2\pi\sqrt{LC}$ up | RRRV up |
 | current chopped $i$ | voltage $i\sqrt{L/C}$ |
-| distance relay reach vs arc resistance | impedance relay most affected on short lines; reactance relay unaffected |
+| arc resistance on a short line | impedance relay most affected; reactance relay unaffected |
+| through current doubled | differential pick-up rises by $K\times$ the change in restraint |
 
 ## Practice numericals
 
-**1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find operating time (standard inverse).
+**1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find the operating time (standard inverse).
 
 :::answer
-Pickup $=6.25$ A secondary $=500$ A primary. PSM $=10$. $t=0.3\times0.14/(10^{0.02}-1)=0.89$ s.
+Pick-up $=1.25\times5=6.25$ A secondary $=500$ A primary. PSM $=5000/500=10$. $t=0.3\times0.14/(10^{0.02}-1)=0.89$ s.
 :::
 
-**2.** 132 kV system, $L=10$ mH, $C=0.01$ µF per phase. Find peak restriking voltage, natural frequency and maximum RRRV for a symmetrical fault with earthed neutral.
+**2.** 132 kV system, $L=10$ mH, $C=0.01\ \mu$F per phase. Find the peak restriking voltage, natural frequency and maximum RRRV for a symmetrical fault with earthed neutral.
 
 :::answer
-$V_m=132\sqrt2/\sqrt3=107.8$ kV. Peak $=215.6$ kV. $\sqrt{LC}=10^{-5}$ s, $f_n=15.9$ kHz. RRRV $=107.8/10^{-5}$ V/s $=10.8$ kV/µs.
+$V_m=132\sqrt2/\sqrt3=107.8$ kV. Peak $=215.6$ kV. $\sqrt{LC}=10^{-5}$ s, $f_n=15.9$ kHz, time to peak $=\pi\times10^{-5}=31.4$ µs. $\text{RRRV}_{max}=107.8/10^{-5}$ V/s $=10.8$ kV/µs.
 :::
 
-**3.** An 11 kV generator, neutral resistance 10 Ω, differential pickup 1.0 A with CT 1000/5 (primary pickup 200 A). What fraction of winding is unprotected?
+**3.** An 11 kV generator, neutral resistance 10 Ω, differential pick-up 1.0 A with CT 1000/5 (primary pick-up 200 A). What fraction of the winding is unprotected?
 
 :::answer
 $p=200\times10/6351=31.5\%$.
 :::
 
-## Load encroachment
+**4.** A relay sees apparent impedance $40\ \Omega$ for a fault whose true impedance is $30\ \Omega$ because of infeed. Find $I_2/I_1$ if $Z_2=20\ \Omega$.
 
-A mho zone 3 reaches far into the R–X plane. Under heavy load with low voltage the apparent impedance $Z=V^2/S^*$ can fall inside it and trip a healthy line. Remedies: load blinders, lens or quadrilateral characteristics.
-
-## CT ratios for differential protection
-
-Compute full-load line current on each side, choose CTs near these, and allow for the connection: CTs connected in Δ give $\sqrt3$ times their secondary current in the pilot wires.
+:::answer
+$Z_{app}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$, so $40=30+20\dfrac{I_2}{I_1}$, $\dfrac{I_2}{I_1}=0.5$.
+:::
 
 ## Past exam questions (worked)
 
-<span class="tag">IES 2012</span> In a 132 kV system, $C=0.01$ µF and $L=4$ H. A 5 A magnetising current is chopped. Find the voltage and the critical damping resistance.
+<span class="tag">IES 2012</span> In a 132 kV system, $C=0.01\ \mu$F and $L=4$ H. A 5 A magnetising current is chopped. Find the voltage and the critical damping resistance.
 
 :::answer
 $v=i\sqrt{L/C}=5\times\sqrt{4/10^{-8}}=100$ kV. $R=\tfrac12\sqrt{L/C}=10$ kΩ.
@@ -288,7 +446,7 @@ $v=i\sqrt{L/C}=5\times\sqrt{4/10^{-8}}=100$ kV. $R=\tfrac12\sqrt{L/C}=10$ kΩ.
 The **difference** of the two CT secondary currents: convert each primary current by the CT ratio, keeping direction signs. For infeed from both ends they add.
 :::
 
-<span class="tag">ISRO 2015</span> What does a negative sequence current in a motor during single phasing cause?
+<span class="tag">ISRO 2015</span> What does a negative-sequence current in a motor during single phasing cause?
 
 :::answer
 Double-frequency rotor currents and **excessive rotor heating**, with reduced torque.
@@ -296,16 +454,28 @@ Double-frequency rotor currents and **excessive rotor heating**, with reduced to
 
 ## Further numericals
 
-**P.** <span class="tag">GATE</span> Practice. CT 400/5, plug setting 125%, fault current 5000 A. PSM?
+**A.** <span class="tag">GATE</span> Practice. CT 400/5, plug setting 125%, fault current 5000 A. PSM?
 
 :::answer
 Relay current 62.5 A, pick-up 6.25 A, PSM 10.
 :::
 
-**Q.** <span class="tag">PSC / KSEB</span> Practice. IDMT standard inverse $t=0.14\,TMS/(PSM^{0.02}-1)$, TMS 0.5, PSM 10. Time?
+**B.** <span class="tag">PSC / KSEB</span> Practice. IDMT standard inverse $t=0.14\,TMS/(PSM^{0.02}-1)$, TMS 0.5, PSM 10. Time?
 
 :::answer
 $0.07/(10^{0.02}-1)=1.49$ s.
+:::
+
+**C.** <span class="tag">GATE</span> Practice. A 1500 MVA 33 kV breaker. Find the symmetrical breaking current and making current.
+
+:::answer
+$I=1500/(\sqrt3\times33)=26.2$ kA; making current $=2.55\times26.2=66.9$ kA peak.
+:::
+
+**D.** <span class="tag">IES</span> Practice. A 30 MVA 132/33 kV Y–Δ transformer: CT ratios if the LV CT is 600/5?
+
+:::answer
+LV: 4.37 A. HV CT (Δ-connected) secondary $=4.37/\sqrt3=2.53$ A, ratio $131.2/2.53\approx52$ (260/5).
 :::
 
 ## Interview questions
@@ -319,13 +489,13 @@ It captures free electrons, has high dielectric strength, cools the arc well and
 **Why are vacuum breakers prone to current chopping?**
 
 :::answer
-The arc is carried only by metal vapour and can become unstable at low current. Contact materials such as Cu-Cr are chosen to limit this.
+The arc is carried only by metal vapour and can become unstable at low current. Contact materials such as Cu–Cr are chosen to limit this.
 :::
 
 **Why must a CT secondary never be opened?**
 
 :::answer
-The primary current then only magnetises the core, giving a very high voltage and heating.
+The primary current then only magnetises the core, driving it into saturation and giving very high voltage spikes and heating.
 :::
 
 **Why does resistance switching help?**
@@ -337,5 +507,11 @@ A resistor across the contacts damps the oscillation and lowers the peak and rat
 **Why is breaking a small inductive current risky?**
 
 :::answer
-The arc may be chopped before current zero, trapping magnetic energy that appears as voltage.
+The arc may be chopped before current zero, trapping magnetic energy $\tfrac12Li^2$ that appears as a voltage $i\sqrt{L/C}$.
+:::
+
+**Why does a mho relay resist power swings better than an impedance relay?**
+
+:::answer
+Its circle passes through the origin and covers a smaller area on the side away from the line, so a swing locus is less likely to enter it.
 :::

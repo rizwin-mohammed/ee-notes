@@ -1,200 +1,442 @@
 # Load flow
 
-Load flow finds every bus voltage and angle, and from them line flows and losses, for a given loading in steady state. It is non-linear because powers, not currents, are specified.
+Load flow (power flow) finds every bus voltage and angle for a given loading, in steady state. From those it gives every line flow, every loss and the power the slack generator must supply. It is the basic study behind planning, operation, contingency analysis and stability.
 
-## Conventions and symbols
+{{fig:lfsys|A three-bus system. The type of each bus decides which two quantities are given and which two are found.}}
 
-| Symbol | Meaning |
-|---|---|
-| $Y_{ik}=G_{ik}+jB_{ik}$ | element of the bus admittance matrix |
-| $V_i\angle\delta_i$ | bus voltage |
-| $P_i,Q_i$ | net **injected** power (generation minus load) |
-| $J$ | Jacobian |
-| $Z_{bus}$ | inverse of $Y_{bus}$ |
+## 1. Conventions and symbols
 
-Balanced three-phase network in per unit, one-phase representation.
-
-## The idea first
-
-Loads are given as powers, not impedances, so the network equations become non-linear. Load flow guesses the voltages, computes how far the powers miss, corrects and repeats.
-
-## A worked Ybus
-
-{{fig:ybus|Three buses with line admittances in pu.}}
-
-## Bus admittance matrix
-
-- $Y_{ii}$ = sum of all admittances connected to bus $i$ (including line charging and shunts).
-- $Y_{ik}$ = −(admittance between $i$ and $k$).
-- Symmetric, unless there is a phase-shifting transformer. Very sparse in large systems.
-
-If no element goes to ground, every row sums to zero and $Y_{bus}$ is singular.
-
-**Phase-shifting transformer** with complex ratio $t=V_p/V_s$ and admittance $y$ on the secondary side:
-
-$$\begin{bmatrix}I_p\\I_s\end{bmatrix}=\begin{bmatrix}y/|t|^2&-y/t^*\\-y/t&y\end{bmatrix}\begin{bmatrix}V_p\\V_s\end{bmatrix}$$
-
-## Bus types
-
-| Type | Known | Unknown |
+| Symbol | Meaning | Unit |
 |---|---|---|
-| Slack | $\lvert V\rvert,\ \delta$ | $P,\ Q$ |
-| PV (generator) | $P,\ \lvert V\rvert$ | $Q,\ \delta$ |
-| PQ (load) | $P,\ Q$ | $\lvert V\rvert,\ \delta$ |
+| $n$ | number of buses | none |
+| $m$ | number of PV (generator) buses | none |
+| $V_i=\lvert V_i\rvert\angle\delta_i$ | voltage of bus $i$ | pu, rad (or degrees) |
+| $\delta_{ik}=\delta_i-\delta_k$ | angle difference between buses $i$ and $k$ | rad |
+| $y_{ik}$ | admittance of the line joining buses $i$ and $k$, equal to $1/z_{ik}$ | pu |
+| $y_{i0}$ | shunt admittance from bus $i$ to ground (half line charging, capacitor, reactor) | pu |
+| $Y_{ik}=G_{ik}+jB_{ik}$ | element of the bus admittance matrix | pu |
+| $I_i$ | current injected into the network at bus $i$ | pu |
+| $S_i=P_i+jQ_i$ | net **injected** complex power at bus $i$, equal to generation minus load | pu |
+| $\Delta P,\Delta Q$ | mismatch: specified power minus calculated power | pu |
+| $J$ | Jacobian matrix | various |
+| $Z_{bus}=Y_{bus}^{-1}$ | bus impedance matrix | pu |
 
-The slack bus supplies the losses, which are unknown until the solution is found.
+Everything is a balanced three-phase system drawn as one phase, in per unit. A load has **negative** $P$ and $Q$ because injection is generation minus load.
 
-## Power flow equations
+## 2. The idea first
 
-:::derive Derivation
-1. $S_i^*=P_i-jQ_i=V_i^*I_i$
-2. $I_i=\sum_kY_{ik}V_k$
-3. So $P_i-jQ_i=V_i^*\sum_kY_{ik}V_k$
-4. Write $Y_{ik}=G_{ik}+jB_{ik}$, $\delta_{ik}=\delta_i-\delta_k$
-5. Separate real and imaginary parts
+If every load were a fixed impedance, the network would obey $I=YV$, which is linear and easy. But a load is specified as **power**, and power is $P+jQ=VI^*$. That is a product of two unknowns, so the equations are non-linear. There is no direct formula.
+
+So load flow works by **guessing and correcting**:
+
+1. Build the network model ($Y_{bus}$).
+2. Write what each bus must satisfy: the power leaving it into the network equals the power injected.
+3. Guess all voltages (usually all 1∠0°, the "flat start").
+4. Find how far the powers miss, correct the voltages, and repeat until the misses are tiny.
+5. With the converged voltages, calculate line flows, losses and the slack power.
+
+## 3. Bus admittance matrix $Y_{bus}$
+
+{{fig:lfbus|Bus i joined to buses 1, 2, 3 and to ground. KCL at bus i gives one row of Y_bus.}}
+
+:::derive Where $Y_{bus}$ comes from
+1. Take bus $i$. A current $I_i$ is injected into it from outside (generator minus load).
+2. This current leaves the bus through the shunt $y_{i0}$ and through each line to bus $k$.
+3. Current in the shunt: $y_{i0}V_i$ (voltage across it is $V_i$, since the ground is 0 V).
+4. Current in the line to bus $k$: $y_{ik}(V_i-V_k)$ (voltage across the line is the difference).
+5. KCL at bus $i$: $I_i=y_{i0}V_i+\sum_{k\ne i}y_{ik}(V_i-V_k)$
+6. Expand the sum: $I_i=\left(y_{i0}+\sum_{k\ne i}y_{ik}\right)V_i-\sum_{k\ne i}y_{ik}V_k$
+7. Compare with the standard form $I_i=Y_{ii}V_i+\sum_{k\ne i}Y_{ik}V_k$
+8. So $Y_{ii}=y_{i0}+\sum_{k\ne i}y_{ik}$ and $Y_{ik}=-y_{ik}$
+9. Written for all buses together: $\mathbf I=Y_{bus}\mathbf V$
+:::
+
+**The rules (inspection method):**
+
+- $Y_{ii}$ = sum of all admittances connected to bus $i$, including shunts and line charging.
+- $Y_{ik}$ = minus the admittance directly between $i$ and $k$. It is zero if there is no direct line.
+- $Y_{bus}$ is symmetric (unless there is a phase-shifting transformer) and mostly zeros (sparse) in large systems.
+- If nothing is connected to ground, every row sums to zero and the matrix is singular, so it cannot be inverted.
+
+{{fig:ybus|Worked example: line admittances in pu.}}
+
+**Example.** From the figure: lines 1–2 is $-j10$, 1–3 is $-j5$, 2–3 is $-j4$.
+
+- $Y_{11}=-j10-j5=-j15$
+- $Y_{22}=-j10-j4=-j14$
+- $Y_{33}=-j5-j4=-j9$
+- $Y_{12}=+j10$, $Y_{13}=+j5$, $Y_{23}=+j4$ (and $Y_{21}=Y_{12}$, and so on)
+
+:::derive Phase-shifting (complex-ratio) transformer
+1. Model: bus $p$, then an ideal transformer of complex ratio $t:1$, then series admittance $y$, then bus $s$.
+2. The voltage on the far side of the ideal transformer is $V_x=V_p/t$.
+3. Current from the transformer into bus $s$ through $y$: $I_x=y\,(V_p/t-V_s)$
+4. Bus $s$ receives minus this: $I_s=-I_x=-\dfrac yt V_p+yV_s$. This is the second row.
+5. An ideal transformer neither makes nor loses power: $V_pI_p^*=V_xI_x^*$
+6. With $V_x=V_p/t$: $I_p^*=I_x^*/t$, so $I_p=I_x/t^*$
+7. Put in $I_x$: $I_p=\dfrac{y}{t\,t^*}V_p-\dfrac y{t^*}V_s=\dfrac{y}{\lvert t\rvert^2}V_p-\dfrac y{t^*}V_s$. This is the first row.
 :::
 
 :::result
-$$P_i=\sum_k|V_i||V_k|(G_{ik}\cos\delta_{ik}+B_{ik}\sin\delta_{ik})$$
-$$Q_i=\sum_k|V_i||V_k|(G_{ik}\sin\delta_{ik}-B_{ik}\cos\delta_{ik})$$
+$$\begin{bmatrix}I_p\\I_s\end{bmatrix}=\begin{bmatrix}y/\lvert t\rvert^2&-y/t^*\\-y/t&y\end{bmatrix}\begin{bmatrix}V_p\\V_s\end{bmatrix}$$
+The matrix is no longer symmetric when $t$ is complex (a phase shift), because $t\ne t^*$.
 :::
 
-## Gauss–Seidel
+## 4. Bus types and counting the equations
 
-From $I_i=(P_i-jQ_i)/V_i^*=\sum_kY_{ik}V_k$, solve for $V_i$:
+| Type | Also called | Known | Unknown | Why |
+|---|---|---|---|---|
+| Slack | swing, reference | $\lvert V\rvert,\ \delta$ | $P,\ Q$ | losses are unknown until the answer is found, so one generator must be free to supply the balance; it also fixes the angle reference |
+| PV | generator | $P,\ \lvert V\rvert$ | $Q,\ \delta$ | the plant sets its power output and holds the voltage with excitation |
+| PQ | load | $P,\ Q$ | $\lvert V\rvert,\ \delta$ | loads are specified as power |
 
+:::derive Number of equations
+1. Total buses $N$: one slack, $M$ PQ buses, so $N-M-1$ PV buses.
+2. Unknowns: an angle at every non-slack bus ($N-1$) and a magnitude at every PQ bus ($M$). Total $N+M-1$.
+3. Equations: a $P$ equation at every non-slack bus ($N-1$) and a $Q$ equation at every PQ bus ($M$). Total $N+M-1$.
+4. Equal, so the problem is exactly solvable.
+:::
+
+## 5. Power flow equations
+
+:::derive Real and reactive power at a bus
+1. Complex power injected: $S_i=V_iI_i^*$. Take the conjugate: $S_i^*=P_i-jQ_i=V_i^*I_i$
+2. Current from the network equation: $I_i=\sum_kY_{ik}V_k$ (sum includes $k=i$)
+3. So $P_i-jQ_i=V_i^*\sum_kY_{ik}V_k$
+4. Write the voltages in polar form: $V_i^*=\lvert V_i\rvert e^{-j\delta_i}$ and $V_k=\lvert V_k\rvert e^{j\delta_k}$
+5. Their product is $\lvert V_i\rvert\lvert V_k\rvert e^{j(\delta_k-\delta_i)}=\lvert V_i\rvert\lvert V_k\rvert(\cos\delta_{ik}-j\sin\delta_{ik})$, because $\delta_k-\delta_i=-\delta_{ik}$
+6. Write $Y_{ik}=G_{ik}+jB_{ik}$ and multiply: $(G+jB)(\cos\delta_{ik}-j\sin\delta_{ik})=(G\cos\delta_{ik}+B\sin\delta_{ik})+j(B\cos\delta_{ik}-G\sin\delta_{ik})$
+7. So $P_i-jQ_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert\big[(G_{ik}\cos\delta_{ik}+B_{ik}\sin\delta_{ik})+j(B_{ik}\cos\delta_{ik}-G_{ik}\sin\delta_{ik})\big]$
+8. Equate real parts: $P_i$ is the real sum.
+9. Equate imaginary parts: $-Q_i=\sum(B\cos\delta_{ik}-G\sin\delta_{ik})$, so $Q_i=\sum(G\sin\delta_{ik}-B\cos\delta_{ik})$
+:::
+
+:::result
+$$P_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}\cos\delta_{ik}+B_{ik}\sin\delta_{ik})$$
+$$Q_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}\sin\delta_{ik}-B_{ik}\cos\delta_{ik})$$
+These are non-linear in $\lvert V\rvert$ and $\delta$ (products and trigonometric functions).
+:::
+
+**Line flow and loss.** Once voltages are known, the power sent from bus $i$ into the line to bus $k$ is $S_{ik}=V_iI_{ik}^*$ with $I_{ik}=y_{ik}(V_i-V_k)+y_{ik0}V_i$ (the last term is the shunt at the sending end). The loss in the line is $S_{ik}+S_{ki}$.
+
+## 6. A two-bus example used for every method
+
+Bus 1 is the slack, $V_1=1\angle0^\circ$. Bus 2 is a PQ bus with a load of $0.5+j0.2$ pu. The line has $z=j0.2$ pu, so $y=-j5$ pu.
+
+- $Y_{22}=-j5$ and $Y_{21}=+j5$.
+- Injection at bus 2 is $S_2=-(0.5+j0.2)$, so $P_2=-0.5$ and $Q_2=-0.2$.
+- Unknowns: $\lvert V_2\rvert$ and $\delta_2$.
+
+The answer, found later by both methods, is $V_2=0.9472-j0.1000=0.9525\angle-6.03^\circ$ pu.
+
+**Check with the line flow formulas:**
+
+- $I_{12}=y(V_1-V_2)=-j5\,(0.0528+j0.1)=0.5-j0.264$ pu
+- $S_{12}=V_1I_{12}^*=0.5+j0.264$ pu leaves bus 1 (so the slack supplies 0.5 pu real power and 0.264 pu reactive power)
+- $S_{21}=V_2I_{21}^*=-0.5-j0.200$ pu, which is the load delivered
+- Loss $=S_{12}+S_{21}=j0.064$ pu. The line is a pure reactance, so there is **no real loss** and only reactive loss $I^2X=0.3197\times0.2=0.064$.
+
+## 7. Gauss–Seidel
+
+{{fig:lfgs|Gauss–Seidel flow chart. The key point: every new V_i is used at once for the next bus.}}
+
+:::derive The Gauss–Seidel formula
+1. Start from $P_i-jQ_i=V_i^*\sum_kY_{ik}V_k$ and divide by $V_i^*$: $\sum_kY_{ik}V_k=\dfrac{P_i-jQ_i}{V_i^*}$
+2. Split off the term $k=i$: $Y_{ii}V_i+\sum_{k\ne i}Y_{ik}V_k=\dfrac{P_i-jQ_i}{V_i^*}$
+3. Solve for $V_i$: $V_i=\dfrac1{Y_{ii}}\left[\dfrac{P_i-jQ_i}{V_i^*}-\sum_{k\ne i}Y_{ik}V_k\right]$
+4. Use it as an iteration. In the sum, use the **newest** value of each $V_k$. Buses already updated in this sweep ($k<i$) have new values; the rest ($k>i$) still have the old ones.
+:::
+
+:::result
 $$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_k^{(m+1)}-\sum_{k>i}Y_{ik}V_k^{(m)}\right]$$
-
-- Acceleration: $V_{acc}=V^{(m)}+\alpha(V^{(m+1)}-V^{(m)})$, $\alpha\approx1.4$–$1.6$.
-- PV bus: first compute $Q_i=-\text{Im}\{V_i^*\sum Y_{ik}V_k\}$, check limits, then update and keep only the angle (reset $|V|$).
-- Linear convergence; iterations grow with system size.
-
-## Newton–Raphson
-
-:::derive Idea
-1. Take the mismatch at the present estimate
-2. Expand in Taylor series
-3. Keep first-order terms only
-4. Solve the linear equations for the corrections
-5. Update and repeat
 :::
 
-$$\begin{bmatrix}\Delta P\\\Delta Q\end{bmatrix}=\begin{bmatrix}J_1&J_2\\J_3&J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\\Delta|V|\end{bmatrix}$$
+- **Acceleration:** $V_{acc}=V^{(m)}+\alpha\,(V^{(m+1)}-V^{(m)})$ with $\alpha\approx1.4$ to $1.6$. The correction is usually going in the right direction but is too short, so it is stretched.
+- **PV bus:** the formula needs $Q_i$, which is unknown. First compute $Q_i=-\text{Im}\{V_i^*\sum_kY_{ik}V_k\}$. If it is within the generator limits, calculate the new $V_i$ and keep only its **angle**, resetting the magnitude to the specified value. If $Q_i$ breaks a limit, fix $Q_i$ at the limit and treat the bus as PQ.
+- Convergence is **linear**: each iteration gains about the same number of digits. The number of iterations grows with the size of the system.
+
+**Worked iterations** for the example (start $V_2=1+j0$, $\alpha=1$):
+
+1. $(P_2-jQ_2)=-0.5+j0.2$
+2. Iteration 1: $V_2=\dfrac{(-0.5+j0.2)/1.0-(j5)(1)}{-j5}=\dfrac{-0.5-j4.8}{-j5}=0.9600-j0.1000$
+3. Iteration 2: $V_2=\dfrac{(-0.5+j0.2)/(0.96+j0.10)-j5}{-j5}=0.9480-j0.0988$
+4. Iteration 3: $V_2=0.9474-j0.1000$
+5. Iteration 4: $V_2=0.9472-j0.1000$, converged to four places.
+
+## 8. Newton–Raphson
+
+### 8.1 The idea in one variable
+
+{{fig:lfnr|Newton's method for f(x) = x² − 2. Replace the curve by its tangent, find where the tangent crosses zero, repeat.}}
+
+:::derive Newton's step
+1. We want $x$ with $f(x)=0$. We have a guess $x_0$.
+2. Taylor series about $x_0$: $f(x_0+\Delta x)=f(x_0)+f'(x_0)\Delta x+\dots$
+3. Keep only the first-order terms. This replaces the curve by its tangent line.
+4. Set the tangent to zero: $f(x_0)+f'(x_0)\Delta x=0$
+5. Solve: $\Delta x=-\dfrac{f(x_0)}{f'(x_0)}$
+6. New guess $x_1=x_0+\Delta x$. Repeat.
+:::
+
+**Example:** $f(x)=x^2-2$, $x_0=3$. Then $f=7$, $f'=6$, $x_1=3-7/6=1.8333$. Next $f=1.361$, $f'=3.667$, $x_2=1.4621$, and so on towards $\sqrt2=1.4142$.
+
+### 8.2 Applied to load flow
+
+:::derive The load-flow equations as one matrix equation
+1. The unknowns are the angles $\delta$ (all non-slack buses) and the magnitudes $\lvert V\rvert$ (PQ buses).
+2. For every non-slack bus, mismatch: $\Delta P_i=P_i^{spec}-P_i^{calc}(\delta,\lvert V\rvert)$
+3. For every PQ bus, mismatch: $\Delta Q_i=Q_i^{spec}-Q_i^{calc}(\delta,\lvert V\rvert)$
+4. We want all mismatches to be zero. Taylor series in several variables, first order: $\Delta P\approx\dfrac{\partial P}{\partial\delta}\Delta\delta+\dfrac{\partial P}{\partial\lvert V\rvert}\Delta\lvert V\rvert$ and the same for $\Delta Q$.
+5. Write this as one matrix equation.
+:::
+
+{{fig:lfjac|Jacobian blocks and their sizes.}}
+
+$$\begin{bmatrix}\Delta P\\\Delta Q\end{bmatrix}=\begin{bmatrix}J_1&J_2\\J_3&J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\\Delta\lvert V\rvert\end{bmatrix}$$
 
 :::result Size of the Jacobian
-With $n$ buses, one slack and $m$ PV buses: $(2n-2-m)\times(2n-2-m)$.
+There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), so the matrix is $(2n-2-m)\times(2n-2-m)$.
 :::
 
-Diagonal terms of $J_1$ and $J_4$:
+### 8.3 The Jacobian elements, derived
 
-$$\frac{\partial P_i}{\partial\delta_i}=-Q_i-B_{ii}|V_i|^2,\qquad\frac{\partial Q_i}{\partial|V_i|}=\frac{Q_i}{|V_i|}-B_{ii}|V_i|$$
+Write $P_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$ and $Q_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$ with $c_{ik}=\cos\delta_{ik}$ and $s_{ik}=\sin\delta_{ik}$. Note that $\delta_{ik}=\delta_i-\delta_k$, so $\partial c_{ik}/\partial\delta_k=+s_{ik}$ and $\partial s_{ik}/\partial\delta_k=-c_{ik}$.
 
-Quadratic convergence, 3–5 iterations almost regardless of size, but each iteration refactorises the Jacobian. If a PV bus hits a $Q$ limit it becomes PQ and the Jacobian grows by one.
+:::derive $J_1=\partial P/\partial\delta$
+1. Off-diagonal, $k\ne i$: only the term with $k$ depends on $\delta_k$.
+2. $\dfrac{\partial P_i}{\partial\delta_k}=\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$
+3. Diagonal: $\delta_i$ appears in every term with $k\ne i$, with the opposite sign: $\dfrac{\partial P_i}{\partial\delta_i}=-\sum_{k\ne i}\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$
+4. Compare with $Q_i$. It has the same sum plus the $k=i$ term, which is $-B_{ii}\lvert V_i\rvert^2$ (since $\delta_{ii}=0$). So the sum over $k\ne i$ equals $Q_i+B_{ii}\lvert V_i\rvert^2$.
+5. Result: $\dfrac{\partial P_i}{\partial\delta_i}=-Q_i-B_{ii}\lvert V_i\rvert^2$
+:::
 
-## Decoupled and DC load flow
+:::derive $J_2=\partial P/\partial\lvert V\rvert$
+1. Off-diagonal: $\dfrac{\partial P_i}{\partial\lvert V_k\rvert}=\lvert V_i\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$
+2. Diagonal: $P_i=G_{ii}\lvert V_i\rvert^2+\sum_{k\ne i}\lvert V_i\rvert\lvert V_k\rvert(\dots)$. Differentiate the first term: $2G_{ii}\lvert V_i\rvert$. The sum is $P_i-G_{ii}\lvert V_i\rvert^2$ and is proportional to $\lvert V_i\rvert$, so its derivative is that sum divided by $\lvert V_i\rvert$.
+3. Add: $\dfrac{\partial P_i}{\partial\lvert V_i\rvert}=2G_{ii}\lvert V_i\rvert+\dfrac{P_i-G_{ii}\lvert V_i\rvert^2}{\lvert V_i\rvert}=\dfrac{P_i}{\lvert V_i\rvert}+G_{ii}\lvert V_i\rvert$
+:::
 
-For transmission lines $X\gg R$, so $P$ depends on angles and $Q$ on magnitudes: $J_2\approx0$, $J_3\approx0$.
+:::derive $J_3=\partial Q/\partial\delta$ and $J_4=\partial Q/\partial\lvert V\rvert$
+1. Off-diagonal: $\dfrac{\partial Q_i}{\partial\delta_k}=\lvert V_i\rvert\lvert V_k\rvert(-G_{ik}c_{ik}-B_{ik}s_{ik})$
+2. Diagonal: $\dfrac{\partial Q_i}{\partial\delta_i}=\sum_{k\ne i}\lvert V_i\rvert\lvert V_k\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$. The same sum in $P_i$ without its $k=i$ term, which is $G_{ii}\lvert V_i\rvert^2$, so it equals $P_i-G_{ii}\lvert V_i\rvert^2$.
+3. $J_4$ off-diagonal: $\dfrac{\partial Q_i}{\partial\lvert V_k\rvert}=\lvert V_i\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$
+4. $J_4$ diagonal: $Q_i=-B_{ii}\lvert V_i\rvert^2+\sum_{k\ne i}(\dots)$. The first term gives $-2B_{ii}\lvert V_i\rvert$. The sum is $Q_i+B_{ii}\lvert V_i\rvert^2$ and is proportional to $\lvert V_i\rvert$, giving that divided by $\lvert V_i\rvert$.
+5. Add: $\dfrac{\partial Q_i}{\partial\lvert V_i\rvert}=-2B_{ii}\lvert V_i\rvert+\dfrac{Q_i}{\lvert V_i\rvert}+B_{ii}\lvert V_i\rvert=\dfrac{Q_i}{\lvert V_i\rvert}-B_{ii}\lvert V_i\rvert$
+:::
 
-:::derive
-1. Assume $\cos\delta_{ik}\approx1$
-2. $G_{ik}\sin\delta_{ik}\ll B_{ik}$ and $Q_i\ll B_{ii}V_i^2$
-3. Then $J_2,J_3\approx0$: P and Q decouple
-4. $J_1\approx-V_iB_{ik}V_k$, $J_4\approx-V_iB_{ik}$
-5. Divide by $V_i$ and put remaining $V_k=1$
-6. Matrices become constant
+| Block | Off-diagonal ($k\ne i$) | Diagonal |
+|---|---|---|
+| $J_1=\partial P_i/\partial\delta$ | $\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$ | $-Q_i-B_{ii}\lvert V_i\rvert^2$ |
+| $J_2=\partial P_i/\partial\lvert V\rvert$ | $\lvert V_i\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$ | $P_i/\lvert V_i\rvert+G_{ii}\lvert V_i\rvert$ |
+| $J_3=\partial Q_i/\partial\delta$ | $-\lvert V_i\rvert\lvert V_k\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$ | $P_i-G_{ii}\lvert V_i\rvert^2$ |
+| $J_4=\partial Q_i/\partial\lvert V\rvert$ | $\lvert V_i\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$ | $Q_i/\lvert V_i\rvert-B_{ii}\lvert V_i\rvert$ |
+
+### 8.4 The two-bus example by Newton–Raphson
+
+For the example, $G=0$, $B_{22}=-5$, $B_{21}=5$, and $\lvert V_1\rvert=1$, $\delta_1=0$. So $P_2=5\lvert V_2\rvert\sin\delta_2$ and $Q_2=5\lvert V_2\rvert^2-5\lvert V_2\rvert\cos\delta_2$.
+
+| Iteration | $\lvert V_2\rvert$, $\delta_2$ at start | $\Delta P,\Delta Q$ | Jacobian | Corrections |
+|---|---|---|---|---|
+| 1 | 1.000, 0 | $-0.5,\ -0.2$ | $\text{diag}(5,\,5)$ | $\Delta\delta=-0.1$, $\Delta\lvert V\rvert=-0.04$ |
+| 2 | 0.960, $-0.1000$ rad | $-0.0208,\ -0.0320$ | $\begin{bmatrix}4.776&-0.499\\-0.479&4.625\end{bmatrix}$ | $-0.00513$, $-0.00745$ |
+| 3 | 0.9526, $-0.1051$ rad | $-0.0002,\ -0.0003$ | | $-0.00005$, $-0.00008$ |
+
+It converges to $\lvert V_2\rvert=0.9525$, $\delta_2=-6.03^\circ$. To bring the mismatch below $10^{-6}$ Newton–Raphson needs 3 iterations and Gauss–Seidel needs 7.
+
+{{fig:lfconv|Mismatch against iteration for the same example. Newton–Raphson squares the error each time (quadratic); Gauss–Seidel multiplies it by a constant (linear).}}
+
+**Newton–Raphson in practice:** 3 to 5 iterations for almost any system size, but each iteration builds and solves with a new Jacobian. If a PV bus breaks its $Q$ limit it becomes a PQ bus and the Jacobian grows by one row and column.
+
+## 9. Fast decoupled and DC load flow
+
+:::derive Decoupling
+1. In transmission lines the reactance is much larger than the resistance: $X\gg R$. So $G_{ik}$ is small compared with $B_{ik}$.
+2. Angle differences between neighbouring buses are small: $\cos\delta_{ik}\approx1$ and $\sin\delta_{ik}\approx\delta_{ik}$ is small.
+3. In $J_2=\lvert V_i\rvert(G\cos\delta+B\sin\delta)$: $G$ is small and $\sin\delta$ is small, so $J_2\approx0$.
+4. In $J_3=-\lvert V_i\rvert\lvert V_k\rvert(G\cos\delta+B\sin\delta)$: the same, so $J_3\approx0$.
+5. So the matrix equation splits into two small ones: $\Delta P=J_1\Delta\delta$ and $\Delta Q=J_4\Delta\lvert V\rvert$.
+6. In $J_1$ and $J_4$ put $\cos\delta_{ik}=1$, $G\sin\delta\ll B$ and $Q_i\ll B_{ii}\lvert V_i\rvert^2$: $J_1\approx-\lvert V_i\rvert B_{ik}\lvert V_k\rvert$ and $J_4\approx-\lvert V_i\rvert B_{ik}$.
+7. Divide each row by $\lvert V_i\rvert$ and set the remaining $\lvert V_k\rvert=1$. The matrices no longer depend on the voltages, so they are constant.
 :::
 
 :::result Fast decoupled load flow
-$$\frac{\Delta P}{|V|}=-B'\Delta\delta,\qquad\frac{\Delta Q}{|V|}=-B''\Delta|V|$$
-$B'$ and $B''$ are constant, so they are factorised once.
+$$\frac{\Delta P}{\lvert V\rvert}=-B'\Delta\delta,\qquad\frac{\Delta Q}{\lvert V\rvert}=-B''\Delta\lvert V\rvert$$
+$B'$ and $B''$ are constant and are factorised **once**. $B'$ is built from the series reactances only (shunts, taps and resistances left out). $B''$ is built from the full susceptance matrix.
 :::
 
-**DC load flow:** $|V|=1$, $R=0$, $\sin\delta\approx\delta$, giving a single linear solve with $P_{ik}=(\delta_i-\delta_k)/X_{ik}$. No $Q$, no losses.
+:::derive DC load flow
+1. Assume: every $\lvert V\rvert=1$ pu, $R=0$ (so $G=0$), and angles small so $\sin\delta\approx\delta$.
+2. Real power from bus $i$ to bus $k$ over a line of reactance $X_{ik}$: $P_{ik}=\dfrac{\lvert V_i\rvert\lvert V_k\rvert}{X_{ik}}\sin\delta_{ik}$
+3. Put in the assumptions: $P_{ik}=\dfrac{\delta_i-\delta_k}{X_{ik}}$
+4. At bus $i$, the injection is the sum of flows leaving: $P_i=\sum_k\dfrac{\delta_i-\delta_k}{X_{ik}}$
+5. In matrix form: $\mathbf P=B'\boldsymbol\delta$, with $B'_{ii}=\sum_k1/X_{ik}$ and $B'_{ik}=-1/X_{ik}$.
+6. $B'$ is singular (nothing to ground). Remove the slack row and column, set $\delta_1=0$, and solve the linear equations once.
+:::
+
+**The electric-circuit analogy:** angle $\delta$ plays the part of voltage, real power $P$ the part of current, and $1/X$ the part of conductance. Kirchhoff's current law becomes "powers into a bus add to zero", and the flow in a line is "angle difference over reactance", exactly Ohm's law.
+
+{{fig:lfdc|DC load flow on the three-bus network. Slack at bus 1; loads 0.8 pu at bus 2 and 0.5 pu at bus 3.}}
+
+**Example (using the three-bus network of section 3):** reactances $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X$ are $10$, $5$, $4$. Bus 1 is the slack. Injections $P_2=-0.8$, $P_3=-0.5$.
+
+1. Reduced matrix (buses 2 and 3): $B'=\begin{bmatrix}10+4&-4\\-4&5+4\end{bmatrix}=\begin{bmatrix}14&-4\\-4&9\end{bmatrix}$
+2. Inverse: determinant $=126-16=110$, so $B'^{-1}=\dfrac1{110}\begin{bmatrix}9&4\\4&14\end{bmatrix}$
+3. $\delta_2=\dfrac{9(-0.8)+4(-0.5)}{110}=-0.0836$ rad, $\delta_3=\dfrac{4(-0.8)+14(-0.5)}{110}=-0.0927$ rad
+4. Flows: $P_{12}=(0-(-0.0836))/0.1=0.836$, $P_{13}=0.0927/0.2=0.464$, $P_{23}=(-0.0836+0.0927)/0.25=0.036$
+5. Check: bus 2 receives $0.836$ and sends $0.036$, so delivers $0.800$ ✓. Bus 3 receives $0.464+0.036=0.500$ ✓. The slack supplies $0.836+0.464=1.300$, the total load, since DC load flow has no losses.
 
 | Method | Memory | Time per iteration | Convergence |
 |---|---|---|---|
 | Gauss–Seidel | least | small | slow, linear |
 | Newton–Raphson | most | large | quadratic, reliable |
-| Fast decoupled | moderate | small | fast; poor if $R/X$ high |
+| Fast decoupled | moderate | small | fast; poor if $R/X$ is high |
+| DC | least | one linear solve | none needed; no $Q$, no losses |
 
-For radial distribution networks use backward/forward sweep.
+## 10. Radial distribution feeders: backward/forward sweep
 
-## State estimation
+Distribution feeders have high $R/X$ and a tree shape, so the decoupling assumptions fail and Gauss–Seidel or fast decoupled converge badly. A method that uses the tree shape is used instead.
 
-Measurements $z=h(x)+e$ are noisy and redundant. Weighted least squares minimises $J=(z-h(x))^TR^{-1}(z-h(x))$.
+{{fig:lfbfs|Backward sweep sums currents towards the source. Forward sweep subtracts the voltage drops away from the source.}}
 
-:::derive Normal equations
-1. Minimise the weighted error $(z-h)^TR^{-1}(z-h)$
-2. Set the gradient to zero: $H^TR^{-1}(z-h(x))=0$
-3. Linearise $h$ with Jacobian $H$
-4. $(H^TR^{-1}H)\Delta x=H^TR^{-1}(z-h(x))$
+:::derive Backward and forward sweep
+1. Guess all bus voltages (1∠0°).
+2. Load currents from the guess: $I_i=(S_i/V_i)^*$
+3. **Backward sweep**, from the far end towards the source: the current in each branch is the load current at its receiving bus plus the currents in all branches beyond it.
+4. **Forward sweep**, from the source outwards: the voltage at each receiving bus is the sending-end voltage minus $Z\times$ branch current. The source voltage stays fixed.
+5. Compare the new voltages with the old. Repeat until the change is below a tolerance.
 :::
 
-Bad data is detected by a chi-square test on $J$ (degrees of freedom = measurements − states) and located with the largest normalised residual.
+**Example:** source $V_0=1\angle0^\circ$; $Z_{01}=0.02+j0.06$, $Z_{12}=0.03+j0.08$; loads $S_1=0.5+j0.3$ and $S_2=0.4+j0.2$.
 
-## Counting equations
+| Iteration | $I_{12}$ | $I_{01}$ | $\lvert V_1\rvert$ | $\lvert V_2\rvert$ |
+|---|---|---|---|---|
+| 1 | $0.400-j0.200$ | $0.900-j0.500$ | 0.9530 | 0.9266 |
+| 2 | $0.414-j0.248$ | $0.924-j0.587$ | 0.9473 | 0.9167 |
+| 3 | $0.419-j0.251$ | $0.931-j0.591$ | 0.9469 | 0.9160 |
+| converged | $0.419-j0.251$ | $0.932-j0.592$ | 0.9469 | 0.9159 |
 
-With $N$ buses, one slack and $M$ PQ buses, there are $N-M-1$ PV buses. Unknowns: angles at all $N-1$ non-slack buses and magnitudes at the $M$ PQ buses, so the number of simultaneous equations is $N+M-1$.
+Source power $=0.932+j0.592$ pu. Loads total $0.9+j0.5$, so the feeder loss is $0.032+j0.092$ pu.
 
-## Z-bus building
+## 11. $Z_{bus}$ and its construction
+
+$Z_{bus}=Y_{bus}^{-1}$ gives $\mathbf V=Z_{bus}\mathbf I$. **Meaning of the elements:** if $1$ pu of current is injected at bus $k$ and nowhere else, then $Z_{kk}$ is the voltage at bus $k$ (the Thevenin impedance seen from bus $k$) and $Z_{ik}$ is the voltage at bus $i$. This is why fault studies use $Z_{bus}$, while load flow uses $Y_{bus}$, which is sparse; $Z_{bus}$ is full.
+
+{{fig:lfzbus|The four ways of adding an element when building Z_bus.}}
+
+:::derive Type 2: new bus p from existing bus k through $z_b$
+1. Inject current $I_p$ at the new bus. It flows through $z_b$ into bus $k$, so bus $k$ sees an extra injection $I_p$.
+2. Old buses: $V_i=\sum_jZ_{ij}I_j+Z_{ik}I_p$ for every old bus $i$.
+3. So the new column is a copy of column $k$.
+4. New bus: $V_p=V_k+z_bI_p=\sum_jZ_{kj}I_j+(Z_{kk}+z_b)I_p$
+5. So the new row is a copy of row $k$, and the new diagonal is $Z_{kk}+z_b$.
+:::
+
+:::derive Type 1: new bus p to the reference through $z_b$
+1. Current injected at the new bus flows only through $z_b$ to the reference, so it does not disturb any old bus.
+2. The new row and column are zero except the diagonal, which is $z_b$.
+:::
+
+:::derive Types 3 and 4: an element between two old buses, or from an old bus to the reference
+1. Let the new element, impedance $z_b$, join old buses $j$ and $k$. Let $I_b$ be the current in it from $j$ to $k$.
+2. It acts as an injection of $-I_b$ at $j$ and $+I_b$ at $k$. Old voltages before the element: $\mathbf V^0=Z\mathbf I$.
+3. New voltages: $\mathbf V=\mathbf V^0-Z\,(\mathbf e_j-\mathbf e_k)\,I_b$, where $\mathbf e_j$ is a vector of zeros with 1 in place $j$.
+4. Voltage across the element: $V_j-V_k=(V^0_j-V^0_k)-(Z_{jj}+Z_{kk}-2Z_{jk})I_b$
+5. Ohm's law for the element: $V_j-V_k=z_bI_b$
+6. Solve: $I_b=\dfrac{V^0_j-V^0_k}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$
+7. Put into step 3 and use $\mathbf V^0=Z\mathbf I$: the new $Z$ is $Z-\dfrac{(Z_{\cdot j}-Z_{\cdot k})(Z_{j\cdot}-Z_{k\cdot})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$
+8. For an element from old bus $k$ to the reference, treat the reference as bus $j$ with all of its row and column equal to zero: $Z-\dfrac{Z_{\cdot k}Z_{k\cdot}}{Z_{kk}+z_b}$
+:::
 
 | Modification | New $Z_{bus}$ |
 |---|---|
-| new bus to reference through $z_b$ | add a row and column of zeros with diagonal $z_b$ |
-| new bus from old bus $k$ through $z_b$ | copy row and column $k$; diagonal $Z_{kk}+z_b$ |
-| old bus $k$ to reference | add as above, then eliminate the new row (Kron) |
-| between old buses $j,k$ | $Z-\dfrac{(Z_{col\,j}-Z_{col\,k})(Z_{row\,j}-Z_{row\,k})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$ |
+| new bus to reference through $z_b$ | add a zero row and column, with $z_b$ on the new diagonal |
+| new bus from old bus $k$ through $z_b$ | copy row and column $k$; new diagonal $Z_{kk}+z_b$ |
+| old bus $k$ to reference through $z_b$ | $Z-\dfrac{Z_{\cdot k}Z_{k\cdot}}{Z_{kk}+z_b}$ |
+| between old buses $j,k$ through $z_b$ | $Z-\dfrac{(Z_{\cdot j}-Z_{\cdot k})(Z_{j\cdot}-Z_{k\cdot})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$ |
 
-$Y_{bus}$ is sparse; $Z_{bus}$ is full. Load flow uses the first, fault studies the second.
+**Example** (reactances in pu): bus 1 to the reference $j0.25$; bus 2 from bus 1 through $j0.15$; bus 2 to the reference $j0.4$.
 
-## Network graph and building $Y_{bus}$ from matrices <span class="tag">IES</span> <span class="tag">GATE</span>
+1. Start: $Z=[\,j0.25\,]$
+2. Add bus 2 from bus 1 (type 2): $Z=j\begin{bmatrix}0.25&0.25\\0.25&0.40\end{bmatrix}$
+3. Add bus 2 to the reference through $j0.4$ (type 3). In units of $j$, subtract $\dfrac{1}{0.8}\begin{bmatrix}0.0625&0.1\\0.1&0.16\end{bmatrix}$, which is $\dfrac{Z_{\cdot2}Z_{2\cdot}}{Z_{22}+z_b}$ worked out.
+4. $Z_{bus}=j\begin{bmatrix}0.1719&0.1250\\0.1250&0.2000\end{bmatrix}$
+5. Check: $Z_{22}$ is $0.4$ in parallel with $(0.15+0.25)$, which is $0.2$ ✓.
+
+## 12. Network graphs and $Y_{bus}=A^T[y]A$ <span class="tag">IES</span> <span class="tag">GATE</span>
 
 Draw each element as a line (**edge**) and each bus as a **node**.
 
+{{fig:lfgraph|A graph of 4 nodes and 6 edges. Blue edges form a tree (twigs); the red dashed edges are the links.}}
+
 | Term | Meaning (connected graph, $n$ nodes, $e$ edges) |
 |---|---|
-| tree | $n-1$ edges joining all nodes without a loop; its edges are **twigs** |
-| co-tree | the remaining $e-n+1$ edges, the **links** |
-| basic loop | one link plus twigs: there are $e-n+1$ |
-| basic cut set | one twig plus links: there are $n-1$ |
-| bus incidence matrix $A$ | $e\times(n-1)$ (reference node left out); entry $+1$, $-1$ or $0$ by direction |
+| tree | $n-1$ edges that join all nodes with no loop; its edges are **twigs** |
+| co-tree | the other $e-n+1$ edges, the **links** |
+| basic loop | one link plus twigs; there are $e-n+1$ of them |
+| basic cut set | one twig plus links; there are $n-1$ of them |
+| bus incidence matrix $A$ | $e\times(n-1)$ (reference column removed); $+1$ if the edge leaves the node, $-1$ if it enters, $0$ otherwise |
 
 :::derive Singular transformation
-1. Element voltages from bus voltages: $v=AV_{bus}$
-2. Element currents: $i=[y]\,v$ (primitive admittance matrix)
-3. Current injections: $I_{bus}=A^Ti$
-4. So $I_{bus}=A^T[y]AV_{bus}$
+1. Every element voltage is the difference of its two end-bus voltages: $\mathbf v=A\mathbf V_{bus}$
+2. Element currents from element voltages: $\mathbf i=[y]\mathbf v$, where $[y]$ is the primitive admittance matrix (diagonal if no mutual coupling).
+3. Total power is the same whether counted over elements or over buses: $\mathbf v^T\mathbf i^*=\mathbf V_{bus}^T\mathbf I_{bus}^*$
+4. Put in step 1: $\mathbf V_{bus}^TA^T\mathbf i^*=\mathbf V_{bus}^T\mathbf I_{bus}^*$. This holds for any $\mathbf V_{bus}$, so $\mathbf I_{bus}=A^T\mathbf i$.
+5. Substitute steps 2 and 1: $\mathbf I_{bus}=A^T[y]A\,\mathbf V_{bus}$
 :::
 
 :::result
 $$Y_{bus}=A^T[y]\,A$$
-With no mutual coupling $[y]$ is diagonal and the result is the familiar inspection rule.
+With no mutual coupling $[y]$ is diagonal, and the result is the same as the inspection rule.
 :::
 
-## Key points
+**Example** for the graph in the figure, with edge $e$ having admittance $y_e=e$ (1 to 6). Edges: 1 is 0→1, 2 is 0→2, 3 is 1→3, 4 is 2→3, 5 is 1→2, 6 is 0→3.
 
-| Bus | Known | Unknown |
-|---|---|---|
-| Slack | $\lvert V\rvert,\delta$ | $P,Q$ |
-| PV | $P,\lvert V\rvert$ | $Q,\delta$ |
-| PQ | $P,Q$ | $\lvert V\rvert,\delta$ |
+$$A=\begin{bmatrix}-1&0&0\\0&-1&0\\1&0&-1\\0&1&-1\\1&-1&0\\0&0&-1\end{bmatrix},\qquad Y_{bus}=A^T[y]A=\begin{bmatrix}9&-5&-3\\-5&11&-4\\-3&-4&13\end{bmatrix}$$
 
-- Jacobian size for $n$ buses with $m$ PV buses (one slack): $2n-2-m$.
-- $Y_{bus}$: diagonal = sum of admittances at the bus; off-diagonal = negative of branch admittance. It is symmetric (without phase shifters) and sparse.
-- Sparsity % = zero elements/$n^2$.
-- Gauss-Seidel: linear convergence, iterations grow with size. Newton-Raphson: quadratic, iterations nearly independent of size. FDLF: constant matrices, fastest per iteration.
-- PV bus hitting a Q limit is treated as PQ.
-- Acceleration factor about 1.6.
+Check by inspection: $Y_{11}=y_1+y_3+y_5=1+3+5=9$ ✓; $Y_{12}=-y_5=-5$ ✓.
 
-## Scaling and proportionality
+## 13. State estimation
+
+Measurements $\mathbf z=h(\mathbf x)+\mathbf e$ are noisy and more numerous than the unknowns. Weighted least squares finds the state that fits them best.
+
+{{fig:lfse|Two meters measure the same voltage. The best estimate is nearer the more accurate meter.}}
+
+:::derive Normal equations
+1. Minimise the weighted sum of squared errors: $J(\mathbf x)=(\mathbf z-h(\mathbf x))^TR^{-1}(\mathbf z-h(\mathbf x))$. $R$ is the matrix of measurement variances, so accurate meters count more.
+2. Linearise: $h(\mathbf x+\Delta\mathbf x)\approx h(\mathbf x)+H\Delta\mathbf x$, with $H=\partial h/\partial\mathbf x$.
+3. Then $J=(\mathbf z-h-H\Delta\mathbf x)^TR^{-1}(\mathbf z-h-H\Delta\mathbf x)$
+4. Set $\partial J/\partial\Delta\mathbf x=0$: $-2H^TR^{-1}(\mathbf z-h-H\Delta\mathbf x)=0$
+5. Rearrange: $\big(H^TR^{-1}H\big)\Delta\mathbf x=H^TR^{-1}(\mathbf z-h(\mathbf x))$
+6. Update $\mathbf x$ and repeat.
+:::
+
+**Example:** two meters read the same bus voltage: $z_1=1.02$ ($\sigma=0.01$) and $z_2=0.98$ ($\sigma=0.02$). Here $h(x)=x$ and $H=[1,1]^T$, so the estimate is the weighted average with weights $1/\sigma^2$:
+
+$$\hat x=\frac{1.02/0.01^2+0.98/0.02^2}{1/0.01^2+1/0.02^2}=\frac{10200+2450}{12500}=1.012$$
+
+It lies nearer the better meter. $J(\hat x)=\left(\dfrac{0.008}{0.01}\right)^2+\left(\dfrac{0.032}{0.02}\right)^2=0.64+2.56=3.2$.
+
+Bad data is detected by a chi-square test on $J$ (degrees of freedom = number of measurements minus number of states) and located with the largest normalised residual.
+
+## 14. Scaling and proportionality
 
 | Change | Effect |
 |---|---|
-| number of buses up | Newton iterations about same; Gauss–Seidel iterations grow |
+| number of buses up | Newton iterations stay about the same; Gauss–Seidel iterations grow |
 | all line impedances $\times k$ | $Y_{bus}\times1/k$, $Z_{bus}\times k$ |
-| DC load flow: injections $\times k$ | angles and flows $\times k$ |
+| DC load flow: all injections $\times k$ | angles and flows $\times k$ |
+| load doubled in the two-bus example | angle roughly doubles; $\lvert V_2\rvert$ falls further |
 
-## Practice numericals
+## 15. Key points
+
+- Jacobian size for $n$ buses with $m$ PV buses and one slack: $2n-2-m$.
+- $Y_{bus}$: diagonal = sum of admittances at the bus; off-diagonal = minus the branch admittance. Symmetric without phase shifters; sparse.
+- Sparsity (%) = zero elements $/\,n^2\times100$.
+- Gauss–Seidel: linear convergence, iterations grow with size; acceleration factor about 1.6. Newton–Raphson: quadratic, 3 to 5 iterations regardless of size. Fast decoupled: constant matrices, fastest per iteration.
+- A PV bus that hits a $Q$ limit is treated as a PQ bus.
+- Decoupling needs $X\gg R$; for distribution use backward/forward sweep.
+
+## 16. Practice numericals
 
 **1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?
 
@@ -202,81 +444,76 @@ With no mutual coupling $[y]$ is diagonal and the result is the familiar inspect
 $2(100)-2-20=178$, so $178\times178$.
 :::
 
-**2.** Three buses, each pair joined by a line of reactance 0.1 pu. Find $Y_{bus}$ elements.
+**2.** Three buses, each pair joined by a line of reactance 0.1 pu. Find the $Y_{bus}$ elements.
 
 :::answer
 Each branch admittance is $-j10$. $Y_{ii}=-j20$, $Y_{ik}=+j10$.
 :::
 
-**3.** Two buses, $X=0.2$ pu, both at 1 pu. Bus 2 draws 1 pu. Find its angle by exact and DC methods.
+**3.** Two buses, $X=0.2$ pu, both at 1 pu. Bus 2 draws 1 pu. Find its angle by the exact and DC methods.
 
 :::answer
-Exact: $\sin\delta=PX=0.2$, $\delta=11.54^\circ$ behind bus 1. DC: $\delta=0.2$ rad $=11.46^\circ$.
+Exact: $\sin\delta=PX=0.2$, so $\delta=11.54^\circ$ behind bus 1. DC: $\delta=0.2$ rad $=11.46^\circ$.
 :::
 
-**4.** One Gauss–Seidel step: bus 2 with $y_{12}=-j5$, $V_1=1.0$, load $P=0.5,\ Q=0.2$, start $V_2=1.0$.
+**4.** One Gauss–Seidel step: bus 2 with $y_{12}=-j5$, $V_1=1.0$, load $P=0.5$, $Q=0.2$, start $V_2=1.0$.
 
 :::answer
-$Y_{22}=-j5$, $Y_{21}=j5$. Injection is $-0.5-j0.2$, so $(P-jQ)/V_2^*=-0.5+j0.2$.
-$V_2=(-0.5+j0.2-j5)/(-j5)=0.96-j0.10$ pu.
+$Y_{22}=-j5$, $Y_{21}=j5$. Injection is $-0.5-j0.2$, so $(P-jQ)/V_2^*=-0.5+j0.2$. $V_2=(-0.5+j0.2-j5)/(-j5)=0.96-j0.10$ pu.
 :::
 
-## More worked numericals
-
-**A.** <span class="tag">GATE</span> Practice. For the three-bus figure find $Y_{22}$ and $Y_{33}$.
+**5.** For the three-bus figure find $Y_{22}$ and $Y_{33}$.
 
 :::answer
 $Y_{22}=-j14$, $Y_{33}=-j9$.
 :::
 
-**B.** <span class="tag">GATE</span> Practice (NAT). Two buses, $X=0.1$ pu, both 1.0 pu, bus 2 load $P=1$ pu (DC load flow). Angle of bus 2.
+**6.** Two buses, $X=0.1$ pu, both at 1.0 pu, bus 2 load 1 pu (DC load flow). Angle of bus 2?
 
 :::answer
 $\delta_2=-0.1$ rad $=-5.73^\circ$.
 :::
 
-**C.** <span class="tag">IES</span> Practice. A 100-bus system has 1 slack and 20 PV buses. Size of the Newton Jacobian.
-
-:::answer
-$99+79=178$ square.
-:::
-
-## Further numericals
-
-**P.** <span class="tag">GATE</span> Practice. A 4-bus system has one slack, one PV and two PQ buses. Unknowns in Newton–Raphson?
+**7.** A 4-bus system has one slack, one PV and two PQ buses. How many unknowns in Newton–Raphson?
 
 :::answer
 Three angles and two magnitudes: 5.
 :::
 
-## Interview questions
+**8.** In the radial example of section 10, what is the voltage drop to bus 2 and the feeder loss?
+
+:::answer
+$1-0.9159=0.0841$ pu (8.4%) at the far end. Loss $0.032+j0.092$ pu.
+:::
+
+## 17. Interview questions
 
 **Why do we need a slack bus?**
 
 :::answer
-Total generation must equal load plus losses, and losses are unknown beforehand. One bus must be free to supply the balance, and it also sets the angle reference.
+Total generation must equal load plus losses, and the losses are unknown until the solution is found. One bus must be left free to supply the balance. It also sets the angle reference.
 :::
 
 **Why does fast decoupled load flow struggle in distribution systems?**
 
 :::answer
-$R/X$ is high, so $P$ and $Q$ are strongly coupled to both magnitude and angle.
+$R/X$ is high, so $P$ and $Q$ depend on both magnitude and angle, and the cross blocks $J_2$ and $J_3$ are no longer close to zero.
 :::
 
-**Why is a slack bus needed?**
+**Why can $P$–$\delta$ and $Q$–$\lvert V\rvert$ be decoupled?**
 
 :::answer
-Losses are unknown before solving, so one generator must be left free to balance them; it also sets the angle reference.
-:::
-
-**Why can P–Q be decoupled?**
-
-:::answer
-In high-voltage lines $X\gg R$, so $P$ follows angle and $Q$ follows voltage magnitude.
+In high-voltage lines $X\gg R$ and angle differences are small, so real power follows the angle and reactive power follows the voltage magnitude.
 :::
 
 **Why is Gauss–Seidel accelerated?**
 
 :::answer
-Information moves one bus per iteration, so over-relaxing by about 1.6 speeds it up.
+Each step moves the answer in the right direction but too short, because information moves only one bus per iteration. Stretching the correction by about 1.6 speeds it up.
+:::
+
+**Why does Newton–Raphson need few iterations?**
+
+:::answer
+Near the answer the tangent is almost the same as the curve, so the error is squared each step (quadratic convergence).
 :::

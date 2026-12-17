@@ -212,3 +212,163 @@ exports.dsvolt=(()=>{const p=P(60,30,380,200,1,4,0,1.1);let b=p.axes('n','area n
  [1,2,3,4].forEach(n=>b+=T(p.X(n),p.Y(0)+16,n));
  b+=T(p.X(2.2),p.Y(.62),'same current density: area ∝ 1/n','tacc','start')+T(p.X(1.6),p.Y(.14),'same % loss: area ∝ 1/n²','tred','start')+dot(p.X(3),p.Y(1/3),'acc')+dot(p.X(3),p.Y(1/9),'red')+T(p.X(3)+8,p.Y(1/9)+22,'n = 3: one ninth','tred','start');
  return svg(560,270,b)})();
+
+// ---------- HVDC, FACTS, power quality, renewables ----------
+const valve=(x,y,n)=>rect(x-13,y-13,26,26,n,'')+'';
+const coilh=(x,y,n=3)=>`<path d="M${x} ${y}`+`a8 8 0 0 1 16 0`.repeat(n)+`"/>`;
+exports.hvlink=(()=>{let b=bus(10,100,6)+T(13,86,'AC grid','','start')+L(16,100,50,100)+circ(58,100,8)+circ(70,100,8)+L(78,100,110,100)+T(64,128,'converter','')+T(64,142,'transformer','')
+ +rect(110,76,70,48,'rectifier')+L(180,88,230,88,'stroke-width="3"')+coilh(200,88,2)+T(210,70,'smoothing','')+T(210,82,'reactor','')
+ +L(232,88,420,88,'stroke-width="3"')+T(330,76,'DC line, resistance R_line','','middle')+arr(260,102,340,102,'acc')+T(300,118,'I_d','tacc')
+ +L(180,112,420,112,'stroke-width="3"')+rect(420,76,70,48,'inverter')+L(490,100,520,100)+circ(528,100,8)+circ(540,100,8)+L(548,100,580,100)+bus(580,100,6)+T(583,86,'AC grid','','end')
+ +T(145,150,'V_dr','tacc')+T(455,150,'V_di','tacc')+T(300,160,'I_d = (V_dr − V_di) / R_line','tacc','middle')
+ +L(130,124,130,160)+rect(116,160,28,14,'')+T(130,188,'AC filters,','','middle')+T(130,202,'reactive supply','','middle');
+ return svg(600,214,b)})();
+exports.hvtypes=(()=>{const cv=(x,y,s='')=>rect(x,y,34,34,s);const g=(x,y)=>gnd(x,y);
+ let b=T(150,14,'monopolar (earth or sea return)','tacc')+cv(20,30)+cv(240,30)+L(54,40,240,40,'stroke-width="3"')+L(37,64,37,84)+g(37,84)+L(257,64,257,84)+g(257,84)
+  +T(480,14,'bipolar (± poles, neutral at earth)','tacc')+cv(350,30)+cv(570,30)+L(384,38,570,38,'stroke-width="3" class="red"')+L(384,56,570,56,'stroke-width="3" class="acc"')+T(477,32,'+','tred')+T(477,72,'−','tacc')+L(367,64,367,84)+g(367,84)+L(587,64,587,84)+g(587,84)
+  +T(150,134,'homopolar (both poles same polarity)','tacc')+cv(20,150)+cv(240,150)+L(54,158,240,158,'stroke-width="3" class="red"')+L(54,176,240,176,'stroke-width="3" class="red"')+L(37,184,37,204)+g(37,204)+L(257,184,257,204)+g(257,204)
+  +T(480,134,'back-to-back (no line)','tacc')+cv(400,150,'')+cv(470,150,'')+L(434,167,470,167,'stroke-width="3"')+T(417,198,'rectifier','','middle')+T(487,198,'inverter','','middle')+T(452,214,'joins two grids of different frequency','','middle');
+ return svg(640,228,b)})();
+exports.hvbridge=(()=>{let b='';const xs=[180,260,340],ty=70,by=170;
+ b+=L(120,40,380,40,'stroke-width="3" class="red"')+L(120,200,380,200,'stroke-width="3" class="acc"')+T(125,32,'+','tred','end')+T(125,216,'−','tacc','end');
+ xs.forEach((x,i)=>{const top=[1,3,5][i],bot=[4,6,2][i];b+=L(x,40,x,ty-13)+valve(x,ty,top)+L(x,ty+13,x,by-13)+valve(x,by,bot)+L(x,by+13,x,200)+dot(x,120)+L(x,120,x-120+0,120).replace(/x1="[^"]*"/,'')+''});
+ // phase wires
+ [['a',120+0,100],['b',120,120],['c',120,140]].forEach(([n,x,y],i)=>{const tx=xs[i];b+=T(30,y+4,n,'tacc','end')+L(36,y,60,y)+coilh(60,y,2)+L(92,y,tx,y)+(i<2?dot(tx,y):dot(tx,y))});
+ b+=L(380,40,380,60)+rect(356,60,48,100,'')+T(380,106,'load','')+L(380,160,380,200)+T(220,242,'valves fire in the order 1 2 3 4 5 6, one every 60°','tacc','middle')+T(60,16,'X_c per phase','','middle');
+ return svg(440,254,b)})();
+exports.hvwave=(()=>{const f=(t,a)=>Math.cos((((t-a+30)%60)+60)%60*Math.PI/180-Math.PI/6);
+ const pn=(oy,a)=>{const p=P(50,oy,420,110,0,360,-0.1,1.1);let b=p.axes('θ (deg)','');
+  for(let k=0;k<6;k++)b+=`<path d="${Array.from({length:181},(_,i)=>{const t=i*2;return (i?'L':'M')+p.X(t).toFixed(1)+' '+p.Y(Math.max(-.1,Math.cos((t-60*k)*Math.PI/180))).toFixed(1)}).join('')}" class="acc" style="stroke-opacity:.35" stroke-width="1"/>`;
+  b+=p.curve(t=>f(t,a),'red',0,360);const avg=Math.cos(a*Math.PI/180)*3/Math.PI;b+=L(p.X(0),p.Y(avg),p.X(360),p.Y(avg),dash)+T(p.X(360)+8,p.Y(avg)+4,'V_d = 0.955 V_m cos α','tred','start')+T(50,oy-4,'α = '+a+'°','tacc','start');return b};
+ return svg(680,320,pn(14,0)+pn(180,45))})();
+exports.hvovl=(()=>{const al=30,mu=22,p=P(50,20,480,150,0,100,-0.1,1.15);let b=p.axes('θ (deg)','current / I_d');const c=Math.PI/180;
+ const iin=t=>t<al?0:t>al+mu?1:(Math.cos(al*c)-Math.cos(t*c))/(Math.cos(al*c)-Math.cos((al+mu)*c));
+ b+=p.curve(t=>1-iin(t),'red',0,100)+p.curve(iin,'acc',0,100)+L(p.X(al),p.Y(1.1),p.X(al),p.Y(0),dash)+L(p.X(al+mu),p.Y(1.1),p.X(al+mu),p.Y(0),dash)+arr(p.X(al),p.Y(1.1),p.X(al+mu),p.Y(1.1))+arr(p.X(al+mu),p.Y(1.1),p.X(al),p.Y(1.1))
+  +T(p.X(al),p.Y(0)+16,'α','tacc')+T(p.X(al+mu),p.Y(0)+16,'α + μ','tacc')+T(p.X(al+mu/2),p.Y(1.1)-6,'overlap μ','','middle')
+  +T(p.X(8),p.Y(.5),'outgoing valve','tred','start')+T(p.X(62),p.Y(.5),'incoming valve','tacc','start')
+  +T(50,206,'during overlap both valves conduct: the two phases are shorted through 2X_c, so the current moves over gradually','','start');
+ return svg(600,220,b)})();
+exports.hvvi=(()=>{const pn=(ox,t,dip)=>{const p=P(ox+40,30,200,170,0,1.3,0,1.2);let b=T(ox+140,16,t,'tacc')+p.axes('I_d','V_d')
+  const cia=dip?(I=>.82-.12*I):(I=>1.10-.12*I),cea=I=>1.02-.08*I,Io=1.0,Ii=.9;
+  b+=path([[p.X(0),p.Y(cia(0))],[p.X(Io),p.Y(cia(Io))],[p.X(Io),p.Y(0)]],'acc')+T(p.X(.05),p.Y(cia(0))-8,'rectifier','tacc','start')
+   +path([[p.X(0),p.Y(cea(0))],[p.X(Ii),p.Y(cea(Ii))],[p.X(Ii),p.Y(0)]],'red')+T(p.X(.05),p.Y(cea(0))+(dip?-8:16),'inverter','tred','start')
+   +L(p.X(Ii),p.Y(0),p.X(Ii),p.Y(0)+6)+L(p.X(Io),p.Y(0),p.X(Io),p.Y(0)+6)+T(p.X(Ii)-2,p.Y(0)+18,'I_ord−ΔI','','end')+T(p.X(Io)+2,p.Y(0)+18,'I_ord','','start');
+  const op=dip?[Ii,.82-.12*Ii]:[Io,cea(Io)];return b+dot(p.X(op[0]),p.Y(op[1]),'')+T(p.X(op[0])+8,p.Y(op[1])-8,'operating point','','start')};
+ return svg(620,250,pn(0,'normal: rectifier holds the current',false)+pn(320,'AC voltage dip at the rectifier',true))})();
+exports.hvharm=(()=>{const p=P(50,20,480,170,0,26,0,.24);let b=p.axes('harmonic order h','I_h / I₁');
+ const six=[5,7,11,13,17,19,23,25],tw=[11,13,23,25];
+ six.forEach(h=>b+=`<rect x="${p.X(h)-10}" y="${p.Y(1/h)}" width="9" height="${p.Y(0)-p.Y(1/h)}" style="fill:var(--red);fill-opacity:.55" stroke="none"/>`+T(p.X(h)-6,p.Y(0)+14,h));
+ tw.forEach(h=>b+=`<rect x="${p.X(h)}" y="${p.Y(1/h)}" width="9" height="${p.Y(0)-p.Y(1/h)}" style="fill:var(--acc);fill-opacity:.7" stroke="none"/>`);
+ b+=T(p.X(8),p.Y(.2),'6-pulse: 5, 7, 11, 13, 17, 19 …  (h = 6k ± 1, size 1/h)','tred','start')+T(p.X(8),p.Y(.18),'','')+T(p.X(14),p.Y(.155),'12-pulse: only 11, 13, 23, 25 … (h = 12k ± 1)','tacc','start');
+ return svg(600,230,b)})();
+exports.hvcost=(()=>{const p=P(60,20,400,200,0,10,0,6);let b=p.axes('distance','cost')+p.curve(d=>.7+.45*d,'red')+p.curve(d=>2.2+.2*d,'acc')+L(p.X(6),p.Y(0),p.X(6),p.Y(3.4),dash)+dot(p.X(6),p.Y(3.4))
+ +T(p.X(6),p.Y(0)+16,'break-even','tacc')+T(p.X(.3),p.Y(.7)-8,'AC: cheap terminals, costly line','tred','start')+T(p.X(.3),p.Y(2.2)-8,'DC: costly converters, cheap line','tacc','start')
+ +T(p.X(6.2),p.Y(1.8),'500–800 km overhead','','start')+T(p.X(6.2),p.Y(1.4),'30–80 km cable','','start')+T(p.X(.3),p.Y(5.6),'DC wins to the right of the break-even distance','','start');
+ return svg(560,250,b)})();
+exports.hvtcr=(()=>{let b=T(70,16,'TCR','tacc')+L(20,40,20,60)+L(20,40,80,40)+arr(50,34,52,34,'')+`<path d="M50 28L50 52L66 40Z" fill="currentColor"/><path d="M66 28L66 52L50 40Z" fill="currentColor"/>`.replace(/<path d="M50 28L50 52L66 40Z" fill="currentColor"\/>/,'')+L(20,100,80,100)+L(80,40,80,60)+coilh(80,60,4).replace('M80 60','M80 60')+L(20,60,20,100)+T(110,50,'v','','start');
+ b=T(70,16,'TCR','tacc')+L(20,30,20,150)+L(20,30,110,30)+rect(80,30,30,24,'')+T(95,46,'⇆','','middle')+L(95,54,95,70)+`<path d="M95 70a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16" />`+L(95,118,95,150)+L(20,150,95,150)+T(36,95,'v','','start')+T(120,95,'L','','start')+T(120,45,'two antiparallel thyristors','','start').replace('x="120"','x="115"');
+ const p=P(250,30,360,150,0,360,-1.1,1.3);b+=p.axes('θ (deg)','');const c=Math.PI/180;
+ const ic=(t,a)=>{const th=((t%360)+360)%360;if(th>=a&&th<=360-a)return Math.cos(a*c)-Math.cos(th*c);if(th>=180+a)return -(Math.cos(a*c)+Math.cos(th*c));if(th<=a-180)return -(Math.cos(a*c)+Math.cos(th*c));return 0};
+ b+=p.curve(t=>Math.sin(t*c),'',0,360).replace('class=""','stroke-opacity=".3"')+p.curve(t=>ic(t,90),'acc',0,360)+p.curve(t=>ic(t,120),'red',0,360)+p.curve(t=>ic(t,150),'',0,360)
+  +T(256,22,'thin line: voltage v','','start')+T(p.X(360)+8,p.Y(1.0),'α = 90° (full)','tacc','start')+T(p.X(360)+8,p.Y(.5),'α = 120°','tred','start')+T(p.X(360)+8,p.Y(.15),'α = 150°','','start');
+ return svg(740,230,b)})();
+exports.hvsvc=(()=>{const p=P(60,20,360,200,0,1.2,0,1.3);let b=p.axes('V (pu)','Q (pu)')+p.curve(v=>v,'acc')+p.curve(v=>v*v,'red')+L(p.X(.5),p.Y(0),p.X(.5),p.Y(.5),dash)+dot(p.X(.5),p.Y(.5),'acc')+dot(p.X(.5),p.Y(.25),'red')
+ +T(p.X(.5),p.Y(0)+16,'0.5')+T(p.X(.5)-6,p.Y(.5)+4,'0.5','tacc','end')+T(p.X(.5)-6,p.Y(.25)+4,'0.25','tred','end')+T(p.X(.74),p.Y(1.12),'STATCOM: Q = I_max V','tacc','start')+T(p.X(.32),p.Y(.82),'SVC at its limit: Q = B_max V²','tred','start')
+ +T(p.X(.5),p.Y(.0)+34,'at half voltage the STATCOM gives twice the SVC output','','middle');
+ return svg(520,265,b)})();
+exports.hvpd=(()=>{const p=P(60,20,420,200,0,180,0,2.0);const c=Math.PI/180;let b=p.axes('δ (deg)','P (pu)')+p.curve(d=>Math.sin(d*c),'')+p.curve(d=>Math.sin(d*c)/(1-.4),'acc')+p.curve(d=>Math.sin((d+25)*c),'red')
+ +L(p.X(0),p.Y(.8),p.X(180),p.Y(.8),dash)+T(p.X(180)+8,p.Y(.8)+4,'P₀','','start')+T(p.X(110),p.Y(1.05)-6,'original: V₁V₂/X','','start')+T(p.X(60),p.Y(1.78)-2,'40% series compensation: 1/(1−0.4) higher','tacc','start')+T(p.X(5),p.Y(1.2),'phase shifter: curve moved left by φ','tred','start')
+ +dot(p.X(Math.asin(.8)/c),p.Y(.8),'')+dot(p.X(Math.asin(.8*.6)/c),p.Y(.8),'acc');
+ return svg(600,250,b)})();
+exports.hvbetz=(()=>{const p=P(60,20,330,200,0,.6,0,.7);let b=p.axes('a','C_p')+p.curve(a=>4*a*(1-a)*(1-a),'acc')+L(p.X(0),p.Y(16/27),p.X(1/3),p.Y(16/27),dash)+L(p.X(1/3),p.Y(0),p.X(1/3),p.Y(16/27),dash)+dot(p.X(1/3),p.Y(16/27),'acc')
+ +T(p.X(1/3),p.Y(0)+16,'1/3')+T(p.X(0)-6,p.Y(16/27)+4,'0.593','','end')+T(p.X(.36),p.Y(.64),'Betz limit 16/27','tacc','start');
+ b+=`<path d="M430 50 C470 50 480 40 500 30 L500 200 C480 190 470 180 430 180 Z" style="fill:currentColor;fill-opacity:.06"/>`+L(494,60,494,170,'stroke-width="4"')+arr(405,115,425,115,'')+T(415,100,'v','','middle')+arr(498,115,540,115,'')+T(560,119,'v(1−2a)','','middle')+T(494,24,'disc: v(1−a)','','middle');
+ return svg(620,235,b)})();
+exports.hvpv=(()=>{const Isc=5,Voc=21,k=1.7;const I=v=>Isc*(1-(Math.exp(v/k)-1)/(Math.exp(Voc/k)-1));let mp=0,vm=0;for(let v=0;v<Voc;v+=.01){if(v*I(v)>mp){mp=v*I(v);vm=v}}const Im=I(vm);
+ const p=P(60,20,380,200,0,23,0,5.6),q=P(60,20,380,200,0,23,0,120);let b=p.axes('V (volt)','I (A)')+p.curve(v=>v<=Voc?I(v):0,'acc',0,Voc)+path(Array.from({length:231},(_,i)=>[q.X(i*.1),q.Y(Math.max(0,i*.1*I(i*.1)))]).filter(a=>1),'red')
+ +L(p.X(vm),p.Y(0),p.X(vm),p.Y(Im),dash)+L(p.X(0),p.Y(Im),p.X(vm),p.Y(Im),dash)+dot(p.X(vm),p.Y(Im),'')+T(p.X(vm),p.Y(0)+16,'V_mp')+T(p.X(0)-6,p.Y(Im)+4,'I_mp','','end')+T(p.X(0)-6,p.Y(Isc)+4,'I_sc','tacc','end')+T(p.X(Voc),p.Y(0)+16,'V_oc','tacc')
+ +T(p.X(2),p.Y(Isc)-10,'I–V curve','tacc','start')+T(p.X(3.5),p.Y(3.2),'P–V curve (red)','tred','start')+T(p.X(vm)+8,p.Y(Im)-8,'MPP: '+mp.toFixed(0)+' W','','start')+T(60,252,'fill factor = V_mp I_mp / (V_oc I_sc) = '+(mp/(Voc*Isc)).toFixed(2),'tacc','start');
+ return svg(520,262,b)})();
+exports.hvssr=(()=>{const x=f=>40+f*8.4;let b=L(40,100,540,100,'stroke-width="2"')+[0,10,20,30,40,50,60].map(f=>L(x(f),96,x(f),104)+T(x(f),120,f)).join('')+T(550,104,'Hz','','start')
+ +dot(x(50),100,'')+T(x(50),84,'f₀ = 50 (synchronous)','','middle')+dot(x(30),100,'red')+T(x(30),84,'f_r = 30','tred')+dot(x(20),100,'acc')+T(x(20),84,'f₀ − f_r = 20','tacc')
+ +arr(x(50),64,x(30)+2,64,'red')+T(x(40),56,'electrical resonance of the line','tred')+arr(x(30),42,x(0)+2,42,'acc')
+ +T(x(18),152,'the rotor sees the armature currents at f₀ − f_r. If a shaft torsional mode is at this frequency,','','start')+T(x(18),170,'the torque pulsation builds up and can break the shaft.','','start').replace('x="'+x(18)+'"','x="40"');
+ return svg(600,190,b.replace(T(x(18),152,'the rotor sees the armature currents at f₀ − f_r. If a shaft torsional mode is at this frequency,','','start'),T(40,152,'the rotor sees the armature currents at f₀ − f_r. If a shaft torsional mode is at that frequency,','','start')))})();
+exports.hvpq=(()=>{const c=Math.PI/180;const pn=(oy,t,f)=>{const p=P(50,oy,480,70,0,10,-1.9,1.9);return T(50,oy-4,t,'tacc','start')+L(50,oy+35,530,oy+35,'stroke-opacity=".3"')+p.curve(x=>f(x)*Math.sin(x*2*Math.PI),'acc',0,10)};
+ return svg(600,330,pn(24,'sag: 0.5 pu for 4 cycles',x=>x>3&&x<7?.5:1)+pn(124,'swell: 1.4 pu for 4 cycles',x=>x>3&&x<7?1.4:1)+pn(224,'interruption: below 0.1 pu',x=>x>3&&x<7?.05:1))})();
+exports.hvfilter=(()=>{const p=P(60,20,400,200,1,9,0,12);const z=h=>Math.hypot(.3,h-25/h);let b=p.axes('harmonic order h','|Z|')+p.curve(z,'acc',1.3,9)+L(p.X(5),p.Y(0),p.X(5),p.Y(z(5)),dash)+dot(p.X(5),p.Y(z(5)),'acc')+T(p.X(5),p.Y(0)+16,'h = √(X_C/X_L) = 5','tacc')
+ +T(p.X(5.3),p.Y(3),'near zero impedance: the filter','','start')+T(p.X(5.3),p.Y(2),'absorbs the 5th harmonic current','','start')+T(p.X(1.4),p.Y(11),'below h: capacitive','','start')+T(p.X(6.5),p.Y(7),'above h: inductive','','start');
+ return svg(520,262,b)})();
+exports.hvdfig=(()=>{let b=rect(10,60,90,50,'turbine and')+T(55,102,'gearbox')+arr(100,85,140,85,'')+circ(190,85,40)+T(190,90,'DFIG')+bus(10,170,6)+L(16,170,570,170,'stroke-width="3"')+T(560,160,'grid','','end')
+ +L(190,45,190,20)+L(190,20,320,20)+L(190,125,190,170)+T(200,150,'stator','','start')+arr(190,140,190,168,'acc')+T(250,150,'P_s','tacc','start')
+ +L(230,85,330,85)+rect(330,60,100,50,'converter')+T(380,128,'(about 30% of rating)','','middle')+L(430,85,470,85)+L(470,85,470,170)+arr(470,110,470,166,'red')+T(480,140,'P_r = −sP_s','tred','start')
+ +T(300,40,'above synchronous speed (s < 0): the rotor also feeds the grid','','middle')+T(300,58,'below synchronous speed (s > 0): the rotor draws power from the grid','','middle');
+ b=b.replace(L(190,45,190,20)+L(190,20,320,20),'');return svg(600,200,b)})();
+
+// ---- layout fixes (override earlier definitions) ----
+exports.hvlink=(()=>{let b=bus(10,100,6)+T(13,86,'AC grid','','start')+L(16,100,50,100)+circ(58,100,8)+circ(70,100,8)+L(78,100,110,100)+T(64,128,'converter','')+T(64,142,'transformer','')
+ +rect(110,76,70,48,'rectifier')+L(180,88,230,88,'stroke-width="3"')+coilh(200,88,2)+T(205,60,'smoothing reactor','','middle')
+ +L(232,88,420,88,'stroke-width="3"')+T(350,70,'DC line (resistance R_line)','','middle')+arr(260,102,340,102,'acc')+T(300,118,'I_d','tacc')
+ +L(180,112,420,112,'stroke-width="3"')+rect(420,76,70,48,'inverter')+L(490,100,520,100)+circ(528,100,8)+circ(540,100,8)+L(548,100,580,100)+bus(580,100,6)+T(583,86,'AC grid','','end')
+ +T(165,142,'V_dr','tacc','start')+T(440,142,'V_di','tacc','start')+T(300,170,'I_d = (V_dr − V_di) / R_line','tacc','middle')
+ +L(130,124,130,150)+rect(116,150,28,14,'')+T(130,182,'AC filters,','','middle')+T(130,196,'reactive supply','','middle');
+ return svg(600,206,b)})();
+exports.hvbridge=(()=>{let b='';const xs=[180,260,340],ty=70,by=170;
+ b+=L(120,40,380,40,'stroke-width="3" class="red"')+L(120,200,380,200,'stroke-width="3" class="acc"')+T(125,32,'+','tred','end')+T(125,216,'−','tacc','end');
+ xs.forEach((x,i)=>{const top=[1,3,5][i],bot=[4,6,2][i];b+=L(x,40,x,ty-13)+valve(x,ty,top)+L(x,ty+13,x,by-13)+valve(x,by,bot)+L(x,by+13,x,200)});
+ ['a','b','c'].forEach((n,i)=>{const y=100+20*i,tx=xs[i];b+=T(30,y+4,n,'tacc','end')+L(36,y,60,y)+coilh(60,y,2)+(i==0?T(76,y-12,'X_c per phase','tacc','middle'):'')+L(92,y,tx,y)+dot(tx,y)});
+ b+=L(380,40,380,60)+rect(356,60,48,100,'')+T(380,106,'load','')+L(380,160,380,200)+T(220,242,'valves fire in the order 1 2 3 4 5 6, one every 60°','tacc','middle');
+ return svg(440,254,b)})();
+exports.hvwave=(()=>{const c=Math.PI/180;
+ const pn=(oy,a)=>{const p=P(50,oy,440,110,0,360,0,1.1);let b=p.axes('θ (deg)','');
+  b+=p.curve(t=>Math.cos((a+((((t-a+30)%60)+60)%60-30))*c),'red',0,360);
+  const avg=Math.cos(a*c)*3/Math.PI;b+=L(p.X(0),p.Y(avg),p.X(360),p.Y(avg),dash)+T(p.X(360)+8,p.Y(avg)+4,'V_d = 0.955 V_m cos α','tred','start')+T(50,oy-8,'α = '+a+'°  (red: output voltage, dashed: its average)','tacc','start');return b};
+ return svg(700,350,pn(30,0)+pn(200,45))})();
+exports.hvvi=(()=>{const pn=(ox,t,dip)=>{const p=P(ox+40,36,200,160,0,1.3,0,1.2);let b=T(ox+140,16,t,'tacc')+p.axes('I_d','V_d')
+  const cia=dip?(I=>.82-.12*I):(I=>1.10-.12*I),cea=I=>1.02-.08*I,Io=1.0,Ii=.9;
+  b+=path([[p.X(0),p.Y(cia(0))],[p.X(Io),p.Y(cia(Io))],[p.X(Io),p.Y(0)]],'acc')+T(p.X(.4),p.Y(cia(.4))+(dip?16:-8),'rectifier','tacc','start')
+   +path([[p.X(0),p.Y(cea(0))],[p.X(Ii),p.Y(cea(Ii))],[p.X(Ii),p.Y(0)]],'red')+T(p.X(.4),p.Y(cea(.4))+(dip?-8:16),'inverter','tred','start')
+   +T(p.X(Ii)-2,p.Y(0)+18,'I_ord−ΔI','','end')+T(p.X(Io)+2,p.Y(0)+18,'I_ord','','start');
+  const op=dip?[Ii,.82-.12*Ii]:[Io,cea(Io)];return b+dot(p.X(op[0]),p.Y(op[1]),'')+T(p.X(op[0])+10,p.Y(op[1])+16,'operating point','','start')};
+ return svg(640,250,pn(0,'normal: rectifier holds the current',false)+pn(320,'AC dip at rectifier: roles swap',true))})();
+exports.hvharm=(()=>{const p=P(50,70,480,140,0,26,0,.24);let b=p.axes('harmonic order h','I_h / I₁');
+ const six=[5,7,11,13,17,19,23,25],tw=[11,13,23,25];
+ six.forEach(h=>b+=`<rect x="${p.X(h)-10}" y="${p.Y(1/h)}" width="9" height="${p.Y(0)-p.Y(1/h)}" style="fill:var(--red);fill-opacity:.55" stroke="none"/>`+T(p.X(h)-6,p.Y(0)+14,h));
+ tw.forEach(h=>b+=`<rect x="${p.X(h)}" y="${p.Y(1/h)}" width="9" height="${p.Y(0)-p.Y(1/h)}" style="fill:var(--acc);fill-opacity:.7" stroke="none"/>`);
+ b+=T(70,24,'6-pulse (red): h = 6k ± 1 → 5, 7, 11, 13, 17, 19 …, size 1/h','tred','start')+T(70,42,'12-pulse (blue): only h = 12k ± 1 → 11, 13, 23, 25 …','tacc','start');
+ return svg(700,240,b)})();
+exports.hvcost=(()=>{const p=P(60,20,400,200,0,10,0,6);let b=p.axes('distance','cost')+p.curve(d=>.7+.45*d,'red')+p.curve(d=>2.2+.2*d,'acc')+L(p.X(6),p.Y(0),p.X(6),p.Y(3.4),dash)+dot(p.X(6),p.Y(3.4))
+ +T(p.X(6),p.Y(0)+16,'break-even','tacc')+T(p.X(.3),p.Y(5.7),'DC wins to the right of the break-even distance','','start')+T(p.X(.3),p.Y(5.2),'AC: cheap terminals, costly line','tred','start')+T(p.X(.3),p.Y(4.7),'DC: costly converters, cheap line','tacc','start')
+ +T(p.X(6.2),p.Y(1.8),'about 500–800 km overhead','','start')+T(p.X(6.2),p.Y(1.3),'or 30–80 km of cable','','start');
+ return svg(600,250,b)})();
+exports.hvtcr=(()=>{let b=T(60,16,'TCR','tacc')+L(20,30,20,170)+L(20,30,95,30)+rect(80,30,30,24,'')+T(95,47,'⇆','','middle')+L(95,54,95,70)+`<path d="M95 70a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16"/>`+L(95,118,95,170)+L(20,170,95,170)+T(32,100,'v','','start')+T(110,100,'L','','start')+T(20,196,'two antiparallel','','start')+T(20,212,'thyristors in series','','start')+T(20,228,'with the reactor L','','start');
+ const p=P(260,36,360,150,0,360,-1.2,1.2);b+=p.axes('θ (deg)','');const c=Math.PI/180;
+ const ic=(t,a)=>{const th=((t%360)+360)%360;if(th>=a&&th<=360-a)return Math.cos(a*c)-Math.cos(th*c);if(th<=180-a)return -(Math.cos(a*c)+Math.cos(th*c));if(th>=180+a)return -(Math.cos(a*c)+Math.cos(th*c));return 0};
+ b+=p.curve(t=>Math.sin(t*c),'',0,360).replace('class=""','stroke-opacity=".35"')+p.curve(t=>ic(t,90),'acc',0,360)+p.curve(t=>ic(t,120),'red',0,360)+p.curve(t=>ic(t,150),'',0,360)
+  +T(262,24,'grey: voltage v;  colours: reactor current','','start')+T(p.X(360)+8,p.Y(1.0),'α = 90° (full)','tacc','start')+T(p.X(360)+8,p.Y(.45),'α = 120°','tred','start')+T(p.X(360)+8,p.Y(.12),'α = 150°','','start');
+ return svg(740,240,b)})();
+exports.hvsvc=(()=>{const p=P(60,20,360,200,0,1.2,0,1.3);let b=p.axes('V (pu)','Q (pu)')+p.curve(v=>v,'acc')+p.curve(v=>v*v,'red')+L(p.X(.5),p.Y(0),p.X(.5),p.Y(.5),dash)+dot(p.X(.5),p.Y(.5),'acc')+dot(p.X(.5),p.Y(.25),'red')
+ +T(p.X(.5),p.Y(0)+16,'0.5')+T(p.X(.5)-8,p.Y(.5)+4,'0.5','tacc','end')+T(p.X(.5)-8,p.Y(.25)+4,'0.25','tred','end')+T(p.X(.05),p.Y(1.2),'STATCOM: Q = I_max V (a straight line)','tacc','start')+T(p.X(.6),p.Y(.22),'SVC at its limit: Q = B_max V²','tred','start')
+ +T(p.X(.5),p.Y(0)+34,'at half voltage the STATCOM gives twice the SVC output','','middle');
+ return svg(520,265,b)})();
+exports.hvpd=(()=>{const p=P(60,50,420,200,0,180,0,2.1);const c=Math.PI/180;let b=p.axes('δ (deg)','P (pu)')+p.curve(d=>Math.sin(d*c),'')+p.curve(d=>Math.sin(d*c)/(1-.4),'acc')+p.curve(d=>Math.sin((d+25)*c),'red')
+ +L(p.X(0),p.Y(.8),p.X(180),p.Y(.8),dash)+T(p.X(180)+8,p.Y(.8)+4,'P₀','','start')+T(p.X(95),p.Y(.35),'original V₁V₂/X','','start')+T(p.X(14),p.Y(2.05),'blue: 40% series compensation, peak 1/(1−0.4) times higher','tacc','start')+T(p.X(14),p.Y(1.9),'red: phase shifter, curve moved left by φ','tred','start')
+ +dot(p.X(Math.asin(.8)/c),p.Y(.8),'')+dot(p.X(Math.asin(.8*.6)/c),p.Y(.8),'acc');
+ return svg(620,290,b)})();
+exports.hvbetz=(()=>{const p=P(60,20,330,200,0,.6,0,.7);let b=p.axes('a','C_p')+p.curve(a=>4*a*(1-a)*(1-a),'acc')+L(p.X(0),p.Y(16/27),p.X(1/3),p.Y(16/27),dash)+L(p.X(1/3),p.Y(0),p.X(1/3),p.Y(16/27),dash)+dot(p.X(1/3),p.Y(16/27),'acc')
+ +T(p.X(1/3),p.Y(0)+16,'1/3')+T(p.X(0)-6,p.Y(16/27)+4,'0.593','','end')+T(p.X(.36),p.Y(.64),'Betz limit 16/27','tacc','start');
+ b+=`<path d="M430 50 C470 50 480 40 500 30 L500 200 C480 190 470 180 430 180 Z" style="fill:currentColor;fill-opacity:.06"/>`+L(494,60,494,170,'stroke-width="4"')+arr(405,115,425,115,'')+T(415,100,'v','','middle')+arr(498,115,540,115,'')+T(545,100,'v(1−2a)','','start')+T(494,20,'disc: v(1−a)','','middle');
+ return svg(660,235,b)})();
+exports.hvssr=(()=>{const x=f=>40+f*8.4;let b=L(40,100,540,100,'stroke-width="2"')+[0,10,20,30,40,50,60].map(f=>L(x(f),96,x(f),104)+T(x(f),120,f)).join('')+T(550,104,'Hz','','start')
+ +dot(x(50),100,'')+T(x(50),84,'f₀ = 50 (synchronous)','','middle')+dot(x(30),100,'red')+T(x(30),84,'f_r = 30','tred')+dot(x(20),100,'acc')+T(x(20),84,'f₀ − f_r = 20','tacc')
+ +arr(x(50),62,x(30)+2,62,'red')+T(x(40),52,'electrical resonance of the line','tred')
+ +T(40,152,'The rotor sees the armature currents at f₀ − f_r = 20 Hz.','','start')+T(40,170,'If a shaft torsional mode lies near 20 Hz, the torque pulsation','','start')+T(40,188,'builds up and can break the shaft.','','start');
+ return svg(600,200,b)})();
+exports.hvfilter=(()=>{const p=P(60,20,400,200,1,9,0,12);const z=h=>Math.hypot(.3,h-25/h);let b=p.axes('harmonic order h','|Z|')+p.curve(z,'acc',2.2,9)+L(p.X(5),p.Y(0),p.X(5),p.Y(z(5)),dash)+dot(p.X(5),p.Y(z(5)),'acc')+T(p.X(5),p.Y(0)+16,'h = √(X_C/X_L) = 5','tacc')
+ +T(p.X(5.4),p.Y(11.2),'near zero impedance: the filter','','start')+T(p.X(5.4),p.Y(10.4),'absorbs the 5th harmonic current','','start')+T(p.X(1.2),p.Y(11.6),'below h: capacitive','','start')+T(p.X(6.5),p.Y(8.8),'above h: inductive','','start');
+ return svg(580,262,b)})();
+exports.hvdfig=(()=>{let b=rect(10,40,90,50,'turbine and')+T(55,82,'gearbox')+arr(100,65,140,65,'')+circ(190,65,40)+T(190,70,'DFIG')+L(10,170,570,170,'stroke-width="3"')+T(560,160,'grid','','end')
+ +L(190,105,190,170)+arr(190,120,190,166,'acc')+T(200,140,'stator, P_s','tacc','start')
+ +L(230,65,330,65)+rect(330,40,100,50,'converter')+T(380,108,'(about 30% of rating)','','middle')+L(430,65,470,65)+L(470,65,470,170)+arr(470,90,470,166,'red')+T(480,130,'P_r = −sP_s','tred','start')
+ +T(10,200,'above synchronous speed (s < 0): the rotor also feeds the grid','','start')+T(10,218,'below synchronous speed (s > 0): the rotor draws power from the grid','','start');
+ return svg(600,230,b)})();

@@ -788,3 +788,186 @@ exports.inscoord=(()=>{const p=P(60,26,380,190,0,100,0,2.6);const sg=t=>2.7*(Mat
  +T(p.X(100)+8,p.Y(1.2)+4,'arrester protective level','tacc','start')+T(p.X(100)+8,p.Y(1.6)+4,'equipment BIL','','start')+arr(p.X(86),p.Y(1.2),p.X(86),p.Y(1.6),'')+arr(p.X(86),p.Y(1.6),p.X(86),p.Y(1.2),'')+T(p.X(86)-8,p.Y(1.4)+4,'margin','','end')
  +T(p.X(30),p.Y(2.3),'incoming surge (red)','tred','start')+T(p.X(30),p.Y(.5),'clipped by the arrester (blue)','tacc','start');
  return svg(680,250,b)})();
+
+// ---------- Stability ----------
+exports.stabclass=(()=>{const x=t=>60+Math.log10(t/0.01)*100; // seconds on log axis from 0.01 to 1000
+ let b=L(60,190,560,190,'stroke-width="2"');[0.01,0.1,1,10,100,1000].forEach(t=>{b+=L(x(t),186,x(t),194)+T(x(t),210,t>=1?(t>=60?(t/60).toFixed(t>=600?0:1)+' min':t+' s'):t+' s')});
+ b=b.replace('16.7 min','17 min').replace('1.7 min','1.7 min');
+ const bar=(a,c,y,l,cl)=>`<rect x="${x(a)}" y="${y}" width="${x(c)-x(a)}" height="26" rx="5" class="${cl}" style="fill:currentColor;fill-opacity:.12"/>`+T((x(a)+x(c))/2,y+17,l,cl=='red'?'tred':'tacc');
+ b+=bar(.1,3,20,'transient rotor angle','')+bar(1,20,52,'small-signal (oscillation)','')+bar(.1,5,84,'short-term voltage','red')+bar(10,600,116,'long-term voltage','red')+bar(.5,600,148,'frequency','')
+  +T(310,236,'time after the disturbance (log scale)','','middle');
+ return svg(620,248,b)})();
+exports.swingfig=(()=>{const o=[160,120];let b=circ(o[0],o[1],70)+L(o[0]-70,o[1],o[0]+70,o[1],dash)+T(o[0]+74,o[1]+4,'','')
+ +arr(o[0],o[1],o[0]+110,o[1],'acc')+T(o[0]+116,o[1]+4,'reference axis rotating at ω_s','tacc','start')
+ +arr(o[0],o[1],o[0]+100*Math.cos(-.55),o[1]+100*Math.sin(-.55),'red')+T(o[0]+104*Math.cos(-.55)+4,o[1]+104*Math.sin(-.55)-6,'rotor axis','tred','start')
+ +`<path d="M${o[0]+50} ${o[1]}A50 50 0 0 0 ${o[0]+50*Math.cos(-.55)} ${o[1]+50*Math.sin(-.55)}"/>`+T(o[0]+60,o[1]-12,'δ','','start')
+ +arr(o[0]-10,o[1]+85,o[0]-60,o[1]+85,'red')+T(o[0]-35,o[1]+102,'T_m (turbine)','tred')+arr(o[0]+60,o[1]+90,o[0]+10,o[1]+90,'acc')+T(o[0]+40,o[1]+108,'T_e (electrical)','tacc')
+ +T(20,25,'θ_m = ω_sm t + δ_m','','start')+T(20,43,'δ is the angle of the rotor ahead of the','','start')+T(20,59,'synchronously rotating axis','','start');
+ return svg(520,240,b)})();
+exports.pdphasor=(()=>{const o=[60,170];const E=[60+170,170-60],V=[60+220,170];
+ let b=T(30,22,'machine – reactance X – infinite bus','tacc','start')+circ(40,50,14)+T(40,54,'G')+L(54,50,110,50)+rect(110,38,60,24,'X')+L(170,50,230,50)+bus(230,50,0).replace('width="0"','width="6"').replace('y="47"','y="30"').replace('height="6"','height="40"')+T(60,76,'E∠δ','tacc','start')+T(212,76,'V∠0','tacc','end')
+  +arr(o[0],o[1],o[0]+260,o[1],'acc')+T(o[0]+266,o[1]+4,'V','tacc','start')
+  +arr(o[0],o[1],o[0]+200,o[1]-85,'red')+T(o[0]+206,o[1]-90,'E','tred','start')+arr(o[0]+260,o[1],o[0]+200,o[1]-85,'')+T(o[0]+250,o[1]-52,'jXI','','start')
+  +`<path d="M${o[0]+60} ${o[1]}A60 60 0 0 0 ${o[0]+60*Math.cos(Math.atan2(85,200))} ${o[1]-60*Math.sin(Math.atan2(85,200))}"/>`+T(o[0]+76,o[1]-12,'δ','','start')
+  +L(o[0]+200,o[1]-85,o[0]+200,o[1],dash)+T(o[0]+206,o[1]-38,'E sin δ = X I cos φ','','start')
+  +T(30,230,'V I cos φ = P  and  X I cos φ = E sin δ,  so  P = E V sin δ / X','tacc','start');
+ return svg(560,246,b)})();
+exports.salpd=(()=>{const p=P(60,30,380,200,0,180,-.4,1.8);const c=Math.PI/180,E=1.2,V=1,Xd=1.0,Xq=.6;
+ const f1=d=>E*V/Xd*Math.sin(d*c),f2=d=>V*V/2*(1/Xq-1/Xd)*Math.sin(2*d*c);
+ let b=p.axes0?'':'';b=p.axes('δ (deg)','P (pu)')+p.curve(d=>f1(d)+f2(d),'red',0,180)+p.curve(f1,'acc',0,180)+p.curve(f2,'',0,180)
+ +L(p.X(0),p.Y(0),p.X(180),p.Y(0),'stroke-opacity=".4"')
+ +T(p.X(100),p.Y(1.7),'total','tred','start')+T(p.X(40),p.Y(1.0),'excitation term (E V/X_d) sin δ','tacc','start')+T(p.X(115),p.Y(-.15),'reluctance term, sin 2δ','','start');
+ return svg(560,265,b)})();
+exports.ssstab=(()=>{const p=P(60,30,380,200,0,180,0,1.5);const c=Math.PI/180;const Pm=.8;const d0=Math.asin(Pm/1.2)/c;
+ let b=p.axes('δ (deg)','power (pu)')+p.curve(d=>1.2*Math.sin(d*c),'red',0,180)+L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +dot(p.X(d0),p.Y(Pm),'')+dot(p.X(180-d0),p.Y(Pm),'red')+T(p.X(d0),p.Y(0)+16,'δ₀','tacc')+T(p.X(180-d0),p.Y(0)+16,'π − δ₀','tred')
+ +L(p.X(d0)-30,p.Y(Pm)+30*Math.tan(Math.acos(.5)*0+Math.atan(1.2*Math.cos(d0*c)*(p.Y(0)-p.Y(1))/(p.X(180)-p.X(0))*57.3/1)),p.X(d0)+30,p.Y(Pm),'').replace(/.*/,'')
+ +T(p.X(d0)-6,p.Y(Pm)-12,'stable: slope P_s > 0','tacc','end')+T(p.X(180-d0)+6,p.Y(Pm)-12,'unstable: slope < 0','tred','start')
+ +T(p.X(90),p.Y(1.2)-8,'P_max','tred','middle');
+ return svg(560,262,b)})();
+exports.swingosc=(()=>{const p=P(60,30,400,190,0,3,-1.2,1.2);let b=p.axes('t (s)','Δδ');
+ [[0,'red','undamped (ζ = 0)'],[.15,'acc','lightly damped'],[.7,'','well damped']].forEach(([z,c,t],i)=>{const wn=2*Math.PI*1.17,wd=wn*Math.sqrt(1-z*z);b+=p.curve(x=>Math.exp(-z*wn*x)*Math.cos(wd*x),c,0,3)+T(p.X(3)+8,p.Y(1)+22*i,t,c=='red'?'tred':c=='acc'?'tacc':'','start')});
+ return svg(660,255,b)})();
+exports.eacfull=(()=>{const p=P(60,26,440,210,0,180,0,2.0);const c=Math.PI/180;const P1=1.8333,P3=1.375,Pm=1.0;const d0=33.06,dc=54.08,dm=133.34;
+ const area=(f,a,b2,col)=>`<path d="M${p.X(a)} ${p.Y(Pm)}`+Array.from({length:61},(_,i)=>{const x=a+(b2-a)*i/60;return `L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}).join('')+`L${p.X(b2)} ${p.Y(Pm)}Z" style="fill:${col};fill-opacity:.25" stroke="none"/>`;
+ let b=area(d=>0,d0,dc,'var(--red)')+area(d=>P3*Math.sin(d*c),dc,dm,'var(--acc)')+p.axes('δ (deg)','P (pu)')+p.curve(d=>P1*Math.sin(d*c),'',0,180)+L(p.X(0),p.Y(0),p.X(180),p.Y(0),'class="red" stroke-width="2.4"')+p.curve(d=>P3*Math.sin(d*c),'acc',0,180)
+ +L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +[[d0,'δ₀'],[dc,'δ_cr'],[dm,'δ_max']].map(([d,t])=>L(p.X(d),p.Y(0),p.X(d),p.Y(Pm),dash)+T(p.X(d),p.Y(0)+16,t,'tacc')).join('')
+ +T(p.X(44),p.Y(.45),'A₁','tred')+T(p.X(95),p.Y(1.12),'A₂','tacc')+T(p.X(100),p.Y(1.7),'before fault: 1.833 sin δ','','start')+T(p.X(115),p.Y(1.28)-4,'after clearing: 1.375 sin δ','tacc','start')+T(p.X(70),p.Y(.12),'during fault: 0','tred','start');
+ return svg(620,270,b)})();
+exports.eacload=(()=>{const p=P(60,26,380,200,0,180,0,1.8);const c=Math.PI/180;const Pm0=.6,Pm1=1.2,Pmax=1.8;const d0=Math.asin(Pm0/Pmax),d1=Math.asin(Pm1/Pmax);
+ // find d2 with Pm1*(d2-d0)=Pmax*(cos d0-cos d2)
+ let d2=d1;for(let k=0;k<200;k++){const f=Pm1*(d2-d0)-Pmax*(Math.cos(d0)-Math.cos(d2)),fp=Pm1-Pmax*Math.sin(d2);d2-=f/fp}d2=Math.min(d2,Math.PI-d1)
+ const a=x=>p.X(x/c);
+ let b=p.axes('δ (deg)','P (pu)')+p.curve(d=>Pmax*Math.sin(d*c),'red',0,180)+L(p.X(0),p.Y(Pm0),p.X(180),p.Y(Pm0),dash)+L(p.X(0),p.Y(Pm1),p.X(180),p.Y(Pm1),dash)+T(p.X(180)+8,p.Y(Pm0)+4,'P₀','','start')+T(p.X(180)+8,p.Y(Pm1)+4,'P₁','','start')
+ +[[d0,'δ₀'],[d1,'δ₁'],[d2,'δ₂']].map(([d,t])=>L(a(d),p.Y(0),a(d),p.Y(t=='δ₀'?Pm0:Pm1),dash)+T(a(d),p.Y(0)+16,t,'tacc')).join('')
+ +T(p.X(60),p.Y(.9),'A₁','tred')+T(p.X(115),p.Y(1.38),'A₂','tacc')+T(p.X(5),p.Y(1.7),'swing stops at δ₂ where A₁ = A₂','tacc','start');
+ return svg(580,262,b)})();
+exports.swingtime=(()=>{const sim=tc=>{const Hh=5,ws=314.159,P1=1.8333,P3=1.375,Pm=1,dt=.002;let d=Math.asin(Pm/P1),w=0,out=[];for(let t=0;t<=1.5;t+=dt){if(Math.abs(t*50-Math.round(t*50))<dt*25)out.push([t,d*180/Math.PI]);const Pe=t<tc?0:P3*Math.sin(d);w+=ws/(2*Hh)*(Pm-Pe)*dt;d+=w*dt}return out};
+ const p=P(60,26,420,200,0,1.5,0,240);let b=p.axes('t (s)','δ (deg)');
+ [[.10,'acc','cleared at 0.10 s: stable'],[.15,'','cleared at 0.15 s (near critical)'],[.20,'red','cleared at 0.20 s: unstable']].forEach(([tc,c,t],i)=>{const o=sim(tc);b+=path(o.map(([x,y])=>[p.X(x),p.Y(Math.min(y,240))]),c)+T(p.X(1.5)+8,p.Y(i==0?60:i==1?110:215)+4,t,c=='red'?'tred':c=='acc'?'tacc':'','start')});
+ b+=L(p.X(0),p.Y(133.3),p.X(1.5),p.Y(133.3),dash)+T(p.X(.02),p.Y(133.3)-6,'δ_max = 133.3°','','start');
+ return svg(700,262,b)})();
+exports.pbpfig=(()=>{const p=P(60,26,380,90,0,.4,0,1.2),q=P(60,150,380,90,0,.4,0,60);let s=T(60,18,'accelerating power P_a (steps at the middle of each interval)','tacc','start')+p.axes('t (s)','pu')+T(380+68,60,'','');
+ const steps=[[0,.5],[.05,1],[.1,1],[.15,1],[.2,1]];
+ steps.forEach(([t,v],i)=>{s+=`<rect x="${p.X(t)}" y="${p.Y(v)}" width="${p.X(.05)-p.X(0)}" height="${p.Y(0)-p.Y(v)}" style="fill:currentColor;fill-opacity:.12" stroke="none"/>`});
+ s+=T(60,140,'angle δ(t) built by adding Δδ_n = Δδ_{n−1} + (Δt)² P_a/M','tred','start')+q.axes('t (s)','δ (deg)')+path([[0,33.06],[.05,35.31],[.1,42.06],[.15,53.31],[.2,69.06]].map(([x,y])=>[q.X(x),q.Y(y-0+0)]),'red')+[[0,33.06],[.05,35.31],[.1,42.06],[.15,53.31]].map(([x,y])=>dot(q.X(x),q.Y(y),'red')).join('');
+ return svg(620,255,s)})();
+exports.vstabckt=(()=>{let b=circ(40,70,14)+T(40,74,'E')+L(54,70,110,70)+rect(110,58,60,24,'jX')+L(170,70,250,70)+dot(250,70)+T(250,52,'V','tacc')
+ +L(250,70,250,100)+rect(232,100,36,50,'P + jQ')+L(250,150,250,170)+gnd(250,170)+L(40,84,40,170)+L(40,170,250,170)+arr(130,50,180,50,'acc')+T(155,42,'I','tacc')
+ +T(300,70,'E² = (V + QX/V)² + (PX/V)²','tacc','start')+T(300,92,'(components of E along V and across V)','','start')+T(300,130,'unity-power-factor load: P_max = E²/2X','','start')+T(300,150,'at V = E/√2','','start');
+ return svg(560,195,b)})();
+exports.pvfam=(()=>{const X=.5,E=1;const sol=(P,t)=>{const Q=P*t,b=E*E-2*Q*X,disc=b*b-4*X*X*(P*P+Q*Q);if(disc<0||b<0)return null;return[Math.sqrt((b+Math.sqrt(disc))/2),Math.sqrt((b-Math.sqrt(disc))/2)]};
+ const p=P(60,26,380,200,0,1.8,0,1.1);let b=p.axes('P (pu)','V (pu)');
+ [[.484,'red','lagging pf 0.9'],[0,'','unity pf'],[-.329,'acc','leading pf 0.95']].forEach(([t,c,lab],i)=>{const up=[],lo=[];for(let P=0;P<=1.8;P+=.005){const s=sol(P,t);if(s){up.push([p.X(P),p.Y(s[0])]);lo.push([p.X(P),p.Y(s[1])])}}
+  b+=path(up,c)+path(lo.reverse(),c)+T(p.X(up.length*.005)+8,p.Y(0.55)+16*i-30,'','')});
+ b+=T(p.X(1.8)+8,p.Y(.9),'leading pf: highest nose','tacc','start')+T(p.X(1.8)+8,p.Y(.6),'unity pf','','start')+T(p.X(1.8)+8,p.Y(.3),'lagging pf: lowest nose','tred','start')+T(p.X(.1),p.Y(.12),'upper branch: stable operation;  lower branch: unstable','','start');
+ return svg(660,262,b)})();
+exports.qvcurve=(()=>{const X=.5,E=1;const p=P(60,26,380,200,-.8,1.2,.4,1.1);let b=p.axes('Q at the load bus (pu)','V (pu)');
+ [[.4,'acc','P = 0.4 pu'],[.8,'red','P = 0.8 pu']].forEach(([P0,c,t],i)=>{const pts=[];for(let V=.4;V<=1.1;V+=.005){const r=E*E-(P0*X/V)**2;if(r<0)continue;const Q=(V/X)*(Math.sqrt(r)-V);pts.push([p.X(Q),p.Y(V)])}b+=path(pts,c)+T(p.X(1.2)+8,p.Y(.9)+22*i,t,c=='red'?'tred':'tacc','start')});
+ b+=L(p.X(0),p.Y(.4),p.X(0),p.Y(1.1),dash)+T(p.X(0)+6,p.Y(.45),'Q = 0','','start')+T(p.X(-.8)+4,p.Y(1.05),'left of the minimum: needs more Q','','start')+T(p.X(-.8)+4,p.Y(1.0)+6,'to raise V is the unstable side','','start');
+ return svg(640,262,b)})();
+exports.parkaxes=(()=>{const o=[200,130];const ax=(a,l,t,cl)=>{const x=o[0]+l*Math.cos(a*Math.PI/180),y=o[1]-l*Math.sin(a*Math.PI/180);return arr(o[0],o[1],x,y,cl)+T(x+8*Math.cos(a*Math.PI/180),y-8*Math.sin(a*Math.PI/180)+4,t,cl=='acc'?'tacc':cl=='red'?'tred':'','middle')};
+ const th=40;let b=ax(0,150,'a (stator phase a)','')+ax(120,150,'b','')+ax(240,150,'c','')+ax(th,170,'d (rotor field axis)','red')+ax(th+90,150,'q','acc')
+  +`<path d="M${o[0]+60} ${o[1]}A60 60 0 0 0 ${o[0]+60*Math.cos(th*Math.PI/180)} ${o[1]-60*Math.sin(th*Math.PI/180)}"/>`+T(o[0]+70,o[1]-18,'θ','','start')
+  +`<path d="M${o[0]+190} ${o[1]-20}a30 30 0 0 0 0 -50" class="red"/>`.replace('a30 30 0 0 0 0 -50','a40 40 0 0 0 -30 -60')+T(o[0]+140,40,'rotor turns at ω','tred','start')
+  +T(20,250,'Park: project the stator quantities on d (along the rotor field) and q (90° ahead).','','start')+T(20,270,'In steady state they become constants.','','start');
+ return svg(560,285,b)})();
+exports.torquecomp=(()=>{const o=[220,130];let b=arr(o[0]-160,o[1],o[0]+170,o[1])+T(o[0]+176,o[1]+4,'Δδ (synchronising torque axis)','','start')+arr(o[0],o[1]+100,o[0],o[1]-110)+T(o[0]+6,o[1]-114,'Δω (damping torque axis)','','start')
+ +arr(o[0],o[1],o[0]+120,o[1]-80,'red')+T(o[0]+124,o[1]-84,'ΔT_e','tred','start')+L(o[0]+120,o[1]-80,o[0]+120,o[1],dash)+L(o[0]+120,o[1]-80,o[0],o[1]-80,dash)
+ +T(o[0]+60,o[1]+16,'K_s Δδ','tred','middle')+T(o[0]-6,o[1]-84,'K_d Δω','tred','end')
+ +arr(o[0],o[1],o[0]-20,o[1]+80,'acc')+T(o[0]-26,o[1]+96,'fast AVR: ΔT_e lags, K_d < 0','tacc','end')
+ +T(40,250,'ΔT_e = K_s Δδ + K_d Δω. A PSS adds a component in phase with Δω so that K_d becomes positive.','','start');
+ return svg(660,265,b)})();
+
+// ---- stability fixes ----
+exports.swingfig=(()=>{const o=[160,120];let b=circ(o[0],o[1],70)+L(o[0]-70,o[1],o[0],o[1],dash)
+ +arr(o[0],o[1],o[0]+110,o[1],'acc')+T(o[0]+116,o[1]+4,'reference axis rotating at ω_s','tacc','start')
+ +arr(o[0],o[1],o[0]+100*Math.cos(-.55),o[1]+100*Math.sin(-.55),'red')+T(o[0]+104*Math.cos(-.55)+4,o[1]+104*Math.sin(-.55)-6,'rotor axis','tred','start')
+ +`<path d="M${o[0]+50} ${o[1]}A50 50 0 0 0 ${o[0]+50*Math.cos(-.55)} ${o[1]+50*Math.sin(-.55)}"/>`+T(o[0]+58,o[1]-14,'δ','','start')
+ +arr(o[0]-10,o[1]+92,o[0]-60,o[1]+92,'red')+T(o[0]-20,o[1]+114,'T_m (turbine)','tred','end')+arr(o[0]+60,o[1]+92,o[0]+10,o[1]+92,'acc')+T(o[0]+20,o[1]+114,'T_e (electrical)','tacc','start')
+ +T(330,30,'θ_m = ω_sm t + δ_m','','start')+T(330,50,'δ is the angle of the rotor ahead of the','','start')+T(330,68,'synchronously rotating axis','','start');
+ return svg(560,250,b)})();
+exports.pdphasor=(()=>{const o=[60,170];
+ let b=T(30,22,'machine – reactance X – infinite bus','tacc','start')+circ(40,50,14)+T(40,54,'G')+L(54,50,110,50)+rect(110,38,60,24,'X')+L(170,50,230,50)+`<rect x="230" y="30" width="6" height="40" fill="currentColor" stroke="none"/>`+T(60,76,'E∠δ','tacc','start')+T(212,76,'V∠0','tacc','end')
+  +arr(o[0],o[1],o[0]+260,o[1],'acc')+T(o[0]+266,o[1]+4,'V','tacc','start')
+  +arr(o[0],o[1],o[0]+200,o[1]-85,'red')+T(o[0]+206,o[1]-90,'E','tred','start')+arr(o[0]+260,o[1],o[0]+200,o[1]-85,'')+T(o[0]+246,o[1]-56,'jXI','','start')
+  +`<path d="M${o[0]+60} ${o[1]}A60 60 0 0 0 ${o[0]+60*Math.cos(Math.atan2(85,200))} ${o[1]-60*Math.sin(Math.atan2(85,200))}"/>`+T(o[0]+76,o[1]-12,'δ','','start')
+  +L(o[0]+200,o[1]-85,o[0]+200,o[1],dash)+T(o[0]+192,o[1]-38,'E sin δ = X I cos φ','','end')
+  +T(30,230,'V I cos φ = P  and  X I cos φ = E sin δ,  so  P = E V sin δ / X','tacc','start');
+ return svg(560,246,b)})();
+exports.salpd=(()=>{const p=P(60,30,380,200,0,180,-.4,1.8);const c=Math.PI/180,E=1.2,V=1,Xd=1.0,Xq=.6;
+ const f1=d=>E*V/Xd*Math.sin(d*c),f2=d=>V*V/2*(1/Xq-1/Xd)*Math.sin(2*d*c);
+ let b=p.axes('δ (deg)','P (pu)')+p.curve(d=>f1(d)+f2(d),'red',0,180)+p.curve(f1,'acc',0,180)+p.curve(f2,'',0,180)
+ +L(p.X(0),p.Y(0),p.X(180),p.Y(0),'stroke-opacity=".4"')
+ +T(p.X(105),p.Y(1.75),'red: total P_e','tred','start')+T(p.X(105),p.Y(1.58),'blue: (E V/X_d) sin δ','tacc','start')+T(p.X(105),p.Y(1.41),'black: reluctance term, ∝ sin 2δ','','start');
+ return svg(560,265,b)})();
+exports.ssstab=(()=>{const p=P(60,30,380,200,0,180,0,1.5);const c=Math.PI/180;const Pm=.8;const d0=Math.asin(Pm/1.2)/c;
+ let b=p.axes('δ (deg)','power (pu)')+p.curve(d=>1.2*Math.sin(d*c),'red',0,180)+L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +dot(p.X(d0),p.Y(Pm),'')+dot(p.X(180-d0),p.Y(Pm),'red')+T(p.X(d0),p.Y(0)+16,'δ₀','tacc')+T(p.X(180-d0),p.Y(0)+16,'π − δ₀','tred')
+ +T(p.X(d0)+8,p.Y(Pm)+26,'stable: slope P_s > 0','tacc','start')+T(p.X(180-d0)-8,p.Y(Pm)+26,'unstable: slope < 0','tred','end')
+ +T(p.X(90),p.Y(1.2)-8,'P_max','tred','middle');
+ return svg(560,262,b)})();
+const areaF=(p,Pm,f,a,b2,col)=>`<path d="M${p.X(a)} ${p.Y(Pm)}`+Array.from({length:61},(_,i)=>{const x=a+(b2-a)*i/60;return `L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}).join('')+`L${p.X(b2)} ${p.Y(Pm)}Z" style="fill:${col};fill-opacity:.25" stroke="none"/>`;
+exports.eacload=(()=>{const p=P(60,36,380,200,0,180,0,1.9);const c=Math.PI/180;const Pm0=.6,Pm1=1.2,Pmax=1.8;const d0=Math.asin(Pm0/Pmax),d1=Math.asin(Pm1/Pmax);
+ const f=d=>Pm1*(d-d0)-Pmax*(Math.cos(d0)-Math.cos(d));let d2=d1;while(f(d2)>=0&&d2<Math.PI)d2+=.0005;
+ const D=x=>x/c;
+ let b=areaF(p,Pm1,d=>Pmax*Math.sin(d*c),D(d0),D(d1),'var(--red)')+areaF(p,Pm1,d=>Pmax*Math.sin(d*c),D(d1),D(d2),'var(--acc)')+p.axes('δ (deg)','P (pu)')+p.curve(d=>Pmax*Math.sin(d*c),'red',0,180)
+ +L(p.X(0),p.Y(Pm0),p.X(180),p.Y(Pm0),dash)+L(p.X(0),p.Y(Pm1),p.X(180),p.Y(Pm1),dash)+T(p.X(180)+8,p.Y(Pm0)+4,'P₀','','start')+T(p.X(180)+8,p.Y(Pm1)+4,'P₁','','start')
+ +[[d0,'δ₀',Pm0],[d1,'δ₁',Pm1],[d2,'δ₂',Pm1]].map(([d,t,y])=>L(p.X(D(d)),p.Y(0),p.X(D(d)),p.Y(y),dash)+T(p.X(D(d)),p.Y(0)+16,t,'tacc')).join('')
+ +T(p.X(D((d0+d1)/2)),p.Y(Pm1)-10,'A₁','tred')+T(p.X(D((d1+d2)/2)),p.Y(Pm1)+22,'A₂','tacc')+T(60,22,'the swing stops at δ₂ where A₁ = A₂','tacc','start');
+ return svg(580,270,b)})();
+exports.pbpfig=(()=>{const p=P(60,40,380,80,0,.4,0,1.2),q=P(60,175,380,80,0,.4,30,80);let s=T(60,18,'accelerating power P_a (average over each interval)','tacc','start')+p.axes('t (s)','P_a (pu)');
+ [[0,.5],[.05,1],[.1,1],[.15,1],[.2,1]].forEach(([t,v])=>{s+=`<rect x="${p.X(t)}" y="${p.Y(v)}" width="${p.X(.05)-p.X(0)}" height="${p.Y(0)-p.Y(v)}" style="fill:currentColor;fill-opacity:.12" stroke="none"/>`});
+ s+=T(60,152,'angle built up step by step: Δδ_n = Δδ_{n−1} + (Δt)² P_a / M','tred','start')+q.axes('t (s)','δ (deg)')+path([[0,33.06],[.05,35.31],[.1,42.06],[.15,53.31],[.2,69.06]].map(([x,y])=>[q.X(x),q.Y(y)]),'red')+[[0,33.06],[.05,35.31],[.1,42.06],[.15,53.31]].map(([x,y])=>dot(q.X(x),q.Y(y),'red')).join('');
+ return svg(620,285,s)})();
+exports.vstabckt=(()=>{let b=circ(40,70,14)+T(40,74,'E')+L(54,70,110,70)+rect(110,58,60,24,'jX')+L(170,70,250,70)+dot(250,70)+T(250,52,'V','tacc')
+ +L(250,70,250,100)+rect(232,100,36,50,'P + jQ')+L(250,150,250,170)+gnd(250,170)+L(40,84,40,170)+L(40,170,250,170)+arr(130,50,180,50,'acc')+T(155,42,'I','tacc')
+ +T(310,70,'E² = (V + QX/V)² + (PX/V)²','tacc','start')+T(310,92,'(parts of E along V and across V)','','start')+T(310,130,'unity power factor:','','start')+T(310,150,'P_max = E²/2X at V = E/√2','','start');
+ return svg(620,195,b)})();
+exports.pvfam=(()=>{const X=.5,E=1;const sol=(P,t)=>{const Q=P*t,b=E*E-2*Q*X,disc=b*b-4*X*X*(P*P+Q*Q);if(disc<0||b<0)return null;return[Math.sqrt((b+Math.sqrt(disc))/2),Math.sqrt((b-Math.sqrt(disc))/2)]};
+ const p=P(60,26,380,200,0,1.8,0,1.1);let b=p.axes('P (pu)','V (pu)');
+ [[.484,'red'],[0,''],[-.329,'acc']].forEach(([t,c])=>{const up=[],lo=[];for(let P=0;P<=1.8;P+=.005){const s=sol(P,t);if(s){up.push([p.X(P),p.Y(s[0])]);lo.push([p.X(P),p.Y(s[1])])}}b+=path(up,c)+path(lo.reverse(),c)});
+ b+=T(p.X(1.8)+8,p.Y(.9),'leading pf: highest nose','tacc','start')+T(p.X(1.8)+8,p.Y(.6),'unity pf','','start')+T(p.X(1.8)+8,p.Y(.3),'lagging pf: lowest nose','tred','start')+T(60,252,'upper branch of each curve: stable operation; lower branch: unstable','','start');
+ return svg(660,268,b)})();
+exports.qvcurve=(()=>{const X=.5,E=1;const p=P(60,26,380,200,-.8,1.2,.4,1.1);let b=p.axes('Q at the load bus (pu)','V (pu)');
+ [[.4,'acc','P = 0.4 pu'],[.8,'red','P = 0.8 pu']].forEach(([P0,c,t],i)=>{const pts=[];for(let V=.4;V<=1.1;V+=.005){const r=E*E-(P0*X/V)**2;if(r<0)continue;const Q=(V/X)*(Math.sqrt(r)-V);pts.push([p.X(Q),p.Y(V)])}b+=path(pts,c)+T(p.X(1.2)+8,p.Y(.9)+22*i,t,c=='red'?'tred':'tacc','start')});
+ b+=L(p.X(0),p.Y(.4),p.X(0),p.Y(1.1),dash)+T(p.X(0)+6,p.Y(.43),'Q = 0','','start')
+ +T(60,252,'On the left of each minimum, adding Q lowers V: the unstable side.','','start')+T(60,270,'The distance from Q = 0 to the minimum is the reactive margin.','','start');
+ return svg(660,285,b)})();
+exports.parkaxes=(()=>{const o=[220,130];const ax=(a,l,t,cl)=>{const x=o[0]+l*Math.cos(a*Math.PI/180),y=o[1]-l*Math.sin(a*Math.PI/180);return arr(o[0],o[1],x,y,cl)+T(x+10*Math.cos(a*Math.PI/180),y-10*Math.sin(a*Math.PI/180)+4,t,cl=='acc'?'tacc':cl=='red'?'tred':'','middle')};
+ const th=65;let b=ax(0,150,'a','')+ax(120,150,'b','')+ax(240,150,'c','')+ax(th,170,'d','red')+ax(th+90,150,'q','acc')
+  +`<path d="M${o[0]+50} ${o[1]}A50 50 0 0 0 ${o[0]+50*Math.cos(th*Math.PI/180)} ${o[1]-50*Math.sin(th*Math.PI/180)}"/>`+T(o[0]+62,o[1]-18,'θ','','start')
+  +T(20,236,'a, b, c: stator phase axes (fixed).  d: along the rotor field; q: 90° ahead of d.','','start')+T(20,256,'The d–q frame rotates with the rotor at ω, so θ = ωt + θ₀.','','start')+T(20,276,'In balanced steady state the stator quantities become constants on d and q.','','start');
+ return svg(520,290,b)})();
+exports.torquecomp=(()=>{const o=[240,130];let b=arr(o[0]-170,o[1],o[0]+170,o[1])+T(o[0]+176,o[1]+4,'Δδ','','start')+arr(o[0],o[1]+100,o[0],o[1]-110)+T(o[0]+6,o[1]-114,'Δω','','start')
+ +arr(o[0],o[1],o[0]+120,o[1]-80,'red')+T(o[0]+124,o[1]-84,'ΔT_e','tred','start')+L(o[0]+120,o[1]-80,o[0]+120,o[1],dash)+L(o[0]+120,o[1]-80,o[0],o[1]-80,dash)
+ +T(o[0]+60,o[1]+16,'K_s Δδ  (synchronising)','tred','middle')+T(o[0]-6,o[1]-84,'K_d Δω (damping)','tred','end')
+ +arr(o[0],o[1],o[0]-20,o[1]+80,'acc')+T(o[0]+8,o[1]+96,'fast AVR, no PSS: ΔT_e lags, K_d < 0','tacc','start')
+ +T(40,250,'ΔT_e = K_s Δδ + K_d Δω. A PSS adds a torque in phase with Δω,','','start')+T(40,268,'so that K_d becomes positive and the oscillation is damped.','','start');
+ return svg(680,282,b)})();
+
+// ---- stability fixes 2 ----
+exports.ssstab=(()=>{const p=P(60,30,380,200,0,180,0,1.5);const c=Math.PI/180;const Pm=.8;const d0=Math.asin(Pm/1.2)/c;
+ let b=p.axes('δ (deg)','power (pu)')+p.curve(d=>1.2*Math.sin(d*c),'red',0,180)+L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +dot(p.X(d0),p.Y(Pm),'')+dot(p.X(180-d0),p.Y(Pm),'red')+T(p.X(d0),p.Y(0)+16,'δ₀','tacc')+T(p.X(180-d0),p.Y(0)+16,'π − δ₀','tred')
+ +T(p.X(d0)-6,p.Y(Pm)+24,'stable: slope P_s > 0','tacc','end')+T(p.X(180-d0)+6,p.Y(Pm)+24,'unstable: slope < 0','tred','start')
+ +T(p.X(90),p.Y(1.2)-8,'P_max','tred','middle');
+ return svg(600,262,b)})();
+exports.parkaxes=(()=>{const o=[260,175];const ax=(a,l,t,cl)=>{const x=o[0]+l*Math.cos(a*Math.PI/180),y=o[1]-l*Math.sin(a*Math.PI/180);return arr(o[0],o[1],x,y,cl)+T(x+12*Math.cos(a*Math.PI/180),y-12*Math.sin(a*Math.PI/180)+4,t,cl=='acc'?'tacc':cl=='red'?'tred':'','middle')};
+ const th=65;let b=ax(0,150,'a','')+ax(120,130,'b','')+ax(240,130,'c','')+ax(th,160,'d','red')+ax(th+90,120,'q','acc')
+  +`<path d="M${o[0]+50} ${o[1]}A50 50 0 0 0 ${o[0]+50*Math.cos(th*Math.PI/180)} ${o[1]-50*Math.sin(th*Math.PI/180)}"/>`+T(o[0]+62,o[1]-14,'θ','','start')
+  +T(20,325,'a, b, c: stator phase axes (fixed).  d: along the rotor field;  q: 90° ahead of d.','','start')+T(20,345,'The d–q frame turns with the rotor at ω, so θ = ωt + θ₀.','','start')+T(20,365,'In balanced steady state the stator quantities are constants on d and q.','','start');
+ return svg(640,380,b)})();
+exports.torquecomp=(()=>{const o=[240,130];let b=arr(o[0]-170,o[1],o[0]+170,o[1])+T(o[0]+176,o[1]+4,'Δδ','','start')+arr(o[0],o[1]+100,o[0],o[1]-110)+T(o[0]+6,o[1]-114,'Δω','','start')
+ +arr(o[0],o[1],o[0]+120,o[1]-80,'red')+T(o[0]+124,o[1]-84,'ΔT_e','tred','start')+L(o[0]+120,o[1]-80,o[0]+120,o[1],dash)+L(o[0]+120,o[1]-80,o[0],o[1]-80,dash)
+ +T(o[0]+120,o[1]+18,'K_s Δδ (synchronising)','tred','middle')+T(o[0]-8,o[1]-84,'K_d Δω (damping)','tred','end')
+ +arr(o[0],o[1],o[0]-20,o[1]+80,'acc')+T(o[0]+8,o[1]+96,'fast AVR, no PSS: K_d < 0','tacc','start')
+ +T(40,250,'ΔT_e = K_s Δδ + K_d Δω. A PSS adds a torque in phase with Δω,','','start')+T(40,268,'so that K_d becomes positive and the oscillation is damped.','','start');
+ return svg(680,282,b)})();
+exports.ssstab=(()=>{const p=P(60,30,380,200,0,180,0,1.5);const c=Math.PI/180;const Pm=.8;const d0=Math.asin(Pm/1.2)/c;
+ let b=p.axes('δ (deg)','power (pu)')+p.curve(d=>1.2*Math.sin(d*c),'red',0,180)+L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +dot(p.X(d0),p.Y(Pm),'')+dot(p.X(180-d0),p.Y(Pm),'red')+T(p.X(d0),p.Y(0)+16,'δ₀','tacc')+T(p.X(180-d0),p.Y(0)+16,'π − δ₀','tred')
+ +T(p.X(d0)+12,p.Y(Pm)+24,'left point: stable, slope P_s > 0','tacc','start')+T(p.X(180-d0)-12,p.Y(Pm)+46,'right point: unstable, slope < 0','tred','end')
+ +T(p.X(90),p.Y(1.2)-8,'P_max','tred','middle');
+ return svg(600,262,b)})();

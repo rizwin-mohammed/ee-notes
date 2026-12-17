@@ -395,6 +395,49 @@ Same voltage between conductors and same pf: a 3-phase 3-wire line needs $1.5/2=
 
 ## Underground cables
 
+### The ideas you need first
+
+:::why What is the gradient (stress)? Is it voltage or electric field?
+It is the **electric field strength**, in V/m (or kV/cm). It is not the voltage.
+
+- Voltage is the total drop across the insulation, for example 33 kV.
+- Gradient is how steeply the voltage drops per metre.
+- Think of a hill. The height difference is the voltage. The steepness is the gradient.
+- Insulation breaks down when the steepness is too high, so the cable is designed for the maximum gradient, not the voltage.
+:::
+
+:::why What Gauss's law says
+The charge $q$ sends out a fixed number of field lines. Put a closed surface round it. The number of lines going out is the same however big the surface is.
+
+- For a cable, use a cylinder of radius $x$ and length 1 m round the conductor.
+- All lines leave through its curved surface, of area $2\pi x$.
+- Lines per square metre, $D=\dfrac{q}{2\pi x}$ (units C/m²).
+- A bigger cylinder (larger $x$) catches the same lines over a larger area, so $D$ falls as $1/x$.
+- Field strength $g=D/\varepsilon$.
+:::
+
+:::why How a field becomes a voltage
+Voltage is field multiplied by distance, added up along the path.
+
+- If the field were constant: $V=g\times d$.
+- Here $g$ changes with $x$. So cut the path into thin slices $dx$. Each slice gives a drop $g\,dx$. Add them from $r$ to $R$.
+- With $g=\dfrac{q}{2\pi\varepsilon x}$, the sum of $dx/x$ is $\ln x$, so $V=\dfrac{q}{2\pi\varepsilon}\ln\dfrac Rr$.
+- On a graph of $g$ against $x$ (see the figure), the voltage is the **area under the curve** between $r$ and $R$.
+:::
+
+:::why What "removing q" means
+We usually do not know $q$. We know the voltage applied. The same group $q/2\pi\varepsilon$ appears in two equations:
+
+1. $g=\dfrac{q}{2\pi\varepsilon}\cdot\dfrac1x$
+2. $V=\dfrac{q}{2\pi\varepsilon}\cdot\ln\dfrac Rr$
+
+From (2): $\dfrac{q}{2\pi\varepsilon}=\dfrac{V}{\ln(R/r)}$. Put that into (1): $g=\dfrac{V}{x\ln(R/r)}$.
+
+This is only substitution. The unknown $q$ is replaced by the known $V$.
+
+**Numbers:** $V=33$ kV, $r=1$ cm, $R=3$ cm. Then $q/2\pi\varepsilon=33/\ln3=30.04$ kV, so $g=30.04/x$ kV/cm. At $x=1$ cm, $g=30.04$ kV/cm. Area under it from 1 to 3 cm: $30.04\times\ln3=33$ kV ✓.
+:::
+
 **Symbols and units**
 
 | Symbol | Meaning | Unit |

@@ -372,3 +372,175 @@ exports.hvdfig=(()=>{let b=rect(10,40,90,50,'turbine and')+T(55,82,'gearbox')+ar
  +L(230,65,330,65)+rect(330,40,100,50,'converter')+T(380,108,'(about 30% of rating)','','middle')+L(430,65,470,65)+L(470,65,470,170)+arr(470,90,470,166,'red')+T(480,130,'P_r = −sP_s','tred','start')
  +T(10,200,'above synchronous speed (s < 0): the rotor also feeds the grid','','start')+T(10,218,'below synchronous speed (s > 0): the rotor draws power from the grid','','start');
  return svg(600,230,b)})();
+
+// ---------- Operation and control ----------
+exports.eccost=(()=>{const a=P(50,36,200,150,0,100,0,260),b=P(340,36,200,150,0,100,0,5);
+ const C=p=>50+2*p+.01*p*p,ic=p=>2+.02*p;
+ let s=T(150,18,'fuel cost C(P)  (₹/h)','tacc')+a.axes('P (MW)','')+a.curve(C,'acc')
+  +L(a.X(30),a.Y(C(60)-3.2*30),a.X(90),a.Y(C(60)+3.2*30),'class="red"')+dot(a.X(60),a.Y(C(60)),'red')+L(a.X(60),a.Y(0),a.X(60),a.Y(C(60)),dash)
+  +T(a.X(62),a.Y(C(60))+22,'slope = dC/dP','tred','start')+T(a.X(2),a.Y(50)-8,'a (no-load cost)','','start')
+  +T(440,18,'incremental cost IC = dC/dP  (₹/MWh)','tacc')+b.axes('P (MW)','')+b.curve(ic,'acc')+L(b.X(60),b.Y(0),b.X(60),b.Y(ic(60)),dash)+L(b.X(0),b.Y(ic(60)),b.X(60),b.Y(ic(60)),dash)+dot(b.X(60),b.Y(ic(60)),'red')
+  +T(b.X(0)-4,b.Y(ic(60))+4,'IC','tred','end')+T(b.X(2),b.Y(2)+16,'intercept b','','start')+T(b.X(60),b.Y(0)+16,'P','');
+ return svg(620,230,s)})();
+exports.edisp=(()=>{const p=P(60,30,440,200,0,300,15,55);const IC1=x=>20+.1*x,IC2=x=>25+.08*(300-x);const x0=161.11,l=36.11;
+ let b=p.axes('P₁  (P₂ is measured from the right)','₹/MWh')+p.curve(IC1,'acc',0,300)+p.curve(IC2,'red',0,300)
+  +L(p.X(x0),p.Y(15),p.X(x0),p.Y(l),dash)+L(p.X(0),p.Y(l),p.X(300),p.Y(l),dash)+dot(p.X(x0),p.Y(l),'')
+  +T(p.X(300)+8,p.Y(l)+4,'λ = 36.1','','start')+T(p.X(x0)-4,p.Y(15)-6,'','')
+  +arr(p.X(0),p.Y(15)+22,p.X(x0),p.Y(15)+22,'acc')+arr(p.X(300),p.Y(15)+22,p.X(x0),p.Y(15)+22,'red')
+  +T(p.X(x0/2),p.Y(15)+38,'P₁ = 161.1 MW','tacc')+T(p.X((x0+300)/2),p.Y(15)+38,'P₂ = 138.9 MW','tred')
+  +T(p.X(20),p.Y(22.5)-8,'IC₁ = 20 + 0.1P₁','tacc','start')+T(p.X(120),p.Y(48),'IC₂ = 25 + 0.08P₂','tred','start');
+ return svg(640,290,b)})();
+exports.elimit=(()=>{const p=P(60,30,440,190,0,300,15,55);const IC1=x=>20+.1*x,IC2=x=>25+.08*(300-x);
+ let b=p.axes('P₁  (P₂ from the right)','₹/MWh')+p.curve(IC1,'acc',0,120)+p.curve(IC2,'red',0,300)+L(p.X(120),p.Y(15),p.X(120),p.Y(IC2(120)),dash)
+  +dot(p.X(120),p.Y(IC1(120)),'')+dot(p.X(120),p.Y(IC2(120)),'')+arr(p.X(120)+14,p.Y(IC1(120)),p.X(120)+3,p.Y(IC1(120)),'acc')
+  +T(p.X(120)+18,p.Y(IC1(120))+4,'unit 1 stops at P₁max = 120 MW, IC = 32','tacc','start')+T(p.X(120)+8,p.Y(IC2(120))-8,'unit 2 sets λ = 39.4 (P₂ = 180)','tred','start')
+  +L(p.X(120),p.Y(IC1(120)),p.X(120),p.Y(IC2(120)),'class="red" stroke-width="3"')+T(p.X(120)-6,p.Y(36),'unit 1 is cheaper at the margin','','end')+T(p.X(120)-6,p.Y(34),'but cannot take more','','end');
+ return svg(640,270,b)})();
+exports.eloss=(()=>{let b=circ(60,50,20)+T(60,55,'G₁')+circ(60,190,20)+T(60,195,'G₂')+L(80,50,330,50)+L(80,190,330,190)+L(330,50,330,190)+bus(300,120,60)
+ +rect(105,38,70,24,'R₁ (short)')+rect(150,178,90,24,'R₂ (long)')+arr(330,128,330,172,'red')+T(342,152,'load P_D','tred','start')+arr(120,30,190,30,'acc')+T(155,24,'P₁','tacc')+arr(120,215,190,215,'acc')+T(155,232,'P₂','tacc')
+ +T(380,60,'near the load: small loss, so a','','start')+T(380,78,'little extra from G₁ costs little,','','start')+T(380,96,'penalty factor L₁ close to 1','','start')
+ +T(380,175,'far from the load: more loss per MW,','','start')+T(380,193,'so L₂ is larger and G₂ is dispatched','','start')+T(380,211,'less than its fuel cost alone suggests','','start');
+ return svg(640,245,b)})();
+exports.ucload=(()=>{const p=P(60,30,460,200,0,24,0,600);const ld=h=>350-150*Math.cos((h-4)/24*2*Math.PI)*.9+30*Math.sin(h/24*6*Math.PI)*.4;
+ let b=p.axes('hour of day','MW')+p.curve(ld,'red',0,24);
+ [[200,'unit 1 only (200 MW, cheapest per MWh)'],[350,'units 1 + 2'],[450,'units 1 + 2 + 3'],[550,'all four units']].forEach(([c,t],i)=>b+=L(p.X(0),p.Y(c),p.X(24),p.Y(c),dash)+T(p.X(24)+8,p.Y(c)+4,t.replace(/ \(.*/,''),'','start'));
+ b+=T(p.X(12),p.Y(40),'dashed lines: cumulative capacity as units are committed in priority order','tacc')+T(p.X(10),p.Y(ld(10))-10,'load curve','tred','end');
+ return svg(700,270,b)})();
+exports.govmech=(()=>{let b=L(70,20,70,200)+circ(70,200,4)+T(70,16,'shaft (speed)','','middle')
+ +L(70,50,38,90)+L(70,50,102,90)+circ(38,90,8,'red')+circ(102,90,8,'red')+T(26,76,'flyballs','','end')+rect(58,104,24,10,'')+T(88,116,'sleeve (A)','','start')
+ +L(70,118,70,128)+L(70,128,360,128,'stroke-width="3"')+dot(70,128)+T(70,144,'A','tacc')+dot(190,128)+T(190,116,'B','tacc')+dot(330,128)+T(330,116,'C','tacc')
+ +L(190,128,190,170)+rect(150,170,80,42,'pilot valve')+L(230,181,300,181)+L(230,201,300,201)+rect(300,160,120,64,'main piston')
+ +L(330,160,330,128)+L(400,160,400,60)+rect(350,24,100,36,'steam valve')
+ +dot(250,128)+T(250,116,'D','tacc')+L(250,128,250,70)+rect(205,40,90,30,'speed changer')+T(205,86,'sets ΔP_ref','tacc','end')
+ +T(480,100,'speed rises → balls fly out →','','start')+T(480,118,'A moves up, pilot valve (B) goes down','','start')+T(480,136,'→ oil flows to the piston, which','','start')+T(480,154,'closes the steam valve (lower Δf','','start')+T(480,172,'needs less power)','','start')
+ +T(360,214,'oil','','start')+T(250,232,'feedback: the piston rod C','','middle')+T(250,248,'moves the lever and recentres B','','middle');
+ return svg(720,260,b)})();
+exports.lfresp=(()=>{const sim=(Ki,T0=40)=>{const dt=.005,Kp=100,Tp=20,R=2.4,Tg=.08,Tt=.3,D=.01;let f=0,Pv=0,Pm=0,Pr=0,out=[];for(let t=0;t<=T0;t+=dt){if(Math.abs(t*2-Math.round(t*2))<dt/2)out.push([t,f]);const df=(Kp*(Pm-D)-f)/Tp,dPv=(Pr-f/R-Pv)/Tg,dPm=(Pv-Pm)/Tt;f+=df*dt;Pv+=dPv*dt;Pm+=dPm*dt;Pr+=-Ki*f*dt}return out};
+ const a=P(60,34,420,70,0,40,-2.2,0.1),b=P(60,150,420,100,0,40,-.035,.005);
+ let s=T(60,24,'(a) no governor: Δf = −K_pΔP_D(1−e^{−t/T_p})','tacc','start')+a.axes('t (s)','Δf (Hz)')+a.curve(t=>-2*(1-Math.exp(-t/20)),'red',0,40)+T(a.X(25),a.Y(-1.2),'−2 Hz after minutes','tred','start');
+ s+=T(60,142,'(b) with governor droop only, and (c) with integral control added','tacc','start')+b.axes('t (s)','Δf (Hz)');
+ const dr=sim(0),ic=sim(.1);s+=path(dr.map(([t,f])=>[b.X(t),b.Y(f)]),'red')+path(ic.map(([t,f])=>[b.X(t),b.Y(f)]),'acc')
+  +L(b.X(0),b.Y(-.0234),b.X(40),b.Y(-.0234),dash)+T(b.X(40)+8,b.Y(-.0234)+4,'−0.0234 Hz','tred','start')+T(b.X(14),b.Y(-.0234)+16,'(b) settles with a steady error','tred','start')+T(b.X(14),b.Y(-.007),'(c) integral control returns Δf to zero','tacc','start');
+ return svg(660,280,s)})();
+exports.lfinertia=(()=>{const p=P(60,30,400,190,0,5,-4,.2);let b=p.axes('t (s)','Δf (Hz)');
+ [[2,'red'],[4,'acc'],[8,'']].forEach(([H,c])=>{const sl=-.1*50/(2*H);b+=L(p.X(0),p.Y(0),p.X(5),p.Y(sl*5),`class="${c}" stroke-width="2.2"`)+T(p.X(5)+6,p.Y(sl*5)+4,'H = '+H+' s ('+sl.toFixed(3)+' Hz/s)',c=='red'?'tred':c=='acc'?'tacc':'','start')});
+ b+=T(p.X(.1),p.Y(-3.6),'loss of 0.1 pu of generation at t = 0, no governor yet:','','start')+T(p.X(.1),p.Y(-3.9)+8,'df/dt = − ΔP f₀ / (2H)  (rate of change of frequency)','tacc','start');
+ return svg(700,260,b)})();
+exports.lf2area=(()=>{let b=rect(20,40,150,110,'')+T(95,70,'Area 1','tacc')+T(95,92,'R₁, D₁, H₁','')+T(95,112,'β₁ = D₁ + 1/R₁','')+rect(390,40,150,110,'')+T(465,70,'Area 2','tacc')+T(465,92,'R₂, D₂, H₂','')+T(465,112,'β₂ = D₂ + 1/R₂','')
+ +L(170,95,390,95,'stroke-width="3"')+T(280,84,'tie line, stiffness T₁₂','','middle')+arr(220,110,340,110,'red')+T(280,128,'ΔP₁₂ (area 1 → area 2)','tred','middle')
+ +arr(95,10,95,38,'red')+T(105,22,'load step ΔP_L1','tred','start')+T(280,182,'ΔP₁₂ = (2πT₁₂/s)(Δf₁ − Δf₂)','tacc','middle')+T(280,202,'ACE_i = ΔP_tie,i + B_i Δf_i','tacc','middle');
+ return svg(560,215,b)})();
+exports.qvsys=(()=>{const p=P(60,30,380,190,0,1.2,.7,1.1);let b=p.axes('reactive load Q (pu)','bus voltage V (pu)')
+ +p.curve(q=>1-.12*q,'red',0,1.2)+p.curve(q=>1-.12*(q-.4),'acc',0,1.2)+L(p.X(.8),p.Y(.7),p.X(.8),p.Y(1-.12*.8),dash)+L(p.X(.8),p.Y(1-.12*.8),p.X(.8),p.Y(1-.12*.4),'class="acc" stroke-width="3"')
+ +dot(p.X(.8),p.Y(1-.12*.8),'red')+dot(p.X(.8),p.Y(1-.12*.4),'acc')+T(p.X(.8)+8,p.Y(.93)+4,'ΔV ≈ X ΔQ / V','tacc','start')
+ +T(p.X(.05),p.Y(.8),'red: no compensation (V falls as Q grows)','tred','start')+T(p.X(.05),p.Y(.76),'blue: 0.4 pu capacitor connected','tacc','start');
+ return svg(560,265,b)})();
+exports.secstates=(()=>{const bx=(x,y,t,c)=>rect(x,y,110,42,'',c,0)+T(x+55,y+25,t);
+ let b=bx(10,40,'Normal')+bx(160,40,'Alert')+bx(310,40,'Emergency')+bx(460,40,'In extremis')+bx(235,150,'Restorative')
+  +arr(120,61,158,61,'red')+arr(270,61,308,61,'red')+arr(420,61,458,61,'red')+arr(515,82,345,150,'acc')+arr(235,171,65,84,'acc')
+  +T(140,32,'disturbance','tred','middle')+T(290,32,'violation','tred','middle')+T(440,32,'cascade','tred','middle')+T(215,84,'preventive','tacc','end')+T(60,122,'resynchronise, restore load','tacc','start').replace('x="60"','x="22"')
+  +T(300,106,'emergency','tacc','start')+T(300,122,'control, load shed','tacc','start')+arr(215,60,163,60,'').replace(/.*/,'');
+ return svg(590,215,b)})();
+exports.ptdf=(()=>{let b=circ(100,130,18)+T(100,135,'1')+circ(420,130,18)+T(420,135,'2')+circ(260,40,18)+T(260,45,'3')
+ +L(118,130,402,130)+L(112,115,246,50)+L(274,50,408,115)
+ +arr(100,200,100,150,'red')+T(112,198,'+1 pu injected','tred','start')+arr(420,150,420,200,'red')+T(408,198,'1 pu withdrawn','tred','end')
+ +arr(220,150,300,150,'acc')+T(260,168,'2/3 (direct)','tacc')+arr(150,84,200,64,'acc')+T(120,70,'1/3','tacc','end')+arr(318,64,368,84,'acc')+T(398,70,'1/3 (via bus 3)','tacc','start')
+ +T(260,224,'equal reactance on all three lines: the flow divides inversely to reactance','','middle');
+ return svg(520,236,b)})();
+exports.lmp=(()=>{let b=rect(30,40,120,60,'')+T(90,64,'Bus A','tacc')+T(90,84,'gen cost ₹20/MWh','')+rect(370,40,120,60,'')+T(430,64,'Bus B','tacc')+T(430,84,'gen cost ₹50/MWh','')
+ +L(150,70,370,70,'stroke-width="4"')+arr(180,92,340,92,'red')+T(260,112,'line limit 100 MW (congested)','tred')+arr(430,100,430,150,'red')+T(442,142,'load 150 MW','tred','start')
+ +T(90,150,'LMP_A = ₹20/MWh','tacc')+T(430,175,'LMP_B = ₹50/MWh','tacc')+T(260,150,'congestion rent = (50 − 20) × 100 = ₹3000 /h','','middle').replace('y="150"','y="200"');
+ return svg(560,215,b)})();
+exports.synclamp=(()=>{const col=(x,lbls,cross)=>{let b='';lbls.forEach((l,i)=>{const y=40+i*40;b+=T(x,y+4,l[0],'tacc','end')+L(x+6,y,x+80,y)+T(x+150,y+4,l[1],'tacc','start')+L(x+110,y,x+144,y);const y2=cross&&i>0?40+(3-i)*40:y;if(y2==y){b+=L(x+80,y,x+80,y)+circ(x+95,y,15)+T(x+95,y+4,'✱','')}else{b+=L(x+80,y,x+95,y2)+circ(x+95,y2,0)}});return b};
+ let b=T(110,20,'dark-lamp method','tacc')+T(420,20,'bright–dark (two crossed)','tacc');
+ [['R','R′'],['Y','Y′'],['B','B′']].forEach((l,i)=>{const y=50+i*40;b+=T(30,y+4,l[0],'tacc','end')+L(36,y,80,y)+circ(95,y,15)+T(95,y+4,'✱')+L(110,y,160,y)+T(166,y+4,l[1],'tacc','start')});
+ [['R','R′',50,50],['Y','Y′',90,130],['B','B′',130,90]].forEach(([a,c,y,y2],i)=>{b+=T(340,50+i*40+4,a,'tacc','end')+L(346,50+i*40,370,50+i*40)+T(500,50+i*40+4,['R′','Y′','B′'][i],'tacc','start')+L(490,50+i*40,470,50+i*40)});
+ b+=L(370,50,470,50)+circ(420,50,15)+T(420,54,'✱')+L(370,90,420,130)+L(370,130,420,90)+L(420,90,420,90)+L(420,130,420,130);
+ b=b.replace(L(370,90,420,130)+L(370,130,420,90),L(370,90,395,110)+L(395,110,470,130)+L(370,130,395,110)+L(395,110,470,90)+circ(432,92,12)+T(432,96,'✱')+circ(432,128,12)+T(432,132,'✱'));
+ b+=T(110,190,'all three lamps dark together at synchronism (and glow together if','','middle').replace('x="110"','x="20"').replace('text-anchor="middle"','text-anchor="start"')+T(20,208,'the phase sequence is right; sequence wrong → they flicker in turn)','','start')+T(300,190,'','')
+  +T(340,190,'one lamp dark, two equally bright at synchronism;','','start')+T(340,208,'order of lighting shows fast or slow','','start');
+ return svg(640,222,b)})();
+
+// ---- operation figure fixes ----
+exports.eccost=(()=>{const a=P(50,40,200,150,0,100,0,360),b=P(340,40,200,150,0,100,0,5);
+ const C=p=>50+2*p+.01*p*p,ic=p=>2+.02*p;
+ let s=T(150,18,'fuel cost C(P)  (₹/h)','tacc')+a.axes('P (MW)','')+a.curve(C,'acc')
+  +L(a.X(30),a.Y(C(60)-3.2*30),a.X(90),a.Y(C(60)+3.2*30),'class="red"')+dot(a.X(60),a.Y(C(60)),'red')+L(a.X(60),a.Y(0),a.X(60),a.Y(C(60)),dash)
+  +T(a.X(62),a.Y(C(60))+30,'slope = dC/dP = IC','tred','start')+T(a.X(3),a.Y(50)+16,'a = cost at no load','','start')
+  +T(440,18,'incremental cost IC = dC/dP  (₹/MWh)','tacc')+b.axes('P (MW)','')+b.curve(ic,'acc')+L(b.X(60),b.Y(0),b.X(60),b.Y(ic(60)),dash)+L(b.X(0),b.Y(ic(60)),b.X(60),b.Y(ic(60)),dash)+dot(b.X(60),b.Y(ic(60)),'red')
+  +T(b.X(0)-4,b.Y(ic(60))+4,'IC','tred','end')+T(b.X(2),b.Y(2)+16,'intercept b','','start')+T(b.X(60),b.Y(0)+16,'P','');
+ return svg(620,235,s)})();
+exports.edisp=(()=>{const p=P(60,30,440,200,0,300,15,55);const IC1=x=>20+.1*x,IC2=x=>25+.08*(300-x);const x0=161.11,l=36.11;
+ let b=p.axes('P₁ (MW)','₹/MWh')+p.curve(IC1,'acc',0,300)+p.curve(IC2,'red',0,300)
+  +L(p.X(x0),p.Y(15),p.X(x0),p.Y(l),dash)+L(p.X(0),p.Y(l),p.X(300),p.Y(l),dash)+dot(p.X(x0),p.Y(l),'')
+  +T(p.X(300)+8,p.Y(l)+4,'λ = 36.1','','start')
+  +arr(p.X(0),p.Y(15)+22,p.X(x0),p.Y(15)+22,'acc')+arr(p.X(300),p.Y(15)+22,p.X(x0),p.Y(15)+22,'red')
+  +T(p.X(x0/2),p.Y(15)+40,'P₁ = 161.1 MW','tacc')+T(p.X((x0+300)/2),p.Y(15)+40,'P₂ = 138.9 MW (from the right)','tred')
+  +T(p.X(20),p.Y(22.5)-8,'IC₁ = 20 + 0.1P₁','tacc','start')+T(p.X(120),p.Y(48),'IC₂ = 25 + 0.08P₂','tred','start');
+ return svg(700,290,b)})();
+exports.elimit=(()=>{const p=P(60,30,440,190,0,300,15,55);const IC1=x=>20+.1*x,IC2=x=>25+.08*(300-x);
+ let b=p.axes('P₁ (MW)','₹/MWh')+p.curve(IC1,'acc',0,120)+p.curve(IC2,'red',0,300)+L(p.X(120),p.Y(15),p.X(120),p.Y(IC2(120)),dash)
+  +dot(p.X(120),p.Y(IC1(120)),'')+dot(p.X(120),p.Y(IC2(120)),'')
+  +L(p.X(120),p.Y(IC1(120)),p.X(120),p.Y(IC2(120)),'class="red" stroke-width="3"')+T(p.X(120)+10,p.Y(IC1(120))+16,'unit 1 stops at P₁max = 120 MW, IC = 32','tacc','start')+T(p.X(120)+10,p.Y(IC2(120))-10,'unit 2 sets λ = 39.4 (P₂ = 180)','tred','start')
+  +T(p.X(150),p.Y(23),'unit 1 is cheaper at the margin','','start')+T(p.X(150),p.Y(20),'but cannot take more','','start');
+ return svg(700,270,b)})();
+exports.govmech=(()=>{let b=L(70,20,70,200)+circ(70,200,4)+T(70,14,'shaft (speed)','','middle')
+ +L(70,50,38,90)+L(70,50,102,90)+circ(38,90,8,'red')+circ(102,90,8,'red')+T(22,70,'flyballs','','end')+rect(58,104,24,10,'')+T(92,112,'sleeve','','start')
+ +L(70,118,70,128)+L(70,128,360,128,'stroke-width="3"')+dot(70,128)+T(54,148,'A','tacc')+dot(190,128)+T(190,116,'B','tacc')+dot(330,128)+T(330,116,'C','tacc')
+ +L(190,128,190,170)+rect(150,170,80,42,'pilot valve')+L(230,181,300,181)+L(230,201,300,201)+rect(300,160,120,64,'main piston')+T(265,174,'oil','','middle')
+ +L(330,160,330,128)+L(400,160,400,60)+rect(350,24,100,36,'steam valve')
+ +dot(270,128)+T(270,148,'D','tacc')+L(270,128,270,74)+rect(210,44,120,30,'speed changer')+T(270,36,'sets ΔP_ref','tacc','middle')
+ +T(500,100,'speed rises → balls fly out →','','start')+T(500,118,'A moves up, pilot valve (B) goes down','','start')+T(500,136,'→ oil flows to the piston, which','','start')+T(500,154,'closes the steam valve','','start')
+ +T(250,244,'feedback: the piston rod C moves the lever and recentres B','','middle');
+ return `<svg viewBox="-60 0 860 260" width="860" fill="none" stroke="currentColor" stroke-width="1.6" role="img">${b.replace(/<text /g,'<text stroke="none" ')}</svg>`})();
+exports.lfresp=(()=>{const sim=(Ki,T0=40)=>{const dt=.005,Kp=100,Tp=20,R=2.4,Tg=.08,Tt=.3,D=.01;let f=0,Pv=0,Pm=0,Pr=0,out=[];for(let t=0;t<=T0;t+=dt){if(Math.abs(t*2-Math.round(t*2))<dt/2)out.push([t,f]);const df=(Kp*(Pm-D)-f)/Tp,dPv=(Pr-f/R-Pv)/Tg,dPm=(Pv-Pm)/Tt;f+=df*dt;Pv+=dPv*dt;Pm+=dPm*dt;Pr+=-Ki*f*dt}return out};
+ const a=P(60,46,420,70,0,40,-2.2,0.1),b=P(60,176,420,100,0,40,-.035,.005);
+ let s=T(60,18,'(a) no governor: Δf = −K_p ΔP_D (1 − e^(−t/T_p))','tacc','start')+a.axes('t (s)','Δf (Hz)')+a.curve(t=>-2*(1-Math.exp(-t/20)),'red',0,40)+T(a.X(25),a.Y(-1.2),'−2 Hz after minutes','tred','start');
+ s+=T(60,148,'(b) governor droop only, (c) integral control added','tacc','start')+b.axes('t (s)','Δf (Hz)');
+ const dr=sim(0),ic=sim(.1);s+=path(dr.map(([t,f])=>[b.X(t),b.Y(f)]),'red')+path(ic.map(([t,f])=>[b.X(t),b.Y(f)]),'acc')
+  +L(b.X(0),b.Y(-.0234),b.X(40),b.Y(-.0234),dash)+T(b.X(40)+8,b.Y(-.0234)+4,'−0.0234 Hz','tred','start')+T(b.X(14),b.Y(-.0234)+16,'(b) settles with a steady error','tred','start')+T(b.X(14),b.Y(-.007),'(c) integral control returns Δf to zero','tacc','start');
+ return svg(660,300,s)})();
+exports.lfinertia=(()=>{const p=P(60,30,400,190,0,5,-6.5,.2);let b=p.axes('t (s)','Δf (Hz)');
+ [[2,'red'],[4,'acc'],[8,'']].forEach(([H,c])=>{const sl=-.1*50/(2*H);b+=L(p.X(0),p.Y(0),p.X(5),p.Y(sl*5),`class="${c}" stroke-width="2.2"`)+T(p.X(5)+6,p.Y(sl*5)+4,'H = '+H+' s ('+sl.toFixed(3)+' Hz/s)',c=='red'?'tred':c=='acc'?'tacc':'','start')});
+ b+=T(p.X(.1),p.Y(-5.6),'loss of 0.1 pu of generation at t = 0, no governor yet:','','start')+T(p.X(.1),p.Y(-6.1),'df/dt = − ΔP f₀ / (2H)  (rate of change of frequency)','tacc','start');
+ return svg(700,260,b)})();
+exports.qvsys=(()=>{const p=P(60,30,380,190,0,1.2,.7,1.1);let b=p.axes('reactive load Q (pu)','bus voltage V (pu)')
+ +p.curve(q=>1-.12*q,'red',0,1.2)+p.curve(q=>1-.12*(q-.4),'acc',0,1.2)+L(p.X(.8),p.Y(.7),p.X(.8),p.Y(1-.12*.8),dash)+L(p.X(.8),p.Y(1-.12*.8),p.X(.8),p.Y(1-.12*.4),'class="acc" stroke-width="3"')
+ +dot(p.X(.8),p.Y(1-.12*.8),'red')+dot(p.X(.8),p.Y(1-.12*.4),'acc')+T(p.X(.82),p.Y(1.03),'ΔV ≈ X ΔQ / V','tacc','start')
+ +T(p.X(.02),p.Y(.78),'red: no capacitor','tred','start')+T(p.X(.02),p.Y(.74),'blue: 0.4 pu capacitor connected','tacc','start');
+ return svg(560,265,b)})();
+exports.secstates=(()=>{const bx=(x,y,t)=>rect(x,y,110,42,'')+T(x+55,y+25,t);
+ let b=bx(10,40,'Normal')+bx(160,40,'Alert')+bx(310,40,'Emergency')+bx(460,40,'In extremis')+bx(235,150,'Restorative')
+  +arr(120,61,158,61,'red')+arr(270,61,308,61,'red')+arr(420,61,458,61,'red')+arr(515,82,345,150,'acc')+arr(235,171,65,84,'acc')
+  +T(140,32,'disturbance','tred')+T(290,32,'violation','tred')+T(440,32,'cascade','tred')
+  +T(20,225,'Preventive control (re-dispatch, taps, reserves) returns Alert to Normal.','','start')+T(20,245,'Emergency control (protection, load shedding, islanding) stops the cascade.','','start')+T(20,265,'Restorative control resynchronises the islands and picks up the load.','','start');
+ return svg(690,275,b)})();
+exports.lmp=(()=>{let b=rect(30,30,140,70,'')+T(100,58,'Bus A','tacc')+T(100,82,'gen ₹20/MWh','')+rect(390,30,140,70,'')+T(460,58,'Bus B','tacc')+T(460,82,'gen ₹50/MWh','')
+ +L(170,65,390,65,'stroke-width="4"')+arr(190,88,370,88,'red')+T(280,116,'line limit 100 MW (congested)','tred')+arr(460,100,460,140,'red')+T(472,134,'load 150 MW','tred','start')
+ +T(100,125,'LMP_A = ₹20/MWh','tacc')+T(460,165,'LMP_B = ₹50/MWh','tacc')+T(280,200,'congestion rent = (50 − 20) × 100 = ₹3000 /h','','middle');
+ return svg(640,215,b)})();
+exports.synclamp=(()=>{let b=T(110,20,'dark-lamp method','tacc')+T(420,20,'bright–dark (two crossed)','tacc');
+ [['R','R′'],['Y','Y′'],['B','B′']].forEach((l,i)=>{const y=50+i*40;b+=T(30,y+4,l[0],'tacc','end')+L(36,y,80,y)+circ(95,y,15)+T(95,y+4,'✱')+L(110,y,160,y)+T(166,y+4,l[1],'tacc','start')});
+ [['R','R′'],['Y','Y′'],['B','B′']].forEach((l,i)=>{b+=T(340,50+i*40+4,l[0],'tacc','end')+L(346,50+i*40,370,50+i*40)+T(500,50+i*40+4,l[1],'tacc','start')+L(490,50+i*40,470,50+i*40)});
+ b+=L(370,50,470,50)+circ(420,50,15)+T(420,54,'✱')+L(370,90,395,110)+L(395,110,470,130)+L(370,130,395,110)+L(395,110,470,90)+circ(432,92,12)+T(432,96,'✱')+circ(432,128,12)+T(432,132,'✱');
+ b+=T(20,190,'all three lamps go dark together at','','start')+T(20,208,'synchronism if the sequence is right;','','start')+T(20,226,'wrong sequence: they flicker in turn','','start')
+  +T(340,190,'one lamp dark, two equally bright','','start')+T(340,208,'at synchronism; the order in which','','start')+T(340,226,'they light shows fast or slow','','start');
+ return svg(640,240,b)})();
+exports.eccost=(()=>{const a=P(50,40,200,150,0,100,0,360),b=P(340,40,200,150,0,100,0,5);
+ const C=p=>50+2*p+.01*p*p,ic=p=>2+.02*p;
+ let s=T(150,18,'fuel cost C(P)  (₹/h)','tacc')+a.axes('P (MW)','')+a.curve(C,'acc')
+  +L(a.X(30),a.Y(C(60)-3.2*30),a.X(90),a.Y(C(60)+3.2*30),'class="red"')+dot(a.X(60),a.Y(C(60)),'red')+L(a.X(60),a.Y(0),a.X(60),a.Y(C(60)),dash)
+  +T(a.X(62),a.Y(C(60))+30,'slope = dC/dP = IC','tred','start')+T(a.X(3),a.Y(22),'a = cost at zero output','','start')
+  +T(440,18,'incremental cost IC = dC/dP  (₹/MWh)','tacc')+b.axes('P (MW)','')+b.curve(ic,'acc')+L(b.X(60),b.Y(0),b.X(60),b.Y(ic(60)),dash)+L(b.X(0),b.Y(ic(60)),b.X(60),b.Y(ic(60)),dash)+dot(b.X(60),b.Y(ic(60)),'red')
+  +T(b.X(0)-4,b.Y(ic(60))+4,'IC','tred','end')+T(b.X(2),b.Y(2)+16,'intercept b','','start')+T(b.X(60),b.Y(0)+16,'P','');
+ return svg(620,235,s)})();
+exports.elimit=(()=>{const p=P(60,30,440,190,0,300,15,55);const IC1=x=>20+.1*x,IC2=x=>25+.08*(300-x);
+ let b=p.axes('P₁ (MW)','₹/MWh')+p.curve(IC1,'acc',0,120)+p.curve(IC2,'red',0,300)+L(p.X(120),p.Y(15),p.X(120),p.Y(IC2(120)),dash)
+  +dot(p.X(120),p.Y(IC1(120)),'')+dot(p.X(120),p.Y(IC2(120)),'')
+  +L(p.X(120),p.Y(IC1(120)),p.X(120),p.Y(IC2(120)),'class="red" stroke-width="3"')+T(p.X(116),p.Y(37.6),'unit 1 stops at 120 MW','tacc','end')+T(p.X(116),p.Y(35.4),'(IC = 32)','tacc','end')+T(p.X(120)+10,p.Y(IC2(120))-10,'unit 2 sets λ = 39.4 (P₂ = 180)','tred','start')
+  +T(p.X(150),p.Y(23),'unit 1 is cheaper at the margin','','start')+T(p.X(150),p.Y(20),'but cannot take more','','start');
+ return svg(700,270,b)})();
+exports.lfinertia=(()=>{const p=P(60,30,400,190,0,5,-7.5,.2);let b=p.axes('t (s)','Δf (Hz)');
+ [[2,'red'],[4,'acc'],[8,'']].forEach(([H,c])=>{const sl=-.1*50/(2*H);b+=L(p.X(0),p.Y(0),p.X(5),p.Y(sl*5),`class="${c}" stroke-width="2.2"`)+T(p.X(5)+6,p.Y(sl*5)+4,'H = '+H+' s ('+sl.toFixed(3)+' Hz/s)',c=='red'?'tred':c=='acc'?'tacc':'','start')});
+ b+=T(60,252,'loss of 0.1 pu of generation at t = 0, no governor yet:','','start')+T(60,272,'df/dt = − ΔP f₀ / (2H)  (rate of change of frequency)','tacc','start');
+ return svg(700,285,b)})();

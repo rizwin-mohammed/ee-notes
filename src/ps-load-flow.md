@@ -67,6 +67,8 @@ So load flow works by **guessing and correcting**:
 - $Y_{33}=-j5-j4=-j9$
 - $Y_{12}=+j10$, $Y_{13}=+j5$, $Y_{23}=+j4$ (and $Y_{21}=Y_{12}$, and so on)
 
+{{fig:pstxfm|Circuit model of a tap-changing or phase-shifting transformer: an ideal transformer of ratio t : 1 in series with the line admittance y.}}
+
 :::derive Phase-shifting (complex-ratio) transformer
 1. Model: bus $p$, then an ideal transformer of complex ratio $t:1$, then series admittance $y$, then bus $s$.
 2. The voltage on the far side of the ideal transformer is $V_x=V_p/t$.
@@ -90,6 +92,8 @@ The matrix is no longer symmetric when $t$ is complex (a phase shift), because $
 | PV | generator | $P,\ \lvert V\rvert$ | $Q,\ \delta$ | the plant sets its power output and holds the voltage with excitation |
 | PQ | load | $P,\ Q$ | $\lvert V\rvert,\ \delta$ | loads are specified as power |
 
+{{fig:lfneq|Counting unknowns and equations for each bus type.}}
+
 :::derive Number of equations
 1. Total buses $N$: one slack, $M$ PQ buses, so $N-M-1$ PV buses.
 2. Unknowns: an angle at every non-slack bus ($N-1$) and a magnitude at every PQ bus ($M$). Total $N+M-1$.
@@ -98,6 +102,8 @@ The matrix is no longer symmetric when $t$ is complex (a phase shift), because $
 :::
 
 ## 5. Power flow equations
+
+{{fig:lfpqphasor|Two bus-voltage phasors and the angle difference δ_ik that appears in every power-flow term.}}
 
 :::derive Real and reactive power at a bus
 1. Complex power injected: $S_i=V_iI_i^*$. Take the conjugate: $S_i^*=P_i-jQ_i=V_i^*I_i$
@@ -202,6 +208,8 @@ There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), s
 
 Write $P_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}c_{ik}+B_{ik}s_{ik})$ and $Q_i=\sum_k\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$ with $c_{ik}=\cos\delta_{ik}$ and $s_{ik}=\sin\delta_{ik}$. Note that $\delta_{ik}=\delta_i-\delta_k$, so $\partial c_{ik}/\partial\delta_k=+s_{ik}$ and $\partial s_{ik}/\partial\delta_k=-c_{ik}$.
 
+{{fig:lfjacfig|The power between two buses depends only on δ_ik, so its slope with respect to δ_i is minus its slope with respect to δ_k.}}
+
 :::derive $J_1=\partial P/\partial\delta$
 1. Off-diagonal, $k\ne i$: only the term with $k$ depends on $\delta_k$.
 2. $\dfrac{\partial P_i}{\partial\delta_k}=\lvert V_i\rvert\lvert V_k\rvert(G_{ik}s_{ik}-B_{ik}c_{ik})$
@@ -248,6 +256,8 @@ It converges to $\lvert V_2\rvert=0.9525$, $\delta_2=-6.03^\circ$. To bring the 
 **Newton–Raphson in practice:** 3 to 5 iterations for almost any system size, but each iteration builds and solves with a new Jacobian. If a PV bus breaks its $Q$ limit it becomes a PQ bus and the Jacobian grows by one row and column.
 
 ## 9. Fast decoupled and DC load flow
+
+{{fig:lfdecfig|Why decoupling works: the off-diagonal Jacobian blocks are tiny when X is much larger than R.}}
 
 :::derive Decoupling
 1. In transmission lines the reactance is much larger than the resistance: $X\gg R$. So $G_{ik}$ is small compared with $B_{ik}$.

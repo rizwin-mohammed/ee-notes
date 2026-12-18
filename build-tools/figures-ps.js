@@ -971,3 +971,98 @@ exports.ssstab=(()=>{const p=P(60,30,380,200,0,180,0,1.5);const c=Math.PI/180;co
  +T(p.X(d0)+12,p.Y(Pm)+24,'left point: stable, slope P_s > 0','tacc','start')+T(p.X(180-d0)-12,p.Y(Pm)+46,'right point: unstable, slope < 0','tred','end')
  +T(p.X(90),p.Y(1.2)-8,'P_max','tred','middle');
  return svg(600,262,b)})();
+
+// ---------- load-flow: figures for derivations ----------
+exports.pstxfm=(()=>{let b=bus(30,70,0).replace('width="0"','width="6"')
+ +T(20,40,'bus p','','middle')+L(36,70,80,70)+arr(46,56,72,56,'acc')+T(60,48,'I_p','tacc')
+ +circ(92,70,12)+circ(108,70,12)+T(100,102,'ideal transformer, ratio t : 1','','middle')+T(100,118,'(t = a e^{jφ}: tap a and phase shift φ)','','middle')
+ +L(120,70,190,70)+dot(132,70,'')+T(150,56,'V_x = V_p / t','tacc','start')+arr(140,84,175,84,'red')+T(158,98,'I_x','tred')
+ +rect(190,58,64,24,'y')+L(254,70,320,70)+bus(320,70,0).replace('width="0"','width="6"')+T(325,40,'bus s','','middle')
+ +arr(300,56,276,56,'acc')+T(288,48,'I_s','tacc')+T(60,50,'','')
+ +T(30,160,'1. voltage across the line:  V_x − V_s = V_p/t − V_s','tacc','start')+T(30,182,'2. line current:  I_x = y (V_p/t − V_s),  and  I_s = − I_x','tacc','start')
+ +T(30,204,'3. ideal transformer, no loss:  V_p I_p* = V_x I_x*  ⇒  I_p = I_x / t*','tred','start');
+ return svg(560,222,b)})();
+exports.lfneq=(()=>{const rows=[['slack','|V|, δ','P, Q','0','0'],['PV','P, |V|','Q, δ','1 (δ)','0'],['PQ','P, Q','|V|, δ','1 (δ)','1 (|V|)']];
+ let b=T(30,22,'bus type','','start')+T(120,22,'given','','start')+T(230,22,'unknown','','start')+T(350,22,'angle unknown?','','start')+T(470,22,'|V| unknown?','','start')+L(20,30,590,30);
+ rows.forEach((r,i)=>{const y=56+i*30;b+=T(30,y,r[0],'tacc','start')+T(120,y,r[1],'','start')+T(230,y,r[2],'','start')+T(350,y,r[3],'','start')+T(470,y,r[4],'','start')});
+ b+=L(20,140,590,140)+T(30,166,'Count (N buses, M of them PQ):','','start')+T(30,188,'unknown angles: N − 1   +   unknown magnitudes: M   =   N + M − 1','tred','start')+T(30,210,'P equations: N − 1   +   Q equations: M   =   N + M − 1','tacc','start')+T(30,232,'equal numbers, so the set can be solved','','start');
+ return svg(620,248,b)})();
+exports.lfpqphasor=(()=>{const o=[80,170];const Vi=[o[0]+210,o[1]-30],Vk=[o[0]+150,o[1]+70];
+ let b=arr(o[0],o[1],o[0]+260,o[1],'')+T(o[0]+268,o[1]+4,'reference','','start')
+  +arr(o[0],o[1],Vi[0],Vi[1],'acc')+T(Vi[0]+6,Vi[1]-6,'V_i = |V_i|∠δ_i','tacc','start')
+  +arr(o[0],o[1],Vk[0],Vk[1],'red')+T(Vk[0]+6,Vk[1]+14,'V_k = |V_k|∠δ_k','tred','start')
+  +`<path d="M${o[0]+120} ${o[1]+Math.round((Vk[1]-o[1])*120/Math.hypot(150,70))}A120 120 0 0 0 ${o[0]+120*Math.cos(Math.atan2(30,210))} ${o[1]-120*Math.sin(Math.atan2(30,210))}"/>`
+  +T(o[0]+128,o[1]+8,'δ_ik = δ_i − δ_k','','start')
+  +T(330,60,'Y_ik = G_ik + j B_ik','tacc','start')+T(330,86,'S_i* = V_i* Σ_k Y_ik V_k','','start')+T(330,112,'V_i* V_k = |V_i||V_k| ∠(δ_k − δ_i)','','start')+T(330,138,'= |V_i||V_k| (cos δ_ik − j sin δ_ik)','','start')
+  +T(330,170,'P_i = Σ |V_i||V_k| (G cos δ_ik + B sin δ_ik)','tred','start')+T(330,196,'Q_i = Σ |V_i||V_k| (G sin δ_ik − B cos δ_ik)','tred','start')
+  +T(30,250,'only the angle DIFFERENCE δ_ik enters, so adding the same angle to every bus changes nothing.','','start')+T(30,270,'This is why one bus (the slack) must fix the angle reference.','','start');
+ return svg(660,285,b)})();
+exports.lfjacfig=(()=>{ // how P_i responds to δ_i and δ_k
+ const p=P(60,30,340,170,-30,30,-1.2,1.2);const c=Math.PI/180;const G=.99,B=-9.9;
+ let b=p.axes('δ_ik (deg)','relative P_ik')+p.curve(d=>(G*Math.cos(d*c)+B*Math.sin(d*c))/10,'red',-30,30)
+ +L(p.X(5),p.Y((G*Math.cos(5*c)+B*Math.sin(5*c))/10)-10,p.X(5),p.Y(0)+0,dash)
+ +T(p.X(-28),p.Y(1.05),'P_ik = |V_i||V_k|(G cos δ_ik + B sin δ_ik)','tred','start')
+ +T(p.X(-28),p.Y(.8),'slope at the operating point = ∂P_ik/∂δ_i = − ∂P_ik/∂δ_k','tacc','start')
+ +T(p.X(-28),p.Y(.55),'(moving δ_i up and δ_k up by the same amount changes nothing)','','start');
+ return svg(520,255,b)})();
+exports.lfdecfig=(()=>{const c=Math.PI/180,G=.99,B=-9.9,d=5*c;
+ const v={'J1 ∂P/∂δ':Math.abs(G*Math.sin(d)-B*Math.cos(d)),'J2 ∂P/∂|V|':Math.abs(G*Math.cos(d)+B*Math.sin(d)),'J3 ∂Q/∂δ':Math.abs(G*Math.cos(d)+B*Math.sin(d)),'J4 ∂Q/∂|V|':Math.abs(G*Math.sin(d)-B*Math.cos(d))};
+ let b=T(30,22,'size of each Jacobian block for one line, R/X = 0.1, δ = 5°','tacc','start');let i=0;
+ for(const k in v){const h=v[k]*17,x=60+i*125;b+=`<rect x="${x}" y="${200-h}" width="70" height="${h}" class="${i==0||i==3?'':'red'}" style="fill:currentColor;fill-opacity:.2"/>`+T(x+35,196-h,v[k].toFixed(2),'','middle')+T(x+35,222,k,'','middle');i++}
+ b+=L(40,200,580,200)+T(30,250,'J2 and J3 are about 1% of J1 and J4, so the P–δ and Q–|V| problems can be solved separately.','tred','start');
+ return svg(620,265,b)})();
+
+// ---- load-flow figure fixes ----
+exports.pstxfm=(()=>{let b=bus(30,90,0).replace('width="0"','width="6"')
+ +T(33,60,'bus p','','middle')+L(36,90,90,90)+arr(46,76,76,76,'acc')+T(61,68,'I_p','tacc')
+ +circ(102,90,14)+circ(120,90,14)+T(111,128,'ideal transformer t : 1','','middle')
+ +L(134,90,230,90)+dot(150,90,'')+T(180,64,'V_x = V_p / t','tacc','middle')+arr(158,108,210,108,'red')+T(184,124,'I_x','tred')
+ +rect(230,78,64,24,'y')+L(294,90,380,90)+bus(380,90,0).replace('width="0"','width="6"')+T(383,60,'bus s','','middle')
+ +arr(350,76,322,76,'acc')+T(336,68,'I_s','tacc')
+ +T(30,170,'t = a e^{jφ}: a is the tap ratio, φ the phase shift (φ = 0 for a plain tap changer)','','start')
+ +T(30,200,'1. voltage across the line:  V_x − V_s = V_p/t − V_s','tacc','start')+T(30,222,'2. line current:  I_x = y (V_p/t − V_s),  and  I_s = − I_x','tacc','start')
+ +T(30,244,'3. ideal transformer, no loss:  V_p I_p* = V_x I_x*  ⇒  I_p = I_x / t*','tred','start');
+ return svg(560,262,b)})();
+exports.lfneq=(()=>{const rows=[['slack','|V|, δ','P, Q','0','0'],['PV','P, |V|','Q, δ','1','0'],['PQ','P, Q','|V|, δ','1','1']];
+ let b=T(30,22,'bus type','','start')+T(120,22,'given','','start')+T(230,22,'unknown','','start')+T(340,22,'angle unknowns','','start')+T(470,22,'|V| unknowns','','start')+L(20,30,590,30);
+ rows.forEach((r,i)=>{const y=56+i*30;b+=T(30,y,r[0],'tacc','start')+T(120,y,r[1],'','start')+T(230,y,r[2],'','start')+T(340,y,r[3],'','start')+T(470,y,r[4],'','start')});
+ b+=L(20,140,590,140)+T(30,166,'Count (N buses, M of them PQ):','','start')+T(30,188,'unknown angles: N − 1   +   unknown magnitudes: M   =   N + M − 1','tred','start')+T(30,210,'P equations: N − 1   +   Q equations: M   =   N + M − 1','tacc','start')+T(30,232,'equal numbers, so the set can be solved','','start');
+ return svg(620,248,b)})();
+exports.lfpqphasor=(()=>{const o=[40,130];const Vi=[o[0]+170,o[1]-32],Vk=[o[0]+140,o[1]+62];
+ const ai=Math.atan2(o[1]-Vi[1],Vi[0]-o[0]),ak=Math.atan2(o[1]-Vk[1],Vk[0]-o[0]);const r=100;
+ let b=arr(o[0],o[1],o[0]+230,o[1],'')+T(o[0]+236,o[1]+4,'ref','','start')
+  +arr(o[0],o[1],Vi[0],Vi[1],'acc')+T(Vi[0]+8,Vi[1]-2,'V_i','tacc','start')
+  +arr(o[0],o[1],Vk[0],Vk[1],'red')+T(Vk[0]+8,Vk[1]+14,'V_k','tred','start')
+  +`<path d="M${o[0]+r*Math.cos(ai)} ${o[1]-r*Math.sin(ai)}A${r} ${r} 0 0 1 ${o[0]+r*Math.cos(ak)} ${o[1]-r*Math.sin(ak)}"/>`+T(o[0]+r+6,o[1]+34,'δ_ik = δ_i − δ_k','','start')
+  +T(330,50,'Y_ik = G_ik + j B_ik','tacc','start')+T(330,76,'S_i* = V_i* Σ_k Y_ik V_k','','start')+T(330,102,'V_i* V_k = |V_i||V_k| (cos δ_ik − j sin δ_ik)','','start')
+  +T(330,140,'P_i = Σ_k |V_i||V_k| (G_ik cos δ_ik + B_ik sin δ_ik)','tred','start')+T(330,166,'Q_i = Σ_k |V_i||V_k| (G_ik sin δ_ik − B_ik cos δ_ik)','tred','start')
+  +T(30,240,'Only the angle difference δ_ik appears. Adding the same angle to every bus changes nothing,','','start')+T(30,260,'so one bus (the slack) must fix the angle reference.','','start');
+ return svg(720,275,b)})();
+exports.lfjacfig=(()=>{const p=P(60,26,380,160,-30,30,-.6,.7);const c=Math.PI/180;const G=.99,B=-9.9;const f=d=>(G*Math.cos(d*c)+B*Math.sin(d*c))/10;
+ let b=p.axes('δ_ik (deg)','P_ik / 10')+L(p.X(-30),p.Y(0),p.X(30),p.Y(0),'stroke-opacity=".4"')+p.curve(f,'red',-30,30)+dot(p.X(5),p.Y(f(5)),'red')+T(p.X(5)+8,p.Y(f(5))-8,'operating point','tred','start')
+ +T(30,226,'P_ik = |V_i||V_k| (G cos δ_ik + B sin δ_ik) depends only on δ_i − δ_k.','tred','start')
+ +T(30,246,'So ∂P_ik/∂δ_i = − ∂P_ik/∂δ_k : the slope of this curve, with opposite signs.','tacc','start')
+ +T(30,266,'Raising both angles together moves along the δ_ik axis not at all: no change in P.','','start');
+ return svg(560,280,b)})();
+exports.lfdecfig=(()=>{const c=Math.PI/180,G=.99,B=-9.9,d=5*c;
+ const v={'J1 ∂P/∂δ':Math.abs(G*Math.sin(d)-B*Math.cos(d)),'J2 ∂P/∂|V|':Math.abs(G*Math.cos(d)+B*Math.sin(d)),'J3 ∂Q/∂δ':Math.abs(G*Math.cos(d)+B*Math.sin(d)),'J4 ∂Q/∂|V|':Math.abs(G*Math.sin(d)-B*Math.cos(d))};
+ let b=T(30,22,'size of each Jacobian block for one line (R/X = 0.1, δ_ik = 5°)','tacc','start');let i=0;
+ for(const k in v){const h=v[k]*15,x=60+i*125;b+=`<rect x="${x}" y="${200-h}" width="70" height="${h}" style="fill:currentColor;fill-opacity:.2"/>`+T(x+35,194-h,v[k].toFixed(2),'','middle')+T(x+35,222,k,'','middle');i++}
+ b+=L(40,200,580,200)+T(30,250,'J2 and J3 are about 1% of J1 and J4, so the P–δ and Q–|V| problems can be solved separately.','tred','start');
+ return svg(620,265,b)})();
+exports.pstxfm=(()=>{let b=bus(30,90,0).replace('width="0"','width="6"')
+ +T(33,56,'bus p','','middle')+L(36,90,90,90)+arr(42,78,72,78,'acc')+T(57,70,'I_p','tacc')
+ +circ(102,90,14)+circ(120,90,14)+T(111,130,'ideal transformer, t : 1','','middle')
+ +L(134,90,230,90)+dot(150,90,'')+T(190,64,'V_x = V_p / t','tacc','middle')+arr(160,106,215,106,'red')+T(188,122,'I_x','tred')
+ +rect(230,78,64,24,'y')+L(294,90,380,90)+bus(380,90,0).replace('width="0"','width="6"')+T(383,56,'bus s','','middle')
+ +arr(350,78,322,78,'acc')+T(336,70,'I_s','tacc')
+ +T(30,170,'t = a e^(jφ): a = tap ratio, φ = phase shift (φ = 0 for a plain tap changer)','','start')
+ +T(30,200,'1. voltage across the line:  V_x − V_s = V_p/t − V_s','tacc','start')+T(30,222,'2. line current:  I_x = y (V_p/t − V_s),  and  I_s = − I_x','tacc','start')
+ +T(30,244,'3. ideal transformer, no loss:  V_p I_p* = V_x I_x*  ⇒  I_p = I_x / t*','tred','start');
+ return svg(620,262,b)})();
+exports.lfjacfig=(()=>{const p=P(60,26,380,160,-30,30,-.6,.7);const c=Math.PI/180;const G=.99,B=-9.9;const f=d=>(G*Math.cos(d*c)+B*Math.sin(d*c))/10;
+ let b=p.axes('δ_ik (deg)','P_ik / 10')+L(p.X(-30),p.Y(0),p.X(30),p.Y(0),'stroke-opacity=".4"')+p.curve(f,'red',-30,30)+dot(p.X(5),p.Y(f(5)),'red')+T(p.X(5)+8,p.Y(f(5))-8,'operating point','tred','start')
+ +T(30,226,'P_ik = |V_i||V_k| (G cos δ_ik + B sin δ_ik) depends only on δ_i − δ_k.','tred','start')
+ +T(30,246,'So ∂P_ik/∂δ_i = − ∂P_ik/∂δ_k: the slope of this curve, with opposite signs.','tacc','start')
+ +T(30,266,'Raising both angles together leaves δ_ik, and so P, unchanged.','','start');
+ return svg(620,280,b)})();

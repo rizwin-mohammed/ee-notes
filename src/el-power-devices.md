@@ -1,0 +1,352 @@
+# Power electronics: devices and thyristors
+
+This page builds the device side of power electronics from the ground up: what a power switch is, why it loses power, how each device (diode, BJT, MOSFET, IGBT, thyristor family) works, how to rate, protect and trigger it, and how to connect devices in series or parallel. The converters built from these devices are on the pages for [rectifiers](el-power-rectifiers.html), choppers and inverters; the older one-page summary is [Power electronics](el-power.html).
+
+## Conventions and symbols
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $v_T$, $i_T$ | voltage across and current through the switch | V, A |
+| $V_{on}$ | on-state voltage drop | V |
+| $t_{on}$, $t_{off}$ | turn-on and turn-off intervals | s |
+| $T$, $f$ | switching period and frequency | s, Hz |
+| $Q_{rr}$, $t_{rr}$, $I_{RM}$ | reverse-recovery charge, time and peak current of a diode | C, s, A |
+| $I_L$, $I_H$ | latching and holding current of a thyristor | A |
+| $t_q$, $t_c$ | device turn-off time and circuit turn-off time | s |
+| $\theta$ | thermal resistance | °C/W |
+| FF | form factor $I_{rms}/I_{av}$ | – |
+
+## 1. The power device as a switch
+
+### Why a switch
+A transistor used as an amplifier sits at a high voltage **and** a high current at once, so it dissipates a lot of power. A switch is at one of two extremes: ON (large current, almost zero voltage) or OFF (high voltage, almost zero current). In both extremes the product $v\,i$ is small, so very little is lost. That is the reason power converters use switches.
+
+{{fig:pe_swmodes|The four modes of operation of a switch on the v–i plane.}}
+
+A real device allows only some of these four modes. The classification below says which.
+
+| Property | Meaning | Examples |
+|---|---|---|
+| uncontrolled | turns on and off by the circuit alone | diode |
+| semi-controlled | turned on by a signal, off by the circuit | SCR, TRIAC |
+| fully controlled | on and off by a signal | BJT, MOSFET, IGBT, GTO |
+| unidirectional current | current in one direction only | diode, BJT, IGBT, SCR, GTO |
+| bidirectional current | current in both directions | MOSFET (through its body diode), TRIAC, RCT, DIAC |
+| unipolar voltage blocking | blocks one polarity only | diode, BJT, MOSFET, RCT |
+| bipolar voltage blocking | blocks both polarities | SCR, GTO, TRIAC, IGBT (symmetrical types) |
+| continuous gate signal needed | must be held on | BJT, MOSFET, IGBT |
+| latching | stays on after a short pulse | SCR, GTO, TRIAC |
+
+:::result Concept: current-controlled and voltage-controlled
+BJT and thyristors are **current**-controlled (the gate or base must supply current). MOSFET and IGBT are **voltage**-controlled (the gate is insulated by SiO₂, so it draws current only to charge its capacitance), and so need very little drive power.
+:::
+
+## 2. Power loss in a switch
+
+### Average power and the three loss kinds
+Voltage and current are periodic, so the power is $p(t)=v(t)\,i(t)$ and the average over a period is
+$$P_{av}=\frac1T\int_0^Tv(t)\,i(t)\,dt$$
+Special cases: if $v=V$ is constant, $P_{av}=V\,I_{av}$; if $i=I$ is constant, $P_{av}=I\,V_{av}$; for a resistor, $P_{av}=I_{rms}^2R$ (always use rms for resistive power).
+
+1. **Conduction loss**, while ON: average of $V_{on}\,i_{on}$ over the period.
+2. **Blocking loss**, while OFF: average of $V\,i_{leak}$. It is negligible in modern devices.
+3. **Switching loss**, during the transitions.
+
+{{fig:pe_swloss|During a linear turn-on the voltage falls and the current rises at the same time, so their product is a parabola.}}
+
+:::derive Switching loss in one turn-on
+1. Take straight-line transitions over the interval $0\le t\le t_{on}$: $v=V\left(1-\dfrac t{t_{on}}\right)$ falls from $V$ to 0, and $i=I\dfrac t{t_{on}}$ rises from 0 to $I$.
+2. Power during the transition: $p=vi=VI\,\dfrac t{t_{on}}\left(1-\dfrac t{t_{on}}\right)$.
+3. Peak power: set $dp/dt=0$: $1-\dfrac{2t}{t_{on}}=0$, so $t=\dfrac{t_{on}}2$ and $p_{max}=VI\times\tfrac12\times\tfrac12=\dfrac{VI}4$.
+4. Energy lost: $E_{on}=\displaystyle\int_0^{t_{on}}p\,dt=VI\left[\dfrac{t^2}{2t_{on}}-\dfrac{t^3}{3t_{on}^2}\right]_0^{t_{on}}=VI\,t_{on}\left(\tfrac12-\tfrac13\right)=\dfrac{VI\,t_{on}}6$.
+5. The same argument for turn-off gives $E_{off}=\dfrac{VI\,t_{off}}6$.
+6. This energy is lost every cycle, so the average switching loss is $P_{sw}=\dfrac{E_{on}+E_{off}}T=\dfrac{VI\,f}6\,(t_{on}+t_{off})$.
+:::
+
+:::result Concept: why high frequency costs efficiency
+Switching loss $\propto f\,(t_{on}+t_{off})$. Doubling the switching frequency doubles it. A device with short transitions (MOSFET) can switch fast; a slow one (thyristor, GTO) must switch at low frequency.
+:::
+
+**Example.** $V=400$ V, $I=20$ A, $t_{on}=t_{off}=1\ \mu$s, $f=20$ kHz. $E_{on}=E_{off}=\dfrac{400\times20\times10^{-6}}{6}=1.33$ mJ. Peak power $=400\times20/4=2$ kW (for 0.5 µs only). $P_{sw}=20\,000\times(1.33+1.33)\text{ mJ}=53.3$ W.
+
+## 3. Power diode
+
+### Structure and why it looks like this
+A signal diode is a thin p–n junction. A power diode has a thick, lightly doped **drift layer** (n⁻) between the p⁺ and n⁺ layers. The thick layer lets the depletion region spread so that it can hold hundreds or thousands of volts without breaking down. The layers are stacked vertically (not side by side) so the current spreads over the whole chip area.
+
+{{fig:pe_diodestruct|A power diode: the n⁻ drift layer blocks the voltage; during conduction it is flooded with carriers.}}
+
+:::why Why does the thick drift layer not cause a high on-state drop?
+When the diode conducts, holes from the p⁺ side and electrons from the n⁺ side enter the n⁻ layer in large numbers. The layer then holds many more carriers than its doping provides, which cuts its resistance by a large factor. This is **conductivity modulation**. The price is that all this stored charge must be removed again before the diode can block: that causes reverse recovery.
+:::
+
+### Reverse recovery
+When the current is forced to fall through zero, the stored charge keeps the diode conducting backwards for a short time.
+
+{{fig:pe_trr|Reverse-recovery current. The shaded area is the recovered charge Q_rr.}}
+
+:::derive Recovery time and peak reverse current
+1. The current falls at rate $di/dt$ (set by the external circuit) from the forward value, through zero, to the reverse peak $-I_{RM}$ over time $t_a$: $I_{RM}=t_a\dfrac{di}{dt}$.
+2. Then it returns to zero over time $t_b$; total $t_{rr}=t_a+t_b$. The softness factor is $S=t_b/t_a$, so $t_{rr}=t_a(1+S)$.
+3. The recovered charge is the area of the triangle: $Q_{rr}=\tfrac12I_{RM}\,t_{rr}$.
+4. Put $I_{RM}=\dfrac{t_{rr}}{1+S}\dfrac{di}{dt}$ into step 3: $Q_{rr}=\dfrac{t_{rr}^2}{2(1+S)}\dfrac{di}{dt}$.
+5. So $t_{rr}=\sqrt{\dfrac{2(1+S)\,Q_{rr}}{di/dt}}$ and $I_{RM}=\sqrt{\dfrac{2\,Q_{rr}\,di/dt}{1+S}}$.
+6. For a fast, snappy diode ($S\ll1$) this is the usual form $t_{rr}=\sqrt{2Q_{rr}/(di/dt)}$ and $I_{RM}=\sqrt{2Q_{rr}\,di/dt}$.
+:::
+
+**Example.** $Q_{rr}=12\ \mu$C, $di/dt=50$ A/µs, snappy: $t_{rr}=\sqrt{2\times12\times10^{-6}/(5\times10^{7})}=0.69\ \mu$s, $I_{RM}=0.69\times10^{-6}\times5\times10^7=34.6$ A.
+
+| Diode type | Recovery | Use |
+|---|---|---|
+| general purpose | slow (tens of µs), $S\approx1$ | rectifiers at line frequency |
+| fast recovery | short ($<$ 5 µs), $S\ll1$ is possible; made faster by gold or platinum doping, which raises the on-state drop | choppers, inverters |
+| Schottky | metal–semiconductor, majority carriers, recovery in nanoseconds, low drop, low reverse voltage rating | low-voltage high-frequency supplies |
+
+### A diode with R, L or C load
+
+{{fig:pe_dioderlc|Diode in series with a supply and a pure R, L or C: how long it conducts.}}
+
+:::derive Conduction period for each load
+1. **R:** $i=v_s/R$ while $v_s>0$, so the diode conducts for $\pi$ and blocks for $\pi$.
+2. **L:** $L\dfrac{di}{dt}=V_m\sin\omega t$, so $i=\dfrac{V_m}{\omega L}(1-\cos\omega t)$. This is never negative, so with an ideal inductor the diode never turns off once it conducts (the current has a DC component $V_m/\omega L$). In practice the winding resistance makes it turn off after a long time. Conduction is counted as $2\pi$ per cycle.
+3. **C:** $i=C\dfrac{dv}{dt}=\omega CV_m\cos\omega t$ is positive until $\omega t=\pi/2$. At that instant the capacitor holds $V_m$; afterwards $v_s$ falls below $V_m$, the diode is reverse biased and the capacitor stays charged. Conduction is $\pi/2$, once.
+:::
+
+## 4. BJT, MOSFET and IGBT
+
+{{fig:pe_bjtchar|Output characteristic of a BJT: the three regions.}}
+
+| BJT region | $J_{CB}$ | $J_{BE}$ | Use |
+|---|---|---|---|
+| cut-off | reverse | reverse | OFF switch |
+| active | reverse | forward | amplifier |
+| saturation | forward | forward | ON switch |
+
+- **Switch condition:** the base current must exceed $I_{BS}=I_{C(sat)}/\beta_{min}$. A drive larger than $I_{BS}$ (overdrive) drives deeper into saturation, giving a lower $V_{CE(sat)}$ but a longer turn-off storage time.
+- **Safe operating area (SOA):** the region of $(v_{CE},i_C)$ in which the device can work without damage. Going outside it (for example, high voltage and high current together) causes second breakdown.
+- **Negative temperature coefficient of the current gain:** a hotter device takes more current, so heats up more. Two BJTs in parallel therefore cannot share current stably, and one can run away.
+
+:::result Concept: MOSFET and IGBT
+| | MOSFET | IGBT |
+|---|---|---|
+| control | $v_{GS}$ (voltage) | $v_{GE}$ (voltage) |
+| carriers | majority only (unipolar) | both (bipolar) |
+| current direction | both (body diode) | one (collector to emitter) |
+| temperature coefficient of resistance | positive: parallel operation is easy | positive in the usual range |
+| speed | fastest | slower than MOSFET (tail current) |
+| conduction loss | large at high voltage ($R_{DS(on)}$ rises steeply) | low (conductivity modulation) |
+| input impedance | very high (SiO₂) | very high |
+OFF if the gate voltage is below the threshold ($v_{GS(th)}$ or $v_{GE(th)}$); ON when it is above the value that brings the device into the ohmic (saturated switch) region.
+:::
+
+{{fig:pe_igbt|IGBT structure: a MOSFET channel on top of a p⁺ injector.}}
+
+:::why Why use an IGBT at high voltage?
+A MOSFET that blocks a high voltage needs a thick n⁻ layer, and that layer's resistance is large (it cannot be conductivity modulated, because there is no minority-carrier injection). An IGBT adds a p⁺ layer at the collector that injects holes into the drift layer, which reduces its resistance. So at high voltage the IGBT has a lower on-state drop than a MOSFET of the same size. The cost is the tail current at turn-off, from the stored holes.
+:::
+
+An IGBT can be viewed as a MOSFET driving a PNP transistor (1 IGBT ≈ 1 MOSFET + 2 BJTs in the usual equivalent circuit), or as a MOSFET plus an SCR-type pair, which also explains **latch-up** if the current becomes too large.
+
+## 5. Thyristor (SCR)
+
+### Structure and the three modes
+A thyristor has four layers p–n–p–n with three junctions J1, J2, J3, three terminals (anode, cathode, gate) and two stable states.
+
+{{fig:pe_scr4|The four-layer structure and which junctions block in each mode.}}
+
+{{fig:scrvi|Thyristor V–I characteristic.}}
+
+- **Reverse blocking:** J1 and J3 are reverse biased; only a small reverse leakage flows. The reverse breakdown voltage $V_{BR}$ is about the same as the forward breakover voltage $V_{BO}$ in a symmetrical SCR.
+- **Forward blocking:** J2 holds the forward voltage; only a small forward leakage flows.
+- **Forward conduction:** after triggering all junctions are forward biased. To stay on the anode current must exceed the **latching current** $I_L$ when the gate pulse ends; to stop it the current must fall below the **holding current** $I_H$. Typically $I_L\approx2$–$3\,I_H$.
+
+### Turn-on methods
+Forward voltage above $V_{BO}$ (destructive, not used), **gate current** (normal: constant, pulsed or high-frequency train), $dv/dt$ (unwanted), temperature (unwanted) and light (LASCR). A gate pulse applied while the SCR is reverse biased raises the leakage current and the loss, and can damage it.
+
+### Minimum gate-pulse width
+
+:::derive Pulse width for an R–L load
+1. After the SCR is triggered, the anode current is that of an R–L circuit: $i=\dfrac VR\left(1-e^{-Rt/L}\right)$.
+2. The pulse must last at least until $i=I_L$ (otherwise the SCR drops out when the pulse ends).
+3. $1-e^{-Rt/L}=\dfrac{I_LR}V\;\Rightarrow\;t=-\dfrac LR\ln\left(1-\dfrac{I_LR}V\right)$.
+4. For a purely inductive load ($R\to0$): $t=\dfrac{LI_L}V$.
+:::
+
+**Example.** $V=100$ V, $R=50\ \Omega$, $L=0.5$ H, $I_L=40$ mA: $\tau=10$ ms, $t=-10\ \text{ms}\times\ln(1-0.02)=0.20$ ms. If the pulse is shorter than this, connect a resistor in parallel with the load (it carries the extra current to reach $I_L$ sooner).
+
+### Switching times
+
+{{fig:pe_turnon|Turn-on: delay, rise and spread times.}}
+
+{{fig:pe_turnoff|Turn-off: reverse recovery and gate recovery.}}
+
+| Interval | What happens | What shortens it |
+|---|---|---|
+| $t_d$ | $v_{AK}$ from 100 % to 90 %, $i_A$ from 0 to 10 % | larger gate current, higher anode voltage |
+| $t_r$ | $i_A$ 10 → 90 %; $v$ falls 90 → 10 %. Loss is greatest here | depends on circuit |
+| $t_s$ | conduction spreads over the whole cathode | cathode and gate geometry |
+| $t_{rr}$ | stored charge at J1 and J3 is removed; reverse blocking returns | – |
+| $t_{gr}$ | trapped charge at J2 recombines; forward blocking returns | – |
+
+$t_{ON}=t_d+t_r+t_s$, $t_q=t_{rr}+t_{gr}$. Converter-grade SCRs have $t_q$ about 50–100 µs; inverter-grade 3–50 µs.
+
+:::result Concept: successful commutation
+The circuit must hold the SCR reverse biased for a time $t_c$ with $t_c\ge t_q$ (usually $t_c=$ factor of safety $\times\,t_q$). If $t_c<t_q$, forward voltage reappears too soon and the SCR conducts again: **commutation failure**.
+:::
+
+### Gate characteristic and trigger circuit
+Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve (below it the SCR may not fire) and a maximum curve (above it the gate may be damaged), and a maximum power hyperbola.
+
+{{fig:pe_gate|Gate characteristic with the load line of the trigger source.}}
+
+:::derive Gate series resistor and power
+1. The trigger source $E_s$ with series resistance $R_s$ feeds the gate: $E_s=V_g+I_gR_s$.
+2. For a desired operating point $(V_g,I_g)$: $R_s=\dfrac{E_s-V_g}{I_g}$.
+3. Power in the gate during the pulse: $V_gI_g$. For pulses shorter than about 100 µs, $V_gI_g\le P_{g(max)}$ (peak). For longer pulses, the average power must stay within $P_{g(av)}$: $P_{g(max)}\,T_1\le P_{g(av)}\,T$, with $T_1$ the pulse width and $T$ the period. The ratio $T_1/(T-T_1)$ is the mark-to-space ratio.
+:::
+
+**Example.** $E_s=12$ V, operating point $V_g=0.8$ V, $I_g=40$ mA: $R_s=\dfrac{12-0.8}{0.04}=280\ \Omega$; gate power $=0.8\times0.04=32$ mW.
+
+### Current ratings
+- **RMS rating:** given by the manufacturer. It limits heating and does not depend on the waveform shape.
+- **Average rating:** not given. $I_{T(av)}=\dfrac{I_{T(rms)}}{FF}$, where the form factor depends on the waveform.
+
+{{fig:pe_ff|Form factor of a half-sine current pulse against the conduction angle.}}
+
+:::derive Form factor of a part of a sine wave
+1. Current $i=I_m\sin\theta$ for $0\le\theta\le\theta_c$, zero for the rest of the $2\pi$ period.
+2. Average: $I_{av}=\dfrac1{2\pi}\displaystyle\int_0^{\theta_c}I_m\sin\theta\,d\theta=\dfrac{I_m}{2\pi}(1-\cos\theta_c)$.
+3. RMS: $I_{rms}^2=\dfrac1{2\pi}\displaystyle\int_0^{\theta_c}I_m^2\sin^2\theta\,d\theta=\dfrac{I_m^2}{2\pi}\left(\dfrac{\theta_c}2-\dfrac{\sin2\theta_c}4\right)$.
+4. $FF=\dfrac{I_{rms}}{I_{av}}$. For $\theta_c=\pi$ (half wave): $I_{rms}=I_m/2$, $I_{av}=I_m/\pi$, $FF=\pi/2=1.57$.
+:::
+
+**Example.** SCR rms rating 35 A. Half-wave (180°): $I_{av}=35/1.57=22.3$ A. Conduction angle 120°: $FF=1.88$, $I_{av}=35/1.88=18.6$ A. More conduction angle (or a more inductive load, which flattens the current) gives a larger average rating.
+
+**Surge rating.** The one-cycle surge rating $I_{s1}$ applies to the fault ride-through. For $n$ cycles: $I_{sn}=I_{s1}/\sqrt n$ (equal $I^2t$). For a surge lasting $1/n$ of a cycle: $I_{s(1/n)}=\sqrt n\,I_{s1}$.
+
+### Protection
+
+{{fig:pe_snubber|Series inductor for di/dt, R–C snubber across the SCR for dv/dt.}}
+
+:::derive di/dt protection
+1. When the SCR turns on, only a small area conducts at first, so a very fast current rise would burn a hot spot.
+2. A series inductor $L$ takes the supply voltage when the SCR first conducts: $v_s=L\,di/dt$.
+3. So the inductor needed is $L=\dfrac{V_s}{(di/dt)_{rated}}$ (use the peak supply voltage for an AC source).
+:::
+
+:::derive dv/dt protection: choosing $C_s$ and $R_s$
+1. A rapid rise of voltage across a blocking SCR drives a charging current through the junction capacitance into the gate and can turn the SCR on. We limit the rate of rise with a capacitor $C_s$ across the SCR.
+2. At switch-on, the supply $V_s$ drives $C_s$ through the load $R_L$ (the snubber resistor $R_s$ is small compared with $R_L$): $v_T=V_s\left(1-e^{-t/R_LC_s}\right)$.
+3. The steepest slope is at $t=0$: $\left.\dfrac{dv_T}{dt}\right|_{max}=\dfrac{V_s}{R_LC_s}$, so $C_s=\dfrac{V_s}{R_L\,(dv_T/dt)_{max}}$.
+4. When the SCR turns on, $C_s$ discharges through the SCR and $R_s$ with peak current $V_s/R_s$. $R_s$ limits that current to a safe value (and so limits the $di/dt$ it causes).
+5. The loop $L$, $R_s$, $C_s$ is a series R–L–C circuit with characteristic equation $s^2+\dfrac{R_s}{L}s+\dfrac1{LC_s}=0$. Critical damping (no oscillation or overshoot) needs $\left(\dfrac{R_s}{L}\right)^2=\dfrac4{LC_s}$, i.e. $R_s=2\sqrt{\dfrac L{C_s}}$.
+:::
+
+**Example.** Supply 230 V rms ($V_m=325$ V), load 10 Ω, $(dv/dt)_{max}=50$ V/µs, $(di/dt)_{rated}=50$ A/µs. $C_s=\dfrac{325}{10\times5\times10^7}=0.65\ \mu$F. $L=\dfrac{325}{5\times10^7}=6.5\ \mu$H. $R_s=2\sqrt{6.5\times10^{-6}/0.65\times10^{-6}}=6.3\ \Omega$. Peak discharge current $=325/6.3=51$ A.
+
+- **Over-voltage:** a **varistor** (voltage-dependent resistor) across the supply clamps surges: its resistance falls steeply as the voltage rises. R–C snubbers also absorb transients.
+- **Over-current:** fast-acting current-limiting fuses and circuit breakers; an electronic **crowbar** (a thyristor that shorts the supply and blows the fuse) for fast protection.
+- **Gate protection:** a resistor limits the gate current, an R–C filter gives noise immunity, a Zener protects against over-voltage; shielded cable and twisted leads prevent spurious firing by induced noise.
+
+### Thermal protection
+
+{{fig:pe_thermal|Thermal resistances in series, like resistors: P is the "current", temperature is the "voltage".}}
+
+:::derive Allowed loss from the thermal circuit
+1. Heat flows from the junction through the case, the heat sink and the ambient, each stage having a thermal resistance $\theta$ (°C/W).
+2. Temperature drop across a stage is $P\theta$, just as voltage drop is $IR$.
+3. Add the three stages: $T_j-T_a=P(\theta_{jc}+\theta_{cs}+\theta_{sa})$.
+4. So $P=\dfrac{T_j-T_a}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$, and the rating is limited by $T_{j(max)}$.
+:::
+
+**Example.** $T_j=125$ °C, $T_a=40$ °C, $\theta_{jc}=0.5$, $\theta_{cs}=0.2$, $\theta_{sa}=1.3$ °C/W: $P=\dfrac{85}{2.0}=42.5$ W. Case: $125-42.5\times0.5=103.75$ °C; sink: $103.75-42.5\times0.2=95.25$ °C; and $95.25-42.5\times1.3=40$ °C ✓.
+
+The $di/dt$ rating is improved by a **centre-gate** structure or by **interdigitated** gate and cathode (the turn-on spreads faster); the $dv/dt$ rating by a **shorted-cathode** structure.
+
+### Series and parallel operation
+SCRs are put in **series** to block a higher voltage and in **parallel** to carry a higher current. Two problems arise in series.
+
+{{fig:pe_string|Static equaliser (R) and dynamic equaliser (R_c, C) across each thyristor in a series string.}}
+
+:::derive Static equalising resistor
+1. In the blocking state the devices have different leakage currents. Let the string voltage be $V_s$, the highest permitted blocking voltage of a device $V_{bm}$, and the leakage current range $\Delta I_b=I_{b(max)}-I_{b(min)}$.
+2. In the worst case one device ($1$) has the smallest leakage $I_{b(min)}$ and carries the largest voltage, $V_{bm}$. The other $n-1$ have the largest leakage $I_{b(max)}$.
+3. Equal resistors $R$ across each device. String current $I=\dfrac{V_{bm}}R+I_{b(min)}$.
+4. Each of the others carries current $I-I_{b(max)}=\dfrac{V_{bm}}R-\Delta I_b$ in its resistor, so its voltage is $R\left(\dfrac{V_{bm}}R-\Delta I_b\right)=V_{bm}-R\,\Delta I_b$.
+5. The string voltage is $V_s=V_{bm}+(n-1)(V_{bm}-R\,\Delta I_b)=nV_{bm}-(n-1)R\,\Delta I_b$.
+6. $R=\dfrac{nV_{bm}-V_s}{(n-1)\Delta I_b}$.
+:::
+
+:::derive Dynamic equalising capacitor
+1. During turn-off the device with the least stored charge recovers first and has to take the voltage, until the others recover. Let $\Delta Q$ be the difference in stored charge.
+2. That device takes $V_{bm}$. The charge $\Delta Q$ flows into the capacitors of the others and raises their voltage by $\Delta Q/C$ in the sense that each of the $n-1$ others holds $V_{bm}-\Delta Q/C$.
+3. $V_s=V_{bm}+(n-1)\left(V_{bm}-\dfrac{\Delta Q}C\right)=nV_{bm}-(n-1)\dfrac{\Delta Q}{C}$.
+4. $C=\dfrac{(n-1)\Delta Q}{nV_{bm}-V_s}$. The series resistor $R_c$ limits the capacitor's discharge current at turn-on and damps the circuit.
+:::
+
+**String efficiency** $=\dfrac{V_s}{nV_{bm}}$ (or the same ratio for current in parallel strings); the **derating factor** is $DRF=1-\text{string efficiency}$. If the computed $n$ is fractional, round up (for example 6.25 → 7).
+
+**Example.** $V_s=3$ kV, $V_{bm}=1$ kV per device, $n=4$, $\Delta I_b=10$ mA, $\Delta Q=20\ \mu$C. $R=\dfrac{4000-3000}{3\times0.01}=33.3\ \text{k}\Omega$. $C=\dfrac{3\times20\times10^{-6}}{1000}=60$ nF. String efficiency $=3000/4000=75\,\%$, $DRF=0.25$.
+
+## 6. Other members of the thyristor family
+
+{{fig:pe_diactriac|DIAC and TRIAC characteristics.}}
+
+| Device | Terminals | Key facts |
+|---|---|---|
+| DIAC | 2 (no gate) | two diodes in antiparallel with breakover in both directions; used to trigger a TRIAC |
+| TRIAC | $MT_1$, $MT_2$, gate | like two SCRs in antiparallel; triggered in either direction; low voltage and current ratings compared with SCR; poor $dv/dt$ ability with inductive loads |
+| ASCR (asymmetrical SCR) | like SCR | very low reverse blocking capacity, shorter turn-off time (the lightly doped inner n layer is replaced by a heavily doped one) |
+| RCT (reverse-conducting thyristor) | like SCR | a diode antiparallel on the same chip: reverse voltage capability zero; stray inductance of the external diode is removed |
+| GTO | like SCR | turned off by a negative gate pulse; needs a large turn-off gate current; high on-state drop; high $di/dt$ rating |
+
+{{fig:pe_gto|GTO turn-off: storage, fall and tail time.}}
+
+GTO turn-off time: $t_{off}=t_s+t_f+t_t$. During $t_s$ the excess charge is removed from the inner p layer with the anode current and voltage unchanged. During $t_f$ the current falls and the voltage rises. At the start of the tail time $t_t$ an abrupt current change causes a voltage spike, so a snubber is needed.
+
+## 7. Firing circuits
+
+{{fig:pe_rcfire|R–C firing: the capacitor voltage lags the supply and reaches the gate trigger level late in the cycle.}}
+
+:::derive Why a resistor alone cannot delay beyond 90°
+1. A resistive trigger circuit feeds the gate from the supply through resistors: the gate voltage is in phase with the supply, $v_g=\dfrac{R_2}{R_1+R_2+R}\,v_s$.
+2. The SCR fires when $v_g=V_{gt}$ on the rising half cycle, which cannot be later than the supply peak at 90°.
+3. R₁ limits the gate current $I_{g(max)}$: $R_1\ge V_m/I_{g(max)}$; R₂ limits the gate voltage to $V_{g(max)}$.
+4. With a capacitor added, the capacitor voltage lags the supply by up to 90°, so triggering can be delayed beyond 90° to nearly 180°.
+:::
+
+### Unijunction transistor (UJT) relaxation oscillator
+
+{{fig:pe_ujt|UJT: emitter characteristic with negative resistance, and the saw-tooth it produces.}}
+
+:::derive Period of the UJT oscillator
+1. Between the bases $B_1$ and $B_2$ the UJT is a resistive divider with ratio $\eta=\dfrac{R_{B1}}{R_{B1}+R_{B2}}$ (0.51 to 0.82). The emitter fires when $v_E=V_P=\eta V_{BB}+V_D\approx\eta V_{BB}$.
+2. The capacitor charges from $V_V\approx0$ towards $V_{BB}$ through $R$: $v_C=V_{BB}\left(1-e^{-t/RC}\right)$.
+3. It reaches $V_P$ at $T$: $\eta V_{BB}=V_{BB}\left(1-e^{-T/RC}\right)$.
+4. $T=RC\ln\dfrac1{1-\eta}$ and $f=1/T$. When it fires, the capacitor discharges through $E$–$B_1$ and gives a sharp pulse across $R_1$ that triggers the SCR.
+5. For reliable operation $R$ must be small enough for the emitter to reach $V_P$ ($I_E=\dfrac{V_{BB}-V_P}{R}\ge I_P$, so $R\le\dfrac{V_{BB}-V_P}{I_P}$) and large enough for it to switch off again at the valley point ($R\ge\dfrac{V_{BB}-V_V}{I_V}$).
+:::
+
+**Example.** $\eta=0.6$, $R=10$ kΩ, $C=0.1\ \mu$F: $T=10^{-3}\ln2.5=0.92$ ms, $f=1.09$ kHz.
+
+## 8. Practice
+
+**1.** A thyristor string of 5 devices blocks $V_s=4$ kV. Each is rated $V_{bm}=1$ kV. Find the string efficiency and DRF. *Answer:* $4/5=80\,\%$; $DRF=0.2$.
+
+**2.** A thyristor has $t_q=60\ \mu$s and a safety factor of 2. Find the minimum circuit turn-off time. *Answer:* $t_c=120\ \mu$s.
+
+**3.** A device switches 300 V, 10 A with $t_{on}=t_{off}=0.5\ \mu$s at 50 kHz. Switching loss? *Answer:* $E=300\times10\times0.5\times10^{-6}/6=0.25$ mJ per transition; $P_{sw}=50\,000\times0.5\text{ mJ}=25$ W.
+
+**4.** $C_s$ for a snubber: supply peak 400 V, load 20 Ω, $dv/dt$ limit 100 V/µs. *Answer:* $C_s=\dfrac{400}{20\times10^8}=0.2\ \mu$F.
+
+**5.** SCR rated 50 A rms is used in a circuit where its current is a half sine wave. Find the maximum average current. *Answer:* $FF=\pi/2$: $I_{av}=50/1.57=31.8$ A.
+
+## Key points
+
+- Switch loss at the transitions is $VIt/6$ per transition; peak $VI/4$ at the middle.
+- Diode recovery: $t_{rr}=\sqrt{2Q_{rr}/(di/dt)}$ and $I_{RM}=\sqrt{2Q_{rr}\,di/dt}$ for a snappy diode.
+- BJT: negative temperature coefficient, no easy paralleling. MOSFET: positive, fast, voltage-controlled. IGBT: MOSFET input, BJT output.
+- SCR: $I_L>I_H$; gate pulse must last until $i=I_L$; commutation needs $t_c\ge t_q$.
+- $L=V/(di/dt)$, $C_s=V/(R_L\,dv/dt)$, $R_s=2\sqrt{L/C_s}$.
+- Static $R=(nV_{bm}-V_s)/((n-1)\Delta I_b)$; dynamic $C=(n-1)\Delta Q/(nV_{bm}-V_s)$.
+- UJT oscillator: $T=RC\ln\frac1{1-\eta}$.

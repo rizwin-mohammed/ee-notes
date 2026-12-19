@@ -372,6 +372,27 @@ $Z_{bus}=Y_{bus}^{-1}$ gives $\mathbf V=Z_{bus}\mathbf I$. **Meaning of the elem
 4. $Z_{bus}=j\begin{bmatrix}0.1719&0.1250\\0.1250&0.2000\end{bmatrix}$
 5. Check: $Z_{22}$ is $0.4$ in parallel with $(0.15+0.25)$, which is $0.2$ ✓.
 
+### Eliminating a node (Kron reduction) and star–mesh conversion
+
+An internal bus with **no injected current** (a junction, or a generator bus whose current is already known) can be removed from $Y_{bus}$ without changing the answers at the other buses.
+
+{{fig:kron|Removing the star node o gives a mesh between its neighbours. y_ij = y_i y_j / Σy.}}
+
+:::derive Kron reduction in $Y_{bus}$ form
+1. Partition the equations: $\begin{bmatrix}Y_{aa}&Y_{ab}\\Y_{ba}&Y_{bb}\end{bmatrix}\begin{bmatrix}V_a\\V_b\end{bmatrix}=\begin{bmatrix}I_a\\0\end{bmatrix}$, where $b$ is the node to remove (its injection is zero).
+2. Second row: $Y_{ba}V_a+Y_{bb}V_b=0$, so $V_b=-Y_{bb}^{-1}Y_{ba}V_a$.
+3. First row: $Y_{aa}V_a+Y_{ab}V_b=I_a$, so $\big(Y_{aa}-Y_{ab}Y_{bb}^{-1}Y_{ba}\big)V_a=I_a$.
+4. The reduced matrix is $Y_{red}=Y_{aa}-Y_{ab}Y_{bb}^{-1}Y_{ba}$. For one node $b$ this is $Y_{ij}'=Y_{ij}-\dfrac{Y_{ib}Y_{bj}}{Y_{bb}}$.
+:::
+
+:::derive Star–mesh (a special case)
+1. Node o joined to nodes 1, 2, 3 by admittances $y_1,y_2,y_3$ has zero injection: $\sum y_k(V_k-V_o)=0$, so $V_o=\dfrac{\sum y_kV_k}{\sum y_k}$.
+2. Current leaving node $i$: $I_i=y_i(V_i-V_o)=y_iV_i-\dfrac{y_i\sum y_kV_k}{\sum y_k}$.
+3. Coefficient of $V_j$ ($j\ne i$): $-\dfrac{y_iy_j}{\sum y_k}$, so the equivalent branch between $i$ and $j$ is $y_{ij}=\dfrac{y_iy_j}{y_1+y_2+y_3}$.
+:::
+
+In $Z_{bus}$ form, if bus $n{+}1$ is shorted to the reference (voltage zero), $0=\sum_jZ_{n+1,j}I_j+Z_{n+1,n+1}I_{n+1}$ gives $I_{n+1}$; substituting into the other rows gives $Z'_{ij}=Z_{ij}-\dfrac{Z_{i,n+1}Z_{n+1,j}}{Z_{n+1,n+1}}$. This is the step used to add an element to the reference (type 3 or 4 above).
+
 ## 12. Network graphs and $Y_{bus}=A^T[y]A$ <span class="tag">IES</span> <span class="tag">GATE</span>
 
 Draw each element as a line (**edge**) and each bus as a **node**.

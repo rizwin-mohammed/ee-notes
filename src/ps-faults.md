@@ -230,6 +230,27 @@ Load current before the fault can be included in either of two equivalent ways.
 
 The load current changes the **branch** currents; the current **in the fault** itself equals $V_f/Z_{th}$ either way.
 
+## Series (open-conductor) faults <span class="tag">GATE</span>
+
+A **shunt** fault (short circuit) joins phases to each other or to earth: current rises, voltage at the fault falls. A **series** fault is a break in a conductor (a broken wire, a blown fuse in one phase, a single-pole breaker failure): current in the open phase falls to zero, voltage across the break rises, and the system is left unbalanced. In frequency of occurrence among shunt faults: line-to-ground about 70 %, line-to-line about 15 %, double line-to-ground about 10 %, three-phase about 5 %, and the three-phase fault is the most severe.
+
+{{fig:openseq|Sequence-network connections for open conductors: one open means parallel (like L-L-G), two open means series (like L-G).}}
+
+:::derive One conductor open (phase a)
+1. At the break: $I_a=0$ and the voltages across the break in the other two phases are zero, $V_{bb'}=V_{cc'}=0$.
+2. $I_a=0$ gives $I_{a0}+I_{a1}+I_{a2}=0$.
+3. $V_{bb'}=V_{cc'}=0$ gives (as for a double line-to-ground fault, with voltages across the break in place of voltages to earth) $V_{a0}=V_{a1}=V_{a2}$ across the break.
+4. Equal voltages and currents that add to zero mean the three sequence networks are in **parallel** across the break.
+5. $I_{a1}=\dfrac{E}{Z_1+\dfrac{Z_2Z_0}{Z_2+Z_0}}$ with $Z_1,Z_2,Z_0$ the Thevenin sequence impedances seen across the break.
+:::
+
+:::derive Two conductors open (phases b and c)
+1. At the break: $I_b=I_c=0$ and the voltage across the break in phase $a$ is zero, $V_{aa'}=0$.
+2. $I_b=I_c=0$ gives $I_{a0}=I_{a1}=I_{a2}$ (as for a line-to-ground fault).
+3. $V_{aa'}=0$ gives $V_{a0}+V_{a1}+V_{a2}=0$.
+4. Equal currents and voltages that add to zero mean the three sequence networks are in **series**: $I_{a1}=\dfrac{E}{Z_1+Z_2+Z_0}$.
+:::
+
 ## Key points
 
 | Fault | Sequence networks | Sequences present |

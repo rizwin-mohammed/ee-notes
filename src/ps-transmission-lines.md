@@ -827,6 +827,34 @@ At the first instant an inductor behaves as an open circuit and a capacitor as a
 
 For the two junction cases, the voltage passed into $Z_2$ is $\dfrac{2VZ_2}{Z_1+Z_2}\left(1-e^{-t/\tau}\right)$.
 
+### Several lines at a junction, Thevenin form, and cable crossings
+
+{{fig:tjunction|A surge on line 1 reaches a junction with lines 2 and 3. The two outgoing lines act as one load Z₂∥Z₃.}}
+
+:::derive Junction of three lines
+1. Incident voltage $V$ on line 1 (impedance $Z_1$); the junction joins lines 2 and 3 ($Z_2$, $Z_3$).
+2. The same voltage $V''$ appears at the start of lines 2 and 3, so the load seen by line 1 is $Z_L=Z_2\parallel Z_3$, i.e. $\dfrac1{Z_L}=\dfrac1{Z_2}+\dfrac1{Z_3}$.
+3. Use the end-of-line result: $\dfrac{V''}{V}=\dfrac{2Z_L}{Z_L+Z_1}$. Divide numerator and denominator by $Z_LZ_1$: $\dfrac{V''}{V}=\dfrac{2/Z_1}{1/Z_1+1/Z_L}=\dfrac{2/Z_1}{1/Z_1+1/Z_2+1/Z_3}$.
+4. Reflected wave: $\dfrac{V'}{V}=\dfrac{Z_L-Z_1}{Z_L+Z_1}=\dfrac{1/Z_1-1/Z_2-1/Z_3}{1/Z_1+1/Z_2+1/Z_3}$.
+5. Current into line 2: $I_2''=V''/Z_2$, so $\dfrac{I_2''}{I}=\dfrac{V''/Z_2}{V/Z_1}=\dfrac{2/Z_2}{1/Z_1+1/Z_2+1/Z_3}$, and the same with $Z_3$ for line 3.
+6. Check: $\tau_v=1+\Gamma_v$ ($V''=V+V'$): $1+\dfrac{1/Z_1-1/Z_2-1/Z_3}{\Sigma}=\dfrac{2/Z_1}{\Sigma}$ with $\Sigma=\sum1/Z$. ✓
+:::
+
+:::result Thevenin form for a surge
+Replace the incoming line by a source of **twice the incident voltage in series with its surge impedance**: $V_{th}=2V$, $Z_{th}=Z_1$. Then the voltage at any junction or termination is the ordinary voltage-divider answer, e.g. $V''=2V\dfrac{Z_L}{Z_1+Z_L}$. For a capacitor or inductor in the load, the same source and a first-order circuit give the exponential forms above.
+:::
+
+**Overhead line meeting a cable.** $Z_1=400\ \Omega$ (overhead), $Z_2=40\ \Omega$ (cable): $\tau_v=\dfrac{2\times40}{440}=0.18$, $\Gamma_v=\dfrac{40-400}{440}=-0.82$. The voltage entering the cable is only 18 % of the incident value and the wave is less steep, which is why a short cable length in front of a transformer protects it. Going from the cable to the overhead line ($\tau_v=2\times400/440=1.82$) does the opposite.
+
+| Typical surge impedance | Value |
+|---|---|
+| overhead line | about 400 Ω |
+| underground cable | about 40 Ω |
+| transformer winding | thousands of ohms (behaves nearly as an open end for a fast surge) |
+| ideal inductor / capacitor | ∞ at the first instant / 0 at the first instant |
+
+If $Z_L>Z_c$ (a "denser" medium) the transmitted voltage exceeds the incident value ($0<\tau_v<2$); if $Z_L<Z_c$ it is smaller. A **Ferranti surge absorber** is a device that takes energy out of a travelling surge as eddy-current loss in a closed metal enclosure around a series coil, which lowers both the height and the steepness of the wave. Today surge arresters (ZnO) and shield wires do most of this work.
+
 ### Bewley lattice diagram (repeated reflections) <span class="tag">GATE</span>
 
 A 100 V step, source resistance 25 Ω, line 50 Ω with one-way time $T$, load 150 Ω.

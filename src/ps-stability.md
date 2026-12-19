@@ -195,6 +195,37 @@ Solve by trial. The load step is safe if $\delta_2<\pi-\delta_1$.
 
 {{fig:eacload|A load step: area A₁ is gained between δ₀ and δ₁, area A₂ is given back between δ₁ and δ₂.}}
 
+### Other standard cases of the equal-area criterion
+
+The same three-curve formula covers every textbook case; only the three peak powers change.
+
+| Case | Fault-period curve | Post-fault curve |
+|---|---|---|
+| Sudden rise of mechanical input | no fault, new $P_m$ | same network |
+| Three-phase fault at the sending bus, cleared without loss of line | $P_2=0$ | $P_3=P_1$ |
+| Three-phase fault on one of two parallel lines **at the sending bus**, that line then opened | $P_2=0$ | $P_3$ with the remaining line |
+| Three-phase fault at the **middle** of one of two parallel lines, that line then opened | $P_2\ne0$ (see below) | $P_3$ with the remaining line |
+| One of two parallel lines simply switched out (no fault) | none: curve changes at $t=0$ | $P_3$ with the remaining line |
+
+{{fig:midnet|Generator E behind X_g feeds an infinite bus through two parallel lines; a three-phase fault is at the middle of line 1.}}
+
+:::derive Mid-line fault: reactance during the fault
+1. Fault at $F$ (middle of line 1) grounds $F$. The sending bus $S$ now joins: $X_g$ to the generator, $X$ (line 2) to the infinite bus, and $X/2$ (first half of line 1) to ground.
+2. The other half of line 1 ($X/2$) is between the grounded point and the infinite bus, which is an ideal voltage source, so it does not affect the transfer reactance.
+3. Convert the star at $S$ to a delta; the branch between the two source terminals is $X_g+X+\dfrac{X_g\,X}{X/2}$.
+4. $X_2=X_g+X+2X_g=3X_g+X$.
+:::
+
+**Example.** $X_g=0.3$, $X=0.4$ (each line), $E=1.2$, $V=1$, $P_m=1$ pu.
+
+1. Before: $X_1=X_g+X/2=0.5$, $P_1=2.4$, $\delta_0=\sin^{-1}(1/2.4)=24.62^\circ$.
+2. During: $X_2=3(0.3)+0.4=1.3$, $P_2=1.2/1.3=0.923$.
+3. After line 1 opens: $X_3=0.7$, $P_3=1.714$, $\delta_{max}=180^\circ-\sin^{-1}(1/1.714)=144.31^\circ$.
+4. $\cos\delta_{cr}=\dfrac{1\,(2.089)+1.714\cos144.31^\circ-0.923\cos24.62^\circ}{1.714-0.923}=\dfrac{2.089-1.392-0.839}{0.791}=-0.180$, so $\delta_{cr}=100.4^\circ$.
+5. Since $P_2\ne0$ there is no closed form for $t_{cr}$; stepping the swing equation (section 5) with $H=5$ gives $t_{cr}\approx0.44$ s.
+
+{{fig:mid3curve|Equal areas for the mid-line fault example: the critical clearing angle is 100.4°.}}
+
 ## 5. Numerical solution: point-by-point method
 
 When the fault-time curve is not zero, or there are several machines, the swing equation is integrated in small time steps $\Delta t$.

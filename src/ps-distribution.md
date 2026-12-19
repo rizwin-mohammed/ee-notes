@@ -256,6 +256,29 @@ An **isolator** is operated only off load; it has no means to quench an arc. The
 | booster transformer | injects a small voltage in series with a feeder |
 | induction regulator | rotor position sets the added voltage |
 
+**Who supplies and who absorbs reactive power.** Generators over-excited: supply; under-excited: absorb. Shunt capacitors and the charging of cables and lightly loaded lines: supply. Transformers (leakage reactance), series and shunt reactors, induction motors and induction generators: absorb. A resistor neither supplies nor absorbs.
+
+{{fig:sctri|Power triangle before and after a synchronous condenser: the condenser cancels part of the reactive demand.}}
+
+:::derive Synchronous condenser (phase modifier) sizing
+1. Load $P_1$ at power factor $\cos\varphi_1$ draws $Q_1=P_1\tan\varphi_1$ from the source.
+2. Add an over-excited synchronous motor running unloaded as a condenser. It supplies $Q_{sm}$ and takes a small real power $P_{sm}$ for its own losses.
+3. The source now supplies real power $P_1+P_{sm}$ and reactive power $Q_1-Q_{sm}$.
+4. Require the new power factor $\cos\varphi_2$: $Q_1-Q_{sm}=(P_1+P_{sm})\tan\varphi_2$.
+5. $Q_{sm}=P_1\tan\varphi_1-(P_1+P_{sm})\tan\varphi_2$.
+:::
+
+If the condenser's losses are neglected ($P_{sm}=0$) this reduces to the shunt-capacitor formula $Q_c=P_1(\tan\varphi_1-\tan\varphi_2)$. A synchronous motor that also drives a mechanical load and runs over-excited does the same job (synchronous phase modifier), with $P_{sm}$ now the motor's real power.
+
+:::derive Shunt capacitor or reactor for a voltage change $\Delta V$
+1. At the receiving bus the Thevenin reactance of the source side is $X$. Injecting reactive power $Q_c$ there changes the voltage by $\Delta V\approx\dfrac{Q_cX}{V}$ (the drop formula $\Delta V\approx(RP+XQ)/V$ with $Q\to-Q_c$).
+2. So the rating for a voltage rise $\Delta V$ is $Q_c=\dfrac{V\,\Delta V}{X}$.
+3. A shunt reactor of the same rating lowers the voltage by $\Delta V$ (used on lightly loaded long lines).
+4. A series capacitor of reactance $X_C$ raises the receiving voltage by about $I X_C\sin\varphi$ (for lagging load), and its degree of compensation is $X_C/X_L\times100\%$.
+:::
+
+For the same voltage rise the shunt capacitor rating is larger than the series capacitor rating, because the series capacitor carries the full line current only and its effect grows with the load.
+
 {{fig:dsoltc|One phase of a reactor-type on-load tap changer. The tap is changed in three states with the load never interrupted.}}
 
 :::why Why an OLTC needs a reactor or resistor

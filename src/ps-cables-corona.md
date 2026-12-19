@@ -383,6 +383,53 @@ The economic **conductor size** is given by Kelvin's law, further down this page
 Same voltage between conductors and same pf: a 3-phase 3-wire line needs $1.5/2=75\%$ of the copper of a 1-phase 2-wire line.
 :::
 
+### Insulator strings: numbers of discs and failure modes <span class="tag">PSC / KSEB</span>
+
+Each standard disc is designed for about 11 kV working voltage, so the number of discs follows the line voltage, with extra discs in a **strain** string because it carries the line tension and has to be more reliable (typical figures from handbooks, to be confirmed against the utility standard):
+
+| Line voltage | Suspension string | Strain string |
+|---|---|---|
+| 132 kV | 9–10 discs | 11–12 |
+| 220 kV | 15–16 | 17–18 |
+| 400 kV | 22–23 | 24–25 |
+
+Post insulators support busbars in a substation. Materials: glazed porcelain or toughened glass (dielectric strength about 35 kV/inch of thickness). Failure modes: mechanical overstress, cracking, porosity, **flashover** (an arc over the outside surface; the insulator is usually undamaged) and **puncture** (breakdown through the body; permanent damage).
+
+{{fig:stringgrade|Capacitance grading: make the disc capacitance larger towards the line so that every disc takes the same voltage.}}
+
+:::derive Capacitance grading for equal voltage on every disc
+1. Number the discs from the tower end: disc 1 is at the tower. The joint between disc $n$ and disc $n+1$ has capacitance $kC$ to the tower, and it is at voltage $nV$ from earth if every disc takes $V$.
+2. Current through disc $n$ is $\omega C_nV$ (and through $n+1$ is $\omega C_{n+1}V$).
+3. At the joint, the current in disc $n+1$ is the current in disc $n$ plus the current taken by the stray capacitance: $\omega C_{n+1}V=\omega C_nV+\omega(kC)(nV)$.
+4. Cancel $\omega V$: $C_{n+1}=C_n+n\,kC$.
+:::
+
+So $C_2=C_1+kC$, $C_3=C_2+2kC$, $C_4=C_3+3kC$. In practice making all discs different is not economical, so a guard ring (static shielding) is used instead: it adds a capacitance from the ring to the lower joints that supplies the same compensating current.
+
+### Three-core cable: what the capacitance tests measure <span class="tag">PSC / KSEB</span>
+
+{{fig:cable3c|Capacitances inside a three-core belted cable and the three measurements that separate them.}}
+
+:::derive Finding $C_c$, $C_s$ and the per-phase capacitance
+1. (a) Tie all three cores together and measure to the sheath. The three core-to-core capacitances are short-circuited, leaving three $C_s$ in parallel: $C_x=3C_s$, so $C_s=C_x/3$.
+2. (b) Tie two cores to the sheath and measure the third against them. The third core sees $C_c$ to each of the others and $C_s$ to the sheath, all in parallel: $C_y=2C_c+C_s$.
+3. Subtract: $C_c=\dfrac{C_y-C_s}{2}=\dfrac{C_y-C_x/3}{2}$.
+4. Per-phase capacitance to the neutral (the three core-to-core capacitances in delta turn into $3C_c$ each in star): $C_{ph}=3C_c+C_s=\tfrac32C_y-\tfrac12C_x+\tfrac13C_x=\tfrac32C_y-\dfrac{C_x}{6}$.
+5. (c) Between two cores with the third tied to the sheath: direct $C_c$ in parallel with the two series branches $(C_c+C_s)$: $C_c+\dfrac{C_c+C_s}2=1.5C_c+0.5C_s$.
+:::
+
+{{fig:sheathloop|The sheath is a one-turn loop coupled to the core, so it carries an induced current and loses power.}}
+
+:::derive Sheath loss in a single-core cable
+1. Core current $I$ links the sheath loop with mutual inductance per metre $M=2\times10^{-7}\ln\dfrac{d}{r_m}$ (d = distance between the cable axes, $r_m$ = mean sheath radius).
+2. Emf induced in the sheath per metre: $E_s=j\omega MI$. The sheath has resistance $R_s$ per metre and (in comparison) negligible self-reactance when sheaths are bonded at both ends and spaced.
+3. Sheath current: $I_s=\dfrac{\omega MI}{\sqrt{R_s^2+(\omega M)^2}}$.
+4. Loss: $I_s^2R_s=I^2\dfrac{R_s(\omega M)^2}{R_s^2+(\omega M)^2}$ per metre.
+5. Ratio to the core loss $I^2R$: $\dfrac{R_s(\omega M)^2}{R\,[R_s^2+(\omega M)^2]}$.
+:::
+
+Remedies: single-point bonding or cross-bonding of the sheaths; trefoil formation to reduce $M$.
+
 ## Line hardware <span class="tag">PSC / KSEB</span>
 
 | Item | Job |

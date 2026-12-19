@@ -66,6 +66,12 @@ Break-even is roughly **500–800 km** for overhead lines and **30–80 km** for
 - **Homopolar**: two conductors of the same polarity with earth return; insulation is needed for one polarity only.
 - **Back-to-back**: no line at all. Used to join two grids at one site.
 
+### Earth return and electrodes
+
+A monopolar link, or a bipolar link with one pole out of service, returns its current through the earth. The current enters the ground at an **electrode station** several kilometres from the converter (or in the sea). Graphite or iron electrodes are buried in a pit filled with conducting coke, in a straight, ring or radial layout, so that the **step voltage** at the surface stays safe and nearby buried pipes and cables are not corroded by the DC.
+
+{{fig:elec|Earth return with a pole out of service.}}
+
 ## The six-pulse bridge, from first principles
 
 ### How the bridge works

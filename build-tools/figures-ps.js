@@ -1066,3 +1066,157 @@ exports.lfjacfig=(()=>{const p=P(60,26,380,160,-30,30,-.6,.7);const c=Math.PI/18
  +T(30,246,'So ∂P_ik/∂δ_i = − ∂P_ik/∂δ_k: the slope of this curve, with opposite signs.','tacc','start')
  +T(30,266,'Raising both angles together leaves δ_ik, and so P, unchanged.','','start');
  return svg(620,280,b)})();
+
+// ---------- book-gap figures (Power Systems chapter pass) ----------
+exports.tjunction=(()=>{let b=L(30,90,200,90)+T(115,76,'line 1, Z₁','','middle')+dot(200,90)+T(200,112,'J','','middle')
+ +L(200,90,330,50)+T(300,38,'line 2, Z₂','','middle')+L(200,90,330,130)+T(300,152,'line 3, Z₃','','middle')
+ +arr(50,106,110,106,'acc')+T(80,122,'incident V','tacc')+arr(150,72,90,72,'red')+T(120,62,'reflected V′','tred')
+ +arr(240,72,300,50,'acc')+T(262,100,'V″ into each','tacc','start')
+ +T(30,200,'Seen from line 1 the two other lines are in parallel:  Z_L = Z₂ ∥ Z₃','tacc','start')
+ +T(30,224,'Thevenin equivalent for the surge:  V_th = 2V,  Z_th = Z₁  (load Z_L)','tred','start')
+ +rect(30,244,60,26,'2V')+L(90,257,130,257)+rect(130,244,60,26,'Z₁')+L(190,257,230,257)+rect(230,244,60,26,'Z₂∥Z₃')+L(290,257,320,257)+L(320,257,320,285)+L(30,285,320,285)+L(30,257,30,285);
+ return svg(380,300,b)})();
+exports.cable3c=(()=>{const c=[[110,80],[170,80],[140,132]];let b=circ(140,100,70,'')+c.map(p=>circ(p[0],p[1],14,'acc')).join('')
+ +L(124,80,156,80,'class="red"')+L(116,93,134,119,'class="red"')+L(164,93,146,119,'class="red"')
+ +T(140,70,'C_c','tred')+T(110,116,'C_c','tred','end')+T(170,116,'C_c','tred','start')
+ +T(140,190,'each core also has C_s to the sheath','tacc')
+ +T(260,40,'(a) all three cores tied to the sheath:','','start')+T(260,60,'C_x = 3 C_s','tacc','start')
+ +T(260,98,'(b) two cores tied to the sheath, measure','','start')+T(260,116,'the third against them: C_y = 2C_c + C_s','tacc','start')
+ +T(260,154,'(c) between two cores, third tied to sheath:','','start')+T(260,172,'C = 1.5 C_c + 0.5 C_s','tacc','start')
+ +T(30,235,'From (a),(b):  C_s = C_x/3,   C_c = (C_y − C_x/3)/2','tred','start')+T(30,257,'Per-phase capacitance to neutral:  C_ph = 3C_c + C_s = 1.5 C_y − C_x/6','tred','start');
+ return svg(640,275,b)})();
+exports.sheathloop=(()=>{let b=circ(100,90,10,'red')+dot(100,90,'red')+T(100,125,'core current I','tred')+circ(100,90,44,'')+T(100,155,'sheath (a one-turn loop)','','middle')
+ +T(200,60,'mutual inductance  M = 2×10⁻⁷ ln(d/r_m) H/m','','start')+T(200,82,'emf in sheath:  E_s = jωM I','tacc','start')+T(200,104,'sheath current:  I_s = ωM I / √(R_s² + ω²M²)','tacc','start')
+ +T(200,134,'sheath loss:  I_s² R_s = I² R_s (ωM)² / (R_s² + (ωM)²)','tred','start');
+ return svg(620,180,b)})();
+exports.stringgrade=(()=>{let b='';const n=4;for(let i=0;i<n;i++){const y=30+i*50;const w=50+i*14;b+=rect(200-w/2,y,w,22,'C'+(i+1),'',1)+L(200,y+22,200,y+50)}
+ b+=L(200,10,200,30)+T(215,22,'tower end','','start')+T(215,230,'line end','','start')
+ +T(40,130,'unit capacitance grows','tacc','start')+T(40,148,'from tower to line:','tacc','start')+T(300,60,'C₂ = C₁ + kC','tred','start')+T(300,110,'C₃ = C₂ + 2kC','tred','start')+T(300,160,'C₄ = C₃ + 3kC','tred','start')
+ +T(300,200,'kC: capacitance of each metal joint to the tower','','start')+T(300,218,'(joint n carries n discs\u2019 voltage, so needs n×kC extra)','','start');
+ return svg(560,250,b)})();
+exports.sctri=(()=>{const P=220,Q1=165,Q2=70;let b=arr(40,160,40+P,160,'')+T(40+P+6,164,'P₁ + P_sm','','start')
+ +arr(40,160,40+P,160-Q1,'red')+T(40+P+6,160-Q1,'S₁','tred','start')+L(40+P,160,40+P,160-Q1,dash)+T(40+P+6,160-Q1/2,'Q₁ = P₁ tan φ₁','tred','start')
+ +arr(40,160,40+P,160-Q2,'acc')+T(40+P+6,160-Q2-4,'S₂','tacc','start')+L(40+P,160-Q2,40+P,160-Q1,'class="acc"')
+ +T(40+P+6,160-Q2/2,'Q₂ = (P₁+P_sm) tan φ₂','tacc','start')
+ +T(40,210,'Q_sm = Q₁ − Q₂ = P₁ tan φ₁ − (P₁ + P_sm) tan φ₂','tred','start')+T(40,232,'P_sm: real power the condenser takes to cover its own losses','','start');
+ return svg(560,248,b)})();
+exports.kron=(()=>{let b=T(100,20,'star (node o has no injection)','tacc')+dot(100,100)+T(110,116,'o','','start')
+ +L(100,100,100,40)+L(100,100,40,150)+L(100,100,160,150)+dot(100,40)+dot(40,150)+dot(160,150)
+ +T(100,32,'1','','middle')+T(30,168,'2','','middle')+T(170,168,'3','','middle')+T(108,70,'y₁','','start')+T(60,134,'y₂','','end')+T(142,134,'y₃','','start')
+ +T(320,20,'equivalent mesh (node o eliminated)','tred')+dot(320,40)+dot(260,150)+dot(380,150)+L(320,40,260,150)+L(320,40,380,150)+L(260,150,380,150)
+ +T(324,30,'1','','middle')+T(250,168,'2','','middle')+T(390,168,'3','','middle')
+ +T(270,92,'y₁₂','tred','end')+T(372,92,'y₁₃','tred','start')+T(320,170,'y₂₃','tred')
+ +T(30,205,'y_ij = y_i y_j / (y₁ + y₂ + y₃)','tred','start')+T(30,228,'(zero injection at o: Σ y_k (V_k − V_o) = 0, so V_o = Σ y_k V_k / Σ y_k)','','start');
+ return svg(470,245,b)})();
+exports.openseq=(()=>{const box=(x,y,t)=>rect(x,y,64,34,t,'',1);
+ let b=T(30,22,'one conductor open (a): sequence networks in PARALLEL','tacc','start')+box(30,40,'Z₁')+box(30,84,'Z₂')+box(30,128,'Z₀')
+ +L(94,57,150,57)+L(94,101,150,101)+L(94,145,150,145)+L(150,57,150,145)+L(30,57,20,57)+L(20,57,20,145)+L(20,101,30,101)+L(20,145,30,145)
+ +T(170,100,'I_a1 = E / (Z₁ + Z₂‖Z₀)','','start')+T(170,122,'across the break: V₁ = V₂ = V₀','','start')
+ +T(30,200,'two conductors open (b, c): sequence networks in SERIES','tred','start')+box(30,215,'Z₁')+L(94,232,110,232)+box(110,215,'Z₂')+L(174,232,190,232)+box(190,215,'Z₀')
+ +T(270,230,'I_a1 = I_a2 = I_a0 = E/(Z₁+Z₂+Z₀)','','start')
+ +T(30,282,'Z₁, Z₂, Z₀ are the Thevenin sequence impedances seen across the break.','','start');
+ return svg(560,300,b)})();
+exports.midnet=(()=>{const row=(y,t,x1,x2,note)=>T(30,y,t,'tacc','start')+circ(60,y+26,10)+T(60,y+30,'E')+L(70,y+26,100,y+26)+rect(100,y+14,56,24,x1)+L(156,y+26,200,y+26)+(x2?rect(200,y+14,56,24,x2)+L(256,y+26,290,y+26):L(200,y+26,290,y+26))+bus(290,y+26,0).replace('width="0"','width="5"').replace('y="'+(y+23)+'"','y="'+(y+6)+'"').replace('height="6"','height="40"')+T(305,y+30,'V','','start')+T(330,y+30,note,'','start');
+ return svg(620,260,row(10,'before fault','X_g','X/2','X = X_g + X/2 = 0.5')+row(90,'during fault','','','')+row(170,'after line 1 trips','X_g','X','X = X_g + X = 0.7'))})();
+exports.midnet=(()=>{let b=circ(40,80,13)+T(40,84,'E')+L(53,80,90,80)+rect(90,68,50,24,'X_g')+L(140,80,180,80)+dot(180,80)+T(180,62,'S','','middle')
+ +L(180,80,180,40)+L(180,40,300,40)+rect(215,28,0,0,'')+L(300,40,360,40)+rect(228,28,44,24,'X/2')+L(180,80,180,120)+L(180,120,360,120)+rect(250,108,50,24,'X')
+ +L(360,40,360,120)+dot(360,80)+T(376,84,'V (infinite bus)','','start')
+ +dot(300,40)+T(300,22,'F  (fault)','tred','middle')+L(300,40,300,0,'class="red"')
+ +T(30,170,'before:   X₁ = X_g + X/2 = 0.5','tacc','start')+T(30,192,'during:   S is a star node of X_g, X and X/2 (to ground). Transfer reactance E–V:','tred','start')
+ +T(30,212,'          X₂ = X_g + X + X_g·X/(X/2) = 3X_g + X = 1.3','tred','start')+T(30,234,'after (line 1 opened at both ends):   X₃ = X_g + X = 0.7','tacc','start');
+ return svg(620,250,b)})();
+exports.mid3curve=(()=>{const p=P(60,26,440,200,0,180,0,2.6);const c=Math.PI/180;const P1=2.4,P2=.923,P3=1.714,Pm=1;const d0=24.62,dc=100.38,dm=144.31;
+ const area=(f,a,b2,col)=>`<path d="M${p.X(a)} ${p.Y(Pm)}`+Array.from({length:61},(_,i)=>{const x=a+(b2-a)*i/60;return `L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}).join('')+`L${p.X(b2)} ${p.Y(Pm)}Z" style="fill:${col};fill-opacity:.25" stroke="none"/>`;
+ let b=area(d=>P2*Math.sin(d*c),d0,dc,'var(--red)')+area(d=>P3*Math.sin(d*c),dc,dm,'var(--acc)')+p.axes('δ (deg)','P (pu)')
+ +p.curve(d=>P1*Math.sin(d*c),'',0,180)+p.curve(d=>P2*Math.sin(d*c),'red',0,180)+p.curve(d=>P3*Math.sin(d*c),'acc',0,180)
+ +L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +[[d0,'δ₀'],[dc,'δ_cr'],[dm,'δ_max']].map(([d,t])=>L(p.X(d),p.Y(0),p.X(d),p.Y(Pm),dash)+T(p.X(d),p.Y(0)+16,t,'tacc')).join('')
+ +T(p.X(60),p.Y(.55),'A₁','tred')+T(p.X(125),p.Y(1.12),'A₂','tacc')+T(p.X(95),p.Y(2.45),'before: 2.4 sin δ','','start')+T(p.X(100),p.Y(1.82),'after: 1.714 sin δ','tacc','start')+T(p.X(105),p.Y(.7),'during: 0.923 sin δ','tred','start');
+ return svg(660,270,b)})();
+exports.elec=(()=>{let b=T(30,20,'bipolar link, one pole out: the other pole returns its current through the earth','tacc','start')
+ +rect(30,40,70,40,'rectifier','',1)+rect(360,40,70,40,'inverter','',1)+L(100,50,360,50)+T(230,42,'pole in service: +I','tacc')+L(100,70,360,70,'stroke-dasharray="5 4"')+T(230,64,'pole out','','middle')
+ +L(65,80,65,130)+L(395,80,395,130)+rect(40,130,50,18,'electrode')+rect(370,130,50,18,'electrode')
+ +path([[65,148],[65,170],[230,185],[395,170],[395,148]],'red')+T(230,205,'earth return current I (a path through soil or sea)','tred')
+ +T(30,235,'Electrodes are buried (graphite or iron) in a wet pit, well away from the station, so that the','','start')+T(30,255,'step voltage stays safe and buried pipes and cables nearby are not corroded.','','start');
+ return svg(470,270,b)})();
+
+// ---- gap figure fixes ----
+exports.tjunction=(()=>{let b=L(30,100,200,100)+T(100,124,'line 1, Z₁','','middle')+dot(200,100)+T(200,122,'J','','middle')
+ +L(200,100,330,60)+T(300,46,'line 2, Z₂','','middle')+L(200,100,330,140)+T(300,164,'line 3, Z₃','','middle')
+ +arr(50,84,110,84,'acc')+T(80,74,'incident V','tacc')+arr(150,116,90,116,'red')+T(120,140,'reflected V′','tred')
+ +arr(240,92,290,74,'acc')+T(262,112,'V″ into each','tacc','start')
+ +T(30,200,'Seen from line 1 the two other lines are in parallel:  Z_L = Z₂ ∥ Z₃','tacc','start')
+ +T(30,224,'Thevenin equivalent of the surge:  V_th = 2V,  Z_th = Z₁,  load Z_L','tred','start')
+ +rect(30,244,60,26,'2V')+L(90,257,130,257)+rect(130,244,60,26,'Z₁')+L(190,257,230,257)+rect(230,244,70,26,'Z₂∥Z₃')+L(300,257,330,257)+L(330,257,330,285)+L(30,285,330,285)+L(30,257,30,285);
+ return svg(440,300,b)})();
+exports.stringgrade=(()=>{let b='';const n=4;for(let i=0;i<n;i++){const y=30+i*50;const w=50+i*14;b+=rect(200-w/2,y,w,22,'C'+(i+1))+L(200,y+22,200,y+50)}
+ b+=L(200,10,200,30)+T(215,22,'tower end','','start')+T(215,236,'line end','','start')
+ +T(30,120,'unit capacitance grows','tacc','start')+T(30,138,'from tower to line','tacc','start')+T(320,60,'C₂ = C₁ + kC','tred','start')+T(320,110,'C₃ = C₂ + 2kC','tred','start')+T(320,160,'C₄ = C₃ + 3kC','tred','start')
+ +T(30,270,'kC = capacitance of each metal joint to the tower; joint n carries n discs\u2019 voltage,','','start')+T(30,290,'so it needs n × kC more capacitance in the next disc.','','start');
+ return svg(560,305,b)})();
+exports.sctri=(()=>{const P=220,Q1=165,Q2=70;let b=arr(40,160,40+P,160,'')+T(40+P/2,184,'P₁ + P_sm','','middle')
+ +arr(40,160,40+P,160-Q1,'red')+T(40+P/2-20,160-Q1/2-10,'S₁','tred','end')+L(40+P,160,40+P,160-Q1,dash)+T(40+P+8,160-Q1+30,'Q₁ = P₁ tan φ₁','tred','start')
+ +arr(40,160,40+P,160-Q2,'acc')+T(40+P/2,160-Q2/2+22,'S₂','tacc','middle')
+ +T(40+P+8,160-Q2+4,'Q₂ = (P₁+P_sm) tan φ₂','tacc','start')
+ +T(40,214,'Q_sm = Q₁ − Q₂ = P₁ tan φ₁ − (P₁ + P_sm) tan φ₂','tred','start')+T(40,236,'P_sm: real power the condenser takes to cover its own losses','','start');
+ return svg(620,252,b)})();
+exports.kron=(()=>{let b=T(100,20,'star (node o has no injection)','tacc')
+ +dot(100,100)+T(110,116,'o','','start')
+ +L(100,100,100,40)+L(100,100,40,150)+L(100,100,160,150)+dot(100,40)+dot(40,150)+dot(160,150)
+ +T(100,32,'1','','middle')+T(30,168,'2','','middle')+T(170,168,'3','','middle')+T(108,70,'y₁','','start')+T(60,134,'y₂','','end')+T(142,134,'y₃','','start')
+ +T(370,20,'equivalent mesh (o eliminated)','tred')+dot(370,40)+dot(310,150)+dot(430,150)+L(370,40,310,150)+L(370,40,430,150)+L(310,150,430,150)
+ +T(374,32,'1','','middle')+T(300,168,'2','','middle')+T(440,168,'3','','middle')
+ +T(320,92,'y₁₂','tred','end')+T(422,92,'y₁₃','tred','start')+T(370,170,'y₂₃','tred')
+ +T(30,205,'y_ij = y_i y_j / (y₁ + y₂ + y₃)','tred','start')+T(30,228,'Zero injection at o: Σ y_k (V_k − V_o) = 0,','','start')+T(30,248,'so V_o = Σ y_k V_k / Σ y_k.','','start');
+ return svg(520,262,b)})();
+exports.openseq=(()=>{const box=(x,y,t)=>rect(x,y,64,34,t);
+ let b=T(30,22,'one conductor open (a): sequence networks in PARALLEL','tacc','start')+box(30,40,'Z₁')+box(30,84,'Z₂')+box(30,128,'Z₀')
+ +L(94,57,150,57)+L(94,101,150,101)+L(94,145,150,145)+L(150,57,150,145)+L(30,57,20,57)+L(20,57,20,145)+L(20,101,30,101)+L(20,145,30,145)
+ +T(170,100,'I_a1 = E / (Z₁ + Z₂‖Z₀)','','start')+T(170,122,'across the break: V₁ = V₂ = V₀','','start')
+ +T(30,200,'two conductors open (b, c): sequence networks in SERIES','tred','start')+box(30,215,'Z₁')+L(94,232,110,232)+box(110,215,'Z₂')+L(174,232,190,232)+box(190,215,'Z₀')
+ +T(270,236,'I_a1 = I_a2 = I_a0 = E/(Z₁+Z₂+Z₀)','','start')
+ +T(30,282,'Z₁, Z₂, Z₀ are the Thevenin sequence impedances across the break.','','start');
+ return svg(600,300,b)})();
+exports.midnet=(()=>{let b=circ(40,80,13)+T(40,84,'E')+L(53,80,90,80)+rect(90,68,50,24,'X_g')+L(140,80,180,80)+dot(180,80)+T(168,62,'S','','middle')
+ +L(180,80,180,40)+L(180,40,228,40)+rect(228,28,44,24,'X/2')+L(272,40,360,40)+L(180,80,180,120)+L(180,120,250,120)+rect(250,108,50,24,'X')+L(300,120,360,120)
+ +L(360,40,360,120)+dot(360,80)+T(376,84,'V (infinite bus)','','start')
+ +dot(300,40)+T(318,22,'F (fault)','tred','start')+L(300,40,300,6,'class="red"')
+ +T(30,170,'before:  X₁ = X_g + X/2 = 0.5','tacc','start')+T(30,192,'during:  S is a star node of X_g, X and X/2 (to ground), so the transfer','tred','start')
+ +T(30,212,'reactance E to V is  X₂ = X_g + X + X_g·X/(X/2) = 3X_g + X = 1.3','tred','start')+T(30,234,'after (line 1 opened at both ends):  X₃ = X_g + X = 0.7','tacc','start');
+ return svg(620,250,b)})();
+exports.mid3curve=(()=>{const p=P(60,26,440,200,0,180,0,2.6);const c=Math.PI/180;const P1=2.4,P2=.923,P3=1.714,Pm=1;const d0=24.62,dc=100.38,dm=144.31;
+ const area=(f,a,b2,col)=>`<path d="M${p.X(a)} ${p.Y(Pm)}`+Array.from({length:61},(_,i)=>{const x=a+(b2-a)*i/60;return `L${p.X(x).toFixed(1)} ${p.Y(f(x)).toFixed(1)}`}).join('')+`L${p.X(b2)} ${p.Y(Pm)}Z" style="fill:${col};fill-opacity:.25" stroke="none"/>`;
+ let b=area(d=>P2*Math.sin(d*c),d0,dc,'var(--red)')+area(d=>P3*Math.sin(d*c),dc,dm,'var(--acc)')+p.axes('δ (deg)','P (pu)')
+ +p.curve(d=>P1*Math.sin(d*c),'',0,180)+p.curve(d=>P2*Math.sin(d*c),'red',0,180)+p.curve(d=>P3*Math.sin(d*c),'acc',0,180)
+ +L(p.X(0),p.Y(Pm),p.X(180),p.Y(Pm),dash)+T(p.X(180)+8,p.Y(Pm)+4,'P_m','','start')
+ +[[d0,'δ₀'],[dc,'δ_cr'],[dm,'δ_max']].map(([d,t])=>L(p.X(d),p.Y(0),p.X(d),p.Y(Pm),dash)+T(p.X(d),p.Y(0)+16,t,'tacc')).join('')
+ +T(p.X(60),p.Y(.55),'A₁','tred')+T(p.X(125),p.Y(1.12),'A₂','tacc')+T(p.X(95),p.Y(2.45),'before: 2.4 sin δ','','start')+T(p.X(118),p.Y(1.9),'after: 1.714 sin δ','tacc','start')+T(p.X(70),p.Y(.3),'during: 0.923 sin δ','tred','start');
+ return svg(660,270,b)})();
+exports.elec=(()=>{let b=T(30,20,'bipolar link with one pole out: the other pole returns','tacc','start')+T(30,38,'its current through the earth','tacc','start')
+ +rect(30,56,70,40,'rectifier')+rect(360,56,70,40,'inverter')+L(100,66,360,66)+T(230,58,'pole in service: +I','tacc')+L(100,86,360,86,'stroke-dasharray="5 4"')+T(230,104,'pole out','','middle')
+ +L(65,96,65,140)+L(395,96,395,140)+rect(35,140,60,20,'electrode')+rect(365,140,60,20,'electrode')
+ +path([[65,160],[65,180],[230,195],[395,180],[395,160]],'red')+T(230,218,'earth return current I (through soil or sea)','tred')
+ +T(30,245,'Electrodes are buried (graphite or iron) in a wet pit, well away','','start')+T(30,265,'from the station, so that step voltage stays safe and buried','','start')+T(30,285,'pipes and cables nearby are not corroded.','','start');
+ return svg(470,300,b)})();
+exports.tjunction=(()=>{let b=L(30,100,200,100)+T(60,160,'line 1, Z₁','','start')+dot(200,100)+T(200,122,'J','','middle')
+ +L(200,100,330,60)+T(300,46,'line 2, Z₂','','middle')+L(200,100,330,140)+T(300,164,'line 3, Z₃','','middle')
+ +arr(50,84,110,84,'acc')+T(80,74,'incident V','tacc')+arr(150,118,90,118,'red')+T(120,138,'reflected V′','tred')
+ +arr(240,92,290,74,'acc')+T(262,112,'V″ into each','tacc','start')
+ +T(30,200,'Seen from line 1 the two other lines are in parallel:  Z_L = Z₂ ∥ Z₃','tacc','start')
+ +T(30,224,'Thevenin equivalent of the surge:  V_th = 2V,  Z_th = Z₁,  load Z_L','tred','start')
+ +rect(30,244,60,26,'2V')+L(90,257,130,257)+rect(130,244,60,26,'Z₁')+L(190,257,230,257)+rect(230,244,70,26,'Z₂∥Z₃')+L(300,257,330,257)+L(330,257,330,285)+L(30,285,330,285)+L(30,257,30,285);
+ return svg(560,300,b)})();
+exports.stringgrade=(()=>{let b='';const n=4;for(let i=0;i<n;i++){const y=30+i*50;const w=50+i*14;b+=rect(200-w/2,y,w,22,'C'+(i+1))+L(200,y+22,200,y+50)}
+ b+=L(200,10,200,30)+T(215,22,'tower end','','start')+T(215,236,'line end','','start')
+ +T(30,120,'unit capacitance grows','tacc','start')+T(30,138,'from tower to line','tacc','start')+T(320,60,'C₂ = C₁ + kC','tred','start')+T(320,110,'C₃ = C₂ + 2kC','tred','start')+T(320,160,'C₄ = C₃ + 3kC','tred','start')
+ +T(30,270,'kC = capacitance of each metal joint to the tower.','','start')+T(30,290,'Joint n carries n discs\u2019 voltage, so it needs n × kC more','','start')+T(30,310,'capacitance in the next disc.','','start');
+ return svg(560,325,b)})();
+exports.kron=(()=>{let b=T(100,20,'star (o: no injection)','tacc')
+ +dot(100,100)+T(110,116,'o','','start')
+ +L(100,100,100,40)+L(100,100,40,150)+L(100,100,160,150)+dot(100,40)+dot(40,150)+dot(160,150)
+ +T(100,32,'1','','middle')+T(30,168,'2','','middle')+T(170,168,'3','','middle')+T(108,70,'y₁','','start')+T(56,126,'y₂','','end')+T(142,134,'y₃','','start')
+ +T(370,20,'equivalent mesh (o eliminated)','tred')+dot(370,40)+dot(310,150)+dot(430,150)+L(370,40,310,150)+L(370,40,430,150)+L(310,150,430,150)
+ +T(374,32,'1','','middle')+T(300,168,'2','','middle')+T(440,168,'3','','middle')
+ +T(320,92,'y₁₂','tred','end')+T(422,92,'y₁₃','tred','start')+T(370,170,'y₂₃','tred')
+ +T(30,205,'y_ij = y_i y_j / (y₁ + y₂ + y₃)','tred','start')+T(30,228,'Zero injection at o: Σ y_k (V_k − V_o) = 0,','','start')+T(30,248,'so V_o = Σ y_k V_k / Σ y_k.','','start');
+ return svg(520,262,b)})();

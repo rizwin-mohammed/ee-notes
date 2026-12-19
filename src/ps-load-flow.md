@@ -200,8 +200,34 @@ $$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_
 
 $$\begin{bmatrix}\Delta P\\\Delta Q\end{bmatrix}=\begin{bmatrix}J_1&J_2\\J_3&J_4\end{bmatrix}\begin{bmatrix}\Delta\delta\\\Delta\lvert V\rvert\end{bmatrix}$$
 
+:::why Where does $2n$ come from, if there are only $n$ buses?
+It is not the number of buses. It is the number of **numbers** that describe the network state. Every bus has **two** numbers, $\lvert V_i\rvert$ and $\delta_i$, so $n$ buses carry $2n$ numbers in total. The load flow does not solve for all of them, because some are already given. We subtract the given ones:
+
+| Bus type | $\lvert V\rvert$ | $\delta$ | Unknowns | Equations we write |
+|---|---|---|---|---|
+| Slack (1 bus) | given | given | 0 | none |
+| PV (m buses) | given | **unknown** | 1 ($\delta$) | 1 ($\Delta P$) |
+| PQ ($n-1-m$ buses) | **unknown** | **unknown** | 2 | 2 ($\Delta P$, $\Delta Q$) |
+
+1. Start with $2n$ numbers.
+2. The slack bus fixes two of them ($\lvert V\rvert$ and $\delta$): $2n-2$ left.
+3. Each PV bus fixes one more ($\lvert V\rvert$): $2n-2-m$ left.
+4. Count the equations the same way: $\Delta P$ at the $n-1$ non-slack buses, plus $\Delta Q$ at the $n-1-m$ PQ buses, which is $(n-1)+(n-1-m)=2n-2-m$.
+5. Unknowns = equations = $2n-2-m$, so the Jacobian is square. (A PV bus has no $\Delta Q$ equation because its $Q$ is free to take whatever value is needed to hold $\lvert V\rvert$.)
+:::
+
+**Example: 5 buses.** Bus 1 slack, buses 2 and 3 PV ($m=2$), buses 4 and 5 PQ. Unknowns: $\delta_2,\delta_3,\delta_4,\delta_5$ (4 angles) and $\lvert V_4\rvert,\lvert V_5\rvert$ (2 magnitudes), so $6=2\times5-2-2$. Equations: $\Delta P_2,\Delta P_3,\Delta P_4,\Delta P_5$ and $\Delta Q_4,\Delta Q_5$. The matrix equation is
+
+$$\begin{bmatrix}\Delta P_2\\\Delta P_3\\\Delta P_4\\\Delta P_5\\\Delta Q_4\\\Delta Q_5\end{bmatrix}=\underbrace{\begin{bmatrix}J_1\ (4\times4)&J_2\ (4\times2)\\J_3\ (2\times4)&J_4\ (2\times2)\end{bmatrix}}_{6\times6}\begin{bmatrix}\Delta\delta_2\\\Delta\delta_3\\\Delta\delta_4\\\Delta\delta_5\\\Delta\lvert V_4\rvert\\\Delta\lvert V_5\rvert\end{bmatrix}$$
+
+- $J_1$ has a row and a column for every non-slack bus, so it is $(n-1)\times(n-1)=4\times4$.
+- $J_2$ has a row for every non-slack bus but a column only for PQ buses: $(n-1)\times(n-1-m)=4\times2$. The PV buses (2, 3) have **no column** because their $\lvert V\rvert$ is not a variable, though their $P$ rows still appear.
+- $J_3$ has rows only for PQ buses: $(n-1-m)\times(n-1)=2\times4$.
+- $J_4$ is PQ buses only: $2\times2$.
+- The slack bus (1) never appears in any row or column. Its voltage is a fixed number that enters the formulas for the other buses' $P$ and $Q$.
+
 :::result Size of the Jacobian
-There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), so the matrix is $(2n-2-m)\times(2n-2-m)$.
+There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), so the matrix is $(2n-2-m)\times(2n-2-m)$. With no PV buses ($m=0$) it is $(2n-2)\times(2n-2)$; with every non-slack bus PV ($m=n-1$) it shrinks to $(n-1)\times(n-1)$, just $J_1$.
 :::
 
 ### 8.3 The Jacobian elements, derived

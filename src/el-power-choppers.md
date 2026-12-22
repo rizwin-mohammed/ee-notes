@@ -1,0 +1,140 @@
+# Power electronics: DC choppers
+
+A chopper turns a fixed DC voltage into a variable DC voltage by switching it on and off at high frequency. The average output is set by the **duty ratio** $D=t_{on}/T$, where $T=1/f$ is the switching period. For the devices see [devices and thyristors](el-power-devices.html); for AC to DC see [controlled rectifiers](el-power-rectifiers.html).
+
+## 1. Step-down (class A) chopper
+
+{{fig:pe_chopA|Class A chopper with R load (top) and with an R–L–E load in continuous conduction (bottom).}}
+
+:::derive R load
+1. During $t_{on}$ the switch connects the load to $V_s$: $v_o=V_s$. During $t_{off}$, $v_o=0$.
+2. $V_o=\dfrac1T\displaystyle\int_0^{t_{on}}V_s\,dt=\dfrac{t_{on}}TV_s=DV_s$
+3. $V_{rms}^2=\dfrac1T\displaystyle\int_0^{t_{on}}V_s^2\,dt=DV_s^2$, so $V_{rms}=\sqrt D\,V_s$.
+4. Input power equals output power (ideal switch): $V_sI_{s}=\dfrac{V_{rms}^2}R=\dfrac{DV_s^2}R$, and $I_s=DV_s/R$. The **equivalent input resistance** seen by the source is $R_{eq}=V_s/I_s=R/D$.
+:::
+
+:::why Why is $R_{eq}=R/D$ useful?
+Changing $D$ changes the apparent load resistance seen by the source without a lossy rheostat. This is how a DC motor in a traction drive is controlled with no resistor losses, and how a solar panel is held at its maximum-power point.
+:::
+
+:::derive R–L–E load, continuous current
+1. **Switch on** ($0\le t\le t_{on}$): $V_s=Ri+L\dfrac{di}{dt}+E$. With $\tau=L/R$ and $i(0)=I_{min}$: $i_1(t)=\dfrac{V_s-E}R\left(1-e^{-t/\tau}\right)+I_{min}e^{-t/\tau}$.
+2. At $t=t_{on}$ the current reaches $I_{max}$: $I_{max}=\dfrac{V_s-E}R\left(1-e^{-DT/\tau}\right)+I_{min}e^{-DT/\tau}$. (1)
+3. **Switch off**: the diode carries the current, so $0=Ri+L\dfrac{di}{dt}+E$. With $i(0')=I_{max}$ (new time origin): $i_2(t')=I_{max}e^{-t'/\tau}-\dfrac ER\left(1-e^{-t'/\tau}\right)$.
+4. At $t'=(1-D)T$ the current is back to $I_{min}$: $I_{min}=I_{max}e^{-(1-D)T/\tau}-\dfrac ER\left(1-e^{-(1-D)T/\tau}\right)$. (2)
+5. Solve (1) and (2): $I_{max}=\dfrac{V_s}R\,\dfrac{1-e^{-DT/\tau}}{1-e^{-T/\tau}}-\dfrac ER$ and $I_{min}=\dfrac{V_s}R\,\dfrac{e^{DT/\tau}-1}{e^{T/\tau}-1}-\dfrac ER$.
+6. Average output voltage $V_o=DV_s$ and average current $I_o=\dfrac{DV_s-E}R$.
+:::
+
+:::derive Ripple for high frequency ($T\ll\tau$)
+1. Averaged over a cycle the inductor voltage is zero, so the average voltage across $R$ and $E$ together equals the average output voltage $V_o=DV_s$.
+2. When the switch is on the inductor therefore sees $V_s-V_o=V_s(1-D)$, and the current rises almost linearly: $L\dfrac{\Delta I}{DT}=V_s(1-D)$.
+3. $\Delta I=\dfrac{V_s(1-D)DT}{L}=\dfrac{V_sD(1-D)}{fL}$.
+4. The ripple is largest at $D=0.5$: $\Delta I_{max}=\dfrac{V_s}{4fL}$.
+:::
+
+## 2. DC–DC converters: buck, boost, buck-boost
+
+All of these are analysed with one idea: in steady state the average voltage across an inductor over one cycle is zero (otherwise the current would grow without limit). This is **volt–second balance**.
+
+{{fig:pe_buckckt|The buck converter circuit.}}
+
+:::derive Buck converter (step-down)
+1. $S$ on: the inductor sees $V_s-V_o$ for time $DT$. $S$ off: diode conducts, inductor sees $-V_o$ for $(1-D)T$.
+2. Volt–second balance: $(V_s-V_o)DT-V_o(1-D)T=0$.
+3. $V_o=DV_s$ (always below $V_s$).
+4. Current ripple: $L\dfrac{\Delta I}{DT}=V_s-V_o=V_s(1-D)$, so $\Delta I=\dfrac{V_s D(1-D)}{fL}$.
+5. Capacitor ripple: the capacitor only receives the AC part of $i_L$ (a triangle of peak-to-peak $\Delta I$) while $i_L>I_o$. The area of the positive triangle above the average is $\Delta Q=\dfrac12\cdot\dfrac T2\cdot\dfrac{\Delta I}2=\dfrac{T\Delta I}8$.
+6. $\Delta V_c=\dfrac{\Delta Q}C=\dfrac{\Delta I}{8fC}=\dfrac{V_s D(1-D)}{8f^2LC}$.
+:::
+
+:::derive Boost converter (step-up)
+1. $S$ on: the diode is reverse biased, the inductor sees $V_s$ for $DT$. $S$ off: the inductor current flows into the load and the inductor sees $V_s-V_o$ for $(1-D)T$.
+2. Volt–second balance: $V_sDT+(V_s-V_o)(1-D)T=0$.
+3. $V_s=V_o(1-D)$, so $V_o=\dfrac{V_s}{1-D}$ (always above $V_s$).
+4. Input current ripple: $\Delta I=\dfrac{V_sDT}L=\dfrac{V_sD}{fL}$.
+5. Output voltage ripple: the capacitor supplies $I_o$ alone while the switch is on: $\Delta V_c=\dfrac{I_oDT}C=\dfrac{I_oD}{fC}=\dfrac{V_oD}{fRC}$.
+6. Input current $I_s=\dfrac{I_o}{1-D}$ (power balance $V_sI_s=V_oI_o$).
+:::
+
+:::derive Buck-boost converter (inverting)
+1. $S$ on: the inductor sees $V_s$ for $DT$; $S$ off: the inductor sees $V_o$ (negative, since the output is reversed) for $(1-D)T$.
+2. Volt–second balance: $V_sDT+V_o(1-D)T=0$.
+3. $V_o=-\dfrac{D}{1-D}V_s$. The output magnitude is below $V_s$ for $D<0.5$ and above it for $D>0.5$, with reversed polarity.
+4. $\Delta I=\dfrac{V_sD}{fL}$ and $\Delta V_c=\dfrac{I_oD}{fC}$.
+:::
+
+| Converter | $V_o$ | $\Delta I_L$ | $\Delta V_c$ |
+|---|---|---|---|
+| Buck | $DV_s$ | $\dfrac{V_sD(1-D)}{fL}$ | $\dfrac{\Delta I}{8fC}$ |
+| Boost | $\dfrac{V_s}{1-D}$ | $\dfrac{V_sD}{fL}$ | $\dfrac{I_oD}{fC}$ |
+| Buck-boost | $-\dfrac{DV_s}{1-D}$ | $\dfrac{V_sD}{fL}$ | $\dfrac{I_oD}{fC}$ |
+
+## 3. Continuous and discontinuous conduction
+
+{{fig:pe_ind3|Inductor current in continuous, critical and discontinuous conduction.}}
+
+:::derive Critical inductance of the buck converter
+1. At the boundary $I_{min}=0$, so the average inductor current (which equals $I_o$) is half the peak-to-peak ripple: $I_o=\dfrac{\Delta I}2$.
+2. $\dfrac{V_o}{R}=\dfrac{V_sD(1-D)}{2fL_c}$. Substitute $V_o=DV_s$: $\dfrac{DV_s}R=\dfrac{V_sD(1-D)}{2fL_c}$.
+3. $L_c=\dfrac{(1-D)R}{2f}$. For $L>L_c$ the current is continuous.
+:::
+
+:::derive Critical inductance of the boost and buck-boost converters
+1. Boost: the inductor current equals the input current $I_s=\dfrac{I_o}{1-D}=\dfrac{V_s}{(1-D)^2R}$ on average (since $V_o=\dfrac{V_s}{1-D}$ and $I_o=V_o/R$). Boundary: $I_s=\dfrac{\Delta I}2=\dfrac{V_sD}{2fL_c}$.
+2. So $\dfrac{V_s}{(1-D)^2R}=\dfrac{V_sD}{2fL_c}$, giving $L_c=\dfrac{D(1-D)^2R}{2f}$.
+3. Buck-boost: average inductor current $=I_s+|I_o|=\dfrac{I_o}{1-D}$ with $|I_o|=\dfrac{DV_s}{(1-D)R}$, so $I_L=\dfrac{DV_s}{(1-D)^2R}$. Boundary $I_L=\dfrac{V_sD}{2fL_c}$: $L_c=\dfrac{(1-D)^2R}{2f}$.
+:::
+
+| Converter | Critical inductance $L_c$ | Largest value over $D$ |
+|---|---|---|
+| Buck | $\dfrac{(1-D)R}{2f}$ | $\to R/2f$ as $D\to0$ |
+| Boost | $\dfrac{D(1-D)^2R}{2f}$ | $\dfrac{2R}{27f}$ at $D=\tfrac13$ |
+| Buck-boost | $\dfrac{(1-D)^2R}{2f}$ | $R/2f$ as $D\to0$ |
+
+In discontinuous conduction the gain depends on the load as well as on $D$, so the output regulation is poor; controllers prefer continuous mode.
+
+**Example.** Buck, $V_s=100$ V, $D=0.4$, $f=10$ kHz, $L=1$ mH, $C=100\ \mu$F, $R=5\ \Omega$. $V_o=40$ V, $I_o=8$ A. $\Delta I=\dfrac{100\times0.4\times0.6}{10^4\times10^{-3}}=2.4$ A, so $I_{max}=9.2$ A and $I_{min}=6.8$ A. $\Delta V_c=\dfrac{2.4}{8\times10^4\times10^{-4}}=0.30$ V. $L_c=\dfrac{0.6\times5}{2\times10^4}=150\ \mu$H $<1$ mH: continuous.
+
+**Example.** Boost, $V_s=12$ V, $D=0.5$: $V_o=24$ V. Buck-boost, $V_s=24$ V, $D=0.4$: $V_o=-\dfrac{0.4}{0.6}\times24=-16$ V.
+
+## 4. Source inductance and the other classes
+
+- **Effect of source inductance:** a chopper draws pulsed current, so a long supply lead (inductance $L_s$) causes voltage spikes when the switch opens. An input capacitor next to the chopper supplies the pulse; the input filter $L_sC$ must resonate well below the chopper frequency.
+- **Class B (step-up) chopper:** regenerates a DC motor's energy back to the source.
+- **Class C** (two-quadrant, current direction reverses, voltage fixed) and **Class D** (two switches, voltage can reverse but current cannot), **Class E** (four-quadrant, the full H-bridge).
+
+## 5. Commutated choppers (thyristor switches)
+
+An SCR in a chopper cannot be turned off by its gate, so a **commutation circuit** must reverse-bias it. The three classes:
+
+| Type | How the main SCR is turned off |
+|---|---|
+| Voltage commutated (Morgan) | A pre-charged capacitor is connected across the main SCR through an auxiliary SCR; its voltage reverse-biases the main SCR |
+| Current commutated | An LC circuit forces the main SCR current to reach zero by an oscillation superimposed on it |
+| Load commutated | The load itself (an underdamped $R$–$L$–$C$ or a motor's back-emf) makes the current oscillate to zero |
+
+:::derive Capacitor and circuit turn-off time (voltage commutation)
+1. After the auxiliary SCR fires, the capacitor (charged to $V_s$, polarity reversed relative to the main SCR) is connected across the main SCR and the load current $I_o$ discharges it.
+2. The load current is assumed constant, so the capacitor voltage goes from $-V_s$ to zero linearly: $v_C=-V_s+\dfrac{I_o}Ct$.
+3. The main SCR is held reverse biased until $v_C=0$: this is the circuit turn-off time $t_c=\dfrac{V_sC}{I_o}$.
+4. The condition $t_c>t_q$ (the SCR turn-off time) gives $C>\dfrac{I_ot_q}{V_s}$. With a safety factor, $C=\dfrac{I_o\,t_q\,\text{FOS}}{V_s}$.
+5. For the capacitor to be recharged in the right direction with an inductor $L$ in series, the resonant peak current must exceed $I_o$: $I_p=V_s\sqrt{C/L}>I_o$.
+:::
+
+## 6. Practice
+
+**1.** A chopper has $V_s=220$ V, $D=0.25$ and a resistive load $R=10\ \Omega$. Find $V_o$, $V_{rms}$ and $R_{eq}$. *Answer:* $55$ V; $\sqrt{0.25}\times220=110$ V; $R_{eq}=40\ \Omega$.
+
+**2.** A boost converter with $V_s=12$ V must give 36 V. *Answer:* $D=1-\dfrac{12}{36}=0.667$.
+
+**3.** A buck converter at $f=20$ kHz, $R=10\ \Omega$, $D=0.5$. Find the critical inductance. *Answer:* $L_c=\dfrac{0.5\times10}{2\times20\,000}=125\ \mu$H.
+
+**4.** $C$ for a voltage-commutated chopper with $V_s=200$ V, $I_o=50$ A, $t_q=20\ \mu$s, safety factor 2. *Answer:* $C=\dfrac{50\times40\times10^{-6}}{200}=10\ \mu$F.
+
+## Key points
+
+- Class A: $V_o=DV_s$, $R_{eq}=R/D$. Buck $DV_s$; boost $V_s/(1-D)$; buck-boost $-DV_s/(1-D)$. All from volt–second balance on the inductor.
+- Ripple: buck $\Delta I=\frac{V_sD(1-D)}{fL}$, $\Delta V_c=\frac{\Delta I}{8fC}$.
+- Critical $L$: buck $\frac{(1-D)R}{2f}$, boost $\frac{D(1-D)^2R}{2f}$, buck-boost $\frac{(1-D)^2R}{2f}$.
+- Voltage-commutated chopper: $t_c=V_sC/I_o\ge t_q$.

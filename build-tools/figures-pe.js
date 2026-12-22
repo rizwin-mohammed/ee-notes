@@ -230,3 +230,29 @@ exports.pe_quadrant=(()=>{let b=L(40,150,520,150)+L(280,20,280,280)+T(526,155,'V
  b+=q(290,30,'Quadrant I','converter 1 rectifies','tacc')+q(290,160,'Quadrant IV','converter 2 inverts','tred')+q(70,30,'Quadrant II','converter 1 inverts','tred')+q(70,160,'Quadrant III','converter 2 rectifies','tacc');
  b+=T(20,304,'Converter 1 carries I_o > 0 (quadrants I, II). Converter 2 carries I_o < 0 (III, IV).','','start');
  return svg(600,320,b)})();
+
+// ---- chopper figures
+exports.pe_chopA=(()=>{let b='';const D_=.4,T_=100;
+ let a=panel(60,40,460,95,0,300,-.15,1.25,'(a) Step-down chopper, R load: v_o is a chopped copy of V_s'),p=a.p;
+ b+=a.pre+path(Array.from({length:301},(_,i)=>{const x=i;return[p.X(x),p.Y((x%T_)<D_*T_?1:0)]}),'red')+L(p.X(0),p.Y(D_),p.X(300),p.Y(D_),'')+ticks(p,[[40,'t_on'],[100,'T'],[140,''],[200,'2T']],p.Y(-.15))
+  +T(540,60,'V_o = D V_s, D = t_on / T','tred','start')+T(540,82,'V_rms = √D V_s','tred','start')+T(540,104,'black line: V_o (average)','','start');
+ a=panel(60,200,460,110,0,300,6,10,'(b) R–L–E load, continuous current: the inductor smooths i_o into a ripple between I_min and I_max'),p=a.p;
+ const tau=60,Imin=7,Imax=9;
+ const ion=(Imax-Imin)/(1);b+=a.pre;
+ b+=path(Array.from({length:301},(_,i)=>{const x=i,ph=x%T_;let y;if(ph<D_*T_){y=Imin+(Imax-Imin)*(ph/(D_*T_))}else{y=Imax-(Imax-Imin)*((ph-D_*T_)/((1-D_)*T_))}return[p.X(x),p.Y(y)]}),'acc')
+  +L(p.X(0),p.Y(Imax),p.X(300),p.Y(Imax),dash)+L(p.X(0),p.Y(Imin),p.X(300),p.Y(Imin),dash)+T(p.X(305),p.Y(Imax)+4,'I_max','','start')+T(p.X(305),p.Y(Imin)+4,'I_min','','start')
+  +T(600,226,'on: i rises towards (V_s − E)/R','tacc','start')+T(600,248,'off: i decays through the diode','tacc','start')+T(600,276,'ripple ΔI = I_max − I_min','tred','start')+T(600,296,'≈ V_s D(1 − D) / (f L)','tred','start');
+ return svg(900,350,b)})();
+exports.pe_ind3=(()=>{let b='';const mk=(y0,title,fn,notes,ymax)=>{const a=panel(60,y0,400,90,0,300,-.1,ymax,title),p=a.p;
+  b+=a.pre+path(Array.from({length:301},(_,i)=>[p.X(i),p.Y(fn(i))]),'acc')+notes.map((s,i)=>T(500,y0+20+i*20,s[0],s[1]||'','start')).join('')};
+ const T_=100,D_=.5;
+ mk(40,'(a) Continuous: inductor current never reaches zero',x=>{const ph=x%T_;return 1+(ph<D_*T_?ph/T_:(D_*T_-(ph-D_*T_))/T_)*1.0},[['i_L rises during t_on, falls during t_off','' ],['volt–second balance holds: V_on t_on = V_off t_off','tred']],1.7);
+ mk(190,'(b) Boundary (critical) conduction: i_L just touches zero',x=>{const ph=x%T_;return ph<D_*T_?ph/T_*2:2*(1-(ph-D_*T_)/((1-D_)*T_))*D_},[['L = L_c : I_min = 0','tred'],['I_o = ΔI/2 at this boundary','']],1.2);
+ mk(340,'(c) Discontinuous: the current is zero for part of the cycle',x=>{const ph=x%T_;return ph<30?ph/T_*2.4:Math.max(0,.72-(ph-30)/T_*1.6)},[['L < L_c: the output is no longer D V_s','' ],['the converter gain now depends on the load','tred']],1.7);
+ return svg(900,470,b)})();
+exports.pe_buckckt=(()=>{let b='<g transform="translate(24 0)">'+L(40,60,120,60)+`<path d="M120 52L136 60L120 68" fill="none"/>`+L(40,60,40,150)+L(40,150,300,150)
+ +circ(40,105,14,'')+T(40,109,'V_s')+rect(120,46,34,28,'S')+L(154,60,200,60)+L(200,60,200,110)+`<path d="M192 110L208 110L200 126Z" fill="currentColor" stroke="none"/>`+L(192,126,208,126)+L(200,126,200,150)+T(218,124,'D','','start')
+ +L(200,60,230,60)+rect(230,46,70,28,'L')+L(300,60,360,60)+L(360,60,360,80)+rect(344,80,32,30,'C')+L(360,110,360,150)+L(360,60,420,60)+L(420,60,420,80)+rect(404,80,32,30,'R')+L(420,110,420,150)+L(300,150,420,150)
+ +T(250,24,'buck: S, diode D, inductor L, capacitor C','tacc')
+ +T(480,70,'V_o = D V_s','tred','start')+T(480,92,'S on: L charges, i_L rises','','start')+T(480,112,'S off: D conducts, i_L falls','','start')+T(480,140,'C only smooths the voltage; ΔV_c = ΔI/(8fC)','','start')+'</g>';
+ return svg(900,185,b)})();

@@ -1,5 +1,7 @@
 # Transformers
 
+> Full textbook-style derivations (EMF, tests, regulation, efficiency, autotransformer, multi-winding, open-delta, Scott, parallel operation, inrush, construction) are on [Transformers: textbook detail](em-transformers-detail.html).
+
 ## Conventions and symbols
 
 | Symbol | Meaning |

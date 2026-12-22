@@ -1,6 +1,6 @@
 # Power electronics
 
-> See also the textbook-style page [Power electronics: devices and thyristors](el-power-devices.html) (losses, diode recovery, SCR ratings, protection, strings, firing circuits, with derivations and figures).
+> See also the textbook-style page [Power electronics: devices and thyristors](el-power-devices.html) (losses, diode recovery, SCR ratings, protection, strings, firing circuits) and [controlled rectifiers](el-power-rectifiers.html) (all variants, overlap, dual converter), with derivations and figures.
 
 ## Conventions and symbols
 

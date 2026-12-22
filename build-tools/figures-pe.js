@@ -158,3 +158,75 @@ exports.pe_ff=(()=>{const p=P(60,26,400,190,0,180,1,6);const r=Math.PI/180;
  +T(p.X(60),p.Y(5),'narrow pulses: large form factor','tred','start')+T(60,250,'Form factor FF = I_rms / I_av. The datasheet gives the rms rating; I_av(rating) = I_rms(rating) / FF.','','start')
  +T(60,270,'Longer conduction (or a more inductive load) makes the wave flatter, so FF falls and the average rating rises.','','start');
  return svg(960,286,b)})();
+
+// ---- rectifier figures
+const D=Math.PI/180;
+const panel=(x0,y0,w,h,xa,xb,ya,yb,title)=>{const p=P(x0,y0,w,h,xa,xb,ya,yb);return {p,pre:T(x0,y0-8,title,'tacc','start')+p.axes('ωt','')+L(p.X(xa),p.Y(0),p.X(xb),p.Y(0),'stroke-opacity=".35"')}};
+const ticks=(p,xs,y0)=>xs.map(([x,s])=>L(p.X(x),y0-4,p.X(x),y0+4)+T(p.X(x),y0+17,s,'','middle')).join('');
+const sinf=x=>Math.sin(x*D);
+exports.pe_rect1ph=(()=>{
+ let b='';const al=60,phi=60,t=Math.tan(phi*D);
+ // solve beta
+ const g=B=>Math.sin((B-phi)*D)-Math.sin((al-phi)*D)*Math.exp(-(B-al)*D/t);let lo=180,hi=359;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(g(lo)*g(m)<=0)hi=m;else lo=m}const be=(lo+hi)/2;
+ const cur=x=>x<al||x>be?0:(sinf(x-phi)-Math.sin((al-phi)*D)*Math.exp(-(x-al)*D/t))/Math.sin(phi*D)*0.9;
+ let a=panel(60,40,460,100,0,540,-1.1,1.15,'(a) R load, α = 60°'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".35"')+path(Array.from({length:201},(_,i)=>{const x=540*i/200;return[p.X(x),p.Y(((x%360)>=al&&(x%360)<=180)?sinf(x):0)]}),'red')+ticks(p,[[60,'α'],[180,'π'],[360,'2π'],[420,'2π+α']],p.Y(-1.1));
+ b+=T(540,60,'v_o = v_s for α ≤ ωt ≤ π,','','start')+T(540,78,'zero otherwise','','start')+T(540,100,'V_o = V_m(1 + cos α) / 2π','tred','start');
+ a=panel(60,200,460,110,0,540,-1.1,1.15,'(b) R–L load (φ = 60°), α = 60°: current continues past π until β'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".35"')+path(Array.from({length:201},(_,i)=>{const x=540*i/200;const y=x%360;return[p.X(x),p.Y((y>=al&&y<=be)?sinf(x):0)]}),'red')+path(Array.from({length:201},(_,i)=>{const x=540*i/200;return[p.X(x),p.Y(cur(x%360))]}),'acc')+ticks(p,[[60,'α'],[180,'π'],[be,'β'],[360,'2π']],p.Y(-1.1));
+ b+=T(540,220,'red: v_o (goes negative from π to β)','tred','start')+T(540,238,'blue: i_o (starts at α, zero at β)','tacc','start')+T(540,262,'V_o = V_m(cos α − cos β) / 2π','tred','start')+T(540,282,'β > π; β from the transcendental equation','','start');
+ a=panel(60,370,460,100,0,540,-1.1,1.15,'(c) R–L load with a freewheeling diode: v_o clamped to zero at π'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".35"')+path(Array.from({length:201},(_,i)=>{const x=540*i/200;const y=x%360;return[p.X(x),p.Y((y>=al&&y<=180)?sinf(x):0)]}),'red')+ticks(p,[[60,'α'],[180,'π'],[360,'2π']],p.Y(-1.1));
+ b+=T(540,400,'V_o = V_m(1 + cos α) / 2π  (same as R load)','tred','start')+T(540,422,'the diode carries the load current from π to 2π + α','','start');
+ return svg(900,510,b)})();
+const wavefn=(f)=>(p,cls,xa,xb)=>path(Array.from({length:301},(_,i)=>{const x=xa+(xb-xa)*i/300;return[p.X(x),p.Y(f(x))]}),cls);
+exports.pe_fullconv=(()=>{let b='';
+ const pan=(y0,title,al,fo,notes)=>{const a=panel(60,y0,460,95,0,540,-1.15,1.2,title),p=a.p;
+  b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".3"')+wavefn(fo)(p,'red',0,540)+ticks(p,[[al,'α'],[180,'π'],[360,'2π']],p.Y(-1.15));
+  notes.forEach((s,i)=>b+=T(540,y0+16+i*20,s[0],s[1]||'','start'));};
+ const cont=al=>x=>{const y=((x-al)%180+180)%180+al;const k=Math.floor((x-al)/180);return k<0?0:(k%2?-1:1)*sinf(x)*(1)};
+ pan(40,'(a) Continuous current, α = 45° (rectifier): average voltage positive',45,cont(45),[['SCRs 1, 2 conduct from α to π + α;','' ],['then 3, 4 take over: v_o = −v_s','' ],['V_o = (2V_m/π) cos α','tred']]);
+ pan(175,'(b) Continuous current, α = 120° (inverter): average voltage negative',120,cont(120),[['same shape, but now the part of the','' ],['wave below the axis is the larger','' ],['V_o = (2V_m/π) cos α < 0','tred']]);
+ pan(310,'(c) Discontinuous (R load, α = 45°): v_o = 0 between π and π + α',45,x=>{const y=x%180,k=Math.floor(x/180);return (x>=45&&y>=45)?Math.abs(sinf(x)):0},[['current falls to zero at π','' ],['V_o = (V_m/π)(1 + cos α)','tred']]);
+ return svg(900,440,b)})();
+exports.pe_semiconv=(()=>{let b='';
+ const al=60;
+ let a=panel(60,40,460,95,0,540,-1.15,1.2,'(a) Full converter, L load, α = 60°'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".3"')+wavefn(x=>{const k=Math.floor((x-al)/180);return k<0?0:(k%2?-1:1)*sinf(x)})(p,'red',0,540)+ticks(p,[[al,'α'],[180,'π'],[360,'2π']],p.Y(-1.15))
+  +T(540,60,'v_o negative from π to π + α:','','start')+T(540,80,'the load returns energy to the supply','','start')+T(540,104,'V_o = (2V_m/π) cos α','tred','start');
+ a=panel(60,200,460,95,0,540,-1.15,1.2,'(b) Semi-converter (or SCRs + freewheeling diode), α = 60°'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,540).replace('<path','<path stroke-opacity=".3"')+wavefn(x=>{return (x>=al&&(x%180)>=al)?Math.abs(sinf(x)):0})(p,'red',0,540)+ticks(p,[[al,'α'],[180,'π'],[360,'2π']],p.Y(-1.15))
+  +T(540,220,'v_o never negative: the freewheel path','','start')+T(540,240,'(diode) clamps it to 0 from π to π + α','','start')+T(540,264,'V_o = (V_m/π)(1 + cos α)','tred','start')+T(540,284,'one-quadrant: α from 0 to π','','start');
+ return svg(900,330,b)})();
+exports.pe_3ph=(()=>{let b='';const v=(k,x)=>sinf(x-120*k);
+ const half=al=>x=>{const k=((Math.floor((x-30-al)/120)%3)+3)%3;return x<30+al?v(0,x)*0:v(k,x)};
+ const full=al=>x=>{const y=x-al;let mx=-9,mn=9;for(let k=0;k<3;k++){mx=Math.max(mx,v(k,y));mn=Math.min(mn,v(k,y))}return x<al+30?0:(mx-mn)/1.732*1.0};
+ const pan=(y0,title,fo,al,lab,notes,amp)=>{const a=panel(60,y0,460,100,0,540,-1.25,1.25,title),p=a.p;
+  b+=a.pre;for(let k=0;k<3;k++)b+=p.curve(x=>v(k,x),k?'acc':'acc',0,540).replace('<path','<path stroke-opacity=".28"');
+  b+=wavefn(fo)(p,'red',0,540)+ticks(p,[[90,'90°'],[210,'210°'],[330,'330°']],p.Y(-1.25));notes.forEach((s,i)=>b+=T(540,y0+18+i*20,s[0],s[1]||'','start'))};
+ pan(40,'(a) Three-phase half-wave, α = 30°: v_o follows the phase with the highest (delayed) voltage',half(30),30,'',[['phases a, b, c each conduct 120°','' ],['firing 30° after the natural point','' ],['V_o = (3√3 V_m / 2π) cos α','tred' ]]);
+ pan(190,'(b) Three-phase full converter, α = 0 (diode bridge): 6 pulses of line voltage (plotted in units of √3 V_m)',x=>full(0)(x),0,'',[['six pulses per cycle','' ],['peak = line peak √3 V_m','' ],['V_o = (3√3 V_m / π) cos α','tred' ]]);
+ pan(340,'(c) Three-phase full converter, α = 60°: still continuous (L load); boundary of continuous operation for R load',x=>{const y=x-60;let mx=-9,mn=9;for(let k=0;k<3;k++){mx=Math.max(mx,v(k,y));mn=Math.min(mn,v(k,y))}return x<90?0:(mx-mn)/1.732},60,'',[['pulse repeats every 60°','' ],['average falls to cos 60° = 0.5 of α = 0','' ],['α > 60°: v_o dips below zero','tred' ]]);
+ return svg(900,500,b)})();
+exports.pe_overlap=(()=>{let b='';const al=45,mu=22;
+ let a=panel(60,40,460,105,0,360,-1.15,1.2,'(a) Output voltage with source inductance (α = 45°, μ = 22°)'),p=a.p;
+ b+=a.pre+p.curve(x=>sinf(x),'acc',0,360).replace('<path','<path stroke-opacity=".3"')+wavefn(x=>{const y=x%180,k=Math.floor((x-al)/180);if(x<al)return 0;const yy=(x-al)%180;return yy<mu?0:(k%2?-1:1)*sinf(x)})(p,'red',0,360)+ticks(p,[[al,'α'],[al+mu,'α+μ'],[180,'π']],p.Y(-1.15))
+  +T(540,66,'During the overlap μ all four SCRs conduct,','','start')+T(540,86,'so v_o = 0 (the lost area).','','start')+T(540,110,'ΔV = 2ωL_s I_o / π','tred','start');
+ a=panel(60,200,460,105,0,360,-.1,1.35,'(b) Commutation of current from SCR pair 1–2 to pair 3–4'),p=a.p;
+ const c=al*D,den=Math.cos(c)-Math.cos(c+mu*D);
+ b+=a.pre+wavefn(x=>x<al?1:x>al+mu?0:1-(Math.cos(c)-Math.cos(x*D))/den)(p,'acc',0,200)+wavefn(x=>x<al?0:x>al+mu?1:(Math.cos(c)-Math.cos(x*D))/den)(p,'red',0,200)
+  +ticks(p,[[al,'α'],[al+mu,'α+μ']],p.Y(-.1))+T(p.X(10),p.Y(1.12),'i_T1','tacc','start')+T(p.X(120),p.Y(1.12),'i_T3','tred','start')
+  +T(540,230,'The current cannot change instantly through L_s,','','start')+T(540,250,'so it ramps over μ: i_c rises as (cos α − cos ωt).','','start')+T(540,276,'cos α − cos(α + μ) = 2ωL_s I_o / V_m','tred','start');
+ return svg(900,350,b)})();
+exports.pe_vo_alpha=(()=>{const p=P(60,30,340,200,0,180,-1.15,1.15);
+ let b=p.axes('α (deg)','V_o / V_o(α=0)')+L(p.X(0),p.Y(0),p.X(180),p.Y(0),'stroke-opacity=".4"')
+  +p.curve(x=>Math.cos(x*D),'acc',0,180)+p.curve(x=>(1+Math.cos(x*D))/2,'red',0,180)
+  +ticks(p,[[0,'0'],[90,'90°'],[180,'180°']],p.Y(-1.15)).replace(/y1="[^"]*"/g,m=>m);
+ b+=T(p.X(100),p.Y(-.75),'full converter: cos α','tacc','start')+T(p.X(60),p.Y(.85),'semi / half-wave: (1 + cos α)/2','tred','start')
+  +T(430,70,'α < 90°: rectifier','','start')+T(430,92,'α > 90°: inverter (full converter only;','','start')+T(430,112,'needs a source in the load to push current','','start')+T(430,132,'against the average voltage)','','start')+T(430,170,'semi and half-wave never go negative','tred','start');
+ return svg(760,285,b)})();
+exports.pe_quadrant=(()=>{let b=L(40,150,520,150)+L(280,20,280,280)+T(526,155,'V_o','','start')+T(284,16,'I_o','','start');
+ const q=(x,y,s1,s2,c)=>rect(x,y,200,100,'','',.0)+T(x+100,y+40,s1,c)+T(x+100,y+62,s2,'');
+ b+=q(290,30,'Quadrant I','converter 1 rectifies','tacc')+q(290,160,'Quadrant IV','converter 2 inverts','tred')+q(70,30,'Quadrant II','converter 1 inverts','tred')+q(70,160,'Quadrant III','converter 2 rectifies','tacc');
+ b+=T(20,304,'Converter 1 carries I_o > 0 (quadrants I, II). Converter 2 carries I_o < 0 (III, IV).','','start');
+ return svg(600,320,b)})();

@@ -1,5 +1,7 @@
 # DC machines
 
+> Step-by-step derivations with figures: [textbook detail page](em-dc-detail.html).
+
 ## Conventions and symbols
 
 | Symbol | Meaning |

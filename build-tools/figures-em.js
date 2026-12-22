@@ -166,3 +166,31 @@ exports.sy_vcurve=(()=>{const p=P(60,30,400,200,0,10,0,10);
   +L(p.X(5),p.Y(10),p.X(5.9),p.Y(2.5),dash)+T(p.X(5.2),p.Y(10.5),'unity pf locus','','middle')+T(p.X(.3),p.Y(.8),'lagging (under-excited)','','start')+T(p.X(9.9),p.Y(.8),'leading (over-excited)','','end')
   +T(480,70,'Motor, constant load, varying excitation:','','start')+T(480,96,'minimum I_a at unity pf;','','start')+T(480,118,'under-excited: lagging pf, over-excited: leading pf.','','start')+T(480,150,'Three curves = three loads.','tacc','start');
  return svg(900,265,b)})();
+
+// ---- DC machine figures
+exports.dc_ar=(()=>{const p=P(60,30,440,210,0,360,-1.5,1.5);const sg=x=>Math.sign(sinf(x));
+ const main=x=>sg(x)*Math.min(1,1.8*Math.abs(sinf(x))),tri=x=>.55*(2/Math.PI)*Math.asin(Math.sin((x-90)*D)),res=x=>Math.max(-1.2,Math.min(1.2,main(x)+tri(x)));
+ let b=p.axes('position round the air gap (electrical degrees)','B')+L(p.X(0),p.Y(0),p.X(360),p.Y(0),'stroke-opacity=".4"')+p.curve(main,'acc',0,360)+p.curve(tri,'',0,360)+p.curve(res,'red',0,360)
+  +T(p.X(15),p.Y(1.12),'N pole','','start')+T(p.X(195),p.Y(-1.12)+14,'S pole','','start')
+  +T(520,70,'blue: main field only: flat-topped','tacc','start')+T(520,94,'black: armature MMF alone: triangular,','','start')+T(520,114,'zero under the pole centre','','start')+T(520,144,'red: resultant, distorted and clipped','tred','start')+T(520,166,'by saturation: pole tip flux added at one tip','tred','start')+T(520,188,'is less than that removed at the other','tred','start')+T(520,218,'net flux falls; the neutral axis shifts','','start');
+ return svg(900,265,b)})();
+exports.dc_chars=(()=>{let b='';
+ let a=panel(60,40,260,150,0,1.2,0,2.4,'(a) Speed against armature current');let p=a.p;
+ b+=a.pre+p.curve(x=>1-.08*x,'acc',0,1.2)+p.curve(x=>.3+.7/(Math.max(x,.35)),'red',.35,1.2)+p.curve(x=>1.02-.05*x+.05*x*x,'',0,1.2)+T(p.X(1.22),p.Y(.9)-6,'shunt','tacc','start')+T(p.X(.45),p.Y(2.2),'series','tred','start')+T(p.X(1.22),p.Y(1.1)+10,'compound','','start');
+ a=panel(480,40,260,150,0,1.2,0,2,'(b) Torque against armature current');p=a.p;
+ b+=a.pre+p.curve(x=>x,'acc',0,1.2)+p.curve(x=>x*x,'red',0,1.2)+p.curve(x=>x*(.7+.3*x),'',0,1.2)+T(p.X(1.22),p.Y(1.0),'shunt ∝ Iₐ','tacc','start')+T(p.X(.5),p.Y(1.55),'series ∝ Iₐ² (unsaturated)','tred','start')+T(p.X(1.22),p.Y(1.35),'compound','','start')
+  +T(60,230,'Shunt: speed almost constant (flux fixed): constant-speed drives.','','start')+T(60,250,'Series: speed ∝ 1/Iₐ, high starting torque: traction; never run unloaded.','','start')+T(60,270,'Compound: between the two; cumulative gives high starting torque with a limited no-load speed.','','start');
+ return svg(900,290,b)})();
+exports.dc_comm=(()=>{const p=P(60,30,440,200,0,1,-1.2,1.2);
+ let b=p.axes('t / t_c','coil current / (I_a/A)')+L(p.X(0),p.Y(0),p.X(1),p.Y(0),'stroke-opacity=".4"')
+  +p.curve(x=>1-2*x,'acc',0,1)+p.curve(x=>x<.5?1-2*x*1.2*(1-.5*x):-1+(1-x)*.9,'red',0,1).replace('<path','<path stroke-opacity="0"')
+  +p.curve(x=>1-2*x+.5*Math.sin(Math.PI*x),'red',0,1)+p.curve(x=>1-2*x-.5*Math.sin(Math.PI*x),'',0,1)
+  +T(520,70,'blue: linear commutation (ideal: no sparking)','tacc','start')+T(520,94,'red: under-commutation (reactance voltage','tred','start')+T(520,114,'delays the reversal: spark at the trailing edge)','tred','start')+T(520,144,'black: over-commutation (too strong an','','start')+T(520,164,'interpole: spark at the leading edge)','','start');
+ return svg(900,265,b)})();
+exports.dc_buildup=(()=>{const p=P(60,30,420,200,0,10,0,10);const f=x=>9*(1-Math.exp(-x/2))+.5*Math.min(1,x/.2);
+ const ln=(m)=>L(p.X(0),p.Y(0),p.X(Math.min(10,10/m)),p.Y(Math.min(10,10*m)),'');
+ let b=p.axes('field current I_f','E_a (V)')+p.curve(f,'red',0,10)+ln(1.5)+L(p.X(0),p.Y(0),p.X(10/4.5),p.Y(10),dash)+ln(6.5)
+  +dot(p.X(5.6),p.Y(8.4))+T(p.X(5.8),p.Y(8.4)+22,'stable point','tred','start')+T(p.X(2.45),p.Y(9.6),'critical R_f','','start')+T(p.X(.65),p.Y(4.2),'R_f too high','','end')+T(p.X(10.1),p.Y(10*1.5/1.5*0+10*.15)+4,'R_f low: builds up','','start')
+  +T(p.X(.4),p.Y(.4)-4,'residual EMF','tacc','start')
+  +T(560,70,'Conditions for build-up:','tacc','start')+T(560,94,'1. residual magnetism present','','start')+T(560,114,'2. field MMF aids the residual flux','','start')+T(560,134,'3. R_f below the critical value','','start')+T(560,154,'4. speed above the critical speed','','start');
+ return svg(900,265,b)})();

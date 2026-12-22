@@ -1,5 +1,7 @@
 # Induction machines
 
+> Step-by-step derivations with figures: [textbook detail page](em-induction-detail.html).
+
 ## Conventions and symbols
 
 | Symbol | Meaning |

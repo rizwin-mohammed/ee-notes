@@ -1,5 +1,7 @@
 # Synchronous machines
 
+> Step-by-step derivations with figures: [textbook detail page](em-synchronous-detail.html).
+
 ## Conventions and symbols
 
 | Symbol | Meaning |

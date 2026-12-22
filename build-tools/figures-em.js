@@ -129,3 +129,40 @@ exports.im_capstart=(()=>{const cx=100,cy=130;let b=arr(cx,cy,cx+150,cy,'acc')+T
  +arr(cx,cy,cx+Math.cos(40*D)*110,cy-Math.sin(40*D)*110,'red')+T(cx+Math.cos(40*D)*110+6,cy-Math.sin(40*D)*110-4,'I_a','tred','start')
  +T(400,60,'Torque ∝ I_m I_a sin(angle between them)','','start')+T(400,86,'Maximum when I_m ⟂ I_a (90° apart)','tred','start')+T(400,112,'capacitor start: starting torque 3–4.5 T_fl','','start')+T(400,138,'split-phase: angle only 30–45°, T_st ≈ 1.5 T_fl','','start');
  return svg(800,200,b)})();
+
+// ---- synchronous machine figures
+exports.sy_pitch=(()=>{let b='<g transform="translate(60 0)">'+circ(110,100,70,'')+L(110,30,110,170,'stroke-opacity=".3"')+L(40,100,180,100,'stroke-opacity=".3"');
+ const a=150*D;b+=circ(110+70*Math.sin(0),100-70,5,'')+circ(110+70*Math.sin(a),100-70*Math.cos(a),5,'')+T(110,20,'coil side 1','','middle')+T(110+70*Math.sin(a)+10,100-70*Math.cos(a)+16,'coil side 2 (150°)','','start')+L(110,30,110+70*Math.sin(a),100-70*Math.cos(a),dash)+T(110,200,'coil span 150°: short by γ = 30°','tacc','middle');
+ const cx=360,cy=110;b+=arr(cx,cy,cx+120,cy,'acc')+T(cx+60,cy-8,'E₁','tacc','middle')+arr(cx,cy,cx+120*Math.cos(-30*D),cy-120*Math.sin(-30*D),'red')+T(cx+130*Math.cos(-30*D),cy+68,'E₂','tred','start')
+  +L(cx+120,cy,cx+120+120*Math.cos(-30*D),cy-120*Math.sin(-30*D),dash)+arr(cx,cy,cx+120+120*Math.cos(-30*D),cy-120*Math.sin(-30*D),'')+T(cx+120+120*Math.cos(-30*D)+6,cy+40,'E₁ + E₂','','start')
+  +'</g>'+T(60,240,'E_coil = 2E cos(γ/2),   K_c = 2E cos(γ/2) / 2E = cos(γ/2)','tred','start');
+ return svg(860,258,b)})();
+exports.sy_dist=(()=>{const m=4,g=20;let b='';let x=60,y=150;const pts=[[x,y]];
+ for(let k=0;k<m;k++){const a=(90-g*(k-(m-1)/2))*D*0;}
+ const R=130;const cx=260,cy=190;b+=circ(cx,cy,R,'')+T(cx,cy+R+20,'sum = 2R sin(mγ/2);  each coil = 2R sin(γ/2)','tred','middle')+T(cx,cy+R+42,'K_d = sin(mγ/2) / (m sin(γ/2))','tred','middle');
+ for(let k=0;k<m;k++){const a0=(90+g*m/2-g*k)*D,a1=(90+g*m/2-g*(k+1))*D;b+=arr(cx+R*Math.cos(a0),cy-R*Math.sin(a0),cx+R*Math.cos(a1),cy-R*Math.sin(a1),'acc')}
+ const a0=(90+g*m/2)*D,a1=(90-g*m/2)*D;b+=arr(cx+R*Math.cos(a0),cy-R*Math.sin(a0),cx+R*Math.cos(a1),cy-R*Math.sin(a1),'red')+T(cx,cy-R*Math.sin(a0)+22,'phasor sum','tred','middle')+T(cx,cy-30,'m coils, each γ apart (blue)','tacc','middle');
+ return svg(520,390,b)})();
+exports.sy_phasor=(()=>{let b='';const pan=(ox,oy,phi,title,sgn)=>{const V=110,I=60;let s=T(ox+60,oy-110,title,'tacc','middle');
+  s+=arr(ox,oy,ox+V,oy,'acc')+T(ox+V+4,oy+16,'V','tacc','start');
+  const ia=-sgn*phi; const ix=ox+I*Math.cos(ia*D),iy=oy-I*Math.sin(ia*D);s+=arr(ox,oy,ix,iy,'red')+T(ix+6,iy+(sgn>0?14:-6),'I','tred','start');
+  // Ef = V + jXs I  ; compute with Xs
+  const Xs=.8*60/60*0+1.1; const vx=V,vy=0;const jx=-Math.sin(ia*D)*I*Xs*1.0,jy=Math.cos(ia*D)*I*Xs*1.0; // j*I rotates +90 : (-Iy, Ix) in math coords
+  const ex=ox+vx+(-(Math.sin(ia*D)*I))*Xs*1.0*1.0+0,ey=oy-(Math.cos(ia*D)*I*Xs);
+  s+=arr(ox+V,oy,ex,ey,'red')+T((ox+V+ex)/2+8,(oy+ey)/2,'jIXs','tred','start')+arr(ox,oy,ex,ey,'acc')+T(ex-6,ey-8,'E_f','tacc','end');
+  return s};
+ b+=pan(40,150,37,'lagging (over-excited)',1)+pan(300,150,0.0001,'unity pf',1)+pan(560,150,37,'leading (under-excited)',-1);
+ b+=T(30,250,'Generator: E_f = V + I(R_a + jX_s).','','start')+T(30,272,'Lagging load needs E_f larger than V (positive regulation); leading load can give E_f < V.','','start');
+ return svg(820,290,b)})();
+exports.sy_power=(()=>{const p=P(60,30,420,200,0,180,-.9,1.7);const Xd=1,Xq=.6,Ef=1.5,V=1;
+ const ex=x=>V*Ef/Xd*sinf(x),rel=x=>V*V/2*(1/Xq-1/Xd)*sinf(2*x);
+ let b=p.axes('δ (deg)','P (pu)')+L(p.X(0),p.Y(0),p.X(180),p.Y(0),'stroke-opacity=".4"')+p.curve(ex,'acc',0,180)+p.curve(rel,'',0,180)+p.curve(x=>ex(x)+rel(x),'red',0,180)+p.curve(x=>V*Ef/Xd*sinf(x),'acc',0,0)
+  +T(p.X(95),p.Y(1.58)-6,'salient: total','tred','start')+T(p.X(100),p.Y(1.05)+14,'excitation power','tacc','start')+T(p.X(120),p.Y(.6),'reluctance power','','start')
+  +T(500,70,'P = (V E_f / X_d) sin δ + (V²/2)(1/X_q − 1/X_d) sin 2δ','tred','start')+T(500,96,'Round rotor: X_d = X_q → only the first term; P_max at 90°.','','start')+T(500,122,'Salient pole: maximum before 90°;','','start')+T(500,144,'the reluctance term exists even with E_f = 0.','','start')
+  +T(500,176,'Stability: dP/dδ > 0 (synchronising power).','tacc','start');
+ return svg(1040,265,b)})();
+exports.sy_vcurve=(()=>{const p=P(60,30,400,200,0,10,0,10);
+ let b=p.axes('field current I_f','armature current I_a')+p.curve(x=>3+.45*(x-5)**2,'red',1,9)+p.curve(x=>5+.5*(x-5.3)**2,'acc',1,9.5)+p.curve(x=>7+.4*(x-5.6)**2,'',1,9.5)
+  +L(p.X(5),p.Y(10),p.X(5.9),p.Y(2.5),dash)+T(p.X(5.2),p.Y(10.5),'unity pf locus','','middle')+T(p.X(.3),p.Y(.8),'lagging (under-excited)','','start')+T(p.X(9.9),p.Y(.8),'leading (over-excited)','','end')
+  +T(480,70,'Motor, constant load, varying excitation:','','start')+T(480,96,'minimum I_a at unity pf;','','start')+T(480,118,'under-excited: lagging pf, over-excited: leading pf.','','start')+T(480,150,'Three curves = three loads.','tacc','start');
+ return svg(900,265,b)})();

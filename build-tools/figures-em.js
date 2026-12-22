@@ -85,3 +85,47 @@ exports.tr_par=(()=>{let b=L(40,60,160,60)+L(40,160,160,160)+L(160,60,160,80)+re
  +arr(60,50,90,50,'red')+T(60,40,'I_L','tred','middle')+T(104,100,'I_A','tred','end')+T(184,100,'I_B','tred','end')
  +T(320,70,'I_A = I_L Z_B / (Z_A + Z_B)','tred','start')+T(320,96,'I_B = I_L Z_A / (Z_A + Z_B)','tred','start')+T(320,130,'Loading ∝ 1/Z (per-unit, own rating):','','start')+T(320,152,'the lowest-Z unit reaches full load first.','','start');
  return svg(660,200,b)})();
+
+// ---- induction machine figures
+exports.im_rotfield=(()=>{let b='';const th=[0,60,120,240];
+ th.forEach((t,k)=>{const cx=90+k*220,cy=120;b+=circ(cx,cy,60,'')+T(cx,cy-76,'ωt = '+t+'°','tacc','middle');
+  [[0,'a'],[120,'b'],[240,'c']].forEach(([a,n])=>{b+=L(cx,cy,cx+60*Math.cos(a*D),cy-60*Math.sin(a*D),'stroke-opacity=".35"')+T(cx+74*Math.cos(a*D),cy-74*Math.sin(a*D)+4,n,'','middle')});
+  const R=52;b+=arr(cx,cy,cx+R*Math.cos(t*D),cy-R*Math.sin(t*D),'red')});
+ b+=T(30,222,'ia = Im cos ωt, ib = Im cos(ωt − 120°), ic = Im cos(ωt − 240°). Add space vectors ia, ib, ic along axes a, b, c.','','start')
+  +T(30,244,'The resultant has constant magnitude 3Im/2 and its angle equals ωt: a field rotating at ω.','tred','start');
+ return svg(900,262,b)})();
+exports.im_circuit=(()=>{let b=L(30,60,80,60)+rect(80,44,50,32,'R₁')+rect(140,44,50,32,'X₁')+L(130,60,140,60)+L(190,60,230,60)+dot(230,60)
+ +L(230,60,230,80)+rect(212,80,36,36,'R_c')+L(230,116,230,170)+L(230,60,290,60)+L(290,60,290,80)+rect(272,80,36,36,'X_m')+L(290,116,290,170)+dot(290,60)
+ +L(290,60,330,60)+rect(330,44,50,32,'X₂′')+L(380,60,420,60)+rect(420,44,56,32,'R₂′')+L(476,60,520,60)+rect(520,44,76,32,'R₂′(1−s)/s')+L(596,60,620,60)+L(620,60,620,170)
+ +L(30,170,620,170)+L(30,60,30,170)+T(30,50,'V₁','tacc','start')
+ +T(30,205,'R₂′/s = R₂′ + R₂′(1−s)/s: the first part is the rotor copper loss, the second stands for the mechanical load.','tacc','start')+T(30,228,'Mechanical power P_d = 3 I₂′² R₂′ (1−s)/s','tred','start');
+ return svg(680,245,b)})();
+exports.im_power=(()=>{const bx=(x,y,w,h,t,c)=>rect(x,y,w,h,'','',c||0)+T(x+w/2,y+h/2+5,t,'','middle');
+ let b=bx(20,60,110,50,'P_in (stator)')+arr(130,85,170,85,'acc')+bx(170,60,110,50,'P_g (air gap)')+arr(280,85,320,85,'acc')+bx(320,60,110,50,'P_d = (1−s)P_g')+arr(430,85,470,85,'acc')+bx(470,60,110,50,'P_out (shaft)')
+ +arr(75,110,75,160,'red')+T(75,176,'stator Cu + core','tred','middle')+arr(375,110,375,160,'red')+T(375,176,'rotor Cu = s P_g','tred','middle')+arr(525,110,525,160,'red')+T(525,176,'friction + windage','tred','middle')
+ +T(30,214,'P_g : P_cu(rotor) : P_d = 1 : s : (1 − s)      T = P_g / ω_s = P_d / ω_m','tacc','start');
+ return svg(620,240,b)})();
+exports.im_torque=(()=>{const p=P(60,30,440,200,0,1,0,1.15);const Tm=1;
+ const f=sm=>s=>2*Tm/(s/sm+sm/s);
+ let b=p.axes('slip s  (1 = standstill, 0 = synchronous speed)','T / T_max')+p.curve(f(.2),'red',.001,1)+p.curve(f(.5),'acc',.001,1)+p.curve(f(1),'',.001,1)
+  +T(p.X(.2),p.Y(1)-8,'R₂ small','tred','middle')+T(p.X(.5),p.Y(1)-8,'R₂ larger','tacc','middle')+T(p.X(.98),p.Y(f(1)(1))-8,'R₂′ = X₂′ : T_st = T_max','','end')
+  +L(p.X(.2),p.Y(0),p.X(.2),p.Y(1),dash)+T(p.X(.2),p.Y(0)+18,'s_m = R₂′/X₂′','','middle')+T(p.X(.08),p.Y(.12),'stable','tacc','middle')+T(p.X(.62),p.Y(.12),'unstable (for a constant-torque load)','','middle')
+  +T(520,70,'Maximum torque does not depend on R₂;','','start')+T(520,92,'the slip at which it occurs does.','','start')+T(520,128,'T = 2T_max / (s/s_m + s_m/s)','tred','start')+T(520,150,'T_max = 3V₁² / (2ω_s X₂′)','tred','start');
+ return svg(900,275,b)})();
+exports.im_vf=(()=>{const p=P(60,30,440,200,0,1.1,0,1.2);
+ const T_=(fr)=>n=>{const s=(fr-n)/fr,sm=.12/fr;return (s<=0||s>1.6)?0:2/(s/sm+sm/s)};
+ let b=p.axes('speed N / N_s(50 Hz)','T / T_max')+p.curve(T_(1),'red',0,1)+p.curve(T_(.75),'acc',0,.75)+p.curve(T_(.5),'',0,.5)+L(p.X(0),p.Y(1),p.X(1.1),p.Y(1),dash)
+  +T(520,70,'Constant V/f (below base speed):','','start')+T(520,92,'flux constant, T_max constant,','','start')+T(520,114,'curve shifts left, parallel.','','start')
+  +T(520,150,'Above base speed V cannot rise:','tred','start')+T(520,172,'flux falls, T_max ∝ 1/f²','tred','start');
+ return svg(900,275,b)})();
+exports.im_ddf=(()=>{const p=P(60,30,440,200,0,2,-1.1,1.1);const Tf=s=>2/(s/.3+.3/s);
+ let b=p.axes('s','T')+L(p.X(0),p.Y(0),p.X(2),p.Y(0),'stroke-opacity=".4"')
+  +p.curve(s=>s<=.002?0:Tf(s),'acc',.002,2)+p.curve(s=>(2-s)<=.002?0:-Tf(2-s),'',.002,2)+p.curve(s=>(s<.002||2-s<.002)?0:Tf(s)-Tf(2-s),'red',.002,1.998)
+  +dot(p.X(1),p.Y(0))+T(p.X(1),p.Y(0)+18,'s = 1: T_f = T_b, net T = 0','','middle')
+  +T(520,70,'blue: forward field torque T_f','tacc','start')+T(520,92,'black: backward field torque T_b','','start')+T(520,114,'red: net torque T = T_f − T_b','tred','start')+T(520,150,'zero at standstill: no self-start;','','start')+T(520,172,'given a push, it runs in either direction.','','start');
+ return svg(900,275,b)})();
+exports.im_capstart=(()=>{const cx=100,cy=130;let b=arr(cx,cy,cx+150,cy,'acc')+T(cx+154,cy+4,'V','tacc','start')
+ +arr(cx,cy,cx+Math.cos(-50*D)*110,cy-Math.sin(-50*D)*110,'red')+T(cx+Math.cos(-50*D)*110+6,cy+Math.sin(50*D)*110+14,'I_m','tred','start')
+ +arr(cx,cy,cx+Math.cos(40*D)*110,cy-Math.sin(40*D)*110,'red')+T(cx+Math.cos(40*D)*110+6,cy-Math.sin(40*D)*110-4,'I_a','tred','start')
+ +T(400,60,'Torque ∝ I_m I_a sin(angle between them)','','start')+T(400,86,'Maximum when I_m ⟂ I_a (90° apart)','tred','start')+T(400,112,'capacitor start: starting torque 3–4.5 T_fl','','start')+T(400,138,'split-phase: angle only 30–45°, T_st ≈ 1.5 T_fl','','start');
+ return svg(800,200,b)})();

@@ -256,3 +256,40 @@ exports.pe_buckckt=(()=>{let b='<g transform="translate(24 0)">'+L(40,60,120,60)
  +T(250,24,'buck: S, diode D, inductor L, capacitor C','tacc')
  +T(480,70,'V_o = D V_s','tred','start')+T(480,92,'S on: L charges, i_L rises','','start')+T(480,112,'S off: D conducts, i_L falls','','start')+T(480,140,'C only smooths the voltage; ΔV_c = ΔI/(8fC)','','start')+'</g>';
  return svg(900,185,b)})();
+
+// ---- inverter figures
+exports.pe_inv1ph=(()=>{let b='';
+ let a=panel(60,40,420,90,0,720,-1.3,1.3,'(a) Full-bridge inverter, square-wave: v_o = ±V_s'),p=a.p;
+ const sq=x=>(x%360)<180?1:-1;
+ b+=a.pre+path(Array.from({length:721},(_,i)=>[p.X(i),p.Y(sq(i))]),'red')+p.curve(x=>4/Math.PI*sinf(x),'acc',0,720).replace('<path','<path stroke-opacity=".6"')+ticks(p,[[180,'π'],[360,'2π'],[540,'3π']],p.Y(-1.3))
+  +T(500,60,'v_o = Σ (4V_s / nπ) sin nωt, n = 1, 3, 5 …','tred','start')+T(500,84,'blue: the fundamental, peak 4V_s/π = 1.273 V_s','tacc','start')+T(500,108,'rms of v_o is V_s; of the fundamental 0.9 V_s','','start');
+ const hb=y0=>{const q=P(60,y0,420,90,0,13,0,1.1);return q};
+ const q=P(60,190,420,110,0,13,0,1.15);
+ b+=T(60,180,'(b) Harmonic amplitudes relative to the fundamental: 1/n, odd only','tacc','start')+q.axes('n','');
+ for(let n=1;n<=11;n+=2){b+=L(q.X(n),q.Y(0),q.X(n),q.Y(1/n),'stroke-width="6" class="acc"')+T(q.X(n),q.Y(0)+17,String(n))}
+ b+=T(500,215,'Third harmonic is 33 %, fifth 20 %,','','start')+T(500,237,'seventh 14 %.','','start')+T(500,265,'THD of the square wave = 48.3 %','tred','start');
+ return svg(900,340,b)})();
+exports.pe_inv3ph=(()=>{let b='';const sq=(x,w)=>{const y=((x%360)+360)%360;return y<w?1:0};
+ const pan=(y0,title,w,notes)=>{const a=panel(60,y0,420,150,0,360,-1.35,1.35,title),p=a.p;
+  const ph=k=>x=>sq(x-120*k,w)*1;
+  b+=a.pre;
+  [0,1,2].forEach(k=>{const off=[0,0,0][k];b+=path(Array.from({length:361},(_,i)=>[p.X(i),p.Y(.15+ph(k)(i)*.25+(2-k)*.0)+(k-1)*-0+0]),'')});
+  return {a,p}};
+ // simpler: draw three gate-conduction bars + phase voltage
+ const draw=(y0,title,w,notes)=>{const a=panel(60,y0,420,95,0,360,.3,1.3,title),p=a.p;b+=a.pre;
+  [0,1,2].forEach(k=>{const base=1.15-.28*k;b+=path(Array.from({length:721},(_,i)=>{const x=i/2;return[p.X(x),p.Y(base-.2+(((x-120*k)%360+360)%360<w?.2:0))]}),k==0?'red':k==1?'acc':'')+T(p.X(364),p.Y(base-.1),'S'+(k*2+1),'','start')});
+  // line voltage vab approx: top/bottom switch state
+  const van=x=>{let t=0;[0,1,2].forEach(k=>{});return 0};
+  notes.forEach((s,i)=>b+=T(560,y0+20+i*20,s[0],s[1]||'','start'));return p};
+ draw(40,'(a) 180° conduction: each switch conducts for 180°, three switches on at any time',180,[['upper switches S1, S3, S5 shown;','' ],['lower ones are their complements','' ],['V_L(rms) = √(2/3) V_s = 0.816 V_s','tred'],['V_ph(rms) = √2 V_s / 3 = 0.471 V_s','tred']]);
+ draw(170,'(b) 120° conduction: each switch conducts for 120°, two on at any time',120,[['a 60° gap between one switch turning','' ],['off and the next on prevents shoot-through','' ],['V_L(rms) = V_s / √2 = 0.707 V_s','tred'],['V_ph(rms) = V_s / √6 = 0.408 V_s','tred']]);
+ return svg(900,310,b)})();
+exports.pe_pwm=(()=>{let b='';
+ const a=panel(60,40,420,130,0,360,-1.3,1.3,'(a) Sinusoidal PWM: compare a sine reference with a triangular carrier'),p=a.p;
+ const tri=x=>{const t=((x/30)%1+1)%1;return t<.5?-1+4*t:3-4*t};
+ const ref=x=>.8*sinf(x);
+ b+=a.pre+path(Array.from({length:721},(_,i)=>[p.X(i/2),p.Y(tri(i/2))]),'').replace('<path','<path stroke-opacity=".5"')+p.curve(ref,'acc',0,360);
+ const q=panel(60,230,420,70,0,360,-1.3,1.3,'(b) Output: +V_s when reference > carrier, −V_s otherwise');
+ b+=q.pre+path(Array.from({length:1441},(_,i)=>{const x=i/4;return[q.p.X(x),q.p.Y(ref(x)>tri(x)?1:-1)]}),'red')
+  +T(500,64,'M = A_r / A_c  (modulation index)','tred','start')+T(500,88,'fundamental peak = M V_s (M ≤ 1)','tred','start')+T(500,112,'carrier ratio N = f_c / f_o = 12 here','','start')+T(500,136,'harmonics move up to f_c and its multiples','','start')+T(500,160,'so a small filter removes them','','start');
+ return svg(900,330,b)})();

@@ -173,6 +173,8 @@ Add the currents as **phasors**. State whether each load's power factor is refer
 
 **Example.** Single-phase, loop impedance $0.2+j0.1$ mΩ/m (so $0.04+j0.02$ Ω per 200 m). At 200 m a load of 100 A at 0.8 lagging; at 400 m a load of 50 A at unity pf (both referred to the source voltage).
 
+*Do not double the impedance.* The figure given is the **loop** impedance, which already counts both the outgoing and the return conductor. If the data gave the impedance of **one** conductor ($0.1+j0.05$ mΩ/m), you would double it to get the loop value used here. For a three-phase balanced load there is no return current, so you use the per-phase (single-conductor) impedance and no doubling.
+
 1. $I_1=100(0.8-j0.6)=80-j60$ A, $I_2=50$ A
 2. Section 1 (0–200 m) carries $I_1+I_2=130-j60$ A. Drop $=(130-j60)(0.04+j0.02)=5.2+j2.6-j2.4+1.2=6.4+j0.2$ V.
 3. Section 2 (200–400 m) carries 50 A. Drop $=50(0.04+j0.02)=2+j1$ V.

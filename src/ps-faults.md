@@ -98,40 +98,174 @@ Y–Δ (standard): positive sequence on the HV side leads LV by 30°; negative s
 
 ## Unsymmetrical faults
 
-### Line to ground (a–g)
+This section derives, for every fault type, three things in full: the **sequence currents**, the **sequence voltages** $V_0,V_1,V_2$ at the fault point, and the resulting **phase currents and voltages**. The plan is the same each time:
 
-Conditions: $I_b=I_c=0$, $V_a=Z_fI_a$.
+1. Write the **boundary conditions** of the fault in phase quantities (what is true of $I_a,I_b,I_c,V_a,V_b,V_c$).
+2. Convert them to sequence quantities with the transformation.
+3. Connect the three sequence networks so that those sequence relations hold.
+4. Solve for $I_1$, then get $I_2,I_0$, then $V_0,V_1,V_2$, then go back to phase quantities.
 
-:::derive Derivation
-1. LG fault on phase a: $I_b=I_c=0$
-2. Inverse transform: $I_0=I_1=I_2=I_a/3$
-3. Equal currents: networks in series
-4. Voltage: $V_a=V_0+V_1+V_2=Z_fI_a$
-5. So $V_0+V_1+V_2=3Z_fI_1$
+### 1. Tools used in every derivation
+
+{{fig:flt_circuits|The three unsymmetrical faults, with their boundary conditions. G is the generator (or the Thevenin source at the fault point).}}
+
+**Transformation** (phase $a$ is the reference, $a=1\angle120^\circ$, $1+a+a^2=0$):
+
+$$I_a=I_0+I_1+I_2,\quad I_b=I_0+a^2I_1+aI_2,\quad I_c=I_0+aI_1+a^2I_2$$
+$$I_0=\tfrac13(I_a+I_b+I_c),\quad I_1=\tfrac13(I_a+aI_b+a^2I_c),\quad I_2=\tfrac13(I_a+a^2I_b+aI_c)$$
+
+The same relations hold for the voltages $V_a,V_b,V_c\leftrightarrow V_0,V_1,V_2$. Useful values: $a^2-a=-j\sqrt3$, $a-a^2=j\sqrt3$, $a^2+a=-1$.
+
+:::derive The three sequence-network equations at the fault point F
+1. Before the fault the system is balanced and symmetrical: only a positive-sequence voltage $E$ (the pre-fault voltage at F) exists. There is no negative or zero-sequence source.
+2. Look into the positive-sequence network from F. It is a Thevenin source $E$ in series with $Z_1$. Let $I_1$ flow **out of** the network into the fault. Then the voltage at F is the EMF minus the drop: $V_1=E-I_1Z_1$.
+3. The negative-sequence network has no source. A current $I_2$ flowing out of it into the fault produces a voltage drop **below** the neutral: $V_2=-I_2Z_2$.
+4. The zero-sequence network also has no source: $V_0=-I_0Z_0$. Here $Z_0$ includes three times any neutral impedance, $Z_0=Z_{0,gen}+3Z_n+\dots$ (the three zero-sequence currents flow together in the neutral, so the neutral sees $3I_0$ and drops $3I_0Z_n$).
+5. Summary used below: $\boxed{V_1=E-I_1Z_1,\quad V_2=-I_2Z_2,\quad V_0=-I_0Z_0}$
 :::
+
+### 2. Line to ground fault (phase a to ground through $Z_f$)
+
+**Boundary conditions:** the healthy phases carry no current, $I_b=0$, $I_c=0$, and the faulted phase voltage equals the drop across the fault impedance, $V_a=Z_fI_a$.
+
+:::derive Sequence currents
+1. $I_0=\tfrac13(I_a+0+0)=\dfrac{I_a}3$
+2. $I_1=\tfrac13(I_a+a\cdot0+a^2\cdot0)=\dfrac{I_a}3$
+3. $I_2=\tfrac13(I_a+0+0)=\dfrac{I_a}3$
+4. So $I_0=I_1=I_2=\dfrac{I_a}3$, and $I_a=3I_1$.
+:::
+
+:::derive Fault current from the voltage condition
+1. $V_a=V_0+V_1+V_2$ (first row of the transformation).
+2. The condition is $V_a=Z_fI_a=3Z_fI_1$. So $V_0+V_1+V_2=3Z_fI_1$.
+3. Substitute the network equations with $I_0=I_1=I_2$: $-I_1Z_0+(E-I_1Z_1)-I_1Z_2=3Z_fI_1$.
+4. Collect $I_1$: $E=I_1(Z_0+Z_1+Z_2+3Z_f)$.
+5. $I_1=\dfrac{E}{Z_0+Z_1+Z_2+3Z_f}$ and fault current $I_f=I_a=3I_1=\dfrac{3E}{Z_0+Z_1+Z_2+3Z_f}$.
+:::
+
+:::derive Sequence voltages and phase voltages at the fault
+1. $V_0=-I_1Z_0$ (negative, because the zero-sequence network has no source).
+2. $V_2=-I_1Z_2$.
+3. $V_1=E-I_1Z_1$. Using $E=I_1(Z_0+Z_1+Z_2+3Z_f)$: $V_1=I_1(Z_0+Z_2+3Z_f)$.
+4. Check: $V_0+V_1+V_2=I_1(-Z_0-Z_2+Z_0+Z_2+3Z_f)=3Z_fI_1=Z_fI_a$ ✓. For a **solid** fault ($Z_f=0$): $V_a=0$ ✓.
+5. Phase $b$: $V_b=V_0+a^2V_1+aV_2=I_1\left[-Z_0+a^2(Z_0+Z_2+3Z_f)-aZ_2\right]$. For $Z_f=0$: $V_b=I_1\left[(a^2-1)Z_0+(a^2-a)Z_2\right]$.
+6. Phase $c$: $V_c=V_0+aV_1+a^2V_2=I_1\left[-Z_0+a(Z_0+Z_2+3Z_f)-a^2Z_2\right]$. For $Z_f=0$: $V_c=I_1\left[(a-1)Z_0+(a-a^2)Z_2\right]$.
+7. Line-to-line voltages: $V_{bc}=V_b-V_c=(a^2-a)(V_1-V_2)=-j\sqrt3(V_1-V_2)$. The zero-sequence cancels in every line voltage.
+:::
+
+{{fig:flt_nets|How the sequence networks are joined for each fault. Each connection is exactly the set of relations derived above.}}
 
 {{fig:seqlg|LG fault: series connection.}}
 
-$$I_f=\frac{3E}{Z_1+Z_2+Z_0+3Z_f+3Z_n}$$
+$$I_f=\frac{3E}{Z_1+Z_2+Z_0+3Z_f}\qquad\text{(older form, with the generator's own }Z_0\text{ and the neutral impedance shown separately: }Z_0\to Z_0+3Z_n\text{)}$$
 
-### Line to line (b–c)
+:::why Why does the zero-sequence network come in series with the other two?
+Because the three sequence currents are equal ($I_0=I_1=I_2$), the same current flows through all three networks, and the three terminal voltages add up to the fault drop $3Z_fI_1$. Elements that carry the same current and whose voltages add are in series.
+:::
 
-$I_a=0$, $I_b=-I_c$, $V_b-V_c=Z_fI_b$, giving $I_0=0$, $I_1=-I_2$.
+### 3. Line to line fault (between b and c, through $Z_f$)
 
-{{fig:seqll|LL fault: positive and negative in parallel.}}
+**Boundary conditions:** no current in phase $a$, $I_a=0$; the current leaving $b$ enters $c$: $I_b=-I_c$; the voltage across the fault: $V_b-V_c=Z_fI_b$. There is no path to earth.
 
-$$I_f=\frac{\sqrt3\,E}{Z_1+Z_2+Z_f}\quad(\text{magnitude})$$
+:::derive Sequence currents
+1. $I_0=\tfrac13(I_a+I_b+I_c)=\tfrac13(0+I_b-I_b)=0$. (No earth path, no zero-sequence current.)
+2. $I_1=\tfrac13(I_a+aI_b+a^2I_c)=\tfrac13(aI_b-a^2I_b)=\dfrac{(a-a^2)}3I_b=\dfrac{j\sqrt3}3I_b=\dfrac{jI_b}{\sqrt3}$
+3. $I_2=\tfrac13(I_a+a^2I_b+aI_c)=\tfrac13(a^2-a)I_b=\dfrac{-j\sqrt3}3I_b=-\dfrac{jI_b}{\sqrt3}$
+4. Comparing steps 2 and 3: $I_2=-I_1$. Also $I_b=\dfrac{\sqrt3}{j}I_1=-j\sqrt3I_1$ and $I_c=-I_b=+j\sqrt3I_1$.
+:::
 
-### Double line to ground (b–c–g)
+:::derive Fault current from the voltage condition
+1. $V_b-V_c=(V_0+a^2V_1+aV_2)-(V_0+aV_1+a^2V_2)=(a^2-a)(V_1-V_2)=-j\sqrt3(V_1-V_2)$. (The zero-sequence voltage drops out.)
+2. The condition says $V_b-V_c=Z_fI_b=Z_f(-j\sqrt3I_1)$.
+3. Equate: $-j\sqrt3(V_1-V_2)=-j\sqrt3Z_fI_1$, so $V_1-V_2=Z_fI_1$.
+4. Substitute the network equations with $I_2=-I_1$: $V_1=E-I_1Z_1$ and $V_2=-I_2Z_2=+I_1Z_2$. Then $E-I_1Z_1-I_1Z_2=Z_fI_1$.
+5. $I_1=\dfrac{E}{Z_1+Z_2+Z_f}$, $\;I_2=-I_1$, $\;I_0=0$.
+6. Fault current: $I_b=-j\sqrt3I_1$, so $\lvert I_b\rvert=\lvert I_c\rvert=\dfrac{\sqrt3E}{\lvert Z_1+Z_2+Z_f\rvert}$ and $I_a=0$.
+:::
 
-All three networks in **parallel**:
+:::derive Sequence voltages and phase voltages at the fault
+1. **Zero sequence:** $V_0=-I_0Z_0=0$. A line-to-line fault has no zero-sequence voltage and no zero-sequence current, so the zero-sequence network is not involved at all.
+2. **Negative sequence:** $V_2=-I_2Z_2=I_1Z_2$.
+3. **Positive sequence:** $V_1=E-I_1Z_1$. Use $E=I_1(Z_1+Z_2+Z_f)$: $V_1=I_1(Z_2+Z_f)$. Note $V_1-V_2=I_1Z_f$ ✓ (step 3 above).
+4. Phase $a$: $V_a=V_0+V_1+V_2=I_1(2Z_2+Z_f)$. For $Z_f=0$: $V_a=2I_1Z_2=\dfrac{2Z_2}{Z_1+Z_2}E$. If $Z_1=Z_2$ this equals $E$: the **healthy phase voltage is unchanged**.
+5. Phase $b$: $V_b=V_0+a^2V_1+aV_2=I_1\left[a^2(Z_2+Z_f)+aZ_2\right]=I_1\left[(a^2+a)Z_2+a^2Z_f\right]=I_1\left[-Z_2+a^2Z_f\right]$.
+6. Phase $c$: $V_c=V_0+aV_1+a^2V_2=I_1\left[a(Z_2+Z_f)+a^2Z_2\right]=I_1\left[-Z_2+aZ_f\right]$.
+7. For a **solid** fault: $V_b=V_c=-I_1Z_2=-\dfrac{V_a}2$. The two faulted phases sit at the same voltage (they are joined) equal to **minus half of the healthy phase voltage**.
+8. Check the voltage condition: $V_b-V_c=I_1Z_f(a^2-a)=-j\sqrt3Z_fI_1=Z_fI_b$ ✓.
+:::
 
-$$I_1=\frac{E}{Z_1+Z_2\parallel(Z_0+3Z_f)},\qquad I_0=-I_1\frac{Z_2}{Z_2+Z_0+3Z_f},\qquad I_f=3I_0$$
+{{fig:seqll|LL fault: positive and negative networks connected back to back, with $Z_f$ in the loop.}}
 
-:::derive
+:::why Why "in parallel" and "in a loop" are the same thing here
+The usual diagram joins the terminals of the positive and negative networks (with $Z_f$ between them). Only the positive network contains a source, so the current drives round the loop $E\to Z_1\to Z_f\to Z_2\to$ back. The loop equation is $E=I_1(Z_1+Z_f+Z_2)$, which is the formula derived above. "Parallel" refers to how the terminals are joined; the current path is a single loop.
+:::
+
+### 4. Double line to ground fault (b and c joined, then to ground through $Z_f$)
+
+**Boundary conditions:** $I_a=0$; the faulted phases are at the same voltage, $V_b=V_c$; and both equal the drop of the total earth current through $Z_f$: $V_b=V_c=Z_f(I_b+I_c)$.
+
+:::derive Relations between sequence quantities
+1. $I_a=0$ gives $I_0+I_1+I_2=0$. (a)
+2. $V_b=V_c$: $V_b-V_c=(a^2-a)(V_1-V_2)=0$, so $V_1=V_2$. (b)
+3. $V_b=V_0+a^2V_1+aV_2=V_0+(a^2+a)V_1=V_0-V_1$ (using $V_2=V_1$ and $a^2+a=-1$).
+4. $I_b+I_c=(I_a+I_b+I_c)-I_a=3I_0-0=3I_0$ (the earth current is $3I_0$).
+5. The condition $V_b=Z_f(I_b+I_c)$ becomes $V_0-V_1=3Z_fI_0$. (c)
+6. Insert $V_0=-I_0Z_0$ into (c): $-I_0Z_0-V_1=3Z_fI_0$, so $V_1=-I_0(Z_0+3Z_f)$. Define $Z_0'=Z_0+3Z_f$. Then $V_1=-I_0Z_0'$. (d)
+7. Together, (b) and (d) give $V_1=V_2=-I_0Z_0'$: the three networks all have the **same terminal voltage** $V$ if the zero-sequence branch is taken as $Z_0'$. That is a **parallel** connection.
+:::
+
+:::derive Sequence currents
+1. Let the common voltage be $V=V_1=V_2=-I_0Z_0'$.
+2. Positive: $V=E-I_1Z_1\Rightarrow I_1=\dfrac{E-V}{Z_1}$. Negative: $V=-I_2Z_2\Rightarrow I_2=-\dfrac V{Z_2}$. Zero: $I_0=-\dfrac V{Z_0'}$.
+3. Apply (a): $\dfrac{E-V}{Z_1}-\dfrac V{Z_2}-\dfrac V{Z_0'}=0$.
+4. So $V\left(\dfrac1{Z_1}+\dfrac1{Z_2}+\dfrac1{Z_0'}\right)=\dfrac E{Z_1}$, which gives $V=E\,\dfrac{Z_2\parallel Z_0'}{Z_1+Z_2\parallel Z_0'}=E\,\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
+5. $I_1=\dfrac{E-V}{Z_1}=\dfrac{E}{Z_1+Z_2\parallel Z_0'}$.
+6. $I_2=-V/Z_2=-I_1\dfrac{Z_0'}{Z_2+Z_0'}$ and $I_0=-V/Z_0'=-I_1\dfrac{Z_2}{Z_2+Z_0'}$ (current divider). Check: $I_1+I_2+I_0=I_1\left[1-\dfrac{Z_0'+Z_2}{Z_2+Z_0'}\right]=0$ ✓.
+:::
+
+:::derive Sequence voltages, phase currents and phase voltages
+1. **Sequence voltages:** $V_1=V_2=V=E\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$. And $V_0=-I_0Z_0=V\dfrac{Z_0}{Z_0'}$. For $Z_f=0$: $V_0=V_1=V_2=V$.
+2. **Phase voltages:** $V_a=V_0+V_1+V_2=V\left(2+\dfrac{Z_0}{Z_0'}\right)$. For $Z_f=0$: $V_a=3V=3V_1$. And $V_b=V_c=-3Z_f\dfrac{V}{Z_0'}$ (from $V_b=Z_f\cdot3I_0$), which is **zero** for a solid fault.
+3. **Ground current:** $I_n=I_b+I_c=3I_0=-3I_1\dfrac{Z_2}{Z_2+Z_0'}$.
+4. **Phase currents:** $I_b=I_0+a^2I_1+aI_2=I_1\dfrac{Z_0'(a^2-a)+Z_2(a^2-1)}{Z_2+Z_0'}$, and $I_c=I_1\dfrac{Z_0'(a-a^2)+Z_2(a-1)}{Z_2+Z_0'}$.
+5. Magnitude (the impedances being reactances of the same sign): $a^2-a=-j\sqrt3$ and $a^2-1=-\tfrac32-j\tfrac{\sqrt3}2$. Then $\left\lvert Z_0'(a^2-a)+Z_2(a^2-1)\right\rvert^2=3\left[\left(\tfrac{\sqrt3}2Z_2\right)^2+\left(Z_0'+\tfrac{Z_2}2\right)^2\right]=3\left(Z_2^2+Z_2Z_0'+Z_0'^2\right)$.
+6. Hence $\lvert I_b\rvert=\lvert I_c\rvert=\dfrac{\sqrt3\,E\sqrt{Z_2^2+Z_2Z_0'+Z_0'^2}}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
+:::
+
+{{fig:flt_phasors|Phase voltages at the fault in each case (example values, see the worked example).}}
+
+### 5. Three-phase fault (for comparison)
+
+:::derive Three-phase fault in sequence terms
+1. A balanced fault has fault currents of equal magnitude $120^\circ$ apart, so $I_a+I_b+I_c=0$ and the set is purely positive sequence: $I_0=0$ and $I_2=0$.
+2. Therefore only the positive-sequence network is used: $V_1=E-I_1Z_1=Z_fI_1$, giving $I_1=\dfrac{E}{Z_1+Z_f}$ and $I_a=I_1=\dfrac E{Z_1+Z_f}$.
+3. $V_0=V_2=0$ and $V_1=Z_fI_1$: all three phase voltages equal that drop, zero for a bolted fault.
+:::
+
+### 6. Summary of all cases
+
+| Fault | Network connection | $I_1$ | $I_2$ | $I_0$ | $V_0$ | $V_1$ | $V_2$ |
+|---|---|---|---|---|---|---|---|
+| 3-phase | positive only | $\dfrac E{Z_1+Z_f}$ | 0 | 0 | 0 | $Z_fI_1$ | 0 |
+| LG | series | $\dfrac E{Z_1+Z_2+Z_0+3Z_f}$ | $I_1$ | $I_1$ | $-I_1Z_0$ | $I_1(Z_2+Z_0+3Z_f)$ | $-I_1Z_2$ |
+| LL | positive and negative in a loop | $\dfrac E{Z_1+Z_2+Z_f}$ | $-I_1$ | 0 | 0 | $I_1(Z_2+Z_f)$ | $I_1Z_2$ |
+| LLG | parallel | $\dfrac E{Z_1+Z_2\parallel Z_0'}$ | $-I_1\dfrac{Z_0'}{Z_2+Z_0'}$ | $-I_1\dfrac{Z_2}{Z_2+Z_0'}$ | $V\dfrac{Z_0}{Z_0'}$ | $V$ | $V$ |
+
+with $Z_0'=Z_0+3Z_f$ and $V=E\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
+
+:::result Worked example (per unit, all checked numerically)
+$E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$, solid faults.
+
+- **3-phase:** $I_a=1/0.2=5.00$ pu.
+- **LG on a:** $I_1=\dfrac1{j0.43}=-j2.326$; $I_a=3I_1=6.98$ pu. $V_0=-I_1Z_0=-0.186$, $V_2=-I_1Z_2=-0.349$, $V_1=0.535$ (all real, check: sum $=0$ ✓). $V_b=0.815\angle-110^\circ$, $V_c=0.815\angle+110^\circ$.
+- **LL on b–c:** $I_1=\dfrac1{j0.35}=-j2.857$; $\lvert I_b\rvert=\sqrt3\times2.857=4.95$ pu $=\dfrac{\sqrt3}2\times5.00$ ✓ (here $Z_1\ne Z_2$, so $I_{LL}/I_{3\phi}=0.99$; the ratio $\frac{\sqrt3}2=0.866$ holds only when $Z_1=Z_2$, e.g. $Z_1=Z_2=j0.2$ gives $I_{LL}=4.33$ pu). $V_0=0$, $V_1=V_2=0.4286$; $V_a=0.857$, $V_b=V_c=-0.4286$.
+- **LLG:** $Z_2\parallel Z_0=j0.0522$. $I_1=\dfrac1{j0.2522}=-j3.966$; $V=0.2069$; $I_2=j1.380$ (magnitude $0.2069/0.15$); $I_0=j2.586$. $\lvert I_b\rvert=\lvert I_c\rvert=6.04$ pu; earth current $3I_0=7.76$ pu. $V_a=3V=0.621$, $V_b=V_c=0$.
+:::
+
+:::derive Comparison of fault currents (solid faults)
 1. $I_{3\phi}=E/Z_1$
 2. $I_{LL}=\sqrt3E/(Z_1+Z_2)=\dfrac{\sqrt3}{2}I_{3\phi}$ when $Z_1=Z_2$
-3. $I_{LG}=3E/(2Z_1+Z_0)$
+3. $I_{LG}=3E/(2Z_1+Z_0)$ (taking $Z_1=Z_2$)
 4. LG exceeds 3-phase when $3Z_1>2Z_1+Z_0$
 5. That is, when $Z_0<Z_1$
 :::

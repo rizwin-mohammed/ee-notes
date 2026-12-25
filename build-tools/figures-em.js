@@ -194,3 +194,33 @@ exports.dc_buildup=(()=>{const p=P(60,30,420,200,0,10,0,10);const f=x=>9*(1-Math
   +T(p.X(.4),p.Y(.4)-4,'residual EMF','tacc','start')
   +T(560,70,'Conditions for build-up:','tacc','start')+T(560,94,'1. residual magnetism present','','start')+T(560,114,'2. field MMF aids the residual flux','','start')+T(560,134,'3. R_f below the critical value','','start')+T(560,154,'4. speed above the critical speed','','start');
  return svg(900,265,b)})();
+
+// ---- unsymmetrical fault figures
+exports.flt_circuits=(()=>{let b='';
+ const base=(x0,title,cond)=>{let s=rect(x0,45,36,140,'G')+T(x0+60,56,'a','tacc')+T(x0+60,111,'b','tacc')+T(x0+60,166,'c','tacc');
+  [60,115,170].forEach(y=>s+=L(x0+36,y,x0+190,y));return s+T(x0+130,20,title,'tacc','middle')+T(x0+10,215,cond[0],'tred','start')+T(x0+10,235,cond[1],'','start')};
+ const gz=(x,y0)=>L(x,y0,x,y0+30)+rect(x-14,y0+30,28,26,'Zf')+L(x,y0+56,x,y0+75)+gnd(x,y0+75);
+ // LG
+ let x0=20;b+=base(x0,'(a) Line to ground, phase a',['Ib = Ic = 0','Va = Zf Ia'])+L(x0+190,60,x0+235,60)+dot(x0+190,60)+gz(x0+235,60);
+ x0=320;b+=base(x0,'(b) Line to line, phases b–c',['Ia = 0,  Ib = −Ic','Vb − Vc = Zf Ib'])+L(x0+190,115,x0+235,115)+L(x0+190,170,x0+235,170)+L(x0+235,115,x0+235,127)+rect(x0+221,127,28,30,'Zf')+L(x0+235,157,x0+235,170)+dot(x0+190,115)+dot(x0+190,170);
+ x0=620;b+=base(x0,'(c) Double line to ground, b–c–g',['Ia = 0,  Vb = Vc','Vb = Zf (Ib + Ic)'])+L(x0+190,115,x0+215,115)+L(x0+190,170,x0+215,170)+L(x0+215,115,x0+215,170)+L(x0+215,142,x0+250,142)+L(x0+250,142,x0+250,150)+rect(x0+236,150,28,26,'Zf')+L(x0+250,176,x0+250,190)+gnd(x0+250,190)+dot(x0+190,115)+dot(x0+190,170);
+ return svg(920,250,b)})();
+exports.flt_nets=(()=>{let b='';
+ const loop=(x0,title,els,form)=>{let s=T(x0+130,20,title,'tacc','middle');
+  s+=L(x0+20,60,x0+285,60)+L(x0+20,160,x0+285,160)+L(x0+285,60,x0+285,160)+L(x0+20,60,x0+20,96)+circ(x0+20,110,14,'')+T(x0+20,115,'E')+L(x0+20,124,x0+20,160);
+  els.forEach((e,i)=>s+=rect(x0+44+i*78,44,i==2&&e.length>4?96:66,32,e));
+  return s+T(x0+10,200,form[0],'tred','start')+T(x0+10,222,form[1],'','start')};
+ b+=loop(20,'(a) LG: series connection',['Z₁','Z₂','Z₀+3Z_f'],['I₁ = I₂ = I₀ = I_a/3','I₁ = E / (Z₁+Z₂+Z₀+3Z_f)']);
+ b+=loop(320,'(b) LL: positive and negative back to back',['Z₁','Z₂','Z_f'],['I₂ = −I₁,  I₀ = 0','I₁ = E / (Z₁+Z₂+Z_f)']);
+ let x0=620;b+=T(x0+130,20,'(c) LLG: all three in parallel','tacc','middle')+L(x0+20,60,x0+250,60)+L(x0+20,170,x0+250,170);
+ [[40,'Z₁'],[130,'Z₂'],[225,'Z₀+3Z_f']].forEach(([x,t],i)=>{const w=i==2?84:48;b+=L(x0+x,60,x0+x,78)+rect(x0+x-w/2,78,w,30,t)+(i==0?L(x0+x,108,x0+x,128)+circ(x0+x,140,12,'')+L(x0+x,152,x0+x,170):L(x0+x,108,x0+x,170))+dot(x0+x,60)+dot(x0+x,170)});
+ b+=T(x0+40,145,'E')+T(x0+10,200,'V₁ = V₂ = V₀′ (common voltage)','tred','start')+T(x0+10,222,'I₁ + I₂ + I₀ = 0','','start');
+ return svg(920,245,b)})();
+exports.flt_phasors=(()=>{let b='';const S=95;
+ const pan=(cx,cy,title,v,leg,nm=['a','b','c'])=>{let s=T(cx,cy-120,title,'tacc','middle')+circ(cx,cy,S,'')+L(cx-S-8,cy,cx+S+8,cy,'stroke-opacity=".25"');
+  [[0,nm[0],'acc'],[1,nm[1],'red'],[2,nm[2],'']].forEach(([k,n,c])=>{const [m,ph]=v[k];if(m>0.01){const x=cx+S*m*Math.cos(ph*D),y=cy-S*m*Math.sin(ph*D);s+=arr(cx,cy,x,y,c)+T(x+(Math.cos(ph*D)>=0?6:-6),y+(Math.sin(ph*D)>0?-6:14),'V'+n,c=='red'?'tred':c=='acc'?'tacc':'',Math.cos(ph*D)>=0?'start':'end')}});
+  return s+T(cx,cy+S+22,leg,'','middle')};
+ b+=pan(150,140,'LG on phase a',[[0,0],[.815,-110],[.815,110]],'V_a = 0; V_b, V_c rise (0.81 pu here)');
+ b+=pan(450,140,'LL between b and c',[[.857,0],[.4286,180],[0,0]],'V_b = V_c = −V_a/2',['a','b = V_c','']);
+ b+=pan(750,140,'LLG on b, c',[[.621,0],[0,0],[0,0]],'V_b = V_c = 0; V_a = 3V₁');
+ return svg(900,290,b)})();

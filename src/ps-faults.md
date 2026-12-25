@@ -317,7 +317,35 @@ With $Z_1=Z_2$: $\;I_{LL}=\dfrac{\sqrt3}{2}I_{3\phi}$, and $I_{LG}>I_{3\phi}$ wh
 
 Frequency of occurrence: LG most common, three-phase rarest but usually the severest away from generators.
 
-### 7. Master table: sequence and phase quantities for every fault
+### 7. Formula sheet: the relations to remember (no numbers)
+
+Read each column top to bottom. The order is always the same: (1) what the fault does in a, b, c; (2) what that means for the sequence quantities; (3) how the networks are joined; (4) the current; (5) the other sequence currents in terms of $I_1$; (6) the sequence voltages; (7) the phase quantities. $Z_f$ is the fault impedance; $Z_0'=Z_0+3Z_f$.
+
+| | **LG** (phase a) | **LL** (b–c) | **LLG** (b, c, ground) |
+|---|---|---|---|
+| (1) Conditions in a, b, c | $I_b=I_c=0$, $V_a=Z_fI_a$ | $I_a=0$, $I_b=-I_c$, $V_b-V_c=Z_fI_b$ | $I_a=0$, $V_b=V_c=Z_f(I_b+I_c)$ |
+| (2) Conditions in 0, 1, 2 | $I_0=I_1=I_2$ and $V_0+V_1+V_2=3Z_fI_1$ | $I_0=0$, $I_2=-I_1$, $V_1-V_2=Z_fI_1$ | $I_0+I_1+I_2=0$, $V_1=V_2$, $V_0-V_1=3Z_fI_0$ |
+| (3) Networks joined | in **series**, with $3Z_f$ added | **positive and negative only**, in a loop with $Z_f$ (no zero sequence) | **parallel**: $Z_2$ in parallel with $Z_0'$, this combination in series with $Z_1$ |
+| (4) Positive-sequence current | $I_1=\dfrac{E}{Z_1+Z_2+Z_0+3Z_f}$ | $I_1=\dfrac{E}{Z_1+Z_2+Z_f}$ | $I_1=\dfrac{E}{Z_1+\dfrac{Z_2Z_0'}{Z_2+Z_0'}}$ |
+| (5) $I_2$ and $I_0$ from $I_1$ | $I_2=I_1$, $I_0=I_1$ | $I_2=-I_1$, $I_0=0$ | $I_2=-I_1\dfrac{Z_0'}{Z_2+Z_0'}$, $I_0=-I_1\dfrac{Z_2}{Z_2+Z_0'}$ (current divider) |
+| (6) Sequence voltages | $V_1=E-I_1Z_1$, $V_2=-I_1Z_2$, $V_0=-I_1Z_0$ | $V_1=E-I_1Z_1$, $V_2=+I_1Z_2$, $V_0=0$ | $V_1=V_2=E-I_1Z_1=\dfrac{E\,Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$, $V_0=V_1\dfrac{Z_0}{Z_0'}$ |
+| (7a) Fault current | $I_a=3I_1=3I_0$ | $I_b=-I_c=-j\sqrt3\,I_1$ | $I_b,I_c=I_0+a^{2}I_1+aI_2$ and conjugate form; ground current $I_n=3I_0$ |
+| (7b) Fault-current magnitude (solid) | $\lvert I_a\rvert=\dfrac{3E}{Z_1+Z_2+Z_0}$ | $\lvert I_b\rvert=\dfrac{\sqrt3E}{Z_1+Z_2}$ | $\lvert I_b\rvert=\dfrac{\sqrt3E\sqrt{Z_2^2+Z_2Z_0+Z_0^2}}{Z_1Z_2+Z_1Z_0+Z_2Z_0}$ |
+| (7c) Voltages at the fault | $V_a=0$ (solid); $V_b,V_c$ rise because $V_0$, $V_2$ are negative | $V_a=2V_1$; $V_b=V_c=-V_1$ (solid) | $V_a=3V_1$; $V_b=V_c=0$ (solid) |
+| Where the factor comes from | $3$ from $I_a=I_0+I_1+I_2$ with three equal terms | $\sqrt3$ from $a^2-a=-j\sqrt3$ | $3$ from $V_a=V_0+V_1+V_2$ with three equal terms |
+
+**Three-phase fault** (for completeness): $I_0=I_2=0$, $I_1=\dfrac{E}{Z_1+Z_f}$, $I_a=I_1$, $V_1=Z_fI_1$, $V_0=V_2=0$.
+
+**Quick memory aid**
+
+- Series of networks means one common current: **LG** has $I_0=I_1=I_2$.
+- Parallel of networks means one common voltage: **LLG** has $V_0=V_1=V_2$ (solid fault with $Z_f=0$; with $Z_f$ the zero-sequence network carries $3Z_f$).
+- Two networks only means no ground path: **LL** has $I_0=0$ and $V_0=0$.
+- Factor $3$ comes from adding three equal sequence quantities. Factor $\sqrt3$ comes from $a^2-a$ in the line-to-line fault.
+- Replace $Z_0$ by $Z_0+3Z_n$ whenever the source neutral is grounded through $Z_n$.
+- If $Z_1=Z_2$ then $I_{LL}=\dfrac{\sqrt3}{2}I_{3\phi}$, and $I_{LG}=\dfrac{3E}{2Z_1+Z_0}$, which exceeds $I_{3\phi}$ when $Z_0<Z_1$.
+
+### 8. Master table: sequence and phase quantities for every fault
 
 **Table A: formulas** (fault at phase a reference, $E$ = prefault voltage, $Z_f$ = fault impedance, $Z_0'=Z_0+3Z_f$ in LG and LLG, $Z_f$ in LL and 3φ as derived above).
 

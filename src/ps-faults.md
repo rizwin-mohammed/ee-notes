@@ -317,6 +317,51 @@ With $Z_1=Z_2$: $\;I_{LL}=\dfrac{\sqrt3}{2}I_{3\phi}$, and $I_{LG}>I_{3\phi}$ wh
 
 Frequency of occurrence: LG most common, three-phase rarest but usually the severest away from generators.
 
+### 7. Master table: sequence and phase quantities for every fault
+
+**Table A: formulas** (fault at phase a reference, $E$ = prefault voltage, $Z_f$ = fault impedance, $Z_0'=Z_0+3Z_f$ in LG and LLG, $Z_f$ in LL and 3φ as derived above).
+
+| Quantity | 3φ (a-b-c) | LG (a) | LL (b-c) | LLG (b-c-g) |
+|---|---|---|---|---|
+| $I_1$ | $\dfrac{E}{Z_1+Z_f}$ | $\dfrac{E}{Z_1+Z_2+Z_0+3Z_f}$ | $\dfrac{E}{Z_1+Z_2+Z_f}$ | $\dfrac{E}{Z_1+Z_2\parallel Z_0'}$ |
+| $I_2$ | $0$ | $I_1$ | $-I_1$ | $-I_1\dfrac{Z_0'}{Z_2+Z_0'}$ |
+| $I_0$ | $0$ | $I_1$ | $0$ | $-I_1\dfrac{Z_2}{Z_2+Z_0'}$ |
+| $I_a$ | $I_1$ | $3I_1$ | $0$ | $0$ |
+| $I_b$ | $a^2I_1$ | $0$ | $-j\sqrt3\,I_1$ | $I_0+a^2I_1+aI_2$ |
+| $I_c$ | $aI_1$ | $0$ | $+j\sqrt3\,I_1$ | $I_0+aI_1+a^2I_2$ |
+| $V_1$ | $Z_fI_1$ | $E-I_1Z_1$ | $E-I_1Z_1$ | $E-I_1Z_1$ |
+| $V_2$ | $0$ | $-I_1Z_2$ | $I_1Z_2$ | $V_1$ |
+| $V_0$ | $0$ | $-I_1Z_0$ | $0$ | $V_1$ |
+| $V_a$ | $Z_fI_1$ | $0$ (solid) | $V_1+V_2$ | $3V_1$ |
+| $V_b$ | $a^2Z_fI_1$ | $V_0+a^2V_1+aV_2$ | $-V_a/2$ (solid) | $0$ (solid) |
+| $V_c$ | $aZ_fI_1$ | $V_0+aV_1+a^2V_2$ | $-V_a/2$ (solid) | $0$ (solid) |
+
+**Table B: numbers** for $E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$, $Z_f=0$ (all in per unit).
+
+| Quantity | 3φ | LG | LL | LLG |
+|---|---|---|---|---|
+| $I_1$ | $-j5.00$ | $-j2.326$ | $-j2.857$ | $-j3.966$ |
+| $I_2$ | $0$ | $-j2.326$ | $+j2.857$ | $+j1.380$ |
+| $I_0$ | $0$ | $-j2.326$ | $0$ | $+j2.586$ |
+| $I_a$ | $5.00\angle-90^\circ$ | $6.98\angle-90^\circ$ | $0$ | $0$ |
+| $I_b$ | $5.00\angle150^\circ$ | $0$ | $4.95\angle180^\circ$ | $6.04\angle140^\circ$ |
+| $I_c$ | $5.00\angle30^\circ$ | $0$ | $4.95\angle0^\circ$ | $6.04\angle40^\circ$ |
+| $V_1$ | $0$ | $0.535$ | $0.4286$ | $0.2069$ |
+| $V_2$ | $0$ | $-0.349$ | $0.4286$ | $0.2069$ |
+| $V_0$ | $0$ | $-0.186$ | $0$ | $0.2069$ |
+| $V_a$ | $0$ | $0$ | $0.857$ | $0.621$ |
+| $V_b$ | $0$ | $0.815\angle-110^\circ$ | $0.4286\angle180^\circ$ | $0$ |
+| $V_c$ | $0$ | $0.815\angle110^\circ$ | $0.4286\angle180^\circ$ | $0$ |
+
+How to read it: in every column, $I_a=I_0+I_1+I_2$ and $V_a=V_0+V_1+V_2$ (so the sequence rows add up to the a-phase row). In LLG the neutral current is $I_n=I_b+I_c=3I_0=j7.76$, which is $7.76$ pu.
+
+Patterns worth remembering:
+
+- 3φ: only the positive sequence exists.
+- LG: all three sequence currents are equal (series networks), so the a-phase current is $3I_1$.
+- LL: no zero sequence, and $I_2=-I_1$.
+- LLG: all three sequence voltages are equal (parallel networks), so $V_a=3V_1$.
+
 ## Z-bus method
 
 For a solid or impedance fault at bus $k$, ignoring load current:

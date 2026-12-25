@@ -565,8 +565,17 @@ Lines given in ohms: $\%X=X_\Omega\,\text{MVA}_B\times100/\text{kV}^2$. Keep $R$
 <span class="tag">IES 2016</span> Two 10 MVA alternators (15%) and one 5 MVA (10%) feed a 33 kV line through a 3 MVA, 5% transformer. The line is $6+j21$ Ω. Find fault MVA at the transformer HV terminals and at the line end.
 
 :::answer
-Base 10 MVA: generators $15\%,15\%,20\%$ in parallel $=5.45\%$; transformer $16.67\%$. At HV terminals $22.12\%$, so **45.2 MVA**.
-Line in pu on $108.9$ Ω: $0.055+j0.193$. Total $|0.055+j0.414|=0.418$, so **23.9 MVA**.
+Choose base $=10$ MVA and convert every reactance to it using $X_{new}=X_{old}\times\dfrac{\text{MVA}_{new}}{\text{MVA}_{old}}$.
+
+1. Each 10 MVA alternator is already on the base: $15\%$.
+2. The 5 MVA alternator doubles: $10\%\times\dfrac{10}{5}=20\%$.
+3. The three alternators in parallel: $\dfrac1{X_g}=\dfrac1{15}+\dfrac1{15}+\dfrac1{20}=0.1833$, so $X_g=5.45\%$.
+4. The 3 MVA transformer: $5\%\times\dfrac{10}{3}=16.67\%$ (in series with the alternators).
+5. Total at the HV terminals: $5.45+16.67=22.12\%$, so fault MVA $=\dfrac{100}{22.12}\times10=$ **45.2 MVA**.
+6. Line: base impedance $=\dfrac{33^2}{10}=108.9$ Ω, so $Z=\dfrac{6+j21}{108.9}=0.055+j0.193$ pu.
+7. Total at the line end: $0.055+j(0.2212+0.193)=0.055+j0.414$, magnitude $0.418$ pu, so fault MVA $=\dfrac{10}{0.418}=$ **23.9 MVA**.
+
+(The $20\%$ in the parallel step is the 5 MVA machine's $10\%$ already converted to the 10 MVA base.)
 :::
 
 <span class="tag">GATE 2012 · EE</span> Sequence currents at a fault are $I_1=j1.5$, $I_2=-j0.5$, $I_0=-j1$ pu. What fault is it?

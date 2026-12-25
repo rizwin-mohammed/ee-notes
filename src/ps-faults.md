@@ -234,6 +234,47 @@ The usual diagram joins the terminals of the positive and negative networks (wit
 
 {{fig:flt_phasors|Phase voltages at the fault in each case (example values, see the worked example).}}
 
+:::derive How each phasor in this figure is obtained (example values $E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$)
+Every phasor comes from one rule, the synthesis equations, applied to the three sequence voltages found for that fault. Here $a=1\angle120^\circ=-0.5+j0.866$ and $a^2=1\angle240^\circ=-0.5-j0.866$, with $1+a+a^2=0$.
+
+**The rule.**
+
+1. $V_a=V_0+V_1+V_2$
+2. $V_b=V_0+a^2V_1+aV_2$
+3. $V_c=V_0+aV_1+a^2V_2$
+
+**(a) Line to ground on phase a.**
+
+1. $I_1=\dfrac{E}{Z_0+Z_1+Z_2}=\dfrac{1}{j0.43}=-j2.326$.
+2. $V_0=-I_1Z_0=-(-j2.326)(j0.08)=-0.186$.
+3. $V_2=-I_1Z_2=-(-j2.326)(j0.15)=-0.349$.
+4. $V_1=E-I_1Z_1=1-(-j2.326)(j0.20)=1-0.465=0.535$.
+5. $V_a=-0.186+0.535-0.349=0$. This is why the figure shows no arrow on phase a: the faulted phase is at zero volts.
+6. $a^2V_1=0.535(-0.5-j0.866)=-0.267-j0.463$ and $aV_2=-0.349(-0.5+j0.866)=0.174-j0.302$.
+7. $V_b=-0.186-0.267+0.174+j(-0.463-0.302)=-0.279-j0.765=0.815\angle-110^\circ$.
+8. $V_c$ is the complex conjugate of $V_b$ here (the circuit is symmetric about phase a), so $V_c=0.815\angle+110^\circ$. These are the two arrows in panel (a).
+
+**(b) Line to line between b and c.**
+
+1. $I_0=0$, so $V_0=0$.
+2. $I_1=\dfrac{E}{Z_1+Z_2}=\dfrac{1}{j0.35}=-j2.857$ and $I_2=-I_1$.
+3. $V_1=E-I_1Z_1=1-(-j2.857)(j0.20)=1-0.571=0.4286$.
+4. $V_2=-I_2Z_2=I_1Z_2=(-j2.857)(j0.15)=0.4286$, so $V_1=V_2$, as the boundary condition $V_b=V_c$ requires.
+5. $V_a=0+0.4286+0.4286=0.857$.
+6. $V_b=0.4286(a^2+a)=0.4286(-1)=-0.4286$, and $V_c=0.4286(a+a^2)=-0.4286$.
+   So $V_b=V_c=-V_a/2$, the two overlapping arrows pointing left in panel (b).
+
+**(c) Double line to ground on b and c.**
+
+1. $Z_0'=Z_0+3Z_f=j0.08$ (solid fault). The parallel combination is $Z_2\parallel Z_0=\dfrac{j0.15\times j0.08}{j0.23}=j0.0522$.
+2. $I_1=\dfrac{1}{j0.20+j0.0522}=-j3.966$.
+3. The common voltage is $V=E-I_1Z_1=1-(-j3.966)(j0.20)=1-0.793=0.2069$. Because the three networks are in parallel, $V_0=V_1=V_2=0.2069$.
+4. $V_a=3V=0.621$.
+5. $V_b=V(1+a^2+a)=0$ and $V_c=V(1+a+a^2)=0$, so the faulted phases are at zero, and only the $V_a$ arrow remains in panel (c).
+
+**Check.** In each case the result agrees with the boundary conditions, written before the sequence transformation: $V_a=0$ for LG, $V_b=V_c$ for LL, and $V_b=V_c=0$ for LLG.
+:::
+
 ### 5. Three-phase fault (for comparison)
 
 :::derive Three-phase fault in sequence terms

@@ -439,28 +439,55 @@ Three mechanisms exist: **induction-generator effect** (the rotor resistance see
 **1.** A six-pulse rectifier has $V_L=200$ kV, $\alpha=15^\circ$, $X_c=10\ \Omega$, $I_d=1$ kA. Find $V_d$, the overlap angle $\mu$, the power factor and the reactive power.
 
 :::answer
-1. $V_d=1.35\times200\times\cos15^\circ-\dfrac{3\times10\times1}{\pi}=260.8-9.5=251.3$ kV.
-2. $\cos\alpha-\cos(\alpha+\mu)=\dfrac{\sqrt2\times10\times1000}{200\,000}=0.0707$, so $\cos(\alpha+\mu)=0.8952$, $\alpha+\mu=26.5^\circ$, $\mu=11.5^\circ$.
-3. $\cos\phi=\frac12(0.9659+0.8952)=0.9306$, $\phi=21.5^\circ$.
-4. $P=251.3$ MW, $Q=P\tan\phi=251.3\times0.394=98.9$ MVAr.
+**Reference equations** (six-pulse line-commutated bridge; $V_L$ = rms line-to-line ac voltage, $X_c$ = commutation reactance per phase, $I_d$ = dc current):
+$$V_{d0}=\frac{3\sqrt2}{\pi}V_L\approx1.35V_L,\qquad V_d=V_{d0}\cos\alpha-\frac{3X_c}{\pi}I_d$$
+$$\cos\alpha-\cos(\alpha+\mu)=\frac{\sqrt2\,X_cI_d}{V_L},\qquad\cos\phi\approx\tfrac12\big[\cos\alpha+\cos(\alpha+\mu)\big],\qquad P=V_dI_d,\ Q=P\tan\phi$$
+Units: $X_c$ in Ω with $I_d$ in kA gives kV.
+
+1. $V_{d0}\cos\alpha=1.35\times200\times\cos15^\circ=270\times0.9659=260.8$ kV.
+2. Commutation drop $=\dfrac{3\times10\times1}{\pi}=9.55$ kV. $V_d=260.8-9.5=$ **251.3 kV**.
+3. $\cos\alpha-\cos(\alpha+\mu)=\dfrac{\sqrt2\times10\times1000}{200\,000}=0.0707$. So $\cos(\alpha+\mu)=0.9659-0.0707=0.8952$.
+4. $\alpha+\mu=\cos^{-1}0.8952=26.5^\circ$, so $\mu=26.5^\circ-15^\circ=$ **11.5°**.
+5. $\cos\phi=\tfrac12(0.9659+0.8952)=$ **0.9306**, $\phi=21.5^\circ$, $\tan\phi=0.394$.
+6. $P=V_dI_d=251.3\times1=251.3$ MW. $Q=P\tan\phi=251.3\times0.394=$ **99 MVAr** (absorbed by the converter).
 :::
 
 **2.** A load current has fundamental 10 A, fifth 2 A, seventh 1 A, with $\cos\phi_1=0.9$. Find THD and power factor.
 
 :::answer
-THD $=\sqrt{4+1}/10=22.4\%$. $I_{rms}=\sqrt{100+5}=10.25$ A, distortion factor $=10/10.25=0.976$, pf $=0.976\times0.9=0.878$.
+**Reference equations:**
+$$\text{THD}=\frac{\sqrt{\sum_{h\ge2}I_h^2}}{I_1},\qquad I_{rms}=\sqrt{\sum_hI_h^2},\qquad\text{pf}=\underbrace{\frac{I_1}{I_{rms}}}_{\text{distortion factor}}\times\underbrace{\cos\phi_1}_{\text{displacement factor}}$$
+(The supply voltage is taken as a pure sinusoid, so only the fundamental current carries real power.)
+
+1. $\sqrt{I_5^2+I_7^2}=\sqrt{2^2+1^2}=\sqrt5=2.236$ A.
+2. $\text{THD}=\dfrac{2.236}{10}=$ **22.4 %**.
+3. $I_{rms}=\sqrt{10^2+2^2+1^2}=\sqrt{105}=10.25$ A.
+4. Distortion factor $=\dfrac{10}{10.25}=0.976$.
+5. $\text{pf}=0.976\times0.9=$ **0.878**.
 :::
 
 **3.** Find the TCR susceptance as a fraction of $1/X_L$ at $\alpha=120^\circ$.
 
 :::answer
-$\dfrac{2(\pi-\alpha)+\sin2\alpha}{\pi}=\dfrac{2.094-0.866}{\pi}=0.391$.
+**Reference equation** (TCR with firing delay $\alpha$ measured from the voltage zero, $\alpha\in[90^\circ,180^\circ]$). The fundamental of the thyristor-controlled current gives an effective susceptance:
+$$B_{TCR}(\alpha)=\frac{1}{X_L}\cdot\frac{2(\pi-\alpha)+\sin2\alpha}{\pi}$$
+At $\alpha=90^\circ$ (full conduction): $\dfrac{2(\pi/2)+0}{\pi}=1$, so $B=1/X_L$. At $\alpha=180^\circ$ (no conduction): $0$.
+
+1. $\alpha=120^\circ=2.0944$ rad, so $2(\pi-\alpha)=2(3.1416-2.0944)=2.0944$.
+2. $\sin2\alpha=\sin240^\circ=-0.8660$.
+3. Numerator $=2.0944-0.8660=1.2284$.
+4. $B/B_L=\dfrac{1.2284}{\pi}=$ **0.391**.
 :::
 
 **4.** A 500 MVA short-circuit bus gets a 20 MVAr capacitor bank. Which harmonic resonates?
 
 :::answer
-$h_r=\sqrt{500/20}=5$: the fifth.
+**Reference equation** (parallel resonance between the system inductance and the capacitor bank):
+$$h_r=\sqrt{\frac{S_{sc}}{Q_c}}$$
+**Why.** The system source reactance is $X_s=\dfrac{V^2}{S_{sc}}$ and the capacitor reactance is $X_c=\dfrac{V^2}{Q_c}$ at the fundamental. At harmonic $h$ they are $hX_s$ and $X_c/h$; they are equal when $h^2=X_c/X_s=S_{sc}/Q_c$.
+
+1. $h_r=\sqrt{\dfrac{500}{20}}=\sqrt{25}=$ **5**.
+2. So the **fifth harmonic** resonates, which is a typical rectifier harmonic: a dangerous coincidence.
 :::
 
 ## More worked numericals
@@ -468,49 +495,84 @@ $h_r=\sqrt{500/20}=5$: the fifth.
 **A.** <span class="tag">GATE</span> Practice (NAT). Six-pulse bridge, $V_{LL}=200$ kV, $\alpha=30^\circ$, no overlap. Find $V_d$.
 
 :::answer
-$1.35\times200\times0.866=233.8$ kV.
+**Reference equation** (six-pulse bridge, no overlap): $V_d=\dfrac{3\sqrt2}{\pi}V_L\cos\alpha=1.35V_L\cos\alpha$.
+
+**Why.** The average of the line voltage $\sqrt2V_L\sin\theta$ over a $60^\circ$ interval $\left[\alpha+\tfrac\pi3\ldots\right]$ gives $\dfrac{3}{\pi}\sqrt2V_L\cos\alpha$.
+
+1. $V_d=1.35\times200\times\cos30^\circ=270\times0.8660=$ **233.8 kV**.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. Line $X_L=100\ \Omega$, series capacitor $36\ \Omega$ at 50 Hz. Electrical resonance and torsional frequency seen.
 
 :::answer
-$f_r=50\sqrt{0.36}=30$ Hz; torque pulsation at $50-30=20$ Hz.
+**Reference equations** (series compensation):
+$$f_r=f_0\sqrt{\frac{X_C}{X_L}},\qquad f_{torsional}=f_0-f_r$$
+The electrical resonance frequency $f_r$ is below 50 Hz. A current at $f_r$ produces, in the machine, a stator field that beats against the rotor at $f_0-f_r$ (sub-synchronous resonance).
+
+1. $f_r=50\sqrt{\dfrac{36}{100}}=50\times0.6=$ **30 Hz**.
+2. Torque pulsation frequency $=50-30=$ **20 Hz**. If this coincides with a torsional mode of the turbine-generator shaft, the shaft can be damaged (SSR).
 :::
 
 **C.** <span class="tag">IES</span> Practice. Rise of $P_{max}$ with 40% series compensation.
 
 :::answer
-$1/(1-0.4)=1.667$ times.
+**Reference equation:** $P_{max}=\dfrac{V_sV_r}{X_L(1-k)}$, with $k=\dfrac{X_C}{X_L}$ the degree of compensation.
+
+1. Without compensation $P_{max,0}=\dfrac{V_sV_r}{X_L}$.
+2. With $k=0.4$: $X_{net}=0.6X_L$.
+3. Ratio $=\dfrac1{1-0.4}=$ **1.667** (a 67 % rise).
 :::
 
 **D.** <span class="tag">ISRO</span> Practice. Power on a bipole at $\pm500$ kV, 2 kA.
 
 :::answer
-$2\times500\times2=2000$ MW.
+**Reference equation** (bipole = two poles of opposite polarity, each with the full dc current):
+$$P=2\,V_{pole}\,I_d$$
+1. $V_{pole}=500$ kV, $I_d=2$ kA. Each pole carries $500\times2=1000$ MW.
+2. Two poles: $P=$ **2000 MW**.
 :::
 
 **E.** <span class="tag">PSC / KSEB</span> Practice. Lowest AC and DC side harmonics of a 12-pulse converter.
 
 :::answer
-AC: 11th and 13th. DC: 12th.
+**Reference equations** (characteristic harmonics of a $p$-pulse converter):
+$$\text{ac side: }h=kp\pm1,\qquad\text{dc side: }h=kp\qquad(k=1,2,3,\dots)$$
+1. For $p=12$ and $k=1$: ac harmonics $12\pm1=$ **11th and 13th** (the 5th, 7th, 17th, 19th are cancelled).
+2. dc harmonic $=$ **12th** (600 Hz on a 50 Hz system).
+3. For comparison, a six-pulse bridge has 5th, 7th, … on the ac side and 6th on the dc side.
 :::
 
 **F.** <span class="tag">GATE</span> Practice. A rectifier has $V_L=210$ kV, $\alpha=15^\circ$, an inverter $V_L=200$ kV, $\gamma=18^\circ$, both $X_c=10\ \Omega$, line $R=10\ \Omega$. Find $I_d$.
 
 :::answer
-$V_{dr}=273.8-9.55I_d$ and $V_{di}=256.8-9.55I_d$ (kV, $I_d$ in kA). Then $I_d=\dfrac{V_{dr}-V_{di}}{10}=\dfrac{17.0}{10}=1.7$ kA. At constant $\gamma$ the two commutation terms cancel, so the inverter acts like a **negative** resistance: the current is very sensitive to a small voltage change (1 kV changes it by 0.1 kA).
+**Reference equations** (rectifier and inverter, constant $\alpha$ at the rectifier and constant extinction angle $\gamma$ at the inverter):
+$$V_{dr}=1.35V_{Lr}\cos\alpha-\frac{3X_{cr}}{\pi}I_d,\qquad V_{di}=1.35V_{Li}\cos\gamma-\frac{3X_{ci}}{\pi}I_d,\qquad I_d=\frac{V_{dr}-V_{di}}{R_{line}}$$
+1. $V_{dr}=1.35\times210\cos15^\circ-\dfrac{3\times10}{\pi}I_d=273.8-9.55I_d$ kV.
+2. $V_{di}=1.35\times200\cos18^\circ-9.55I_d=256.8-9.55I_d$ kV.
+3. $V_{dr}-V_{di}=273.8-256.8=17.0$ kV. The $9.55I_d$ terms are equal and **cancel**.
+4. $I_d=\dfrac{17.0\ \text{kV}}{10\ \Omega}=$ **1.7 kA**.
+5. At constant $\gamma$ the inverter's counter-emf falls as $I_d$ rises, which cancels the rectifier's own drop. The net resistance is just the 10 Ω line, so a 1 kV change in either voltage changes $I_d$ by $\dfrac{1}{10}=0.1$ kA. This is why the converters need fast current control.
 :::
 
 **G.** <span class="tag">PSC / KSEB</span> Practice. A DFIG runs at slip $-0.2$ with stator output 1 pu. Find rotor power and mechanical input.
 
 :::answer
-$P_r=-sP_s=0.2$ pu, mechanical power $=1+0.2=1.2$ pu.
+**Reference equations** (doubly-fed induction generator, losses neglected; slip $s=\dfrac{N_s-N}{N_s}$):
+$$P_r=-sP_s,\qquad P_{mech}=P_s+P_r=(1-s)P_s$$
+Negative slip means a supersynchronous speed; the rotor then **delivers** power through its converter.
+
+1. $s=-0.2$, $P_s=1$ pu.
+2. $P_r=-(-0.2)(1)=$ **+0.2 pu** (flowing from the rotor to the grid).
+3. $P_{mech}=1+0.2=$ **1.2 pu** (equivalently $(1-(-0.2))\times1=1.2$).
+4. Total power to the grid is $1.2$ pu: 1.0 through the stator and 0.2 through the converter. The converter needs a rating of only 20 % of the machine.
 :::
 
 **H.** <span class="tag">GATE</span> Practice. A 12-pulse converter carries $I_d=1$ kA on a 500 kV pole. Pole power?
 
 :::answer
-$500\times1=500$ MW.
+**Reference equation:** pole power $P=V_{pole}\times I_d$. (A 12-pulse converter is two six-pulse bridges in series: its voltage is the sum, its current the dc current.)
+
+1. $P=500\ \text{kV}\times1\ \text{kA}=$ **500 MW**.
 :::
 
 ## Interview questions
@@ -518,29 +580,52 @@ $500\times1=500$ MW.
 **Why does an LCC converter always absorb reactive power?**
 
 :::answer
-Delayed firing and overlap make the fundamental AC current lag the voltage ($\cos\phi\approx\tfrac12[\cos\alpha+\cos(\alpha+\mu)]<1$) at both rectifier and inverter, so $Q=P\tan\phi>0$.
+**Reasoning with the equation.** For an LCC converter, the fundamental ac current lags the ac voltage by an angle $\phi$:
+$$\cos\phi\approx\tfrac12\big[\cos\alpha+\cos(\alpha+\mu)\big]\quad(\text{rectifier}),\qquad Q=P\tan\phi$$
+1. Delaying the firing by $\alpha$ shifts the current waveform later in time, i.e. lagging.
+2. The overlap $\mu$ delays the end of conduction, shifting the effective current centre further, so $\phi>\alpha$.
+3. So $\phi$ is always positive (lagging), and $Q=P\tan\phi$ is absorbed. For the inverter, the extinction angle $\gamma$ plays the same part and the current is again lagging relative to the ac voltage. Typically $Q$ is 50 to 60 % of $P$, supplied by filters and capacitor banks.
 :::
 
 **Why is DC preferred for long cables?**
 
 :::answer
-There is no steady charging current to use up the cable's rating, and no critical length.
+**Reasoning with the charging current.**
+
+1. An ac cable has charging current $I_c=\omega CV$ per unit length. It grows linearly with length and uses up the cable's current rating (example: about 5 A/km at 132 kV, so at about 80 km none of the rating is left for the load).
+2. In dc steady state, $\omega=0$, so there is no charging current.
+3. Therefore dc cables have no critical length, and need no intermediate compensation, and the full rating carries power. Dielectric losses are also lower.
 :::
 
 **Why is a STATCOM better than an SVC at low voltage?**
 
 :::answer
-It holds its current (so $Q\propto V$), while SVC output falls as $V^2$.
+**Reasoning with the equations.**
+
+- SVC: a fixed capacitor bank (plus TCR) with $Q=B\,V^2$, so the capacitive output at a fixed susceptance falls with the *square* of voltage. At 0.7 pu voltage it gives only 49 % of its rating.
+- STATCOM: a voltage-source converter that behaves as a controlled **current** source, with maximum current $I_{max}$ independent of voltage, so $Q=VI_{max}$ is proportional to $V$ (70 % at 0.7 pu).
+
+So at low voltage, when reactive support is most needed, the STATCOM supplies more. It can also keep supplying full current down to very low voltages, and responds faster.
 :::
 
 **What is commutation failure and what causes it?**
 
 :::answer
-The inverter valve does not regain blocking ability before its voltage turns positive, because the extinction angle $\gamma$ became too small. A voltage dip or a current rise increases $\mu$ and so reduces $\gamma$.
+**Reasoning with the equations.** For an inverter the extinction angle is
+$$\gamma=\beta-\mu=180^\circ-\alpha-\mu,\qquad\cos\alpha-\cos(\alpha+\mu)=\frac{\sqrt2X_cI_d}{V_L}$$
+1. Each valve needs a minimum turn-off time (about $400\ \mu$s, or $\gamma_{min}\approx7^\circ$ to $15^\circ$ at 50 Hz) after the current stops, to regain blocking ability before its voltage turns positive.
+2. If $\gamma$ falls below that minimum, the valve that should have turned off conducts again when the voltage reverses, and the commutation **fails**: the dc current flows through the wrong valve, the dc voltage collapses and the line is almost short-circuited for a moment.
+3. Causes: an **ac voltage dip** (smaller $V_L$ increases $\mu$ for the same $I_d$), a **rise in $I_d$** (also increases $\mu$), and phase-angle shifts from nearby faults. Both reduce $\gamma$.
+4. Cures: a larger margin of $\gamma$ (reducing the maximum ac voltage that can be tolerated), predictive control, and fast current control.
 :::
 
 **Why do 5th and 7th harmonics cancel in a 12-pulse converter?**
 
 :::answer
-The star-delta bridge is shifted by $30^\circ$; for $k$ odd in $h=6k\pm1$ the net shift is $180^\circ$ so the two contributions cancel, while for $k$ even they add.
+**Reasoning with phase shifts.** The 12-pulse converter has two six-pulse bridges. One is fed from a Y–Y transformer and the other from a Y–Δ transformer, whose secondary voltage is shifted by $30^\circ$.
+
+1. A $30^\circ$ shift at the fundamental is a time shift of $\Delta t=\dfrac{30^\circ}{\omega}$. A harmonic of order $h$ is shifted by $h\times30^\circ$ in the same time.
+2. The Y–Δ transformer corrects the fundamental by $-30^\circ$ referred to the primary, but not the harmonics. The net shift between the two bridges' harmonic currents is $h\times30^\circ\mp30^\circ$, which for $h=6k\pm1$ equals $180^\circ\times k$.
+3. $k$ odd ($h=5,7,17,19$): shift of $180^\circ$ ($\Rightarrow$ opposite phase): the two contributions **cancel** in the primary.
+4. $k$ even ($h=11,13,23,25$): shift of $360^\circ$, so the harmonics **add**. Only $12k\pm1$ remain.
 :::

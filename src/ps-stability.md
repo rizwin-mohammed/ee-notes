@@ -397,7 +397,14 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
 **1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.
 
 :::answer
-$\delta_0=30^\circ$, $P_s=2\cos30^\circ=1.732$. $\omega_n=\sqrt{314.16\times1.732/10}=7.38$ rad/s $=1.17$ Hz.
+1. **Operating angle.** In steady state the electrical power equals the mechanical input: $P_{max}\sin\delta_0=P_m$, so $2\sin\delta_0=1$, $\sin\delta_0=0.5$, $\delta_0=30^\circ$.
+2. **Where the cosine comes from.** A small swing $\Delta\delta$ about $\delta_0$ changes the electrical power by $\Delta P_e\approx\left.\dfrac{dP_e}{d\delta}\right|_{\delta_0}\Delta\delta$. This slope is the synchronising power coefficient:
+   $$P_s=\frac{d}{d\delta}\left(P_{max}\sin\delta\right)\Big|_{\delta_0}=P_{max}\cos\delta_0=2\cos30^\circ=1.732\ \text{pu/rad}.$$
+   The derivative of $\sin$ is $\cos$, so the cosine is just the slope of the power–angle curve at the operating point. It is the restoring-power-per-radian that pulls the rotor back.
+3. **Swing equation for small swings** (derived in section 3): $\dfrac{2H}{\omega_s}\dfrac{d^2\Delta\delta}{dt^2}+P_s\Delta\delta=0$, which is simple harmonic motion with $\omega_n^2=\dfrac{\omega_sP_s}{2H}$.
+4. **Numbers.** $\omega_s=2\pi\times50=314.16$ rad/s, so $\omega_n=\sqrt{\dfrac{314.16\times1.732}{2\times5}}=\sqrt{54.41}=7.38$ rad/s, and $f_n=\dfrac{7.38}{2\pi}=1.17$ Hz.
+
+The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delta_0=0$, $P_s=0$ and $\omega_n=0$. Beyond $90^\circ$, $P_s<0$ and the system is unstable.
 :::
 
 **2.** Same machine, a fault makes $P_e=0$; line is restored on clearing. Find $\delta_{cr}$ and $t_{cr}$.

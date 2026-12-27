@@ -433,13 +433,31 @@ The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delt
 **2.** Same machine, a fault makes $P_e=0$; line is restored on clearing. Find $\delta_{cr}$ and $t_{cr}$.
 
 :::answer
-$\delta_0=0.5236$ rad. $\cos\delta_{cr}=(\pi-1.047)(0.5)-0.866=0.181$, $\delta_{cr}=79.6^\circ=1.389$ rad. $t_{cr}=\sqrt{4\times5\times0.866/314.16}=0.235$ s.
+**Reference equations** (equal-area criterion, $P_e=0$ during the fault, same $P_{max}$ before and after):
+$$\sin\delta_0=\frac{P_m}{P_{max}},\quad\delta_{max}=\pi-\delta_0,\quad\cos\delta_{cr}=\frac{P_m}{P_{max}}(\delta_{max}-\delta_0)+\cos\delta_{max}$$
+$$t_{cr}=\sqrt{\frac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}\quad(\delta\text{ in rad})$$
+**Where they come from.** During the fault $P_a=P_m$, so the accelerating area is $A_1=P_m(\delta_{cr}-\delta_0)$. After clearing, the decelerating area is $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max}\sin\delta-P_m)d\delta=P_{max}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$. Setting $A_1=A_2$ and dividing by $P_{max}$ gives the $\cos\delta_{cr}$ formula. For the time, with constant acceleration $\ddot\delta=\omega_sP_m/2H$ starting from rest, $\delta-\delta_0=\tfrac12\ddot\delta t^2$.
+
+**Numbers** ($P_m=1$, $P_{max}=2$, $H=5$ s, $f=50$ Hz):
+
+1. $\delta_0=\sin^{-1}(0.5)=30^\circ=0.5236$ rad, and $\delta_{max}=180^\circ-30^\circ=150^\circ=2.618$ rad.
+2. $\cos\delta_{max}=\cos150^\circ=-0.866$, and $\delta_{max}-\delta_0=2.0944$ rad.
+3. $\cos\delta_{cr}=0.5\times2.0944-0.866=0.1812$, so $\delta_{cr}=79.6^\circ=1.389$ rad.
+4. $\omega_s=2\pi\times50=314.16$ rad/s, and $\delta_{cr}-\delta_0=1.389-0.5236=0.8654$ rad.
+5. $t_{cr}=\sqrt{\dfrac{4\times5\times0.8654}{314.16\times1}}=\sqrt{0.0551}=$ **0.235 s** (about 12 cycles).
 :::
 
 **3.** A 100 MVA machine with $H=4$ and a 300 MVA machine with $H=3$ swing together. Find $H$ on 100 MVA.
 
 :::answer
-$(400+900)/100=13$ s.
+**Reference equation.** Machines that swing together (coherent) have kinetic energies that add, so on a chosen base $G_{base}$:
+$$H_{eq}=\frac{H_1G_1+H_2G_2}{G_{base}}$$
+$H$ is in seconds (MJ per MVA of its own rating), so $H_iG_i$ is the stored energy in MJ.
+
+1. Machine 1: $4\times100=400$ MJ.
+2. Machine 2: $3\times300=900$ MJ.
+3. Total energy $=1300$ MJ.
+4. $H_{eq}=\dfrac{1300}{100}=$ **13 s** on a 100 MVA base. (On a 400 MVA base it would be $1300/400=3.25$ s: the energy is the same, the base changes.)
 :::
 
 ## Change of speed and angle during a fault
@@ -482,8 +500,18 @@ Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle tha
 <span class="tag">IES 2015</span> Pre-fault peak power is 5 pu with 2.5 pu being transmitted; peaks are 2 pu during and 4 pu after the fault. Find the critical clearing angle.
 
 :::answer
-$\delta_0=30^\circ$, $\delta_{max}=180^\circ-\sin^{-1}(2.5/4)=141.3^\circ$.
-$\cos\delta_{cr}=\dfrac{2.5(1.943)+4\cos141.3^\circ-2\cos30^\circ}{4-2}\approx0.001$, so $\delta_{cr}\approx90^\circ$.
+**Reference equations.** Three curves: before the fault $P_{max1}$, during $P_{max2}$, after $P_{max3}$. For a fault that is cleared at $\delta_{cr}$:
+$$\sin\delta_0=\frac{P_m}{P_{max1}},\qquad\delta_{max}=\pi-\sin^{-1}\frac{P_m}{P_{max3}}$$
+$$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_{max3}\cos\delta_{max}-P_{max2}\cos\delta_0}{P_{max3}-P_{max2}}$$
+**Derivation of the last one.** Accelerating area $A_1=\int_{\delta_0}^{\delta_{cr}}(P_m-P_{max2}\sin\delta)d\delta=P_m(\delta_{cr}-\delta_0)+P_{max2}(\cos\delta_{cr}-\cos\delta_0)$. Decelerating area $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max3}\sin\delta-P_m)d\delta=P_{max3}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$. Setting $A_1=A_2$, the $P_m\delta_{cr}$ terms cancel and collecting $\cos\delta_{cr}$ on one side gives the formula.
+
+**Numbers** ($P_m=2.5$, $P_{max1}=5$, $P_{max2}=2$, $P_{max3}=4$):
+
+1. $\delta_0=\sin^{-1}(2.5/5)=30^\circ=0.5236$ rad.
+2. $\delta_{max}=180^\circ-\sin^{-1}(2.5/4)=180^\circ-38.68^\circ=141.3^\circ=2.4669$ rad.
+3. $\delta_{max}-\delta_0=1.9433$ rad. $\cos\delta_{max}=-0.7806$. $\cos\delta_0=0.8660$.
+4. Numerator: $2.5\times1.9433+4\times(-0.7806)-2\times0.8660=4.858-3.122-1.732=0.004$.
+5. Denominator: $4-2=2$. So $\cos\delta_{cr}\approx0.002$, giving $\delta_{cr}\approx$ **90°**.
 :::
 
 <span class="tag">IES 2013</span> A generator sends 2000 MW (base 1000 MVA) to an infinite bus through $X=0.1$ pu, both voltages 1 pu. Find the reactive power at the infinite bus.
@@ -513,13 +541,24 @@ The negative sign means the infinite bus does not absorb reactive power: it **su
 **P.** <span class="tag">GATE</span> Practice. A 100 MVA, 50 Hz machine has $H=5$ MJ/MVA. Stored energy and acceleration for 20 MW unbalance?
 
 :::answer
-500 MJ; $180\times50\times20/500=360$ electrical degrees/s².
+**Reference equations.**
+$$E_{stored}=H\times S_{rated}\ \text{(MJ)},\qquad M=\frac{GH}{180f}\ \text{MJ·s/elec.°},\qquad\alpha=\frac{P_a}{M}\ \text{elec.°/s}^2$$
+$M$ is the angular momentum, and $P_a$ the accelerating power in MW.
+
+1. Stored energy $=5\times100=$ **500 MJ**.
+2. $M=\dfrac{100\times5}{180\times50}=0.05556$ MJ·s/elec.°.
+3. $\alpha=\dfrac{20}{0.05556}=$ **360 elec.°/s²**.
+4. Check in per unit: $P_a=20/100=0.2$ pu, $\alpha=\dfrac{\omega_sP_a}{2H}=\dfrac{314.16\times0.2}{10}=6.283$ rad/s², and $6.283\times\dfrac{180}{\pi}=360$°/s² ✓.
 :::
 
 **Q.** <span class="tag">IES</span> Practice. $E=1.2$, $V=1$, $X=0.6$ pu, $P_m=1$ pu. Initial angle?
 
 :::answer
-$P_{max}=2$, $\delta_0=30^\circ$.
+**Reference equations:**
+$$P_{max}=\frac{EV}{X},\qquad\sin\delta_0=\frac{P_m}{P_{max}}$$
+1. $P_{max}=\dfrac{1.2\times1}{0.6}=2$ pu.
+2. $\sin\delta_0=\dfrac{1}{2}=0.5$, so $\delta_0=$ **30°**.
+3. Check: $P_e=2\sin30^\circ=1=P_m$ ✓.
 :::
 
 ## Interview questions
@@ -527,29 +566,55 @@ $P_{max}=2$, $\delta_0=30^\circ$.
 **Why is δ limited to well below 90° in practice?**
 
 :::answer
-To keep a margin for disturbances; synchronising power falls as δ approaches 90°.
+**Reasoning with the equation.** The restoring (synchronising) power per radian is $P_s=P_{max}\cos\delta$.
+
+1. At $\delta=30^\circ$: $\cos\delta=0.87$; at $60^\circ$: $0.5$; at $80^\circ$: $0.17$; at $90^\circ$: $0$.
+2. So near $90^\circ$ the machine has almost no restoring power, its natural frequency $\omega_n\propto\sqrt{\cos\delta_0}$ drops towards zero, and a small disturbance can pull it out of step.
+3. The power $P_{max}\sin\delta$ also gains almost nothing from extra angle near $90^\circ$ (the curve is flat at its peak), so there is little reserve for a load increase.
+4. In practice $\delta$ is kept below about $30^\circ$ to $45^\circ$ at full load, leaving margin for swings.
 :::
 
 **Limitations of the equal area criterion?**
 
 :::answer
-It applies to one machine against an infinite bus (or two machines), assumes constant mechanical power and voltage behind transient reactance, and ignores damping.
+**Limitations, with reasons.**
+
+1. **Only two machines (one against an infinite bus).** The areas are defined from a single $P$–$\delta$ curve, which exists only for one swinging angle. Multi-machine systems need a numerical solution (point-by-point or time-domain simulation).
+2. **Constant mechanical power $P_m$.** Governor action is slow (seconds), but it is ignored.
+3. **Classical model.** The machine is a constant voltage $E'$ behind $X'_d$. Flux decay, excitation and saliency are ignored.
+4. **No damping.** Damper windings and load damping would remove some swing energy, so the criterion is slightly conservative.
+5. **Constant impedance loads, fixed network** during each stage.
 :::
 
 **Why does fast clearing help?**
 
 :::answer
-It limits the accelerating area and leaves more angle for deceleration.
+**Reasoning with areas.**
+
+1. During the fault the rotor gains kinetic energy equal to the accelerating area $A_1=\int_{\delta_0}^{\delta_{c}}(P_m-P_e)\,d\delta$.
+2. The longer the fault lasts, the larger $\delta_c$ and the larger $A_1$, because the angle moves forward at constant acceleration $\propto t^2$ (for $P_e=0$: $\delta_c-\delta_0=\tfrac12\alpha t^2$).
+3. After clearing, the machine must give up this energy in the decelerating area $A_2$ before $\delta_{max}$ (the unstable point $\pi-\delta_0$ on the post-fault curve).
+4. A shorter clearing time means smaller $A_1$ and more room for $A_2$: the machine returns without losing synchronism. That is why fast breakers and relays are used.
 :::
 
 **Why can single-pole reclosing help?**
 
 :::answer
-The two healthy phases keep transferring power during the dead time.
+**Reasoning.**
+
+1. In a single-phase-to-ground fault, only the faulted phase is opened (by the protection) at both ends; the two healthy phases stay connected.
+2. During the dead time (about 0.5 to 1 s, so the secondary arc can extinguish) the two healthy phases still carry power, so $P_e$ does not drop to zero. A typical value is 50 to 70 % of the pre-fault level.
+3. With a higher $P_e$ during the fault and dead time, the accelerating area $A_1=\int(P_m-P_e)\,d\delta$ is smaller, so the machine gains less speed.
+4. With three-pole tripping, $P_e=0$ for the entire dead time and $A_1$ is largest.
 :::
 
 **Why is transient stability limit below steady-state limit?**
 
 :::answer
-A sudden disturbance makes the rotor overshoot, so part of the margin must be kept for the swing.
+**Reasoning with the equal-area criterion.**
+
+1. **Steady-state limit:** $\delta=90^\circ$ with $P_{max}$ reached, approached slowly with no momentum.
+2. **Transient limit:** after a sudden disturbance the rotor has kinetic energy (area $A_1$). It overshoots $\delta_0$ and swings forward until the decelerating area $A_2=A_1$.
+3. For stability the swing must end before $\delta_{max}=\pi-\delta_0$ (past this, $P_e<P_m$ again and the rotor runs away). That is the area $A_2$ that must fit under the curve.
+4. Therefore part of the margin up to $P_{max}$ is used up by the swing, so the maximum power that can be transmitted transiently is below $P_{max}$.
 :::

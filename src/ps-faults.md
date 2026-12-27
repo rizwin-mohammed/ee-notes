@@ -529,25 +529,48 @@ A **shunt** fault (short circuit) joins phases to each other or to earth: curren
 **1.** A 100 MVA, 25 kV generator, solidly earthed, has $X_1=X_2=0.2$, $X_0=0.05$ pu. Find the LG fault current. *(GATE 2014 Paper 2, reworded)*
 
 :::answer
-$I_f=3/0.45=6.667$ pu. $I_B=100/(\sqrt3\times25)=2.309$ kA. $I_f=15.4$ kA.
+**Reference equations** ($E$ = prefault voltage, pu; $X_1,X_2,X_0$ = sequence reactances, pu):
+$$I_f=I_a=\frac{3E}{X_1+X_2+X_0},\qquad I_{base}=\frac{S_{base}}{\sqrt3\,V_{base}},\qquad I_{f}(\text{A})=I_f(\text{pu})\times I_{base}$$
+1. $E=1$ pu (no prefault data given). $X_1+X_2+X_0=0.2+0.2+0.05=0.45$.
+2. $I_f=\dfrac{3\times1}{0.45}=6.667$ pu.
+3. $I_{base}=\dfrac{100\ \text{MVA}}{\sqrt3\times25\ \text{kV}}=2.309$ kA.
+4. $I_f=6.667\times2.309=$ **15.4 kA**.
 :::
 
 **2.** For the same machine find the three-phase and LL fault currents.
 
 :::answer
-$3\phi$: $1/0.2=5$ pu $=11.55$ kA. LL: $\sqrt3/0.4=4.33$ pu $=10.0$ kA.
+**Reference equations** (solid faults, $Z_f=0$):
+$$I_{3\phi}=\frac{E}{X_1},\qquad I_{LL}=\lvert I_b\rvert=\frac{\sqrt3\,E}{X_1+X_2}$$
+with $I_{base}=\dfrac{100}{\sqrt3\times25}=2.309$ kA (from the previous question).
+
+1. Three-phase: $I_{3\phi}=\dfrac{1}{0.2}=5$ pu $=5\times2.309=$ **11.55 kA**.
+2. Line to line: $\lvert I_b\rvert=\dfrac{\sqrt3\times1}{0.2+0.2}=4.330$ pu $=4.330\times2.309=$ **10.0 kA**.
+3. Check: the ratio $I_{LL}/I_{3\phi}=0.866$, which is $\sqrt3/2$ as expected when $X_1=X_2$.
 :::
 
 **3.** $Z_{12}=j0.061$, $Z_{22}=j0.093$ pu. Fault at bus 2 through $j0.007$. Find bus 1 voltage.
 
 :::answer
-$I_f=1/j0.1=-j10$. $V_1=1-(j0.061)(-j10)=0.39$ pu.
+**Reference equations** (bus-impedance method). A fault at bus $k$ through $Z_f$ draws
+$$I_f=\frac{V_{k}^{(0)}}{Z_{kk}+Z_f},\qquad V_n=V_n^{(0)}-Z_{nk}I_f$$
+where $V^{(0)}=1$ pu is the prefault voltage, $Z_{kk}$ is the driving-point impedance at the fault bus and $Z_{nk}$ the transfer impedance to bus $n$. The reason: injecting $-I_f$ at bus $k$ changes every bus voltage by $-Z_{nk}I_f$.
+
+1. Fault at bus 2, so $k=2$: $I_f=\dfrac{1}{j0.093+j0.007}=\dfrac{1}{j0.1}=-j10$ pu.
+2. $V_1=1-Z_{12}I_f=1-(j0.061)(-j10)$.
+3. $(j0.061)(-j10)=-j^2\times0.61=+0.61$, so $V_1=1-0.61=$ **0.39 pu**.
 :::
 
 **4.** Phase currents are $10\angle0^\circ$ A, $10\angle180^\circ$ A, 0. Find sequence components of phase a.
 
 :::answer
-$I_0=0$. $I_1=(10+a\cdot(-10))/3=5.77\angle-30^\circ$ A, $I_2=5.77\angle30^\circ$ A.
+**Reference equations** ($a=1\angle120^\circ=-0.5+j0.866$, $a^2=1\angle240^\circ=-0.5-j0.866$):
+$$I_0=\tfrac13(I_a+I_b+I_c),\quad I_1=\tfrac13(I_a+aI_b+a^2I_c),\quad I_2=\tfrac13(I_a+a^2I_b+aI_c)$$
+1. Data: $I_a=10$, $I_b=-10$, $I_c=0$ (A).
+2. $I_0=\tfrac13(10-10+0)=$ **0**.
+3. $I_1=\tfrac13(10+a(-10))=\dfrac{10}{3}(1-a)$. Now $1-a=1+0.5-j0.866=1.5-j0.866=\sqrt3\angle-30^\circ$. So $I_1=\dfrac{10\sqrt3}{3}\angle-30^\circ=$ **5.77∠−30° A**.
+4. $I_2=\tfrac13(10+a^2(-10))=\dfrac{10}{3}(1-a^2)$, and $1-a^2=1.5+j0.866=\sqrt3\angle30^\circ$. So $I_2=$ **5.77∠+30° A**.
+5. Check: $I_1+I_2+I_0=5.77(\cos30^\circ-j\sin30^\circ+\cos30^\circ+j\sin30^\circ)=5.77\times1.732=10=I_a$ ✓.
 :::
 
 ## Short-circuit kVA method
@@ -581,13 +604,27 @@ Choose base $=10$ MVA and convert every reactance to it using $X_{new}=X_{old}\t
 <span class="tag">GATE 2012 · EE</span> Sequence currents at a fault are $I_1=j1.5$, $I_2=-j0.5$, $I_0=-j1$ pu. What fault is it?
 
 :::answer
-All three present and they sum to zero (healthy phase current is zero): **double line to ground**.
+**Reference relations** (derived in section 7):
+
+- LG: $I_0=I_1=I_2$ (all equal).
+- LL: $I_0=0$ and $I_2=-I_1$.
+- LLG: $I_0+I_1+I_2=0$, with all three nonzero.
+- 3φ: only $I_1$.
+
+1. Sum: $I_0+I_1+I_2=-j1+j1.5-j0.5=0$. So the phase-a current $I_a=I_0+I_1+I_2=0$: phase a is healthy.
+2. $I_0\neq0$, so a ground path exists: not LL.
+3. The three are not equal, so not LG. $I_2\neq-I_1$ (it is $-j0.5$ against $-j1.5$), which also rules out LL.
+4. Healthy phase a, ground path, three different sequence currents: **double line to ground**.
 :::
 
 <span class="tag">GATE 2010 · EE</span> What is the symmetrical breaking current of a 33 kV, 2000 MVA breaker?
 
 :::answer
-$2000/(\sqrt3\times33)=35$ kA.
+**Reference equation.** Breaker rating in MVA is the three-phase short-circuit capacity:
+$$S=\sqrt3\,V_L\,I_{sc}\ \Rightarrow\ I_{sc}=\frac{S}{\sqrt3\,V_L}$$
+$S$ in MVA, $V_L$ line voltage in kV, $I_{sc}$ in kA.
+
+1. $I_{sc}=\dfrac{2000}{\sqrt3\times33}=\dfrac{2000}{57.16}=$ **35.0 kA** (symmetrical breaking current).
 :::
 
 ## Further numericals
@@ -595,7 +632,11 @@ $2000/(\sqrt3\times33)=35$ kA.
 **P.** <span class="tag">GATE</span> Practice. $Z_1=Z_2=j0.2$, $Z_0=j0.1$ pu, $E=1$ pu. LG fault current?
 
 :::answer
-$3/0.5=6$ pu.
+**Reference equation:** $I_f=I_a=\dfrac{3E}{Z_1+Z_2+Z_0}$ (solid LG fault).
+
+1. $Z_1+Z_2+Z_0=j0.2+j0.2+j0.1=j0.5$.
+2. $I_f=\dfrac{3\times1}{j0.5}=-j6$, so $\lvert I_f\rvert=$ **6 pu**.
+3. Compare: $I_{3\phi}=1/0.2=5$ pu. The LG current is larger because $Z_0<Z_1$.
 :::
 
 ## Interview questions
@@ -603,29 +644,49 @@ $3/0.5=6$ pu.
 **Why is $3Z_n$ used in the zero-sequence network?**
 
 :::answer
-The neutral carries $3I_0$, so its drop is $3I_0Z_n$. Per phase this looks like $3Z_n$ carrying $I_0$.
+**Derivation.**
+
+1. The three phase currents of a zero-sequence set are equal: $I_a=I_b=I_c=I_0$. They all return together through the neutral, so $I_n=3I_0$.
+2. Voltage drop across the neutral impedance: $V_n=I_nZ_n=3I_0Z_n$.
+3. The zero-sequence network is drawn for **one phase** carrying only $I_0$. To give the same drop $3I_0Z_n$ with only $I_0$ flowing, the impedance must be $3Z_n$.
+4. So the per-phase zero-sequence impedance is $Z_0^{total}=Z_{0,gen}+3Z_n$ (the factor 3 applies to $Z_n$ only, not to the machine's own $Z_0$).
 :::
 
 **Which sequence current heats a generator rotor?**
 
 :::answer
-Negative sequence. Its field rotates backwards, inducing double-frequency current in the rotor. The limit is stated as $I_2^2t=K$.
+**Reasoning.**
+
+1. Negative-sequence stator currents set up an mmf that rotates at synchronous speed in the **opposite** direction to the rotor.
+2. Relative to the rotor, that field turns at $2N_s$, so it induces **double-frequency** ($2f$) currents in the rotor body, wedges and slot walls.
+3. These eddy currents (skin effect keeps them near the surface) cause $I^2R$ heating, which can damage the rotor.
+4. Heating is proportional to $I_2^2$ times time, so the permitted limit is written $\int I_2^2\,dt=K$, or $I_2^2t=K$ for a constant current (for turbo-alternators $K\approx$ 5–30 pu·s).
 :::
 
 **Why does $3Z_n$ appear?**
 
 :::answer
-The neutral carries $3I_0$, so its drop is $3I_0Z_n$ seen by each zero-sequence phase.
+**Derivation.** See the previous answer on $3Z_n$: the neutral carries $I_n=3I_0$, so the drop is $3I_0Z_n$. In a network drawn per phase with current $I_0$, the equivalent impedance is $3Z_n$. The generator's own zero-sequence reactance $Z_{g0}$ is not multiplied by 3. Total: $Z_0=Z_{g0}+3Z_n$.
 :::
 
 **Why can a line-to-ground fault exceed a three-phase fault?**
 
 :::answer
-At a solidly earthed generator $Z_0<Z_1$, so $3E/(Z_1+Z_2+Z_0)>E/Z_1$.
+**Reference equations** (solid faults, $E=1$):
+$$I_{LG}=\frac{3E}{Z_1+Z_2+Z_0},\qquad I_{3\phi}=\frac{E}{Z_1}$$
+1. Take $Z_1=Z_2$ (usual for static equipment). Then $I_{LG}=\dfrac{3E}{2Z_1+Z_0}$.
+2. $I_{LG}>I_{3\phi}\iff\dfrac{3}{2Z_1+Z_0}>\dfrac1{Z_1}\iff3Z_1>2Z_1+Z_0\iff Z_0<Z_1$.
+3. At a solidly earthed generator terminal $Z_0$ is often much smaller than $Z_1$ (typically 0.3 to 0.5 of it), so the condition holds: the LG current can exceed the 3φ current.
+4. Example: $Z_1=Z_2=0.2$, $Z_0=0.05$ gives $I_{LG}=3/0.45=6.67>5$ pu.
 :::
 
 **Why is there no zero sequence in a line-to-line fault?**
 
 :::answer
-No current leaves by the ground.
+**Reasoning.**
+
+1. Zero-sequence currents are three equal currents in the three phases, so their sum is $3I_0$.
+2. In a line-to-line fault the fault current flows from one faulted phase into the other and back to the source: $I_b=-I_c$ and $I_a=0$. Their sum is $I_a+I_b+I_c=0$.
+3. So $I_0=\tfrac13(I_a+I_b+I_c)=0$. There is nothing left over to flow to earth.
+4. Without $I_0$ the zero-sequence network is not connected, and $V_0=0$ also.
 :::

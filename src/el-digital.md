@@ -334,19 +334,31 @@ Check bits sit at positions $1,2,4,8\ldots$; bit $2^i$ gives even parity over al
 **1.** Minimise $\sum m(0,2,8,10)$ for 4 variables.
 
 :::answer
-$\bar B\bar D$.
+**Reference method** (Karnaugh map): group adjacent 1s in powers of two (1, 2, 4, 8, ...); each group drops the variables that change inside it. Cells are adjacent if their numbers differ in one bit (the map wraps at the edges).
+
+1. Write the minterms in binary: $0=0000$, $2=0010$, $8=1000$, $10=1010$.
+2. In all four, $B=0$ and $D=0$; $A$ and $C$ take both values.
+3. One group of four (the four corners of the map) removes $A$ and $C$.
+4. $f=$ **$\bar B\bar D$**.
 :::
 
 **2.** $t_{cq}=5$ ns, logic 12 ns, setup 3 ns. Maximum clock?
 
 :::answer
-$1/20$ ns $=50$ MHz.
+**Reference equation** (a synchronous path must settle before the next clock edge):
+$$T_{clk}\ge t_{cq}+t_{logic}+t_{setup},\qquad f_{max}=\frac1{T_{min}}$$
+1. $T_{min}=5+12+3=20$ ns.
+2. $f_{max}=\dfrac1{20\times10^{-9}}=$ **50 MHz**.
 :::
 
 **3.** 8-bit DAC with full scale 5.1 V: output for 10000000?
 
 :::answer
-Step $=20$ mV, output $=2.56$ V.
+**Reference equations** (n-bit DAC, full scale $V_{FS}$ at the all-ones code):
+$$\text{Step}=\frac{V_{FS}}{2^n-1},\qquad V_o=\text{Step}\times N$$
+1. Step $=\dfrac{5.1}{255}=0.02$ V $=20$ mV.
+2. $N=10000000_2=128$.
+3. $V_o=128\times20$ mV $=$ **2.56 V** (half scale: the MSB alone).
 :::
 
 ## Designing your own flip-flop
@@ -369,31 +381,59 @@ Speed, slowest first: dual slope, successive approximation, flash. Dual slope is
 <span class="tag">IES 2014</span> Find the conversion time of an 8-bit successive approximation ADC with a 1 MHz clock.
 
 :::answer
-8 µs.
+**Reference equation** (SAR: one trial per bit, one clock period each):
+$$t_{conv}=n\,T_{clk}=\frac{n}{f_{clk}}$$
+1. $T_{clk}=\dfrac1{1\ \text{MHz}}=1\ \mu$s.
+2. $t_{conv}=8\times1=$ **8 µs**. (It does not depend on the input value, unlike a counter ADC.)
 :::
 
 <span class="tag">IES 2014</span> Show that two open-collector TTL inverters wired together give NOR.
 
 :::answer
-Outputs are wired-AND: $\bar A\cdot\bar B=\overline{A+B}$.
+**Reasoning (wired logic).** An open-collector output can only pull the line low; it has no pull-up transistor of its own. The line goes high only through the external pull-up resistor when **every** output is off.
+
+1. Each inverter's output transistor is on when its input is 1, so $Y_1=\bar A$ in the logic sense (pulled low when $A=1$).
+2. The common line is high only when both are off (both outputs "high"): $Y=Y_1\cdot Y_2$, which is the **wired-AND**.
+3. $Y=\bar A\cdot\bar B=\overline{A+B}$ by De Morgan's law, a NOR gate. ∎
+4. Check the truth table: $A=B=0$ gives $Y=1$; any 1 pulls the line low, giving 0.
 :::
 
 <span class="tag">IES 2014 · style</span> Build an L–M flip-flop (00 → 0, 01 → hold, 10 → toggle, 11 → 1) from a T flip-flop.
 
 :::answer
-From $Q=0$: $Q^+=L$. From $Q=1$: $Q^+=M$. So $T=L\bar Q+\bar MQ$.
+**Reference method** (design a flip-flop from another): write the required next state $Q^+$, find the excitation $T=Q\oplus Q^+$ (the T flip-flop toggles when $T=1$ and holds when $T=0$).
+
+| $L$ | $M$ | $Q^+$ required | when $Q=0$: $T$ | when $Q=1$: $T$ |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | $Q$ (hold) | 0 | 0 |
+| 1 | 0 | $\bar Q$ (toggle) | 1 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
+
+1. For $Q=0$ the next state is $L$ (rows give 0, 0, 1, 1 as $L=0,0,1,1$), so $T=L$.
+2. For $Q=1$ the next state is $M$ (0, 1, 0, 1), and $T=\bar{Q^+}=\bar M$.
+3. Combine: $T=\bar QL+Q\bar M=$ **$L\bar Q+\bar MQ$**.
 :::
 
 <span class="tag">IES 2014</span> Realise a 2K × 8 memory from 256 × 4 RAM chips.
 
 :::answer
-16 chips in 8 pairs. $A_0$–$A_7$ go to all chips; $A_8$–$A_{10}$ drive a 3-to-8 decoder that selects a pair.
+**Reference method** (memory expansion): chips needed $=\dfrac{\text{total words}}{\text{words per chip}}\times\dfrac{\text{total width}}{\text{chip width}}$.
+
+1. Depth: $\dfrac{2048}{256}=8$ chip-rows. Width: $\dfrac84=2$ chips per row, side by side (one gives the upper 4 bits, one the lower 4).
+2. Total $8\times2=$ **16 chips** (8 pairs).
+3. Addresses: 2K $=2^{11}$ so $A_0$–$A_{10}$. A chip holds $256=2^8$ words, so $A_0$–$A_7$ go to all chips.
+4. $A_8$–$A_{10}$ (3 bits) go to a 3-to-8 decoder, whose 8 outputs enable one pair (chip-select) each.
 :::
 
 <span class="tag">IES 2016</span> Build a full adder from half adders and one gate.
 
 :::answer
-HA1 adds A, B; HA2 adds its sum to $C_{in}$. Sum from HA2; $C_{out}$ = OR of both carries.
+**Reference equations** (half adder: $S=A\oplus B$, $C=AB$; full adder: $S=A\oplus B\oplus C_{in}$, $C_{out}=AB+C_{in}(A\oplus B)$).
+
+1. HA1 adds $A,B$: $S_1=A\oplus B$, $C_1=AB$.
+2. HA2 adds $S_1$ and $C_{in}$: $S=S_1\oplus C_{in}=A\oplus B\oplus C_{in}$ (the full-adder sum), $C_2=S_1C_{in}=C_{in}(A\oplus B)$.
+3. $C_{out}=C_1+C_2=AB+C_{in}(A\oplus B)$, so one OR gate completes it. ∎ (The two carries can never be 1 together, so OR is exact.)
 :::
 
 ## More worked numericals
@@ -401,19 +441,32 @@ HA1 adds A, B; HA2 adds its sum to $C_{in}$. Sum from HA2; $C_{out}$ = OR of bot
 **A.** <span class="tag">GATE</span> Practice. Minimise $\Sigma m(0,2,5,7,8,10,13,15)$.
 
 :::answer
-$BD+\bar B\bar D$.
+**Reference method** (K-map grouping, as in question 1).
+
+1. Binary: $0=0000$, $2=0010$, $5=0101$, $7=0111$, $8=1000$, $10=1010$, $13=1101$, $15=1111$.
+2. Group A: $\{0,2,8,10\}$ has $B=0$, $D=0$: $\bar B\bar D$.
+3. Group B: $\{5,7,13,15\}$ has $B=1$, $D=1$: $BD$.
+4. $f=$ **$BD+\bar B\bar D$** $=\overline{B\oplus D}$ (an XNOR).
 :::
 
 **B.** <span class="tag">GATE</span> Practice (NAT). TTL with $V_{OH}=2.4$, $V_{IH}=2.0$, $V_{IL}=0.8$, $V_{OL}=0.4$ V. Noise margins.
 
 :::answer
-Both 0.4 V.
+**Reference equations:**
+$$NM_H=V_{OH(min)}-V_{IH(min)},\qquad NM_L=V_{IL(max)}-V_{OL(max)}$$
+1. $NM_H=2.4-2.0=$ **0.4 V**.
+2. $NM_L=0.8-0.4=$ **0.4 V**.
+3. A noise spike smaller than 0.4 V on a logic level cannot be mistaken for the opposite one.
 :::
 
 **C.** <span class="tag">ISRO</span> Practice. $I_{OL}=16$ mA, $I_{IL}=1.6$ mA, $I_{OH}=400$ µA, $I_{IH}=40$ µA. Fan-out.
 
 :::answer
-10.
+**Reference equation** (fan-out is the smaller of the numbers for each state):
+$$N=\min\left(\frac{I_{OL}}{I_{IL}},\ \frac{I_{OH}}{I_{IH}}\right)$$
+1. Low state: $\dfrac{16\ \text{mA}}{1.6\ \text{mA}}=10$.
+2. High state: $\dfrac{400\ \mu\text{A}}{40\ \mu\text{A}}=10$.
+3. Fan-out $=$ **10**.
 :::
 
 ## Interview questions
@@ -421,17 +474,29 @@ Both 0.4 V.
 **Why is CMOS preferred?**
 
 :::answer
-Almost no current flows except while switching, noise margins are large and it scales well.
+**Reasoning with the CMOS pair.** In a CMOS gate, for any steady input, either the pull-up p-network or the pull-down n-network is off, so there is no DC path from $V_{DD}$ to ground.
+
+1. Static power is almost zero (only leakage); dynamic power is $P=\alpha CV^2f$ and occurs only while switching.
+2. The output swings fully from 0 to $V_{DD}$, so the noise margin is about $0.4V_{DD}$ on each side.
+3. The input resistance is very high, so the fan-out is large, and transistors shrink easily (scaling), allowing a high density.
 :::
 
 **Why are NAND gates preferred to NOR in CMOS?**
 
 :::answer
-The series transistors in NAND are n-type, which conduct better than series p-types.
+**Reasoning with the mobility.** A NAND gate has its n-MOS transistors in **series** and the p-MOS in parallel. A NOR gate has p-MOS in series.
+
+1. The electron mobility is about 2 to 3 times the hole mobility, so an n-MOS conducts better than a p-MOS of the same size.
+2. Series transistors add resistance. In a NAND the weaker p-MOS are in parallel, with only the stronger n-MOS in series; in a NOR the weak p-MOS must be put in series and must be made wider to match.
+3. The NAND is therefore smaller and faster for the same drive.
 :::
 
 **Why does a ripple counter limit the clock rate?**
 
 :::answer
-Delays of all stages add before the count is valid.
+**Reasoning with the delay.** In a ripple counter, the output of each flip-flop clocks the next stage.
+
+1. For $n$ stages the worst-case change (for example 0111 → 1000 in a 4-bit counter) must propagate through all of them: $t_{settle}=n\,t_{pd}$.
+2. The next clock must not arrive before this: $T_{clk}\ge n\,t_{pd}$, so $f_{max}=\dfrac1{n\,t_{pd}}$ falls as the counter gets longer.
+3. During the settling time the output shows false intermediate counts (glitches). A synchronous counter, clocking all stages together, has a delay of only $t_{pd}$ plus the gate delay.
 :::

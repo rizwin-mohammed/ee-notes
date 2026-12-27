@@ -239,7 +239,11 @@ In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put `EI` before retu
 <span class="tag">IES 2010</span> How does the CPU know how many bytes to fetch for an instruction, and when does ALE appear?
 
 :::answer
-From the opcode decoded after the first fetch. ALE appears in T1 of each machine cycle and latches $A_0$–$A_7$.
+**Reasoning with the instruction cycle.**
+
+1. The first byte fetched (in the opcode-fetch machine cycle M1) is the **opcode**. The instruction decoder reads it and knows the length (1, 2 or 3 bytes): for example MVI A needs 2 bytes, LDA addr needs 3.
+2. If more bytes are needed, extra memory-read machine cycles (M2, M3) fetch the operand or address bytes.
+3. **ALE** (address latch enable) goes high during the first T-state T1 of **every** machine cycle. $AD_0$–$AD_7$ carries the lower address byte at that time; ALE's falling edge makes an external latch (74LS373) hold $A_0$–$A_7$, and then the same lines carry data.
 :::
 
 ## More worked numericals
@@ -247,37 +251,67 @@ From the opcode decoded after the first fetch. ALE appears in T1 of each machine
 **A.** <span class="tag">PSC / KSEB</span> Practice. 8085 with 6 MHz crystal. Time of MVI A (7 T-states).
 
 :::answer
-Clock 3 MHz; $7\times333=2.33$ µs.
+**Reference equations** (8085 divides the crystal frequency by two):
+$$f_{clk}=\frac{f_{crystal}}2,\qquad T=\frac1{f_{clk}},\qquad t_{inst}=(\text{T-states})\times T$$
+1. $f_{clk}=\dfrac{6}{2}=3$ MHz.
+2. $T=\dfrac1{3\times10^6}=0.333\ \mu$s.
+3. MVI A takes 7 T-states: $7\times0.333=$ **2.33 µs**.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. A = 9AH, add 7BH. Result and S, Z, AC, P, CY.
 
 :::answer
-15H with S 0, Z 0, AC 1, P 0 (three ones), CY 1.
+**Reference method** (binary addition, then set the flags from the result):
+$$9AH=1001\,1010,\qquad7BH=0111\,1011$$
+1. Add: $10011010+01111011=1\,0001\,0101$ (decimal $154+123=277$).
+2. Result in A (8 bits): $00010101=$ **15H**; carry out of bit 7 $\Rightarrow$ **CY = 1**.
+3. Low nibbles: $A+B=10+11=21>15\Rightarrow$ **AC = 1**.
+4. Sign = bit 7 of the result $=0\Rightarrow$ **S = 0**. Result $\ne0\Rightarrow$ **Z = 0**.
+5. Parity: $00010101$ has three 1s (odd) $\Rightarrow$ **P = 0** (P=1 only for an even count).
 :::
 
 **C.** <span class="tag">GATE</span> Practice (NAT). A 4 KB chip starts at 2000H. Last address.
 
 :::answer
-2FFFH.
+**Reference equation:** a block of size $S$ starting at $A_s$ ends at $A_s+S-1$.
+
+1. $4\ \text{KB}=4096=1000$H bytes.
+2. Last address $=2000$H $+1000$H $-1=$ **2FFFH**. (The address lines $A_{11}$–$A_0$ vary inside the chip; $A_{15}$–$A_{12}=0010$ select it.)
 :::
 
 **D.** <span class="tag">IES</span> Practice. Number of 1K × 4 chips for 8 KB.
 
 :::answer
-16.
+**Reference equation:**
+$$\text{chips}=\frac{\text{total words}}{\text{words/chip}}\times\frac{\text{total width}}{\text{chip width}}$$
+1. 8 KB is $8\times1024$ words by 8 bits.
+2. Depth: $\dfrac{8192}{1024}=8$. Width: $\dfrac84=2$.
+3. Total $=8\times2=$ **16 chips**.
 :::
 
 **E.** <span class="tag">ISRO</span> Practice. Value of A after MVI A,05H; ADD A; SUI 03H.
 
 :::answer
-07H.
+**Reference (the instructions):** MVI A,d loads $d$; ADD A doubles A; SUI d subtracts the immediate byte.
+
+1. MVI A,05H: $A=05$H.
+2. ADD A: $A=05+05=0A$H.
+3. SUI 03H: $A=0A-03=$ **07H**.
 :::
 
 **F.** <span class="tag">PSC / KSEB</span> Practice. Vector addresses of TRAP, RST 7.5, 6.5, 5.5.
 
 :::answer
-0024H, 003CH, 0034H, 002CH.
+**Reference rule** (RST $n$ vector $=8n$; the hardware interrupts have fixed vectors):
+$$\text{RST }n\to8n\text{ H},\quad\text{RST 7.5}\to8\times7.5=60=3CH$$
+RST 6.5: $8\times6.5=52=34$H; RST 5.5: $8\times5.5=44=2C$H; TRAP: $8\times4.5=36=24$H.
+
+| Interrupt | Vector |
+|---|---|
+| TRAP | **0024H** |
+| RST 7.5 | **003CH** |
+| RST 6.5 | **0034H** |
+| RST 5.5 | **002CH** |
 :::
 
 ## Further numericals
@@ -285,37 +319,58 @@ Clock 3 MHz; $7\times333=2.33$ µs.
 **P.** <span class="tag">GATE</span> Practice. A delay loop of DCR (4 T) and JNZ (10 T taken, 7 T not) runs with count 10. Total T-states?
 
 :::answer
-$10\times4+9\times10+7=137$.
+**Reference equation** (count the T-states of a loop of $N$ passes: DCR $N$ times; JNZ taken $N-1$ times, not taken once):
+$$T=N\,T_{DCR}+(N-1)T_{JNZ,taken}+T_{JNZ,not}$$
+1. $N=10$: DCR $=10\times4=40$.
+2. JNZ taken $9$ times: $9\times10=90$.
+3. The last JNZ not taken: $7$.
+4. Total $=40+90+7=$ **137 T-states**.
 :::
 
 ## Interview questions
 
 :::answer
-- Why is the lower address bus multiplexed? To save pins.
-- Difference between microprocessor and microcontroller? A microcontroller has memory and I/O on the chip.
-- What is a flag? A status bit: S, Z, AC, P, CY in the 8085.
+- **Why is the lower address bus multiplexed?** The 8085 has 40 pins. Sharing $AD_0$–$AD_7$ between the low address byte and the data saves 8 pins; the ALE signal and a latch separate the two in time.
+- **Microprocessor or microcontroller?** A microprocessor is only a CPU (it needs external memory, I/O and clock). A microcontroller (8051, PIC) puts the CPU, RAM, ROM, timers, serial and I/O ports on one chip: a cheaper and smaller embedded system.
+- **What is a flag?** A flip-flop that records a property of the last arithmetic or logic result: Sign, Zero, Auxiliary Carry, Parity, Carry in the 8085. The conditional jumps (JZ, JNC, etc.) test them.
 :::
 
 **Why is the lower address bus multiplexed with data?**
 
 :::answer
-It saves pins; ALE latches the address before data appears.
+**Reasoning with the timing.**
+
+1. $A_0$–$A_7$ and $D_0$–$D_7$ are never needed at the same instant: the address is needed at the start of a cycle, the data later.
+2. In T1 the pins carry $A_0$–$A_7$ and ALE goes high; the falling edge of ALE latches them in an external latch (74LS373), which keeps feeding the memory.
+3. The pins then become the data bus for the rest of the cycle. The price is the extra latch and ALE, in exchange for 8 fewer pins.
 :::
 
 **Why is TRAP non-maskable?**
 
 :::answer
-It is reserved for events that must not be ignored, such as power failure.
+**Reasoning.** Maskable interrupts can be disabled (DI) by the program, for example inside a critical section.
+
+1. TRAP has the highest priority and ignores the interrupt-enable flip-flop and the masks.
+2. It is for events that cannot wait or be postponed: **power failure** (a few milliseconds are left to save the registers to memory) or a memory error.
+3. It is both edge- and level-sensitive (it must stay high until acknowledged), so noise can not trigger it falsely.
 :::
 
 **Why does the stack grow downward?**
 
 :::answer
-It lets program and data grow up from low memory while the stack uses the top.
+**Reasoning with the memory map.** The program counter and data tables start at low addresses and grow upward. The stack pointer is loaded with a high address (e.g. FFFFH) and PUSH decrements it before writing.
+
+1. The two regions then grow towards each other from opposite ends, and collide only if the memory is almost completely full.
+2. If both grew upward, the user would have to guess a safe fixed gap.
+3. The same convention lets an interrupt save the return address (PC) at the top of the stack without disturbing the program area. (On the 8085, PUSH: $SP\to SP-1$, write the high byte; $SP\to SP-1$, write the low byte.)
 :::
 
 **Why does PUSH take more T-states than POP?**
 
 :::answer
-Its opcode fetch is extended to 6 T-states to decrement SP first.
+**Reasoning with the machine cycles.**
+
+1. POP: opcode fetch (4 T) + two memory-reads (3 T each) $=10$ T-states.
+2. PUSH: opcode fetch of **6 T-states** (the extra 2 T decrement the SP while decoding) + two memory writes (3 T each) $=12$ T-states.
+3. The SP must be decremented before the first byte is written, as it points to the last occupied location, while POP reads and then increments. Hence the extended fetch in PUSH.
 :::

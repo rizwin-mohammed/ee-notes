@@ -411,25 +411,55 @@ Equipment insulation is specified by the **basic insulation level (BIL)**: the c
 **1.** CT 400/5, relay plug setting 125%, TMS 0.3, fault 5000 A. Find the operating time (standard inverse).
 
 :::answer
-Pick-up $=1.25\times5=6.25$ A secondary $=500$ A primary. PSM $=5000/500=10$. $t=0.3\times0.14/(10^{0.02}-1)=0.89$ s.
+**Reference equations** (IDMT overcurrent relay):
+$$\text{Pick-up current}=\text{plug setting}\times I_{rated,relay},\qquad\text{PSM}=\frac{\text{fault current in relay}}{\text{pick-up current}}$$
+$$t=\frac{0.14\times\text{TMS}}{\text{PSM}^{0.02}-1}\quad(\text{standard inverse, IEC})$$
+1. CT ratio $=\dfrac{400}{5}=80$. Relay rated current $=5$ A.
+2. Pick-up $=1.25\times5=6.25$ A (secondary) $=6.25\times80=500$ A primary.
+3. Fault current in relay $=\dfrac{5000}{80}=62.5$ A, so $\text{PSM}=\dfrac{62.5}{6.25}=\dfrac{5000}{500}=10$.
+4. $10^{0.02}=1.0471$, so denominator $=0.0471$.
+5. $t=\dfrac{0.14\times0.3}{0.0471}=$ **0.89 s**.
 :::
 
 **2.** 132 kV system, $L=10$ mH, $C=0.01\ \mu$F per phase. Find the peak restriking voltage, natural frequency and maximum RRRV for a symmetrical fault with earthed neutral.
 
 :::answer
-$V_m=132\sqrt2/\sqrt3=107.8$ kV. Peak $=215.6$ kV. $\sqrt{LC}=10^{-5}$ s, $f_n=15.9$ kHz, time to peak $=\pi\times10^{-5}=31.4$ µs. $\text{RRRV}_{max}=107.8/10^{-5}$ V/s $=10.8$ kV/µs.
+**Reference equations.** After current interruption the system $L$ and $C$ ring, so the recovery voltage across the breaker is
+$$v(t)=V_m(1-\cos\omega_nt),\qquad\omega_n=\frac1{\sqrt{LC}},\qquad f_n=\frac{1}{2\pi\sqrt{LC}}$$
+Here $V_m$ is the peak of the phase voltage at the instant of current zero. The peak value is $2V_m$ (at $\omega_nt=\pi$). The steepest slope, the RRRV, is $\dfrac{dv}{dt}\Big|_{max}=V_m\omega_n$ (at $\omega_nt=\pi/2$).
+
+1. $V_m=\dfrac{132\sqrt2}{\sqrt3}=107.8$ kV.
+2. **Peak restriking voltage** $=2V_m=$ **215.6 kV**.
+3. $\sqrt{LC}=\sqrt{10\times10^{-3}\times0.01\times10^{-6}}=\sqrt{10^{-10}}=10^{-5}$ s.
+4. $f_n=\dfrac{1}{2\pi\times10^{-5}}=$ **15.9 kHz**.
+5. Time to peak $=\pi\sqrt{LC}=$ **31.4 μs**.
+6. $\text{RRRV}_{max}=V_m\omega_n=\dfrac{107.8\times10^3}{10^{-5}}=1.078\times10^{10}$ V/s $=$ **10.8 kV/μs**.
 :::
 
 **3.** An 11 kV generator, neutral resistance 10 Ω, differential pick-up 1.0 A with CT 1000/5 (primary pick-up 200 A). What fraction of the winding is unprotected?
 
 :::answer
-$p=200\times10/6351=31.5\%$.
+**Reference equations** (restricted/differential protection of a star winding earthed through a resistor $R$). A fault at a fraction $x$ of the winding **from the neutral** drives an earth-fault current
+$$I_f=\frac{x\,V_{ph}}{R}$$
+because only that fraction of the phase voltage drives the neutral resistor. The relay trips only when $I_f\ge I_{pickup,primary}$.
+
+1. $V_{ph}=\dfrac{11000}{\sqrt3}=6351$ V.
+2. Primary pick-up $=\dfrac{1000}{5}\times1.0=200$ A.
+3. The relay operates when $\dfrac{xV_{ph}}{R}\ge200\Rightarrow x\ge\dfrac{200R}{V_{ph}}=\dfrac{200\times10}{6351}=0.315$.
+4. So the portion near the neutral, **31.5 %** of the winding, is unprotected. Faults nearer the line end produce larger current and are cleared.
 :::
 
 **4.** A relay sees apparent impedance $40\ \Omega$ for a fault whose true impedance is $30\ \Omega$ because of infeed. Find $I_2/I_1$ if $Z_2=20\ \Omega$.
 
 :::answer
-$Z_{app}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$, so $40=30+20\dfrac{I_2}{I_1}$, $\dfrac{I_2}{I_1}=0.5$.
+**Reference equations.** Let the relay be at one end of a line. The line is made of two sections: $Z_a$ from the relay to the point where an extra source feeds in (the junction), and $Z_b$ from the junction to the fault. The relay carries $I_1$, the infeed adds $I_2$ at the junction, so the current in $Z_b$ is $I_1+I_2$. Then the voltage seen by the relay is
+$$V=I_1Z_a+(I_1+I_2)Z_b\ \Rightarrow\ Z_{app}=\frac VI_1=Z_a+Z_b+\frac{I_2}{I_1}Z_b$$
+(the true impedance is $Z_a+Z_b$).
+
+1. True impedance: $Z_a+Z_b=30$ Ω. Beyond the junction: $Z_b=20$ Ω.
+2. $40=30+\dfrac{I_2}{I_1}\times20$.
+3. $\dfrac{I_2}{I_1}=\dfrac{10}{20}=$ **0.5**.
+4. The relay sees the fault as 33 % farther away than it is (under-reach), because the infeed raises the voltage drop without raising the relay current.
 :::
 
 ## Past exam questions (worked)
@@ -437,19 +467,36 @@ $Z_{app}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$, so $40=30+20\dfrac{I_2}{I_1}$, $\dfrac{I_
 <span class="tag">IES 2012</span> In a 132 kV system, $C=0.01\ \mu$F and $L=4$ H. A 5 A magnetising current is chopped. Find the voltage and the critical damping resistance.
 
 :::answer
-$v=i\sqrt{L/C}=5\times\sqrt{4/10^{-8}}=100$ kV. $R=\tfrac12\sqrt{L/C}=10$ kΩ.
+**Reference equations** (current chopping, in a breaker with $L$ the magnetising inductance and $C$ the stray capacitance):
+
+- Energy balance: $\tfrac12Li^2=\tfrac12Cv^2\Rightarrow v=i\sqrt{\dfrac LC}$.
+- Critical damping resistance, placed across $C$: $R=\tfrac12\sqrt{\dfrac LC}$, below which the oscillation is damped (aperiodic).
+
+1. $\sqrt{\dfrac LC}=\sqrt{\dfrac{4}{0.01\times10^{-6}}}=\sqrt{4\times10^8}=2\times10^4$ Ω.
+2. $v=5\times2\times10^4=$ **100 kV**.
+3. $R=\dfrac12\times2\times10^4=$ **10 kΩ**.
 :::
 
 <span class="tag">GATE 2010 · EE</span> What current flows in the operating coil of a differential relay for an internal fault?
 
 :::answer
-The **difference** of the two CT secondary currents: convert each primary current by the CT ratio, keeping direction signs. For infeed from both ends they add.
+**Reference equations** (differential relay, circulating-current scheme). Each CT delivers its secondary current $I_s=I_p/N$ ($N$ the CT ratio). The relay operating coil carries the **vector difference** of the two secondary currents, with both primary currents counted positive when flowing *into* the protected zone:
+$$I_{op}=\left\lvert\frac{I_{p1}}{N_1}+\frac{I_{p2}}{N_2}\right\rvert\quad(\text{currents measured into the zone})$$
+1. External fault or normal load: the current enters at one end and leaves at the other, so $I_{p1}=-I_{p2}$: the secondaries cancel and $I_{op}\approx0$.
+2. Internal fault with feed from both ends: both currents flow *into* the zone, so they **add**.
+3. Example: both CTs 400/5 ($N=80$), 800 A in at one end and 400 A in at the other: $I_{op}=\dfrac{800}{80}+\dfrac{400}{80}=15$ A. The relay trips.
+4. If the fault is fed from one end only, $I_{op}=\dfrac{I_p}{N}$ (the other CT carries nothing).
 :::
 
 <span class="tag">ISRO 2015</span> What does a negative-sequence current in a motor during single phasing cause?
 
 :::answer
-Double-frequency rotor currents and **excessive rotor heating**, with reduced torque.
+**Reasoning with sequence components.**
+
+1. With one phase open, the supply to the motor is unbalanced. By symmetrical components the terminals carry positive- and negative-sequence voltage.
+2. The motor's impedance to negative sequence is roughly the locked-rotor impedance, since the rotor turns backwards relative to the negative-sequence field at slip $2-s\approx2$. It is small, so a modest $V_2$ gives a large $I_2=V_2/Z_2$.
+3. Negative-sequence flux rotates against the rotor, inducing rotor currents at **about twice the supply frequency**. They flow mostly in the outer rotor bars (skin effect), where the resistance is high, causing severe $I^2R$ heating.
+4. The negative-sequence torque opposes the positive-sequence torque, so net torque falls. The motor draws more current for the same load, adding to the heating. A negative-sequence or phase-failure relay is used.
 :::
 
 ## Further numericals
@@ -457,25 +504,44 @@ Double-frequency rotor currents and **excessive rotor heating**, with reduced to
 **A.** <span class="tag">GATE</span> Practice. CT 400/5, plug setting 125%, fault current 5000 A. PSM?
 
 :::answer
-Relay current 62.5 A, pick-up 6.25 A, PSM 10.
+**Reference equations:**
+$$\text{Relay current}=\frac{I_{fault}}{N_{CT}},\quad\text{pick-up}=\text{PS}\times I_{rated},\quad\text{PSM}=\frac{\text{relay current}}{\text{pick-up}}$$
+1. $N_{CT}=\dfrac{400}{5}=80$, so relay current $=\dfrac{5000}{80}=$ **62.5 A**.
+2. Pick-up $=1.25\times5=$ **6.25 A**.
+3. $\text{PSM}=\dfrac{62.5}{6.25}=$ **10**.
 :::
 
 **B.** <span class="tag">PSC / KSEB</span> Practice. IDMT standard inverse $t=0.14\,TMS/(PSM^{0.02}-1)$, TMS 0.5, PSM 10. Time?
 
 :::answer
-$0.07/(10^{0.02}-1)=1.49$ s.
+**Reference equation:** $t=\dfrac{0.14\times\text{TMS}}{\text{PSM}^{0.02}-1}$.
+
+1. $\text{PSM}^{0.02}=10^{0.02}=e^{0.02\ln10}=e^{0.04605}=1.0471$.
+2. Denominator $=0.0471$.
+3. Numerator $=0.14\times0.5=0.07$.
+4. $t=\dfrac{0.07}{0.0471}=$ **1.49 s** (about 1.5 s).
 :::
 
 **C.** <span class="tag">GATE</span> Practice. A 1500 MVA 33 kV breaker. Find the symmetrical breaking current and making current.
 
 :::answer
-$I=1500/(\sqrt3\times33)=26.2$ kA; making current $=2.55\times26.2=66.9$ kA peak.
+**Reference equations** (breaker rating):
+$$S=\sqrt3\,V\,I_{break}\ \Rightarrow\ I_{break}=\frac{S}{\sqrt3V},\qquad I_{make}\approx2.55\,I_{break}\ (\text{peak})$$
+**Why 2.55.** The first-cycle peak of an asymmetrical short-circuit current is about $1.8\sqrt2=2.55$ times the symmetrical rms value, because of the dc offset ($\approx1.8$ is the asymmetry factor allowed for).
+
+1. $I_{break}=\dfrac{1500}{\sqrt3\times33}=\dfrac{1500}{57.16}=$ **26.2 kA** (rms symmetrical).
+2. $I_{make}=2.55\times26.2=$ **66.9 kA** (peak).
 :::
 
 **D.** <span class="tag">IES</span> Practice. A 30 MVA 132/33 kV Y–Δ transformer: CT ratios if the LV CT is 600/5?
 
 :::answer
-LV: 4.37 A. HV CT (Δ-connected) secondary $=4.37/\sqrt3=2.53$ A, ratio $131.2/2.53\approx52$ (260/5).
+**Reference equations** (differential protection of a Y–Δ transformer). The line currents on the two sides are out of phase by 30°. To compensate, the CTs on the **delta** side are connected in **star**, and the CTs on the **star** side are connected in **delta**. Here the HV winding is star and the LV is delta, so the HV CTs are connected in delta and the LV CTs in star. A delta-connected CT group delivers $\sqrt3$ times its secondary phase current to the relay. The relay currents from both sides must be equal at load.
+
+1. LV line current $=\dfrac{30\times10^6}{\sqrt3\times33\times10^3}=525$ A. LV CT 600/5 (ratio 120): relay current $=\dfrac{525}{120}=$ **4.37 A**.
+2. HV line current $=\dfrac{30\times10^6}{\sqrt3\times132\times10^3}=131.2$ A.
+3. HV CTs are delta connected, so the relay current is $\sqrt3I_{CT,sec}$. For 4.37 A at the relay: $I_{CT,sec}=\dfrac{4.37}{\sqrt3}=2.53$ A.
+4. HV CT ratio $=\dfrac{131.2}{2.53}=51.9\approx52$, which is a **260/5** CT (ratio 52).
 :::
 
 ## Interview questions
@@ -483,35 +549,64 @@ LV: 4.37 A. HV CT (Δ-connected) secondary $=4.37/\sqrt3=2.53$ A, ratio $131.2/2
 **Why is SF₆ a good interrupting medium?**
 
 :::answer
-It captures free electrons, has high dielectric strength, cools the arc well and recovers very fast. It is, however, a strong greenhouse gas.
+**Reasoning.**
+
+1. **Electron capture.** SF₆ is strongly electronegative: its molecules grab free electrons and form heavy negative ions, which do not carry the current well. The arc channel loses conductivity quickly, so it is easily extinguished.
+2. **Dielectric strength** is about 2.5 times that of air at the same pressure, so the gap withstands the recovery voltage after current zero.
+3. **Cooling.** The gas conducts heat well and the arc is thin, so the post-arc gap recovers in microseconds.
+4. **Drawback:** SF₆ has a global-warming potential about 24 000 times that of CO₂, so leaks and handling must be controlled, and alternatives are being introduced.
 :::
 
 **Why are vacuum breakers prone to current chopping?**
 
 :::answer
-The arc is carried only by metal vapour and can become unstable at low current. Contact materials such as Cu–Cr are chosen to limit this.
+**Reasoning.**
+
+1. In a vacuum breaker the arc exists only because metal vapour is boiled off the contact surface. The vapour supply depends on the current.
+2. Near current zero the vapour production falls and the arc can become unstable and extinguish *before the natural current zero* at a few amps. This is **current chopping**.
+3. The chopped current $i_c$ traps energy $\tfrac12Li_c^2$ in the inductance (e.g. a transformer or motor), giving an overvoltage $i_c\sqrt{L/C}$ as it transfers to the stray capacitance.
+4. Contact materials such as Cu–Cr, which have a high vapour pressure and a low chopping current (about 3 to 5 A), limit this. Surge arresters are fitted for motor and transformer circuits.
 :::
 
 **Why must a CT secondary never be opened?**
 
 :::answer
-The primary current then only magnetises the core, driving it into saturation and giving very high voltage spikes and heating.
+**Reasoning with the mmf balance.**
+
+1. In a CT the secondary current produces an mmf that opposes the primary: $N_1I_1-N_2I_2=N_1I_e$, with $I_e$ the small excitation current. The core flux stays small.
+2. With the secondary open, $I_2=0$, so the whole primary mmf $N_1I_1$ acts as magnetising mmf. The flux tries to rise to many times the rated value, so the core **saturates**.
+3. The secondary emf $e=N_2\dfrac{d\Phi}{dt}$. In saturation the flux is flat-topped and changes extremely fast through each zero, giving very high voltage **spikes** (kV) across the open terminals, dangerous to people and insulation.
+4. The core loss in saturation also overheats the core. A CT must be short-circuited before any instrument on its secondary is removed.
 :::
 
 **Why does resistance switching help?**
 
 :::answer
-A resistor across the contacts damps the oscillation and lowers the peak and rate of rise.
+**Reasoning with the equation.** After interruption, the restriking voltage oscillates as $V_m(1-\cos\omega_nt)$, with a peak up to $2V_m$ and slope $V_m\omega_n$.
+
+1. A resistor $R$ connected in parallel with the contacts (or across the system capacitance) damps the oscillation.
+2. For $R\le\tfrac12\sqrt{L/C}$ (critical damping) the voltage rises **aperiodically** to $V_m$ with no overshoot, so the peak is halved and the rate of rise is reduced.
+3. It also reduces chopping overvoltages and the severity of switching surges. The resistor is switched out (shorted) soon after, as in a resistor-switched or air-blast breaker.
 :::
 
 **Why is breaking a small inductive current risky?**
 
 :::answer
-The arc may be chopped before current zero, trapping magnetic energy $\tfrac12Li^2$ that appears as a voltage $i\sqrt{L/C}$.
+**Reasoning with energy.**
+
+1. An inductive circuit (transformer on no load, motor starting) has a small current, say 5 A, that the arc cannot sustain as the current approaches zero. The breaker forces it to zero early (current chopping).
+2. The magnetic energy $\tfrac12Li_c^2$ is trapped. With nowhere else to go, it moves into the stray capacitance: $\tfrac12Li_c^2=\tfrac12Cv^2$.
+3. $v=i_c\sqrt{L/C}$. Example: $i_c=5$ A, $L=4$ H, $C=0.01$ μF gives $5\times\sqrt{4/10^{-8}}=100$ kV, far above the normal system voltage.
+4. This can cause restrikes and insulation damage, so such breakers use surge arresters, resistor switching or low-chopping contact materials.
 :::
 
 **Why does a mho relay resist power swings better than an impedance relay?**
 
 :::answer
-Its circle passes through the origin and covers a smaller area on the side away from the line, so a swing locus is less likely to enter it.
+**Reasoning with the geometry (R–X diagram).**
+
+1. An impedance relay is a circle centred at the origin of radius $Z_r$. A mho relay is a circle of the same reach $Z_r$ but passing through the origin, with diameter $Z_r$. Its area is $\pi(Z_r/2)^2$, a **quarter** of the impedance relay's $\pi Z_r^2$.
+2. During a power swing the apparent impedance moves along a locus across the diagram. The smaller the operating area, the less likely the locus enters it.
+3. The mho circle also lies only on the line side (it is directional), whereas the impedance circle also covers the reverse side, where swings are likely to cross.
+4. The swing may still enter a mho zone, so a power-swing blocking scheme is used on important lines.
 :::

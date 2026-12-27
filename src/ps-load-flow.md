@@ -498,49 +498,101 @@ Bad data is detected by a chi-square test on $J$ (degrees of freedom = number of
 **1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?
 
 :::answer
-$2(100)-2-20=178$, so $178\times178$.
+**Reference equations** (Newton–Raphson Jacobian). Unknowns: the angle $\delta$ at every bus except the slack ($n-1$ of them) and $\lvert V\rvert$ at every PQ bus ($n-1-m$ of them, where $m$ is the number of PV buses). So
+$$\text{size}=(n-1)+(n-1-m)=2n-2-m$$
+1. $n=100$, $m=20$.
+2. Angles: $99$. Voltage magnitudes at PQ buses: $100-1-20=79$.
+3. Size $=99+79=178$, so the Jacobian is **178 × 178**.
 :::
 
 **2.** Three buses, each pair joined by a line of reactance 0.1 pu. Find the $Y_{bus}$ elements.
 
 :::answer
-Each branch admittance is $-j10$. $Y_{ii}=-j20$, $Y_{ik}=+j10$.
+**Reference equations** (building $Y_{bus}$ by inspection):
+$$Y_{ii}=\sum_k y_{ik}\ (\text{all branch admittances at bus }i),\qquad Y_{ik}=-y_{ik}$$
+1. Branch admittance: $y=\dfrac{1}{jX}=\dfrac{1}{j0.1}=-j10$ pu.
+2. Each bus has two branches: $Y_{ii}=-j10-j10=$ **−j20**.
+3. Off-diagonal: $Y_{ik}=-(-j10)=$ **+j10**.
+4. $$Y_{bus}=\begin{bmatrix}-j20&j10&j10\\j10&-j20&j10\\j10&j10&-j20\end{bmatrix}$$ Check: every row sums to zero (no shunts).
 :::
 
 **3.** Two buses, $X=0.2$ pu, both at 1 pu. Bus 2 draws 1 pu. Find its angle by the exact and DC methods.
 
 :::answer
-Exact: $\sin\delta=PX=0.2$, so $\delta=11.54^\circ$ behind bus 1. DC: $\delta=0.2$ rad $=11.46^\circ$.
+**Reference equations** (lossless line of reactance $X$):
+
+- Exact: $P=\dfrac{V_1V_2}{X}\sin\delta$.
+- DC (small-angle) approximation: $P\approx\dfrac{\delta}{X}$, i.e. $\delta=PX$ (taking $V=1$).
+
+1. $P=1$ pu delivered to bus 2, so $1=\dfrac{1\times1}{0.2}\sin\delta$ and $\sin\delta=0.2$.
+2. **Exact:** $\delta=\sin^{-1}0.2=$ **11.54°** (bus 2 lags bus 1).
+3. **DC:** $\delta=PX=1\times0.2=0.2$ rad $=0.2\times\dfrac{180}{\pi}=$ **11.46°**.
+4. The error is only 0.08° because the angle is small, so $\sin\delta\approx\delta$.
 :::
 
 **4.** One Gauss–Seidel step: bus 2 with $y_{12}=-j5$, $V_1=1.0$, load $P=0.5$, $Q=0.2$, start $V_2=1.0$.
 
 :::answer
-$Y_{22}=-j5$, $Y_{21}=j5$. Injection is $-0.5-j0.2$, so $(P-jQ)/V_2^*=-0.5+j0.2$. $V_2=(-0.5+j0.2-j5)/(-j5)=0.96-j0.10$ pu.
+**Reference equation** (Gauss–Seidel for bus $i$; $S_i=P_i+jQ_i$ is the **net injection**, positive for generation and negative for load):
+$$V_i^{new}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{*}}-\sum_{k\ne i}Y_{ik}V_k\right]$$
+**Why.** The current injected at bus $i$ is $I_i=\left(\dfrac{S_i}{V_i}\right)^*=\sum_kY_{ik}V_k$. Solve this for the $V_i$ in the $k=i$ term.
+
+1. Admittance: with a single line $y_{12}=-j5$, $Y_{22}=-j5$ and $Y_{21}=-y_{12}=+j5$.
+2. The bus is a load: $P_2=-0.5$, $Q_2=-0.2$. So $\dfrac{P_2-jQ_2}{V_2^*}=\dfrac{-0.5+j0.2}{1}=-0.5+j0.2$.
+3. $Y_{21}V_1=j5\times1=j5$.
+4. Bracket: $-0.5+j0.2-j5=-0.5-j4.8$.
+5. $V_2=\dfrac{-0.5-j4.8}{-j5}=(-0.5-j4.8)\times\dfrac{j}{5}=\dfrac{-j0.5+4.8}{5}=$ **0.96 − j0.10 pu**.
 :::
 
 **5.** For the three-bus figure find $Y_{22}$ and $Y_{33}$.
 
 :::answer
-$Y_{22}=-j14$, $Y_{33}=-j9$.
+**Reference equation:** $Y_{ii}=\sum_k y_{ik}$ with $y=\dfrac1{jX}$. The three-bus network has $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$ pu, so $y_{12}=-j10$, $y_{13}=-j5$, $y_{23}=-j4$.
+
+1. Bus 2 is joined to buses 1 and 3: $Y_{22}=y_{12}+y_{23}=-j10-j4=$ **−j14**.
+2. Bus 3 is joined to buses 1 and 2: $Y_{33}=y_{13}+y_{23}=-j5-j4=$ **−j9**.
 :::
 
 **6.** Two buses, $X=0.1$ pu, both at 1.0 pu, bus 2 load 1 pu (DC load flow). Angle of bus 2?
 
 :::answer
-$\delta_2=-0.1$ rad $=-5.73^\circ$.
+**Reference equation** (DC load flow): $P_{i}=\sum_k B_{ik}(\delta_i-\delta_k)$ with $B=\dfrac1X$. For two buses with the slack at bus 1 ($\delta_1=0$):
+$$P_2=\frac{\delta_2-\delta_1}{X}\ \Rightarrow\ \delta_2=P_2X$$
+1. Bus 2 is a load of 1 pu, so its net injection is $P_2=-1$.
+2. $\delta_2=-1\times0.1=-0.1$ rad.
+3. In degrees: $-0.1\times\dfrac{180}{\pi}=$ **−5.73°** (lags the slack, as a load bus should).
 :::
 
 **7.** A 4-bus system has one slack, one PV and two PQ buses. How many unknowns in Newton–Raphson?
 
 :::answer
-Three angles and two magnitudes: 5.
+**Reference equations.** Unknowns by bus type:
+
+- Slack: none (voltage magnitude and angle both fixed).
+- PV: angle $\delta$ only ($P$ and $\lvert V\rvert$ given).
+- PQ: angle $\delta$ and magnitude $\lvert V\rvert$ ($P$ and $Q$ given).
+
+1. Angles: 1 PV + 2 PQ $=3$.
+2. Magnitudes: 2 PQ $=2$.
+3. Total $=$ **5** unknowns (also $2n-2-m=8-2-1=5$ ✓).
 :::
 
 **8.** In the radial example of section 10, what is the voltage drop to bus 2 and the feeder loss?
 
 :::answer
-$1-0.9159=0.0841$ pu (8.4%) at the far end. Loss $0.032+j0.092$ pu.
+**Reference equations** (backward–forward sweep, source $V_0=1\angle0^\circ$):
+
+- Load current: $I_i=\left(\dfrac{S_i}{V_i}\right)^*$.
+- Backward sweep: $I_{12}=I_2$, $I_{01}=I_1+I_{12}$.
+- Forward sweep: $V_1=V_0-Z_{01}I_{01}$, $V_2=V_1-Z_{12}I_{12}$.
+- Loss $=\sum\lvert I\rvert^2R$ (real) and $\sum\lvert I\rvert^2X$ (reactive), or source power minus load power.
+
+At convergence (table in section 10): $I_{12}=0.419-j0.251$, $I_{01}=0.932-j0.592$, $\lvert V_1\rvert=0.9469$, $\lvert V_2\rvert=0.9159$.
+
+1. Voltage drop to the far bus: $1-0.9159=$ **0.0841 pu** (8.4 %).
+2. Source power $=V_0I_{01}^*=1\times(0.932+j0.592)$ pu.
+3. Load power $=S_1+S_2=0.9+j0.5$ pu.
+4. Feeder loss $=(0.932-0.9)+j(0.592-0.5)=$ **0.032 + j0.092 pu**.
 :::
 
 ## 17. Interview questions
@@ -548,29 +600,52 @@ $1-0.9159=0.0841$ pu (8.4%) at the far end. Loss $0.032+j0.092$ pu.
 **Why do we need a slack bus?**
 
 :::answer
-Total generation must equal load plus losses, and the losses are unknown until the solution is found. One bus must be left free to supply the balance. It also sets the angle reference.
+**Reasoning with the power balance.**
+
+1. Total generation must equal total load plus line losses: $\sum P_G=\sum P_L+P_{loss}$.
+2. The loss $P_{loss}=\sum I^2R$ depends on all the bus voltages and currents, which are what we are solving for. It cannot be known in advance.
+3. So at every bus but one we specify $P$, and one bus (the **slack**) is left free to supply the unknown balance at the end of the calculation.
+4. The same bus is also the **angle reference**: only angle *differences* matter in the flow equations, so one angle (zero) must be fixed.
 :::
 
 **Why does fast decoupled load flow struggle in distribution systems?**
 
 :::answer
-$R/X$ is high, so $P$ and $Q$ depend on both magnitude and angle, and the cross blocks $J_2$ and $J_3$ are no longer close to zero.
+**Reasoning with the equations.** Fast decoupled load flow replaces the Jacobian blocks $J_2=\partial P/\partial\lvert V\rvert$ and $J_3=\partial Q/\partial\delta$ by zero, giving two separate equations $\Delta P/V=B'\Delta\delta$ and $\Delta Q/V=B''\Delta V$. This needs $X\gg R$.
+
+1. In distribution lines $R/X$ is about 1 or higher (e.g. 3 to 5 for small cables).
+2. For a line, $P\approx\dfrac{V\,\Delta V\,R+V^2\delta X}{R^2+X^2}$: with $R$ comparable to $X$, real power depends on *both* $\delta$ and $\Delta V$, and reactive power too.
+3. So $J_2$ and $J_3$ are no longer small, and the decoupled iterations converge slowly or fail. That is why the backward/forward sweep is used for radial feeders.
 :::
 
 **Why can $P$–$\delta$ and $Q$–$\lvert V\rvert$ be decoupled?**
 
 :::answer
-In high-voltage lines $X\gg R$ and angle differences are small, so real power follows the angle and reactive power follows the voltage magnitude.
+**Reasoning with the line equations.** For a line $Z=R+jX$ with small $\delta$, between buses of voltages $V_1\angle\delta$ and $V_2$:
+$$P\approx\frac{V_1V_2}{X}\,\delta,\qquad Q\approx\frac{V_1(V_1-V_2)}{X}$$
+(for $R\ll X$, $\sin\delta\approx\delta$, $\cos\delta\approx1$.)
+
+1. $P$ depends on the angle $\delta$ only, and the voltage magnitude difference gives almost no $P$.
+2. $Q$ depends on the voltage magnitude difference only, and the angle gives almost no $Q$.
+3. So the $P$–$\delta$ and $Q$–$\lvert V\rvert$ problems can be solved separately: the cross-coupling blocks of the Jacobian are small. In high-voltage lines $X/R\approx5$ to 20, so the approximation is very good.
 :::
 
 **Why is Gauss–Seidel accelerated?**
 
 :::answer
-Each step moves the answer in the right direction but too short, because information moves only one bus per iteration. Stretching the correction by about 1.6 speeds it up.
+**Reasoning.**
+
+1. A Gauss–Seidel update for bus $i$ uses only its neighbours' latest values, so a change at one bus spreads by one bus per iteration. Large systems need hundreds of iterations.
+2. The corrections usually move in a consistent direction but fall short of the final value. The **acceleration factor** $\alpha$ stretches the correction: $V_i^{acc}=V_i^{old}+\alpha(V_i^{new}-V_i^{old})$.
+3. A value of $\alpha\approx1.4$ to $1.6$ is typical. $\alpha=1$ is plain Gauss–Seidel; $\alpha>2$ makes it diverge.
 :::
 
 **Why does Newton–Raphson need few iterations?**
 
 :::answer
-Near the answer the tangent is almost the same as the curve, so the error is squared each step (quadratic convergence).
+**Reasoning.** Newton–Raphson linearises $f(x)=0$ about the present point: $x^{new}=x-\dfrac{f(x)}{f'(x)}$.
+
+1. Let the error be $e=x-x^*$. Taylor expansion about the root gives $e^{new}\approx\dfrac{f''(x^*)}{2f'(x^*)}\,e^2$.
+2. The new error is proportional to the **square** of the old one: **quadratic convergence**. If the error is $10^{-2}$, the next is about $10^{-4}$, then $10^{-8}$.
+3. So 3 to 5 iterations are enough for any size of system, while Gauss–Seidel needs a number that grows with the system. The price is that every iteration forms and factorises the Jacobian.
 :::

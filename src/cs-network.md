@@ -199,61 +199,121 @@ A **graph** keeps only nodes and branches. A **tree** connects all nodes with no
 **1.** <span class="tag">GATE</span> Practice (NAT). 3 A enters node 1. Node 1 has 2 Ω to ground and 4 Ω to node 2; node 2 has 4 Ω to ground. Find the node voltages.
 
 :::answer
-Node 2: $V_2=V_1/2$. Node 1: $V_1/2+(V_1-V_2)/4=3$, so $V_1=4.8$ V, $V_2=2.4$ V.
+**Reference equations** (nodal analysis): KCL at each node, with branch current $=\dfrac{V_{node}-V_{other}}{R}$ and all currents leaving the node summing to the injected current.
+$$\sum\frac{V_k-V_j}{R_{kj}}=I_{injected,k}$$
+1. **Node 2** (no source): current into node 2 from node 1 equals current to ground: $\dfrac{V_1-V_2}{4}=\dfrac{V_2}{4}\Rightarrow V_1=2V_2$, i.e. $V_2=\dfrac{V_1}2$.
+2. **Node 1:** $\dfrac{V_1}{2}+\dfrac{V_1-V_2}{4}=3$.
+3. Substitute $V_2=\dfrac{V_1}2$: $\dfrac{V_1}2+\dfrac{V_1}{8}=3\Rightarrow\dfrac{5V_1}{8}=3\Rightarrow V_1=$ **4.8 V**.
+4. $V_2=\dfrac{4.8}{2}=$ **2.4 V**.
+5. Check: $\dfrac{4.8}{2}+\dfrac{4.8-2.4}{4}=2.4+0.6=3$ A ✓.
 :::
 
 **2.** <span class="tag">PSC / KSEB</span> Practice. Two meshes: $6I_1-4I_2=10$, $-4I_1+10I_2=-5$. Find the currents.
 
 :::answer
-Determinant 44. $I_1=1.818$ A, $I_2=0.227$ A.
+**Reference equation** (Cramer's rule for $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}e\\f\end{bmatrix}$):
+$$I_1=\frac{ed-bf}{ad-bc},\qquad I_2=\frac{af-ec}{ad-bc}$$
+1. $a=6$, $b=-4$, $c=-4$, $d=10$, $e=10$, $f=-5$.
+2. $\Delta=ad-bc=60-16=44$.
+3. $I_1=\dfrac{10\times10-(-4)(-5)}{44}=\dfrac{100-20}{44}=$ **1.818 A**.
+4. $I_2=\dfrac{6\times(-5)-10\times(-4)}{44}=\dfrac{-30+40}{44}=$ **0.227 A**.
+5. Check: $6(1.818)-4(0.227)=10.91-0.91=10$ ✓.
 :::
 
 **3.** <span class="tag">GATE</span> Practice. A 12 V source with 4 Ω feeds a node with 12 Ω to ground. Find the Thevenin equivalent and the maximum load power.
 
 :::answer
-$V_{th}=9$ V, $R_{th}=3$ Ω, $P_{max}=81/12=6.75$ W.
+**Reference equations** (Thevenin's theorem; maximum power transfer):
+$$V_{th}=V_{oc},\qquad R_{th}=\frac{V_{oc}}{I_{sc}}\ (\text{or with sources killed}),\qquad P_{max}=\frac{V_{th}^2}{4R_{th}}\ \text{when }R_L=R_{th}$$
+1. **$V_{th}$:** open-circuit voltage at the node: a divider, $12\times\dfrac{12}{4+12}=$ **9 V**.
+2. **$R_{th}$:** set the source to 0 (short): 4 Ω in parallel with 12 Ω $=\dfrac{4\times12}{16}=$ **3 Ω**.
+3. $P_{max}=\dfrac{9^2}{4\times3}=\dfrac{81}{12}=$ **6.75 W**, delivered to a 3 Ω load.
+4. Check: current $=\dfrac{9}{6}=1.5$ A; $P=1.5^2\times3=6.75$ W ✓.
 :::
 
 **4.** <span class="tag">GATE</span> Practice (NAT). A port has 10 Ω to ground in parallel with a dependent current source $0.05v$ drawing current from the port ($v$ = port voltage). Find $R_{th}$.
 
 :::answer
-Apply $v$: $i=v/10+0.05v=0.15v$. $R_{th}=6.67$ Ω.
+**Reference equation** (a circuit with dependent sources): do not switch off the dependent source. Apply a test voltage $v$, measure the current $i$ that enters the port, and use
+$$R_{th}=\frac{v}{i}$$
+1. The 10 Ω resistor takes $\dfrac{v}{10}$.
+2. The dependent source draws a further $0.05v$ from the port.
+3. Total current into the port: $i=\dfrac v{10}+0.05v=0.1v+0.05v=0.15v$.
+4. $R_{th}=\dfrac vi=\dfrac{1}{0.15}=$ **6.67 Ω**.
+5. The dependent source behaves like an extra conductance of 0.05 S in parallel with the 0.1 S of the resistor.
 :::
 
 **5.** <span class="tag">ISRO</span> Practice. Two sources separately drive 2 A and 3 A in the same direction through 5 Ω. Total power?
 
 :::answer
-$(2+3)^2\times5=125$ W (not $20+45=65$ W).
+**Reference reasoning.** Superposition applies to linear quantities, **voltage and current**, but not to power. $P=I^2R$ is quadratic.
+
+1. The total current is the sum: $I=2+3=5$ A (the sources act in the same direction).
+2. $P=I^2R=5^2\times5=$ **125 W**.
+3. The wrong method is to add the individual powers: $2^2\times5+3^2\times5=20+45=65$ W.
+4. The difference, $60$ W, is the cross term $2I_1I_2R=2\times2\times3\times5=60$ W.
 :::
 
 **6.** <span class="tag">IES</span> Practice. 10 V feeds 4 Ω and 6 Ω in series. The 6 Ω becomes 11 Ω. Find the change in current by compensation.
 
 :::answer
-$I=1$ A, $\Delta Z=5$, $V_c=5$ V. $\Delta I=-5/15=-0.333$ A. Check: $10/15=0.667$ A.
+**Reference equation** (compensation theorem). A change $\Delta Z$ in a branch carrying current $I$ has the same effect as inserting a source $V_c=I\Delta Z$ in series with that branch (opposing the original current when $\Delta Z>0$), with all other sources removed:
+$$\Delta I=\frac{-V_c}{Z_{loop,new}}=\frac{-I\,\Delta Z}{Z_{loop}+\Delta Z}$$
+1. Original: $I=\dfrac{10}{4+6}=1$ A.
+2. $\Delta Z=11-6=5$ Ω, so $V_c=1\times5=5$ V.
+3. The loop resistance with the new value (sources removed): $4+11=15$ Ω.
+4. $\Delta I=-\dfrac{5}{15}=$ **−0.333 A**.
+5. New current $=1-0.333=0.667$ A. Check directly: $\dfrac{10}{15}=0.667$ A ✓.
 :::
 
 **7.** <span class="tag">GATE</span> Practice (NAT). A 100 V source with $6+j8$ Ω. Maximum power for a conjugate load, and for a pure resistor?
 
 :::answer
-$10^4/24=416.7$ W. Resistor $R=10$ Ω: $P=10^4\times10/(16^2+8^2)=312.5$ W.
+**Reference equations** (source $V$ with internal impedance $Z_s=R_s+jX_s$):
+
+- Conjugate match ($Z_L=Z_s^*$): $P_{max}=\dfrac{V^2}{4R_s}$.
+- Load restricted to a pure resistor: the best value is $R_L=\lvert Z_s\rvert=\sqrt{R_s^2+X_s^2}$, and $P=\dfrac{V^2R_L}{(R_s+R_L)^2+X_s^2}$. (Maximise by setting $\dfrac{dP}{dR_L}=0$.)
+
+1. Conjugate: $P_{max}=\dfrac{100^2}{4\times6}=\dfrac{10\,000}{24}=$ **416.7 W** (with $Z_L=6-j8$).
+2. Resistor only: $R_L=\sqrt{6^2+8^2}=10$ Ω.
+3. $P=\dfrac{10^4\times10}{(6+10)^2+8^2}=\dfrac{10^5}{256+64}=\dfrac{10^5}{320}=$ **312.5 W**.
+4. The conjugate match delivers more, because it also cancels the reactance.
 :::
 
 **8.** <span class="tag">PSC / KSEB</span> Practice. Delta $R_{ab}=30$, $R_{bc}=60$, $R_{ca}=90$ Ω. Equivalent star?
 
 :::answer
-$R_a=15$, $R_b=10$, $R_c=30$ Ω.
+**Reference equations** (delta to star): each star resistor $=\dfrac{\text{product of the two delta resistors meeting at that node}}{\text{sum of the three delta resistors}}$.
+$$R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}},\quad R_b=\frac{R_{ab}R_{bc}}{\Sigma},\quad R_c=\frac{R_{bc}R_{ca}}{\Sigma}$$
+1. $\Sigma=30+60+90=180$ Ω.
+2. $R_a=\dfrac{30\times90}{180}=$ **15 Ω**.
+3. $R_b=\dfrac{30\times60}{180}=$ **10 Ω**.
+4. $R_c=\dfrac{60\times90}{180}=$ **30 Ω**.
+5. Check, e.g. between $a$ and $b$ in the star: $R_a+R_b=25$ Ω. In the delta: $R_{ab}\parallel(R_{bc}+R_{ca})=30\parallel150=\dfrac{30\times150}{180}=25$ Ω ✓.
 :::
 
 **9.** <span class="tag">GATE</span> Practice. A complete graph has 4 nodes. Twigs, links, trees?
 
 :::answer
-3 twigs, 3 links, $4^2=16$ trees.
+**Reference equations** (graph theory; $n$ nodes, $b$ branches):
+$$\text{twigs}=n-1,\qquad\text{links}=b-n+1,\qquad\text{number of trees (complete graph)}=n^{\,n-2}\ \text{(Cayley)}$$
+1. A complete graph on $n$ nodes has $b=\dfrac{n(n-1)}{2}=\dfrac{4\times3}{2}=6$ branches.
+2. Twigs $=4-1=$ **3**.
+3. Links $=6-4+1=$ **3**.
+4. Trees $=4^{4-2}=4^2=$ **16**.
 :::
 
 **10.** <span class="tag">PSC / KSEB</span> Practice. Branches (12 V, 4 Ω), (6 V, 2 Ω) and (4 Ω alone) are in parallel. Node voltage?
 
 :::answer
-$(3+3+0)/(0.25+0.5+0.25)=6$ V.
+**Reference equation** (Millman's theorem for parallel branches, each with a source $E_k$ and series resistance $R_k$, all sources oriented the same way):
+$$V=\frac{\sum E_k/R_k}{\sum1/R_k}$$
+**Why.** KCL at the node: $\sum\dfrac{E_k-V}{R_k}=0$.
+
+1. Numerator: $\dfrac{12}{4}+\dfrac{6}{2}+\dfrac{0}{4}=3+3+0=6$.
+2. Denominator: $\dfrac14+\dfrac12+\dfrac14=1$ S.
+3. $V=\dfrac61=$ **6 V**.
+4. Check by KCL: $\dfrac{12-6}{4}+\dfrac{6-6}{2}+\dfrac{0-6}{4}=1.5+0-1.5=0$ ✓.
 :::
 
 ## Concept questions
@@ -261,23 +321,42 @@ $(3+3+0)/(0.25+0.5+0.25)=6$ V.
 **Why does KVL fail round a loop linked by changing flux?**
 
 :::answer
-The induced field is not conservative. In circuit models the effect is put into a lumped inductance or source, after which KVL holds again.
+**Reasoning.**
+
+1. KVL says $\oint\vec E\cdot d\vec l=0$, true only when the electric field is conservative.
+2. Faraday's law: $\oint\vec E\cdot d\vec l=-\dfrac{d\Phi}{dt}$. If a changing flux links the loop, the line integral is not zero.
+3. In circuit theory the flux inside the inductor is represented by the voltage $L\dfrac{di}{dt}$ (a lumped element) and the loop integral is taken outside it. Then the sum of the voltages round the loop, including the inductor term, is zero again. So KVL holds for lumped circuits but not around a loop that is stray-linked by an external changing flux.
 :::
 
 **Why can dependent sources not be switched off in finding $R_{th}$?**
 
 :::answer
-They respond to circuit quantities and are part of how the network opposes a test current.
+**Reasoning.**
+
+1. An independent source is set to zero to find the network's own resistance. A dependent source $kv_x$ or $ki_x$ is controlled by a voltage or current inside the network: it is part of the network, not an external source.
+2. When a test current flows, the controlling quantity changes, and the dependent source responds (adds or subtracts voltage), so the network's resistance changes.
+3. So we keep it, apply a test source $v_t$ (or $i_t$) at the port, and find $R_{th}=\dfrac{v_t}{i_t}$. The result can be negative or even zero (for a dependent source that over-compensates).
 :::
 
 **Why is efficiency only 50% at maximum power?**
 
 :::answer
-Matched resistances carry the same current, so the source loses as much as the load receives.
+**Reasoning with the equation.** At the matching condition $R_L=R_{th}$ the current is $I=\dfrac{V_{th}}{2R_{th}}$.
+
+1. Power to the load $=I^2R_L=I^2R_{th}$.
+2. Power lost in the source's internal resistance $=I^2R_{th}$ (the same current through an equal resistance).
+3. Efficiency $=\dfrac{P_L}{P_L+P_{loss}}=\dfrac{I^2R_{th}}{2I^2R_{th}}=$ **50 %**.
+4. Maximum **power** transfer is therefore not maximum **efficiency**. Power systems use high efficiency (a load resistance much larger than the source's), and communications use matching (low power, so the loss is acceptable).
 :::
 
 **Why does superposition fail for power?**
 
 :::answer
-Power is quadratic in current, so it has a cross term $2i_1i_2R$.
+**Reasoning with the algebra.** If the currents due to two sources are $i_1$ and $i_2$, the total is $i=i_1+i_2$ (linear), and the power in a resistor is
+
+$$P=Ri^2=R(i_1+i_2)^2=Ri_1^2+Ri_2^2+2Ri_1i_2$$
+
+1. The first two terms are the powers of the separate sources, but there is a **cross term** $2Ri_1i_2$.
+2. Therefore $P\neq P_1+P_2$ in general (the cross term vanishes only for orthogonal quantities such as sinusoids of different frequencies, which average to zero).
+3. So find the total current or voltage by superposition and then calculate the power from the total.
 :::

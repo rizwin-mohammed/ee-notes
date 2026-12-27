@@ -54,7 +54,7 @@ function userMsg(q){return (ctx.text?'Selected text from the page:\n"""\n'+ctx.t
 
 async function send(){
  const q=ta.value.trim();if(!q||busy)return;const key=LS('ask_key');
- if(!key){openClaude(q);return}
+ if(!key){copyOnly(q);return}
  busy=true;ta.value='';add('u',q);const content=userMsg(q);hist.push({role:'user',content});
  setCtx('',''); /* context is sent with the first message only */
  const w=add('a','Thinking…',true);
@@ -67,8 +67,11 @@ async function send(){
  }catch(e){hist.pop();w.className='ask-m err';w.textContent='Could not get an answer: '+e.message+'. Check the key and model name under ⚙.'}
  busy=false;log.scrollTop=log.scrollHeight}
 function prompt(q){return 'I am studying electrical engineering from my own revision notes (page: "'+pageInfo()+'"'+(ctx.where?', section: "'+ctx.where+'"':'')+').\n\n'+(ctx.text?'Selected text:\n"""\n'+ctx.text+'\n"""\n\n':'')+'My question: '+q+'\n\nPlease explain step by step, derive any formulas line by line, and define each symbol.'}
+function copyOnly(q){const p=prompt(q);try{navigator.clipboard.writeText(p).catch(()=>{})}catch(e){}
+ add('u',q);ta.value='';setCtx('','');
+ add('a','No API key is saved, so I cannot show the answer here: a web page cannot read your claude.ai chats. The question and page context are <b>copied</b>. Paste it into your one open Claude chat, or click <b>Open in claude.ai</b>. To get answers inside this panel (no new chats), add an API key under ⚙.',true)}
 function openClaude(q){q=q||ta.value.trim();if(!q){ta.focus();return}const p=prompt(q);try{navigator.clipboard.writeText(p).catch(()=>{})}catch(e){}
- const u='https://claude.ai/new?q='+encodeURIComponent(p);open(u.length<7500?u:'https://claude.ai/new','_blank');
+ const u='https://claude.ai/new?q='+encodeURIComponent(p);open(u.length<7500?u:'https://claude.ai/new','ask-claude-tab');
  add('a','Opened claude.ai in a new tab. The question and page context were also copied to your clipboard, in case the tab opens empty: paste it there.',true)}
 
 P.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;

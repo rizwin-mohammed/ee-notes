@@ -359,19 +359,37 @@ $n=N_2/N_1$, continuous conduction, ideal.
 **1.** 230 V, 50 Hz full converter, $\alpha=60^\circ$, constant current 10 A. Find $V_{dc}$, power and pf.
 
 :::answer
-$V_{dc}=2(325.3)(0.5)/\pi=103.5$ V, $P=1035$ W, pf $=0.45$ lag.
+**Reference equations** (single-phase full converter, highly inductive load so the current is constant at $I_d$):
+$$V_{dc}=\frac{2V_m}{\pi}\cos\alpha,\qquad P=V_{dc}I_d,\qquad\text{pf}=\frac{P}{V_{rms}I_{s,rms}}=\frac{2\sqrt2}{\pi}\cos\alpha$$
+**Why.** The output voltage is $V_m\sin\theta$ over $[\alpha,\pi+\alpha]$, so its average is $\dfrac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\dfrac{2V_m}{\pi}\cos\alpha$. The source current is a square wave of amplitude $I_d$ (rms $=I_d$), whose fundamental rms is $\dfrac{2\sqrt2}\pi I_d$ and lags the voltage by $\alpha$.
+
+1. $V_m=230\sqrt2=325.3$ V.
+2. $V_{dc}=\dfrac{2\times325.3\times\cos60^\circ}{\pi}=\dfrac{2\times325.3\times0.5}{\pi}=$ **103.5 V**.
+3. $P=103.5\times10=$ **1035 W**.
+4. Apparent power $S=V_{rms}I_{rms}=230\times10=2300$ VA, so pf $=\dfrac{1035}{2300}=$ **0.45 lagging** ($=0.9\times\cos60^\circ$ ✓).
 :::
 
 **2.** Boost, 12 V to 48 V, 100 kHz, $R=50$ Ω. Find $D$ and critical L.
 
 :::answer
-$D=0.75$. $L=0.75(0.0625)(50)/(2\times10^5)=11.7$ µH.
+**Reference equations** (boost converter, continuous conduction):
+$$V_o=\frac{V_s}{1-D},\qquad L_{crit}=\frac{D(1-D)^2R}{2f}$$
+**Why.** In steady state the inductor volt-seconds balance: $V_sDT=(V_o-V_s)(1-D)T$. Continuous conduction needs the inductor current ripple $\dfrac{V_sDT}{L}$ to be at most twice the average inductor current $\dfrac{V_o^2}{V_sR}$.
+
+1. $D=1-\dfrac{V_s}{V_o}=1-\dfrac{12}{48}=$ **0.75**.
+2. $L_{crit}=\dfrac{0.75\times(0.25)^2\times50}{2\times10^5}=\dfrac{0.75\times0.0625\times50}{2\times10^5}=\dfrac{2.344}{2\times10^5}=$ **11.7 μH**.
+3. For $L>11.7$ μH the inductor current never reaches zero (continuous conduction).
 :::
 
 **3.** Three-phase full converter on 400 V line, $\alpha=30^\circ$. Find $V_{dc}$.
 
 :::answer
-$1.35\times400\times0.866=467.8$ V.
+**Reference equation** (three-phase full converter, continuous current):
+$$V_{dc}=\frac{3\sqrt2}{\pi}V_L\cos\alpha=1.35\,V_L\cos\alpha$$
+(where $V_L$ is the rms line-to-line voltage; the average of the line voltage $\sqrt2V_L\sin\theta$ over a $60^\circ$ pulse.)
+
+1. $\dfrac{3\sqrt2}\pi=1.3505$.
+2. $V_{dc}=1.3505\times400\times\cos30^\circ=1.3505\times400\times0.8660=$ **467.8 V**.
 :::
 
 ## Series and parallel thyristor strings
@@ -441,43 +459,96 @@ $$b_n=\frac{4V}{n\pi}\left(1-2\cos n\alpha_1+2\cos n\alpha_2-2\cos n\alpha_3\rig
 <span class="tag">IES 2013</span> An 11 kV, 4 kA string uses 1.7 kV, 1 kA thyristors with 90% string efficiency. $\Delta I_b=15$ mA, $\Delta Q=24$ µC. Find the numbers, R and C.
 
 :::answer
-Series $11/(1.7\times0.9)=7.2\to8$; parallel $4/0.9=4.4\to5$. $R=(13600-11000)/(7\times0.015)=24.8$ kΩ. $C=7\times24/2600=0.065$ µF.
+**Reference equations** (series–parallel string of thyristors):
+$$n_s=\frac{V_s}{\eta\,V_{dm}},\qquad n_p=\frac{I_s}{\eta\,I_{dm}},\qquad R=\frac{n_sV_{dm}-V_s}{(n_s-1)\Delta I_b},\qquad C=\frac{(n_s-1)\Delta Q}{n_sV_{dm}-V_s}$$
+$\eta$ string efficiency, $V_{dm}$ and $I_{dm}$ the device ratings, $\Delta I_b$ the spread of the blocking current (for the static equalising resistor) and $\Delta Q$ the spread of recovered charge (for the dynamic equalising capacitor). **Why:** $R$ is chosen so that the string withstands the full voltage when the thyristor with the lowest leakage takes up the unequal sharing.
+
+1. $n_s=\dfrac{11}{1.7\times0.9}=7.19\to$ **8** in series.
+2. $n_p=\dfrac{4}{1\times0.9}=4.44\to$ **5** in parallel.
+3. $R=\dfrac{8\times1700-11000}{7\times0.015}=\dfrac{13600-11000}{0.105}=\dfrac{2600}{0.105}=$ **24.8 kΩ**.
+4. $C=\dfrac{7\times24\times10^{-6}}{2600}=$ **0.065 μF**.
 :::
 
 <span class="tag">IES 2014</span> A 500 V battery feeds 5 kW into a 440 V, 50 Hz three-phase supply through a line-commutated converter; choke resistance 12.4 Ω. Find α, input pf, fundamental current and efficiency.
 
 :::answer
-$(500-12.4I)I=5000$ gives $I=18.36$ A, $V_d=272.4$ V. $\cos\alpha=-272.4/(1.35\times440)$, $\alpha=117.3^\circ$. pf $=0.955\lvert\cos\alpha\rvert=0.44$. $I_1=0.78I=14.3$ A. Efficiency $=5000/(500I)=54.5\%$. The largest usable α is $180^\circ-(\mu+\gamma)$.
+**Reference equations** (line-commutated converter in **inversion**, delivering the battery power to the ac supply; $R=12.4$ Ω is the choke resistance):
+$$P_{ac}=V_dI,\qquad V_d=V_{batt}-IR,\qquad V_d=1.35V_L\cos\alpha,\qquad\text{pf}\approx\frac3\pi\lvert\cos\alpha\rvert\ (=0.955\lvert\cos\alpha\rvert),\qquad I_1=\frac{\sqrt6}\pi I\ (=0.78I)$$
+1. Power balance on the dc side: $(500-12.4I)\,I=5000\Rightarrow12.4I^2-500I+5000=0$.
+2. $I=\dfrac{500-\sqrt{500^2-4\times12.4\times5000}}{2\times12.4}=\dfrac{500-\sqrt{2000}}{24.8}=\dfrac{500-44.7}{24.8}=$ **18.36 A** (the smaller root: the other is an unrealistic high-loss point).
+3. $V_d=\dfrac{5000}{18.36}=272.4$ V.
+4. $\cos\alpha=\dfrac{-272.4}{1.35\times440}=-0.4586$ (negative: inversion), so $\alpha=$ **117.3°**.
+5. $\text{pf}=0.955\times0.4586=$ **0.44**.
+6. $I_1=0.78\times18.36=$ **14.3 A** (fundamental line current).
+7. Efficiency $=\dfrac{5000}{500\times18.36}=\dfrac{5000}{9180}=$ **54.5 %**. (The loss is the $I^2R=4.2$ kW in the choke.)
+8. For inversion, $\alpha$ can not exceed $180^\circ-(\mu+\gamma_{min})$, to leave the commutation margin.
 :::
 
 <span class="tag">IES 2014</span> A 120 V AC regulator feeds 15 Ω. Find α for 500 W, then source current, pf and THD.
 
 :::answer
-$V_o=\sqrt{500\times15}=86.6$ V. Solving $V_o=V\sqrt{(\pi-\alpha+\sin2\alpha/2)/\pi}$: $\alpha=88.1^\circ$. $I=5.77$ A, pf $=0.72$, fundamental 73.2 V, THD $=63\%$.
+**Reference equations** (single-phase ac voltage controller with a resistive load, firing delay $\alpha$):
+$$V_o=V\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)},\qquad P=\frac{V_o^2}{R},\qquad\text{pf}=\frac{P}{VI}=\frac{V_o}{V}$$
+($V$, $V_o$ rms.) **Why:** $V_o^2=\dfrac1\pi\int_\alpha^\pi(\sqrt2V\sin\theta)^2d\theta$.
+
+1. $V_o=\sqrt{PR}=\sqrt{500\times15}=86.6$ V.
+2. $\left(\dfrac{V_o}V\right)^2=0.5208=\dfrac1\pi\left(\pi-\alpha+\tfrac12\sin2\alpha\right)$, so $\pi-\alpha+\tfrac12\sin2\alpha=1.636$.
+3. Trial: $\alpha=88.1^\circ=1.5377$ rad gives $1.6039+0.0331=1.637$ ✓. So $\alpha=$ **88.1°**.
+4. $I=\dfrac{86.6}{15}=$ **5.77 A**.
+5. $\text{pf}=\dfrac{500}{120\times5.77}=\dfrac{86.6}{120}=$ **0.72**.
+6. The fundamental of $v_o$ (from the Fourier series) is $V_1=73.2$ V rms.
+7. $\text{THD}=\dfrac{\sqrt{V_o^2-V_1^2}}{V_1}=\dfrac{\sqrt{86.6^2-73.2^2}}{73.2}=\dfrac{46.3}{73.2}=$ **63 %**.
 :::
 
 <span class="tag">IES 2015</span> A 220 V, 50 Hz AC regulator with 100 Ω heater at α = 90°. Find current, power and pf.
 
 :::answer
-$V_o=220/\sqrt2=155.6$ V, $I=1.556$ A, $P=242$ W, pf $=0.707$.
+**Reference equations** (same as the previous question): $V_o=V\sqrt{\dfrac1\pi\left(\pi-\alpha+\dfrac{\sin2\alpha}2\right)}$, $I=\dfrac{V_o}{R}$, $P=I^2R$, $\text{pf}=\dfrac{V_o}V$.
+
+1. $\alpha=90^\circ$: $\pi-\alpha=\dfrac\pi2$, $\sin180^\circ=0$. $V_o=V\sqrt{\dfrac{1}{\pi}\cdot\dfrac\pi2}=\dfrac{V}{\sqrt2}=\dfrac{220}{1.414}=$ **155.6 V**.
+2. $I=\dfrac{155.6}{100}=$ **1.556 A**.
+3. $P=1.556^2\times100=$ **242 W** (half the full power of $220^2/100=484$ W).
+4. $\text{pf}=\dfrac{242}{220\times1.556}=\dfrac1{\sqrt2}=$ **0.707 lagging**.
 :::
 
 <span class="tag">IES 2014</span> Voltage-commutated chopper: 250 V, 20 A, 250 Hz, L = 1.25 mH, C = 8 µF. Find the minimum average output and circuit turn-off time.
 
 :::answer
-$t_c=8\times250/20=100$ µs; $t_{on,min}=314$ µs. $V_{o,min}=250\times250\times514\times10^{-6}=32.1$ V.
+**Reference equations** (voltage-commutated chopper; $V_s$ supply, $I_0$ load current, $C$ commutating capacitor, $L$ commutating inductor):
+$$t_c=\frac{CV_s}{I_0},\qquad t_{on,min}=\pi\sqrt{LC},\qquad V_{o,min}=V_sf\left(\pi\sqrt{LC}+\frac{2CV_s}{I_0}\right)$$
+(the standard results for this circuit: the minimum on-time is the half resonant period needed to reverse the capacitor, and the extra $2t_c$ is the time the commutating circuit keeps the load connected.)
+
+1. $t_c=\dfrac{8\times10^{-6}\times250}{20}=$ **100 μs** (the circuit turn-off time).
+2. $\sqrt{LC}=\sqrt{1.25\times10^{-3}\times8\times10^{-6}}=10^{-4}$ s, so $t_{on,min}=\pi\times10^{-4}=314$ μs.
+3. $\pi\sqrt{LC}+2t_c=314+200=514$ μs.
+4. $V_{o,min}=250\times250\times514\times10^{-6}=$ **32.1 V**.
 :::
 
 <span class="tag">IES 2015</span> A first-quadrant chopper: 110 V, 500 Hz, load 10 Ω + 15 mH. Take duty 0.5 and find current limits.
 
 :::answer
-$\tau=1.5$ ms, $T=2$ ms. $I_{max}=11\dfrac{1-e^{-1/1.5}}{1-e^{-2/1.5}}=7.27$ A, $I_{min}=I_{max}e^{-1/1.5}=3.73$ A. Ripple 3.54 A, average 5.5 A.
+**Reference equations** (first-quadrant chopper, RL load, no back emf; $\tau=L/R$, $T=1/f$, $t_{on}=DT$):
+$$I_{max}=\frac{V_s}{R}\cdot\frac{1-e^{-t_{on}/\tau}}{1-e^{-T/\tau}},\qquad I_{min}=\frac{V_s}{R}\cdot\frac{e^{t_{on}/\tau}-1}{e^{T/\tau}-1}$$
+**Derivation.** During on-time $i(t)=\dfrac{V_s}R(1-e^{-t/\tau})+I_{min}e^{-t/\tau}$. During off-time $i(t')=I_{max}e^{-t'/\tau}$. Matching $I_{max}$ at $t=t_{on}$ and $I_{min}$ at $t'=T-t_{on}$ gives the two equations; solve.
+
+1. $\tau=\dfrac{15\times10^{-3}}{10}=1.5$ ms, $T=\dfrac1{500}=2$ ms, $t_{on}=0.5\times2=1$ ms, $\dfrac{V_s}R=11$ A.
+2. $I_{max}=11\times\dfrac{1-e^{-0.6667}}{1-e^{-1.3333}}=11\times\dfrac{0.4866}{0.7364}=$ **7.27 A**.
+3. $I_{min}=I_{max}e^{-(T-t_{on})/\tau}=7.27\times e^{-0.6667}=$ **3.73 A**.
+4. Ripple $=7.27-3.73=3.54$ A; average $\approx\dfrac{7.27+3.73}{2}=5.5$ A (equal to $DV_s/R=0.5\times11$ ✓).
 :::
 
 <span class="tag">IES 2015</span> A single-phase full converter on 220 V, 50 Hz at α = 90° feeds a motor with back EMF 180 V through 50 mH. Neglect resistance. Find the peak current.
 
 :::answer
-Current starts at 90° and peaks where $v=E$, at $180^\circ-35.3^\circ=144.7^\circ$. $i=\dfrac{311(0-\cos144.7^\circ)-180(0.954)}{15.71}=5.2$ A.
+**Reference equations** (single-phase full converter, load = motor back emf $E$ + inductance, $R$ neglected). The load voltage during conduction equals the supply voltage $v_s=V_m\sin\theta$ ($\theta=\omega t$):
+$$L\frac{di}{dt}=v_s-E\ \Rightarrow\ i(\theta)=\frac{1}{\omega L}\int_\alpha^\theta\left(V_m\sin x-E\right)dx$$
+The current is largest where $\dfrac{di}{d\theta}=0$, i.e. where $v_s=E$.
+
+1. $V_m=220\sqrt2=311$ V. $\omega L=2\pi\times50\times0.05=15.71$ Ω. $\alpha=90^\circ=1.5708$ rad.
+2. $v_s=E$ at $\sin\theta=\dfrac{180}{311}=0.5788$, so $\theta=180^\circ-35.4^\circ=144.6^\circ=2.524$ rad (the second solution; the first, $35.4^\circ$, is before the firing angle).
+3. $i(\theta)=\dfrac{1}{15.71}\left[-311\cos\theta-180(\theta-\alpha)\right]_{\theta=144.6^\circ}$.
+4. $-311\cos144.6^\circ=-311\times(-0.8153)=253.6$. $180\times(2.524-1.5708)=180\times0.9532=171.6$.
+5. $i_{max}=\dfrac{253.6-171.6}{15.71}=$ **5.2 A**.
 :::
 
 ## More worked numericals
@@ -485,13 +556,20 @@ Current starts at 90° and peaks where $v=E$, at $180^\circ-35.3^\circ=144.7^\ci
 **A.** <span class="tag">GATE</span> Practice (NAT). Cuk converter, $V_s=12$ V, $D=0.6$. $V_o$ and capacitor voltage.
 
 :::answer
-$-18$ V; 30 V.
+**Reference equations** (Ćuk converter, ideal, continuous conduction; the output is **inverted**):
+$$V_o=-V_s\frac{D}{1-D},\qquad V_{C1}=V_s+\lvert V_o\rvert=\frac{V_s}{1-D}$$
+**Why.** The energy-transfer capacitor $C_1$ must have zero average current, so the average inductor currents $I_{L1}=\dfrac{P}{V_s}$ and $I_{L2}=\dfrac{P}{\lvert V_o\rvert}$ balance with the on/off time ratio: $I_{L1}(1-D)=I_{L2}D$, giving $\dfrac{\lvert V_o\rvert}{V_s}=\dfrac D{1-D}$.
+
+1. $\dfrac{D}{1-D}=\dfrac{0.6}{0.4}=1.5$, so $V_o=$ **−18 V**.
+2. $V_{C1}=12+18=$ **30 V** (also $\dfrac{12}{0.4}=30$ ✓).
 :::
 
 **B.** <span class="tag">GATE</span> Practice. Boost, $V_s=24$ V, $V_o=60$ V. $D$.
 
 :::answer
-0.6.
+**Reference equation** (boost): $V_o=\dfrac{V_s}{1-D}\Rightarrow D=1-\dfrac{V_s}{V_o}$.
+
+1. $D=1-\dfrac{24}{60}=1-0.4=$ **0.6**.
 :::
 
 ## Interview questions
@@ -499,17 +577,29 @@ $-18$ V; 30 V.
 **Why does a semiconverter give better power factor than a full converter?**
 
 :::answer
-Freewheeling keeps the source current zero during part of the cycle and shifts its fundamental closer to the voltage (displacement angle $\alpha/2$).
+**Reasoning with the waveforms.**
+
+1. **Full converter:** the load current is constant and the source current is a square wave in phase with the thyristor conduction. Its fundamental lags the voltage by the full $\alpha$. $\text{pf}=\dfrac{2\sqrt2}\pi\cos\alpha$.
+2. **Semiconverter:** the freewheeling diode takes the current when the voltage would be negative, so the source current flows only for $\pi-\alpha$ in each half cycle and is zero for the rest. The pulse is centred at $\dfrac{\pi+\alpha}2$, so the fundamental lags by only $\alpha/2$. The displacement factor is $\cos\dfrac\alpha2$, and the power factor is $\dfrac{2\sqrt2}{\pi}\cdot\dfrac{1+\cos\alpha}{2}\cdot\dfrac{1}{\sqrt{(\pi-\alpha)/\pi}}$ (the last factor from the rms of the narrower current pulse).
+3. Because $\cos(\alpha/2)>\cos\alpha$, the semiconverter's pf is better at the same output voltage, but it works in one quadrant only (no inversion).
 :::
 
 **Why is a snubber needed?**
 
 :::answer
-It limits $dv/dt$ that could turn a thyristor on by capacitive current.
+**Reasoning with the junction capacitance.**
+
+1. A thyristor's reverse-biased middle junction has a capacitance $C_j$. A rapidly rising voltage drives a displacement current $i=C_j\dfrac{dv}{dt}$ through it.
+2. If $\dfrac{dv}{dt}$ is high, this current acts like gate current and can turn the device on without a gate pulse (false triggering).
+3. A snubber (series $R$–$C$ across the thyristor) slows the rate of rise: $\dfrac{dv}{dt}\le\dfrac{V}{RC}$ at the start. It also limits the voltage spike at turn-off and absorbs the energy of the stored charge in the circuit inductance.
 :::
 
 **Why does a thyristor need line or forced commutation?**
 
 :::answer
-The gate loses control after turn-on; only reducing current below holding turns it off.
+**Reasoning with the device structure.**
+
+1. A thyristor is a four-layer $p$–$n$–$p$–$n$ device. Once the gate pulse has made the two internal transistors regenerate, the loop gain stays above 1 as long as the current stays above the **holding current**, even after the gate pulse is removed. The gate can turn it on but cannot turn it off.
+2. Turn-off needs the anode current to fall below the holding current (and stay there for the turn-off time $t_q$) while the device is held reverse-biased.
+3. With ac supply this happens naturally every half cycle (**line commutation**). In dc circuits (choppers, inverters) no natural zero exists, so extra commutation components ($L$–$C$ circuits) must force it to zero (**forced commutation**).
 :::

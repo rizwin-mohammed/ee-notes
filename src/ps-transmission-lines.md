@@ -909,59 +909,113 @@ The mechanical and economic side of a line is on the line design page, so it is 
 **1.** Four identical strands of radius $r$ touch each other in a 2 × 2 square. Find the GMR.
 
 :::answer
-Each strand: own GMR $0.7788r$; distances to the others $2r$, $2r$, $2\sqrt2r$.
+**Reference equation** (GMR of a stranded conductor of $m$ strands, each of own GMR $D_{ss}$ and mutual distances $d_{ij}$):
+$$D_s=\Big(\prod_{i=1}^{m}\prod_{j=1}^{m}d_{ij}\Big)^{1/m^2}$$
+where $d_{ii}=D_{ss}=0.7788r$ (the GMR of a solid round wire of radius $r$). There are $m^2=16$ distances.
 
-$$D_s=(0.7788r\cdot2r\cdot2r\cdot2\sqrt2r)^{1/4}=1.723\,r$$
+1. Strand centres are $2r$ apart (the strands touch), so the square has side $2r$ and diagonal $2\sqrt2r$.
+2. From any one strand: 1 distance to itself $0.7788r$, 2 to neighbours $2r$ each, 1 to the opposite corner $2\sqrt2r$.
+3. All four strands are alike, so the product of 16 terms is $(0.7788r\cdot2r\cdot2r\cdot2\sqrt2r)^4$, and the 16th root is the fourth root of one strand's product:
+$$D_s=(0.7788\times2\times2\times2.828)^{1/4}r=(8.81)^{1/4}r=\textbf{1.723}\,r$$
+4. Check: the cluster is 4r across, so a GMR of $1.72r$ (greater than the single wire's $0.78r$) is sensible.
 :::
 
 **2.** A 400 km, 50 Hz line has $R=0.035$ Ω/km and $L=1$ mH/km. Assume it is modelled as nominal π (an approximation at this length). At what load angle is received power maximum?
 
 :::answer
-Maximum when $\cos(\theta_B-\delta)=1$, so $\delta=\theta_B=\angle B$. For nominal π, $B=Z=14+j125.66$ Ω.
+**Reference equations** (ABCD parameters, $V_s\angle\delta$ at the sending end, $V_r\angle0$ at the receiving end, $B=\lvert B\rvert\angle\theta_B$, $A=\lvert A\rvert\angle\theta_A$):
+$$P_r=\frac{V_sV_r}{\lvert B\rvert}\cos(\theta_B-\delta)-\frac{\lvert A\rvert V_r^2}{\lvert B\rvert}\cos(\theta_B-\theta_A)$$
+Only the first term changes with $\delta$. It is largest when $\cos(\theta_B-\delta)=1$, i.e. $\delta=\theta_B$.
 
-$$\delta=\tan^{-1}(125.66/14)=83.64^\circ$$
+1. For the nominal π model, $B=Z$ (the series impedance).
+2. $R=0.035\times400=14$ Ω. $X=2\pi f L=2\pi\times50\times(1\times10^{-3}\times400)=125.66$ Ω.
+3. $B=14+j125.66$ Ω, so $\theta_B=\tan^{-1}\dfrac{125.66}{14}=$ **83.64°**.
+4. This is the load angle at maximum power. It exceeds 45° because the line is mainly reactive, but it is still below 90°: the resistance (14 Ω) pulls it down from the lossless value of 90°.
 :::
 
 **3.** A 400 kV line has $L=1$ mH/km and $C=11.1$ nF/km. Find $Z_c$ and SIL.
 
 :::answer
-$Z_c=\sqrt{10^{-3}/11.1\times10^{-9}}=300$ Ω. SIL $=400^2/300=533$ MW.
+**Reference equations:**
+$$Z_c=\sqrt{\frac LC},\qquad\text{SIL}=\frac{V_L^2}{Z_c}$$
+$L$ and $C$ per unit length, $V_L$ line voltage. SIL is the load at which the reactive power produced by $C$ equals that absorbed by $L$ along the line, so voltage is flat.
+
+1. $Z_c=\sqrt{\dfrac{1\times10^{-3}}{11.1\times10^{-9}}}=\sqrt{9.009\times10^4}=$ **300 Ω**.
+2. SIL $=\dfrac{(400\times10^3)^2}{300}=533\times10^6$ W $=$ **533 MW**.
 :::
 
 **4.** A lossless 50 Hz line is 300 km long with wave speed $3\times10^5$ km/s. Find the no-load receiving voltage if $V_s=220$ kV.
 
 :::answer
-$\beta l=2\pi(50)(300)/(3\times10^5)=0.314$ rad. $V_r=220/\cos0.314=231.3$ kV.
+**Reference equations** (lossless line, no load so $I_r=0$):
+$$V_s=V_r\cos\beta l,\qquad\beta=\frac{\omega}{v}$$
+**Why.** The lossless line equations are $V_s=V_r\cos\beta l+jZ_cI_r\sin\beta l$. With $I_r=0$, only the first term remains, so $V_r=V_s/\cos\beta l$, a rise (the Ferranti effect).
+
+1. $\beta=\dfrac{2\pi\times50}{3\times10^5}=1.0472\times10^{-3}$ rad/km.
+2. $\beta l=1.0472\times10^{-3}\times300=0.3142$ rad $=18^\circ$.
+3. $\cos18^\circ=0.9511$.
+4. $V_r=\dfrac{220}{0.9511}=$ **231.3 kV** (a 5.1 % rise).
 :::
 
 **5.** A surge of 100 kV on an overhead line of 400 Ω enters a cable of 50 Ω. Find the transmitted voltage.
 
 :::answer
-$\tau_v=2\times50/450=0.222$, so 22.2 kV. This is why a short cable helps protect equipment.
+**Reference equation** (a surge going from impedance $Z_1$ into $Z_2$):
+$$\tau_v=\frac{V_t}{V_i}=\frac{2Z_2}{Z_1+Z_2},\qquad\rho_v=\frac{Z_2-Z_1}{Z_2+Z_1}=\tau_v-1$$
+**Why.** At the junction the voltage and current must be continuous. With incident $V_i$, reflected $V_r$, transmitted $V_t$: $V_i+V_r=V_t$ and $(V_i-V_r)/Z_1=V_t/Z_2$. Eliminating $V_r$ gives $\tau_v$.
+
+1. $Z_1=400$ Ω, $Z_2=50$ Ω.
+2. $\tau_v=\dfrac{2\times50}{400+50}=0.222$.
+3. $V_t=0.222\times100=$ **22.2 kV**.
+4. Reflection: $\rho_v=-0.778$, so $-77.8$ kV is reflected back. The cable (low $Z$) takes only a small share of the surge, which is why a short length of cable protects equipment.
 :::
 
 **6.** A line measures $Z_{oc}=800\angle-86^\circ$ Ω and $Z_{sc}=200\angle78^\circ$ Ω. Find $Z_c$.
 
 :::answer
-$Z_c=\sqrt{160000\angle-8^\circ}=400\angle-4^\circ$ Ω.
+**Reference equations** (open-circuit and short-circuit tests on a line of characteristic impedance $Z_c$, propagation constant $\gamma$, length $l$):
+$$Z_{oc}=Z_c\coth\gamma l,\qquad Z_{sc}=Z_c\tanh\gamma l\ \Rightarrow\ Z_{oc}Z_{sc}=Z_c^2$$
+so $Z_c=\sqrt{Z_{oc}Z_{sc}}$.
+
+1. Product: $800\angle-86^\circ\times200\angle78^\circ=160000\angle(-86^\circ+78^\circ)=160000\angle-8^\circ$.
+2. Square root: magnitude $\sqrt{160000}=400$, angle $-8^\circ/2=-4^\circ$.
+3. $Z_c=$ **400∠−4° Ω**. (The negative angle shows a slightly capacitive characteristic impedance, typical of a line with small series resistance.)
 :::
 
 **7.** 40% series compensation is added to a line. By what factor does the steady-state power limit rise (lossless short line)?
 
 :::answer
-$1/(1-0.4)=1.67$.
+**Reference equations:**
+$$P_{max}=\frac{V_sV_r}{X_{net}},\qquad X_{net}=X_L-X_C=X_L(1-k),\quad k=\frac{X_C}{X_L}$$
+$k$ is the degree of series compensation.
+
+1. Without compensation $P_{max,0}=\dfrac{V_sV_r}{X_L}$.
+2. With $k=0.4$: $X_{net}=0.6X_L$, so $P_{max}=\dfrac{V_sV_r}{0.6X_L}$.
+3. Ratio $=\dfrac{1}{1-k}=\dfrac{1}{0.6}=$ **1.67**.
+4. So the steady-state limit rises by 67 %. The same load is then carried at a smaller angle: $\sin\delta=\dfrac{PX_{net}}{V_sV_r}$.
 :::
 
 **8.** A lossless line with $X=0.5$ pu and both ends at 1 pu has an SVC holding the midpoint at 1 pu. Find the maximum power and the SVC output at $\delta=60^\circ$.
 
 :::answer
-$P_{max}=2/0.5=4$ pu. $Q_c=(4/0.5)(1-\cos30^\circ)=1.07$ pu.
+**Reference equations.** The SVC holds the midpoint voltage $V_m=1$ pu, so the line is two halves, each of reactance $X/2$ with angle $\delta/2$ across it:
+$$P=\frac{V\cdot V_m}{X/2}\sin\frac\delta2=\frac{2V^2}{X}\sin\frac\delta2,\qquad Q_{half}=\frac{V^2-VV_m\cos(\delta/2)}{X/2}=\frac{2V^2}{X}\Big(1-\cos\frac\delta2\Big)$$
+The SVC supplies the reactive power of both halves: $Q_c=2Q_{half}=\dfrac{4V^2}{X}\left(1-\cos\dfrac\delta2\right)$.
+
+1. $P_{max}$ occurs at $\delta/2=90^\circ$: $P_{max}=\dfrac{2\times1}{0.5}=$ **4 pu**. (Without the SVC, $V^2/X=2$ pu: it doubles.)
+2. At $\delta=60^\circ$: $\delta/2=30^\circ$, $\cos30^\circ=0.866$.
+3. $Q_c=\dfrac{4\times1}{0.5}(1-0.866)=8\times0.134=$ **1.07 pu**.
 :::
 
 **9.** Short line $Z=j0.5$ pu, $V_s=V_r=1$, $\delta=30^\circ$. Find $P_s$ and $Q_s$.
 
 :::answer
-$P_s=\sin30^\circ/0.5=1$ pu. $Q_s=(1-\cos30^\circ)/0.5=+0.268$ pu.
+**Reference equations** (lossless short line, $Z=jX$):
+$$P_s=\frac{V_sV_r}{X}\sin\delta,\qquad Q_s=\frac{V_s^2-V_sV_r\cos\delta}{X}$$
+**Derivation.** $I=\dfrac{V_s\angle\delta-V_r}{jX}$, so $I^*=\dfrac{V_s\angle-\delta-V_r}{-jX}=\dfrac{j\,(V_s\angle-\delta-V_r)}{X}$. Then $S_s=(V_s\angle\delta)\,I^*=\dfrac{j\,(V_s^2-V_sV_r\angle\delta)}{X}=\dfrac{V_sV_r\sin\delta}{X}+j\,\dfrac{V_s^2-V_sV_r\cos\delta}{X}$.
+
+1. $P_s=\dfrac{1\times1\times\sin30^\circ}{0.5}=\dfrac{0.5}{0.5}=$ **1 pu**.
+2. $Q_s=\dfrac{1-\cos30^\circ}{0.5}=\dfrac{0.134}{0.5}=$ **+0.268 pu** (positive: reactive power flows out of the sending end, to be absorbed by the line reactance).
 :::
 
 ## Past exam questions (worked)
@@ -971,67 +1025,112 @@ Questions are reworded; try first.
 <span class="tag">GATE 2014 · EE Paper 2 · Q42</span> A single-phase 50 Hz line has conductors of 1.6 cm diameter spaced 6 m apart. Find the capacitance to ground of each conductor per km.
 
 :::answer
-$r=0.008$ m, and "to ground (neutral)" means $2\pi\varepsilon_0$:
+**Reference equation** (single-phase two-wire line, equal conductors, radius $r$, spacing $D$):
+$$C_{ab}=\frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{F/m (line to line)},\qquad C_{n}=2C_{ab}=\frac{2\pi\varepsilon_0}{\ln(D/r)}\ \text{(each conductor to the ground plane/neutral)}$$
+**Why.** The two conductors with $+q$ and $-q$ are two capacitances $C_n$ in series between them, so $C_{ab}=C_n/2$.
 
-$$C=\frac{2\pi(8.854\times10^{-12})}{\ln(6/0.008)}=8.4\times10^{-12}\ \text{F/m}=8.4\times10^{-9}\ \text{F/km}$$
+1. $r=\dfrac{1.6\ \text{cm}}{2}=0.8$ cm $=0.008$ m. $D=6$ m, so $D/r=750$ and $\ln750=6.620$.
+2. $2\pi\varepsilon_0=2\pi\times8.854\times10^{-12}=5.563\times10^{-11}$ F/m.
+3. $C_n=\dfrac{5.563\times10^{-11}}{6.620}=8.40\times10^{-12}$ F/m.
+4. Multiply by 1000 m/km: $C_n=$ **8.4 × 10⁻⁹ F/km**.
 
-Note: some printed solutions show $10^{-19}$ F/km in the last line. That is a typo.
+Note: some printed solutions show $10^{-19}$ F/km in the last line; that is a typo.
 :::
 
 <span class="tag">ISRO 2014 · Q42</span> Why are power lines transposed: skin effect, Ferranti effect, transmission loss, or interference with communication lines?
 
 :::answer
-**Interference with neighbouring communication lines.** It also balances the phase parameters.
+**Reasoning.**
+
+1. The three phase conductors are at different heights and spacings, so their mutual inductances and capacitances differ.
+2. A parallel communication line picks up a voltage by mutual induction from the line current and by capacitive coupling. If the phases are not symmetrical, the unbalanced fluxes don't cancel.
+3. Transposition rotates each conductor through all three positions, giving the same average $L$ and $C$ in each phase. The three induced voltages now sum to nearly zero.
+4. So the answer is **interference with neighbouring communication lines** (the balancing of phase parameters is the mechanism). Skin effect and the Ferranti effect are not affected by transposition.
 :::
 
 <span class="tag">ISRO 2014 · Q44</span> What is the tendency of current to flow more near the surface than the core called?
 
 :::answer
-**Skin effect.**
+**Definition.** At high frequency (or in a large conductor) the alternating flux inside the conductor induces eddy emfs that oppose current at the centre and assist it near the surface. So the current density falls with depth $x$ roughly as $e^{-x/\delta_s}$, with skin depth $\delta_s=\sqrt{\dfrac{2}{\omega\mu\sigma}}$. This is the **skin effect**. It raises the ac resistance above the dc value.
 :::
 
 <span class="tag">ISRO 2014 · Q58</span> The Ferranti effect appears on a long line when it is: lightly loaded, at full load unity pf, at full load 0.8 lag, or overloaded?
 
 :::answer
-**Lightly loaded.**
+**Reasoning.**
+
+1. For a lossless line at no load, $V_r=\dfrac{V_s}{\cos\beta l}>V_s$: the receiving voltage is higher than the sending voltage.
+2. The cause is the charging current $I_c=j\omega CV$ flowing through the line inductance, which gives a voltage rise $I_c\times X_L$ in phase with $V$.
+3. A load current (especially lagging) produces an opposite voltage drop and cancels the rise.
+4. So the Ferranti effect appears when the line is **lightly loaded** (or open). At full load there is no rise, and for an overloaded line the voltage falls.
 :::
 
 <span class="tag">ISRO 2015 · Q51</span> Why is series compensation used on EHV lines?
 
 :::answer
-**To improve stability.** It reduces $X$, so the same power flows at a smaller $\delta$. (It also increases fault current rather than reducing it.)
+**Reasoning with the power equation.** $P=\dfrac{V_sV_r}{X}\sin\delta$.
+
+1. A series capacitor cancels part of the line reactance: $X_{net}=X_L-X_C$.
+2. For the same power, $\sin\delta=\dfrac{PX_{net}}{V_sV_r}$ falls, so the operating angle is smaller and the margin to $90^\circ$ (and to the transient limit) is larger.
+3. Also the maximum power $P_{max}=V_sV_r/X_{net}$ rises, which improves steady-state and transient **stability**.
+4. It also improves voltage regulation (a capacitor drop opposes the inductive drop). It does not reduce fault current: reducing $X$ raises it.
 :::
 
 <span class="tag">IES 2010</span> A 220 kV, 40 km, three-phase line has 0.15 Ω/km and 1.5923 mH/km per phase. It supplies 381 MVA at 0.8 lagging. Find sending-end voltage, power, regulation and efficiency.
 
 :::answer
-$R=6$ Ω, $X=2\pi50(1.5923\times10^{-3})(40)=20$ Ω. $I=381/(\sqrt3\times220)=1.0$ kA, $V_r=127.02$ kV per phase.
-$V_s=127.02+(0.8-j0.6)(6+j20)=143.82+j12.4=144.35$ kV, or **250 kV** line.
-Loss $=3(1)^2(6)=18$ MW; $P_r=304.8$ MW; $P_s=322.8$ MW. Regulation $=13.6\%$, efficiency $=94.4\%$.
+**Reference equations** (short line, per phase):
+$$V_s=V_r+I(R+jX),\quad\text{Regulation}=\frac{\lvert V_s\rvert-\lvert V_r\rvert}{\lvert V_r\rvert},\quad\eta=\frac{P_r}{P_s}=\frac{P_r}{P_r+3I^2R}$$
+1. $R=0.15\times40=6$ Ω. $X=2\pi\times50\times1.5923\times10^{-3}\times40=20.0$ Ω.
+2. $I=\dfrac{381\times10^6}{\sqrt3\times220\times10^3}=1000$ A $=1$ kA, at $0.8$ lagging: $I=1\angle-36.87^\circ=(0.8-j0.6)$ kA.
+3. $V_r=\dfrac{220}{\sqrt3}=127.02$ kV per phase (taken as the reference).
+4. $I(R+jX)=(0.8-j0.6)(6+j20)=4.8+j16-j3.6+12=16.8+j12.4$ kV.
+5. $V_s=127.02+16.8+j12.4=143.82+j12.4=144.35\angle4.9^\circ$ kV per phase, so the line voltage is $\sqrt3\times144.35=$ **250 kV**.
+6. Receiving power $P_r=381\times0.8=304.8$ MW. Loss $=3\times1^2\times6=18$ MW (kA² × Ω = MW). So $P_s=$ **322.8 MW**.
+7. Regulation $=\dfrac{144.35-127.02}{127.02}=$ **13.6 %**.
+8. Efficiency $=\dfrac{304.8}{322.8}=$ **94.4 %**.
 :::
 
 <span class="tag">IES 2010</span> A 10 kV surge travels in a 50 Ω cable towards a 450 Ω overhead line. What voltage enters the line?
 
 :::answer
-$10\times\dfrac{2\times450}{500}=18$ kV.
+**Reference equation:** $\tau_v=\dfrac{2Z_2}{Z_1+Z_2}$ (voltage transmitted from $Z_1$ into $Z_2$; derivation in question 5).
+
+1. $Z_1=50$ Ω (cable, where the surge travels), $Z_2=450$ Ω (overhead line).
+2. $\tau_v=\dfrac{2\times450}{50+450}=\dfrac{900}{500}=1.8$.
+3. $V_t=1.8\times10=$ **18 kV**. A surge going from a low to a high impedance is **magnified** (reflection coefficient $+0.8$).
 :::
 
 <span class="tag">GATE 2010 · EE</span> A 1 pu voltage step on a lossless line reaches a terminating reactor. What is the voltage across it at that instant?
 
 :::answer
-2 pu: the reactor is momentarily an open circuit.
+**Reference equation:** $\tau_v=\dfrac{2Z_2}{Z_1+Z_2}$ with $Z_1$ the line surge impedance and $Z_2$ the termination.
+
+1. A reactor ($Z=j\omega L$) does not let current change instantly: the first instant after the wave arrives, current is zero, so it behaves as an **open circuit**, $Z_2\to\infty$.
+2. $\tau_v=\dfrac{2Z_2}{Z_1+Z_2}\to2$.
+3. The voltage across the reactor at that instant is **2 pu**. It then decays towards 0 as the current builds up (time constant $L/Z_1$). Dually, a capacitor starts as a short circuit ($\tau_v=0$).
 :::
 
 <span class="tag">IES 2013</span> A 300 km, 400 kV line with $Z_c=400$ Ω and $\beta=0.002$ rad/km is on no load. Find the receiving-end reactor that keeps $V_r$ at 400 kV.
 
 :::answer
-$\beta l=0.6$ rad. $X=400/\tan0.3=1293$ Ω. Rating $=400^2/1293=123.7$ MVAr.
+**Reference equations** (lossless line, no load, a shunt reactor $X_L$ at the receiving end, so $I_r=V_r/(jX_L)$):
+$$V_s=V_r\cos\beta l+jZ_c\sin\beta l\cdot I_r=V_r\Big(\cos\beta l+\frac{Z_c\sin\beta l}{X_L}\Big)$$
+For $V_r=V_s$: $X_L=\dfrac{Z_c\sin\beta l}{1-\cos\beta l}=Z_c\cot\dfrac{\beta l}2$. The reactor rating is $Q=\dfrac{V^2}{X_L}$.
+
+1. $\beta l=0.002\times300=0.6$ rad.
+2. $X_L=400\cot(0.3)=\dfrac{400}{\tan0.3}=\dfrac{400}{0.3093}=1293$ Ω.
+3. $Q=\dfrac{(400\times10^3)^2}{1293}=123.7\times10^6$ VAr $=$ **123.7 MVAr**.
+4. Check: the line without a reactor would have $V_r=400/\cos0.6=484.6$ kV; the reactor brings it back to 400 kV.
 :::
 
 <span class="tag">ISRO 2013</span> What is roughly the SIL of a 400 kV overhead line?
 
 :::answer
-About 400 MW ($Z_c\approx400$ Ω). With bundles it can be nearer 500–600 MW.
+**Reference equation:** $\text{SIL}=\dfrac{V_L^2}{Z_c}$ with $Z_c=\sqrt{L/C}\approx400\ \Omega$ for a single-conductor-per-phase overhead line (and 250–300 Ω with bundled conductors).
+
+1. $\text{SIL}=\dfrac{(400\ \text{kV})^2}{400\ \Omega}=$ **about 400 MW**.
+2. With a bundle, $Z_c$ falls to about 250–300 Ω, so SIL rises to about 530–640 MW, close to the 500–600 MW quoted for real 400 kV lines.
 :::
 
 ## Interview questions
@@ -1039,24 +1138,47 @@ About 400 MW ($Z_c\approx400$ Ω). With bundles it can be nearer 500–600 MW.
 **Why is internal inductance independent of radius?**
 
 :::answer
-A thicker wire has more area, but current density and hence field at a given fraction of the radius fall in proportion. In the integral, $r^4$ cancels.
+**Derivation of internal inductance.** Current $I$ is uniform over the cross-section of a round wire of radius $r$.
+
+1. Current inside radius $x$: $I_x=I\dfrac{x^2}{r^2}$.
+2. Ampère's law: $H_x\,2\pi x=I_x$, so $H_x=\dfrac{Ix}{2\pi r^2}$.
+3. Energy per metre: $W=\int_0^r\tfrac12\mu_0H_x^2\,(2\pi x\,dx)=\dfrac{\mu_0I^2}{4\pi r^4}\int_0^rx^3dx=\dfrac{\mu_0I^2}{16\pi}$.
+4. Equate to $\tfrac12L_{int}I^2$: $L_{int}=\dfrac{\mu_0}{8\pi}=\dfrac{4\pi\times10^{-7}}{8\pi}=0.5\times10^{-7}$ H/m.
+5. The $r^4$ from $H_x^2$ cancels the $r^4$ from $\int x^3dx$, so the radius drops out: a larger wire has more volume, but the field inside it is weaker by the same factor.
 :::
 
 **Why bundle conductors on EHV lines?**
 
 :::answer
-Higher effective radius lowers the surface gradient (less corona and radio noise), lowers $L$ and raises $C$, so SIL and power transfer limit rise.
+**Reasoning with the equations.** With $n$ sub-conductors of radius $r$ on a bundle circle, the effective radius is $r_{eq}=(nrR^{n-1})^{1/n}$ (for the capacitance) and $D_s^b=(nD_sR^{n-1})^{1/n}$ (for inductance, with $D_s=0.7788r$), where $R$ is the bundle radius.
+$$L=2\times10^{-7}\ln\frac{GMD}{D_s^b},\qquad C=\frac{2\pi\varepsilon_0}{\ln(GMD/r_{eq})},\qquad E_{max}\approx\frac{q}{2\pi\varepsilon_0\,n\,r}$$
+
+1. $r_{eq}>r$ and $D_s^b>D_s$, so $L$ falls and $C$ rises.
+2. The charge is shared among $n$ conductors, so the surface gradient $E_{max}$ is lower. Less corona, radio noise and loss.
+3. A lower $Z_c=\sqrt{L/C}$ raises SIL $=V^2/Z_c$ and $P_{max}=V^2/X$ (lower $X$).
 :::
 
 **Why can't long AC cables carry much power?**
 
 :::answer
-Large $C$ means a large charging current, $I_c=\omega CV$ per unit length. Beyond some tens of kilometres it uses up much of the thermal rating, so HVDC is preferred.
+**Reference equations:**
+$$I_c=\omega CV_{ph}\ \text{per unit length},\qquad Q_c=3V_{ph}I_c=\omega CV_L^2\ \text{per unit length}$$
+Cables have a much higher $C$ than overhead lines (about 0.2 μF/km against 0.01 μF/km), because the conductors are close together with a high-permittivity insulation.
+
+1. Example: 132 kV cable, $C=0.2$ μF/km. $V_{ph}=76.2$ kV.
+2. $I_c=2\pi\times50\times0.2\times10^{-6}\times76.2\times10^3=4.79$ A/km.
+3. For a cable rated at 400 A, the charging current alone reaches the rating at $400/4.79\approx83$ km. Beyond that no load current can be carried.
+4. In ac, the charging current grows linearly with length, so long cables carry mostly charging current. HVDC has no charging current in steady state, hence its use for long cables.
 :::
 
 **Is a line usually loaded at SIL?**
 
 :::answer
-No. Short lines can be loaded well above SIL, limited by thermal rating; long lines stay nearer SIL, limited by voltage drop and stability.
+**Reasoning.** The load a line can carry is limited by a different factor depending on length (St. Clair curve):
+
+1. **Short lines (up to about 80 km):** limited by the **thermal rating** (conductor temperature and sag). They can carry several times SIL, since the reactive power imbalance is small.
+2. **Medium lines (80 to 300 km):** limited by **voltage drop** (about 5 %). Typical loadability is 2 to 3 times SIL.
+3. **Long lines (more than 300 km):** limited by **stability** ($\delta\le$ about 30° to 45°), around 1 to 1.5 times SIL.
+4. So no: only the longest lines operate near SIL. Loading *at* SIL is a reference point (flat voltage profile and zero net reactive power along the line), not a normal operating target.
 :::
 

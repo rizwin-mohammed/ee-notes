@@ -484,7 +484,7 @@ Symbols: $P$ active power transmitted (pu), $Q_r$ reactive power at the receivin
 4. Reactive power: $Q_r=\dfrac{1\times(1\times0.9798-1)}{0.1}=\dfrac{-0.0202}{0.1}=-0.202$ pu.
 5. In MVAr: $-0.202\times1000=-202$ MVAr.
 
-The negative sign means the infinite bus does not absorb reactive power: it **supplies** 202 MVAr into the line. By symmetry the generator end also supplies 202 MVAr, since the line's own $I^2X$ loss is the difference between the two ends, and $E=V$ makes each end give the same reactive power.
+The negative sign means the infinite bus does not absorb reactive power: it **supplies** 202 MVAr into the line. By symmetry the generator end also supplies 202 MVAr, since $E=V$ makes the two ends identical. Check: the line itself absorbs $I^2X=(2^2+0.202^2)\times0.1=0.404$ pu, which is exactly the two supplies, $0.202+0.202$, added together.
 :::
 
 ## Further numericals

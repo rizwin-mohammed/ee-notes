@@ -468,7 +468,23 @@ $\cos\delta_{cr}=\dfrac{2.5(1.943)+4\cos141.3^\circ-2\cos30^\circ}{4-2}\approx0.
 <span class="tag">IES 2013</span> A generator sends 2000 MW (base 1000 MVA) to an infinite bus through $X=0.1$ pu, both voltages 1 pu. Find the reactive power at the infinite bus.
 
 :::answer
-$\sin\delta=0.2$. $Q_r=(\cos\delta-1)/X=-0.202$ pu: the bus **supplies** 202 MVAr into the line, and by symmetry so does the generator.
+**Reference equations first.** Sending-end voltage $E\angle\delta$, infinite bus $V\angle0$, line reactance $X$ (all pu). Current from sending to receiving end:
+$$I=\frac{E\angle\delta-V}{jX}$$
+Complex power at the receiving end is $S_r=P_r+jQ_r=V I^*$. Conjugate the current ($j\to-j$, $\delta\to-\delta$): $I^*=\dfrac{E\angle-\delta-V}{-jX}=\dfrac{j\,(E\cos\delta-jE\sin\delta-V)}{X}$. Multiply by $V$:
+$$S_r=\frac{V}{X}\Big[E\sin\delta+j\,(E\cos\delta-V)\Big]$$
+Separating real and imaginary parts gives the two reference equations:
+$$P=\frac{EV}{X}\sin\delta,\qquad Q_r=\frac{V\,(E\cos\delta-V)}{X}$$
+Symbols: $P$ active power transmitted (pu), $Q_r$ reactive power at the receiving end (pu, positive when the bus absorbs), $\delta$ angle between $E$ and $V$.
+
+**Now put in the numbers.**
+
+1. Per unit power: $P=\dfrac{2000\ \text{MW}}{1000\ \text{MVA}}=2$ pu. Given $E=V=1$ pu and $X=0.1$ pu.
+2. Angle from the $P$ equation: $2=\dfrac{1\times1}{0.1}\sin\delta=10\sin\delta$, so $\sin\delta=0.2$.
+3. Cosine: $\cos\delta=\sqrt{1-\sin^2\delta}=\sqrt{1-0.04}=0.9798$ (take the positive root, since $\delta=11.5^\circ$ is the stable operating point below $90^\circ$).
+4. Reactive power: $Q_r=\dfrac{1\times(1\times0.9798-1)}{0.1}=\dfrac{-0.0202}{0.1}=-0.202$ pu.
+5. In MVAr: $-0.202\times1000=-202$ MVAr.
+
+The negative sign means the infinite bus does not absorb reactive power: it **supplies** 202 MVAr into the line. By symmetry the generator end also supplies 202 MVAr, since the line's own $I^2X$ loss is the difference between the two ends, and $E=V$ makes each end give the same reactive power.
 :::
 
 ## Further numericals

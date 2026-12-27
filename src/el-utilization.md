@@ -206,31 +206,59 @@ So length matters much more than diameter. Desired values usually quoted: large 
 **1.** A 500 cd lamp hangs 4 m above a floor. Find the illuminance directly below and 3 m away horizontally.
 
 :::answer
-Below: $500/16=31.25$ lux. At 3 m: $\cos\theta=4/5$, $E=31.25\times0.512=16$ lux.
+**Reference equations** (point source of intensity $I$ candela, a surface at distance $d$ whose normal makes angle $\theta$ with the ray):
+$$E=\frac{I\cos\theta}{d^2}\ \text{lux}$$
+**Why.** Inverse-square law: the luminous flux per steradian $I$ spreads over an area $\propto d^2$; $\cos\theta$ accounts for the tilt of the surface to the ray.
+
+1. **Directly below:** $d=4$ m, $\theta=0$: $E=\dfrac{500}{16}=$ **31.25 lux**.
+2. **3 m away horizontally:** $d=\sqrt{4^2+3^2}=5$ m; the floor normal is vertical, so $\cos\theta=\dfrac hd=\dfrac45=0.8$.
+3. $E=\dfrac{500\times0.8}{25}=$ **16 lux**.
+4. Check: $E_{below}\cos^3\theta=31.25\times0.512=16$ ✓ (the cosine-cubed law).
 :::
 
 **2.** A 10 m × 8 m hall needs 200 lux. Each lamp gives 3000 lm; UF = 0.5, MF = 0.8. Number of lamps?
 
 :::answer
-$200\times80/(3000\times0.5\times0.8)=13.3$, so use 14.
+**Reference equation** (lumen method):
+$$N=\frac{E\,A}{\Phi\times UF\times MF}$$
+$E$ required illuminance (lux), $A$ floor area, $\Phi$ lumens per lamp, UF utilisation factor (fraction of the lamp output that reaches the working plane), MF maintenance factor (dirt and ageing).
+
+1. $A=10\times8=80$ m²; $EA=200\times80=16\,000$ lm needed on the plane.
+2. Useful lumens per lamp: $3000\times0.5\times0.8=1200$ lm.
+3. $N=\dfrac{16\,000}{1200}=13.3$, rounded up to **14 lamps**.
 :::
 
 **3.** Trapezoidal run of 120 s, $t_1=30$ s, $t_3=20$ s, crest speed 72 km/h. Distance?
 
 :::answer
-$72(240-50)/7200=1.9$ km.
+**Reference equation** (distance = area of the speed–time trapezium):
+$$D=\underbrace{\tfrac12V_mt_1}_{\text{acceleration}}+\underbrace{V_m(T-t_1-t_3)}_{\text{free run}}+\underbrace{\tfrac12V_mt_3}_{\text{braking}}=V_m\left(T-\frac{t_1+t_3}{2}\right)$$
+(with the time $t_2$ at crest speed $=T-t_1-t_3$).
+
+1. $V_m=72$ km/h $=20$ m/s.
+2. $T-\dfrac{t_1+t_3}2=120-25=95$ s.
+3. $D=20\times95=1900$ m $=$ **1.9 km**.
+4. (Equivalent to the printed $72\times(240-50)/7200$ with $V_m$ in km/h and a conversion of $3600\times2$.)
 :::
 
 **Why does a discharge lamp need a ballast?**
 
 :::answer
-Its arc has a falling voltage–current characteristic and would run away without a series impedance.
+**Reasoning with the arc characteristic.** In an arc the resistance falls as the current rises (more ionisation): the characteristic is $dV/dI<0$.
+
+1. If the current rises a little, the arc voltage falls, which lets the supply drive still more current: a runaway until the lamp or the supply fails.
+2. A series ballast (a choke for 50 Hz, or an electronic one) adds a positive slope $dV_b/dI=Z>0$ to the circuit. The circuit is stable if $Z>\left\lvert\dfrac{dV_{arc}}{dI}\right\rvert$.
+3. The choke also supplies the high voltage kick (with a starter) needed to strike the arc, and limits the current to the rated value, with little loss (a choke is nearly reactive).
 :::
 
 **Why is DC or low-frequency AC used in traction motors historically?**
 
 :::answer
-Series commutator motors commutate badly at 50 Hz.
+**Reasoning with the commutation.** A series commutator motor on AC has a field flux that alternates, so the armature coils under commutation (short-circuited by the brush) have a transformer emf $e=-N\dfrac{d\Phi}{dt}$ induced in them.
+
+1. This emf is proportional to the frequency ($\propto f$), and drives a large circulating current under the brush: sparking.
+2. At $16\tfrac23$ Hz (the old railway frequency) the emf is 3 times smaller than at 50 Hz, so these motors commutated acceptably. DC avoids the problem altogether.
+3. Modern railways use 25 kV, 50 Hz, with a rectifier or a converter-fed induction motor, which have no such restriction.
 :::
 
 ## More worked numericals
@@ -238,29 +266,47 @@ Series commutator motors commutate badly at 50 Hz.
 **4.** <span class="tag">GATE</span> Practice (NAT). A lamp gives 1256 lm uniformly in all directions. Intensity?
 
 :::answer
-$1256/4\pi=100$ cd.
+**Reference equation** (luminous intensity of a source that radiates uniformly, flux $\Phi$ into the full sphere of $4\pi$ sr):
+$$I=\frac{\Phi}{\omega}=\frac{\Phi}{4\pi}$$
+1. $I=\dfrac{1256}{4\pi}=\dfrac{1256}{12.566}=$ **100 cd**.
 :::
 
 **5.** <span class="tag">PSC / KSEB</span> Practice. Resistance oven: 15 kW at 400 V. Power at 360 V.
 
 :::answer
-$15(0.9)^2=12.15$ kW.
+**Reference equation** (a resistive heater at fixed $R$):
+$$P=\frac{V^2}{R}\ \Rightarrow\ \frac{P_2}{P_1}=\left(\frac{V_2}{V_1}\right)^2$$
+1. $\dfrac{360}{400}=0.9$; squared $=0.81$.
+2. $P_2=15\times0.81=$ **12.15 kW**. (A fall of 10 % in voltage gives a fall of 19 % in power.)
 :::
 
 **6.** <span class="tag">IES</span> Practice. Run of 1.5 km in 150 s with no halt included. Average speed. With a 30 s stop, schedule speed?
 
 :::answer
-36 km/h; 30 km/h.
+**Reference equations:**
+$$V_{avg}=\frac{D}{t_{run}},\qquad V_{sched}=\frac{D}{t_{run}+t_{stop}}$$
+1. $D=1500$ m, $t_{run}=150$ s: $V_{avg}=\dfrac{1500}{150}=10$ m/s $=10\times3.6=$ **36 km/h**.
+2. With a stop of 30 s: $t=150+30=180$ s, $V=\dfrac{1500}{180}=8.33$ m/s $=$ **30 km/h**.
 :::
 
 **7.** <span class="tag">ISRO</span> Practice. A 200 t train accelerates at 2 km/h/s with 10% rotational inertia, level track, no resistance. Tractive effort.
 
 :::answer
-$277.8\times200\times1.1\times2=122.2$ kN.
+**Reference equations** (train acceleration, level track, no resistance):
+$$F_t=m\,a\times(1+\text{rotational inertia fraction})=277.8\,W_e\,\alpha\ \text{N},$$
+($W_e$ the effective weight in tonnes, $\alpha$ in km/h/s). **Why.** $1$ km/h/s $=\dfrac{1000}{3600}=0.2778$ m/s²; mass $=W\times1000$ kg, so $F=1000W\times0.2778\alpha=277.8W\alpha$.
+
+1. $W_e=200\times1.1=220$ t (the accelerating mass, including rotating parts).
+2. $F_t=277.8\times220\times2=122\,232$ N $=$ **122.2 kN**.
+3. Check in SI: $a=2/3.6=0.5556$ m/s², $F=220\,000\times0.5556=122.2$ kN ✓.
 :::
 
 **8.** <span class="tag">GATE</span> Practice. Energy to heat 100 kg of water from 20 to 80 °C at 90% efficiency.
 
 :::answer
-$100\times4.187\times60/0.9=27.9$ MJ $=7.75$ kWh.
+**Reference equations** (heating):
+$$Q=mc\,\Delta T,\qquad E_{in}=\frac Q\eta,\qquad1\ \text{kWh}=3.6\ \text{MJ}$$
+1. $Q=100\times4.187\times(80-20)=25\,122$ kJ $=25.1$ MJ.
+2. $E_{in}=\dfrac{25.12}{0.9}=$ **27.9 MJ**.
+3. In kWh: $\dfrac{27.9}{3.6}=$ **7.75 kWh**.
 :::

@@ -172,55 +172,100 @@ For a field built from powers of distance, scaling all coordinates by $k$:
 **1.** <span class="tag">GATE</span> Practice (NAT). Find $c$ of Lagrange's theorem for $f=x^3$ on $[0,3]$.
 
 :::answer
-Average slope $=27/3=9=3c^2$, so $c=\sqrt3=1.732$.
+**Reference theorem** (Lagrange's mean value theorem): if $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, there is a $c$ with
+$$f'(c)=\frac{f(b)-f(a)}{b-a}$$
+1. $f(3)=27$, $f(0)=0$: average slope $=\dfrac{27}{3}=9$.
+2. $f'(x)=3x^2$, so $3c^2=9\Rightarrow c^2=3$.
+3. $c=\sqrt3=$ **1.732**, which lies inside $(0,3)$ ✓ (the root $-\sqrt3$ is outside).
 :::
 
 **2.** <span class="tag">GATE</span> Practice. Classify the stationary points of $f=x^3+y^3-3xy$.
 
 :::answer
-$3x^2=3y$ and $3y^2=3x$ give $(0,0)$ and $(1,1)$. $r=6x$, $s=-3$, $t=6y$. At $(0,0)$: $-9<0$, saddle. At $(1,1)$: $27>0$, $r>0$: minimum, $f=-1$.
+**Reference test** (stationary point of $f(x,y)$: $f_x=f_y=0$). With $r=f_{xx}$, $s=f_{xy}$, $t=f_{yy}$:
+
+- $rt-s^2>0$ and $r>0$: minimum; $r<0$: maximum.
+- $rt-s^2<0$: saddle point.
+- $rt-s^2=0$: test fails.
+
+1. $f_x=3x^2-3y=0$ and $f_y=3y^2-3x=0$: $y=x^2$ and $x=y^2\Rightarrow x=x^4\Rightarrow x(x^3-1)=0$, so $x=0$ or $1$. The points are $(0,0)$ and $(1,1)$.
+2. $r=6x$, $s=-3$, $t=6y$.
+3. At $(0,0)$: $rt-s^2=0-9=-9<0$: **saddle point**.
+4. At $(1,1)$: $rt-s^2=36-9=27>0$ and $r=6>0$: **minimum**, $f=1+1-3=-1$.
 :::
 
 **3.** <span class="tag">PSC / KSEB</span> Practice. Evaluate $\lim_{x\to0}(1-\cos x)/x^2$.
 
 :::answer
-From the series, $(x^2/2-\dots)/x^2\to\tfrac12$.
+**Reference series:** $\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dots$
+
+1. $1-\cos x=\dfrac{x^2}2-\dfrac{x^4}{24}+\dots$
+2. Divide by $x^2$: $\dfrac12-\dfrac{x^2}{24}+\dots$
+3. Let $x\to0$: the limit is **$\tfrac12$**. (L'Hôpital twice gives the same: $\dfrac{\sin x}{2x}\to\dfrac12$.)
 :::
 
 **4.** <span class="tag">GATE</span> Practice (NAT). Directional derivative of $\phi=x^2y+z$ at $(1,2,0)$ towards $(2,2,1)$ (as a direction vector).
 
 :::answer
-$\nabla\phi=(4,1,1)$, $\hat u=(2,2,1)/3$. Value $=(8+2+1)/3=11/3$.
+**Reference equation** (directional derivative along a unit vector $\hat u$):
+$$D_{\hat u}\phi=\nabla\phi\cdot\hat u,\qquad\nabla\phi=\left(\frac{\partial\phi}{\partial x},\frac{\partial\phi}{\partial y},\frac{\partial\phi}{\partial z}\right)$$
+1. $\nabla\phi=(2xy,\ x^2,\ 1)$; at $(1,2,0)$: $(4,\ 1,\ 1)$.
+2. Direction $(2,2,1)$ has magnitude $\sqrt{4+4+1}=3$, so $\hat u=\dfrac13(2,2,1)$.
+3. $D_{\hat u}\phi=\dfrac{4\times2+1\times2+1\times1}{3}=\dfrac{11}3=$ **3.667**.
 :::
 
 **5.** <span class="tag">GATE</span> Practice (NAT). Flux of $\mathbf F=x\hat i+2y\hat j+3z\hat k$ out of a sphere of radius 2.
 
 :::answer
-$\nabla\cdot\mathbf F=6$. Flux $=6\times\tfrac43\pi(8)=64\pi=201.06$.
+**Reference theorem** (Gauss's divergence theorem): $\displaystyle\oiint\mathbf F\cdot d\mathbf S=\iiint\nabla\cdot\mathbf F\,dV$.
+
+1. $\nabla\cdot\mathbf F=\dfrac{\partial x}{\partial x}+\dfrac{\partial(2y)}{\partial y}+\dfrac{\partial(3z)}{\partial z}=1+2+3=6$ (constant).
+2. Volume of the sphere: $\dfrac43\pi r^3=\dfrac43\pi\times8=33.51$ m³.
+3. Flux $=6\times33.51=$ **64π $=201.06$**.
 :::
 
 **6.** <span class="tag">GATE</span> Practice (NAT). $\oint(-y\,dx+x\,dy)$ round the circle $x^2+y^2=9$.
 
 :::answer
-Green: $\iint2\,dA=2\times9\pi=18\pi=56.55$.
+**Reference theorem** (Green's theorem): $\displaystyle\oint(P\,dx+Q\,dy)=\iint\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$, the loop being anticlockwise.
+
+1. $P=-y$, $Q=x$: $\dfrac{\partial Q}{\partial x}=1$, $\dfrac{\partial P}{\partial y}=-1$, so the integrand is $1-(-1)=2$.
+2. Area of the circle $=\pi\times3^2=9\pi$.
+3. $\oint=2\times9\pi=$ **18π $=56.55$**. (Direct check: $x=3\cos t$, $y=3\sin t$ gives $\int_0^{2\pi}9\,dt=18\pi$ ✓.)
 :::
 
 **7.** <span class="tag">IES</span> Practice. Is $\mathbf F=(2xy,\;x^2+2yz,\;y^2)$ conservative? Find the work from $(0,0,0)$ to $(1,1,1)$.
 
 :::answer
-Curl $=(2y-2y,\;0-0,\;2x-2x)=0$. $\phi=x^2y+y^2z$, work $=\phi(1,1,1)-\phi(0)=2$.
+**Reference tests:** a field is conservative if $\nabla\times\mathbf F=0$ (in a simply connected region); then $\mathbf F=\nabla\phi$ and the work $\int\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)$.
+
+1. $\nabla\times\mathbf F$ components: $x$: $\dfrac{\partial F_z}{\partial y}-\dfrac{\partial F_y}{\partial z}=2y-2y=0$; $y$: $\dfrac{\partial F_x}{\partial z}-\dfrac{\partial F_z}{\partial x}=0-0=0$; $z$: $\dfrac{\partial F_y}{\partial x}-\dfrac{\partial F_x}{\partial y}=2x-2x=0$. So **conservative**.
+2. Find $\phi$: $\dfrac{\partial\phi}{\partial x}=2xy\Rightarrow\phi=x^2y+g(y,z)$; $\dfrac{\partial\phi}{\partial y}=x^2+2yz\Rightarrow g=y^2z+h(z)$; $\dfrac{\partial\phi}{\partial z}=y^2\Rightarrow h'=0$.
+3. $\phi=x^2y+y^2z$.
+4. Work $=\phi(1,1,1)-\phi(0,0,0)=2-0=$ **2**.
 :::
 
 **8.** <span class="tag">ISRO</span> Practice. Evaluate $\int_0^\infty x^3e^{-2x}dx$.
 
 :::answer
-Put $u=2x$: $\tfrac1{16}\int u^3e^{-u}du=6/16=0.375$.
+**Reference integral** (Gamma function): $\displaystyle\int_0^\infty x^{n}e^{-ax}dx=\frac{n!}{a^{n+1}}$.
+
+**Derivation by substitution** (as in the printed solution): $u=2x$, $x=u/2$, $dx=du/2$:
+
+1. $\int_0^\infty\left(\frac u2\right)^3e^{-u}\frac{du}2=\frac1{16}\int_0^\infty u^3e^{-u}du=\frac{\Gamma(4)}{16}=\frac{3!}{16}$.
+2. $=\dfrac6{16}=$ **0.375**.
+3. Check with the formula: $\dfrac{3!}{2^4}=\dfrac6{16}$ ✓.
 :::
 
 **9.** <span class="tag">GATE</span> Practice (NAT). Minimise $x^2+y^2$ on the line $x+2y=5$.
 
 :::answer
-$2x=\lambda$, $2y=2\lambda$, so $y=2x$; $5x=5$. Point $(1,2)$, minimum **5**.
+**Reference method** (Lagrange multipliers: minimise $f$ subject to $g=0$): solve $\nabla f=\lambda\nabla g$ together with $g=0$.
+
+1. $f=x^2+y^2$, $g=x+2y-5$: $\nabla f=(2x,2y)$, $\nabla g=(1,2)$.
+2. $2x=\lambda$, $2y=2\lambda\Rightarrow y=2x$.
+3. Constraint: $x+2(2x)=5\Rightarrow5x=5\Rightarrow x=1$, $y=2$.
+4. $f_{min}=1+4=$ **5**. (Check: the squared distance from the origin to the line is $\dfrac{5^2}{1^2+2^2}=5$ ✓.)
 :::
 
 ## Concept questions
@@ -228,23 +273,39 @@ $2x=\lambda$, $2y=2\lambda$, so $y=2x$; $5x=5$. Point $(1,2)$, minimum **5**.
 **Why is the flux of a curl through any closed surface zero?**
 
 :::answer
-By the divergence theorem it equals the volume integral of $\nabla\cdot(\nabla\times\mathbf F)$, which is identically zero.
+**Reasoning with the divergence theorem.**
+$$\oiint(\nabla\times\mathbf F)\cdot d\mathbf S=\iiint\nabla\cdot(\nabla\times\mathbf F)\,dV$$
+1. The identity $\nabla\cdot(\nabla\times\mathbf F)=\dfrac{\partial}{\partial x}\left(\dfrac{\partial F_z}{\partial y}-\dfrac{\partial F_y}{\partial z}\right)+\dots=0$ holds because the mixed second partial derivatives cancel in pairs.
+2. So the integral is zero for every closed surface. ∎
+3. Physically, a curl field has closed loops (like $\mathbf B=\nabla\times\mathbf A$): what flows into a closed surface flows out.
 :::
 
 **Why is a static electric field conservative but an induced one not?**
 
 :::answer
-Static: $\nabla\times\mathbf E=0$. With changing flux, $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$, so work round a loop is not zero.
+**Reasoning with Faraday's law** (differential form: $\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}$).
+
+1. Static charges: $\partial\mathbf B/\partial t=0$, so $\nabla\times\mathbf E=0$. By Stokes' theorem, $\oint\mathbf E\cdot d\mathbf l=0$: the work round any loop is zero and $\mathbf E=-\nabla V$ exists.
+2. With a changing flux, $\oint\mathbf E\cdot d\mathbf l=-\dfrac{d\Phi}{dt}\ne0$. A charge taken round a loop gains energy (as in a transformer or generator), so no single-valued potential exists.
+3. Kirchhoff's voltage law holds only for circuits where the flux through the loop is not changing.
 :::
 
 **Why can a Taylor series fail although every derivative exists?**
 
 :::answer
-The remainder need not go to zero. $e^{-1/x^2}$ has all derivatives zero at 0, yet is not zero.
+**Reasoning with the remainder.** The Taylor series converges to $f$ only if the remainder $R_n(x)\to0$ as $n\to\infty$.
+
+1. Take $f(x)=e^{-1/x^2}$ for $x\ne0$, $f(0)=0$. Every derivative at 0 exists and equals 0 (because $e^{-1/x^2}$ tends to zero faster than any power of $x$).
+2. So the Taylor series about 0 is $0+0\cdot x+0\cdot x^2+\dots=0$.
+3. But $f(x)>0$ for all $x\ne0$. The series converges, to the wrong function. Functions for which it does work are called analytic (e.g. $e^x$, $\sin x$).
 :::
 
 **Why does Lagrange's method set the gradients parallel?**
 
 :::answer
-At the best point you cannot improve $f$ by moving along the constraint, so $\nabla f$ has no component along it.
+**Reasoning with the geometry of contours.**
+
+1. On the constraint curve $g=0$, move along a tangent $d\mathbf r$: $\nabla g\cdot d\mathbf r=0$ (so $\nabla g$ is normal to the curve).
+2. At the optimum the first-order change of $f$ along the curve must vanish: $\nabla f\cdot d\mathbf r=0$ for all tangent moves. So $\nabla f$ is also normal to the curve.
+3. Two vectors both normal to the same curve are parallel: $\nabla f=\lambda\nabla g$. Geometrically, a level curve of $f$ just touches the constraint curve (tangent).
 :::

@@ -609,7 +609,16 @@ Work from the far end. Add section currents as phasors referred to **one referen
 <span class="tag">IES 2014</span> A single-phase distributor has total loop impedance $0.3+j0.4$ Ω. The far end takes 80 A at 0.8 lagging at 220 V; the mid-point M takes 50 A at 0.707 lagging with respect to its own voltage. Find the sending-end voltage and pf.
 
 :::answer
-$I_1=64-j48$ A. $V_M=220+I_1(0.15+j0.2)=239.2+j5.6$ V. $I_2=50\angle(1.34^\circ-45^\circ)$. Total $I=100.2-j82.5$ A. $V_s=V_M+I(0.15+j0.2)=271.1\angle2.8^\circ$ V, pf $=0.74$ lagging.
+**Reference equations** (single-phase feeder; all voltages and currents are phasors, the loop impedance counts both go and return conductors):
+$$V_{send}=V_{recv}+I\,Z,\qquad\text{section impedance}=\text{(loop impedance per length)}\times\text{length}$$
+The total loop impedance is $0.3+j0.4$ Ω for the whole length, so each half (source to M, and M to the far end) has $z=0.15+j0.2$ Ω. The current in the section nearer the source is the sum of both loads.
+
+1. **Far-end load** (reference voltage $220\angle0^\circ$ V, 0.8 lag): $I_1=80(0.8-j0.6)=64-j48$ A.
+2. **Voltage at M:** $V_M=220+I_1z=220+(64-j48)(0.15+j0.2)$. Multiplying: $(64)(0.15)+(64)(j0.2)+(-j48)(0.15)+(-j48)(j0.2)=9.6+j12.8-j7.2+9.6=19.2+j5.6$. So $V_M=239.2+j5.6=239.27\angle1.34^\circ$ V.
+3. **Load at M** takes 50 A at 0.707 lagging with respect to $V_M$, so its current is at $1.34^\circ-45^\circ=-43.66^\circ$: $I_2=50\angle-43.66^\circ=36.17-j34.52$ A.
+4. **Current in the first half:** $I=I_1+I_2=100.17-j82.52$ A.
+5. **Sending-end voltage:** $V_s=V_M+Iz$. $(100.17-j82.52)(0.15+j0.2)=15.03+j20.03-j12.38+16.50=31.53+j7.65$. So $V_s=239.2+31.53+j(5.6+7.65)=270.73+j13.26=$ **271.1∠2.8° V**.
+6. **Power factor:** the angle of $I$ is $\tan^{-1}(-82.52/100.17)=-39.5^\circ$, the angle of $V_s$ is $+2.8^\circ$, so $\phi=42.3^\circ$ and pf $=\cos42.3^\circ=$ **0.74 lagging**.
 :::
 
 ## Neutral earthing
@@ -654,25 +663,57 @@ A system is **effectively earthed** when $X_0/X_1\le3$ and $R_0/X_1\le1$.
 **1.** A 3-disc string has $K=0.11$. Find the string efficiency.
 
 :::answer
-$V_1=1$, $V_2=1.11$, $V_3=1+0.33+0.0121=1.3421$. $\eta=3.4521/(3\times1.3421)=85.7\%$.
+**Reference equations.** Let $K=\dfrac{C_{earth}}{C_{disc}}$ (shunt capacitance of a junction to the tower divided by the capacitance of one disc). Number the discs from the cross-arm: $V_1$ (nearest the tower), $V_2$, $V_3$.
+
+*Derivation.* At the junction between disc 1 and disc 2 (at potential $V_1$ above earth), the current through disc 2 equals the current through disc 1 plus the leakage to earth:
+$$\omega CV_2=\omega CV_1+\omega KC\,V_1\ \Rightarrow\ V_2=V_1(1+K)$$
+At the next junction (potential $V_1+V_2$ above earth): $V_3=V_2+K(V_1+V_2)=V_1(1+3K+K^2)$.
+
+$$\text{String efficiency}\ \eta=\frac{V_{string}}{n\times V_{max}}=\frac{V_1+V_2+V_3}{3V_3}$$
+**Numbers** ($K=0.11$):
+
+1. $V_1=1$ (taking it as 1 unit).
+2. $V_2=1+0.11=1.11$.
+3. $V_3=1+3(0.11)+0.11^2=1+0.33+0.0121=1.3421$.
+4. Sum $=1+1.11+1.3421=3.4521$.
+5. $\eta=\dfrac{3.4521}{3\times1.3421}=\dfrac{3.4521}{4.0263}=$ **85.7 %**.
 :::
 
 **2.** Span 300 m, $w=8$ N/m, tension 15 kN. Find sag.
 
 :::answer
-$S=8\times300^2/(8\times15000)=6$ m.
+**Reference equation** (parabolic approximation for equal-level supports):
+$$S=\frac{wl^2}{8T}$$
+$S$ sag (m), $w$ weight per metre (N/m), $l$ span (m), $T$ horizontal tension (N).
+
+**Derivation.** Take the lowest point as origin. Half the conductor, of length $l/2$, is held by the tension $T$ at the support and its weight $wl/2$ at the middle of that half span. Moments about the support: $T\,S=\dfrac{wl}{2}\cdot\dfrac l4$, so $S=\dfrac{wl^2}{8T}$.
+
+1. $l=300$ m, $w=8$ N/m, $T=15\,000$ N.
+2. $S=\dfrac{8\times300^2}{8\times15000}=\dfrac{720000}{120000}=$ **6 m**.
 :::
 
 **3.** Two cables have conductor resistances 0.7 Ω and 0.5 Ω and insulation resistances 600 MΩ and 900 MΩ. They are joined in series. Find insulation resistance / conductor resistance.
 
 :::answer
-Conductors add: 1.2 Ω. Insulation paths are in parallel: 360 MΩ. Ratio $=300\times10^6$.
+**Reference reasoning.** Two quantities combine differently when cables are joined end to end (in series):
+
+- The **conductor** resistance is along the current path, so the two **add**: $R_c=R_{c1}+R_{c2}$.
+- The **insulation** resistance is a leakage path from conductor to sheath along the whole length, so the two leakage paths are **in parallel**: $\dfrac1{R_i}=\dfrac1{R_{i1}}+\dfrac1{R_{i2}}$.
+
+1. $R_c=0.7+0.5=1.2$ Ω.
+2. $R_i=\dfrac{600\times900}{600+900}=\dfrac{540000}{1500}=360$ MΩ.
+3. Ratio $=\dfrac{360\times10^6}{1.2}=$ **3 × 10⁸**.
 :::
 
 **4.** A feeder has $R/X=5$. At what load power factor is the voltage drop largest (fixed current)?
 
 :::answer
-$\tan\phi=X/R=0.2$, so pf $=0.981$ lagging.
+**Reference equation** (approximate voltage drop of a short feeder, current $I$ at power-factor angle $\phi$ lagging):
+$$\Delta V\approx I\,(R\cos\phi+X\sin\phi)$$
+1. For fixed $I$, maximise: $\dfrac{d(\Delta V)}{d\phi}=I(-R\sin\phi+X\cos\phi)=0\Rightarrow\tan\phi=\dfrac XR$.
+2. $\dfrac RX=5$, so $\tan\phi=0.2$ and $\phi=11.31^\circ$.
+3. $\cos\phi=$ **0.981 lagging**.
+4. The maximum drop is $I\sqrt{R^2+X^2}$ (here $\Delta V=I\cdot1.02R$): the drop is maximum when the load current is in phase with the line impedance angle.
 :::
 
 ## Guard ring and string with extra capacitances
@@ -688,32 +729,75 @@ The disc voltages are $u_1$, $u_2-u_1$, $1-u_2$, and $\eta=1/(3\times\text{large
 <span class="tag">IES 2014</span> Three similar discs; capacitance to earth is one tenth of disc capacitance. The disc next to the line has 10 kV. Find the line voltage.
 
 :::answer
-$V_2=1.1V_1$, $V_3=1.31V_1=10$ kV. So $V_1=7.63$, $V_2=8.40$, total $26.03$ kV per phase and **45.1 kV** line to line.
+**Reference equations** (with $K=C_{earth}/C_{disc}=0.1$, discs numbered from the tower; derived in the string-efficiency example):
+$$V_2=V_1(1+K),\qquad V_3=V_1(1+3K+K^2)$$
+The disc next to the line is disc 3.
+
+1. $V_2=1.1V_1$, $V_3=(1+0.3+0.01)V_1=1.31V_1$.
+2. $V_3=10$ kV, so $V_1=\dfrac{10}{1.31}=7.634$ kV and $V_2=1.1\times7.634=8.397$ kV.
+3. String voltage (per phase) $=7.634+8.397+10=26.03$ kV.
+4. Line voltage $=\sqrt3\times26.03=$ **45.1 kV**.
 :::
 
 <span class="tag">IES 2016</span> Three discs of capacitance C. Each link has 0.2C to earth and 0.1C to line. A guard ring raises the lowest link's capacitance to line to 0.3C. Find string efficiency with and without it.
 
 :::answer
-With ring: $2.3u_1-u_2=0.1$, $-u_1+2.5u_2=1.3$. Disc voltages $0.326, 0.324, 0.349$, $\eta=95.4\%$.
-Without: $-u_1+2.3u_2=1.1$. Voltages $0.310,0.303,0.387$, $\eta=86.1\%$.
+**Reference setup.** Disc voltages (as fractions of the string voltage $V$, taken as 1) are $u_1$ (top, nearest the tower), $u_2$, $u_3$ (nearest the line), with $u_1+u_2+u_3=1$. Junction A is between discs 1 and 2 (at $u_1$ above earth); junction B between discs 2 and 3 (at $u_1+u_2$ above earth). Each disc has capacitance $C$; each junction has capacitance to earth $0.2C$ and to the line $0.1C$ (or $0.3C$ at B with the guard ring).
+
+**Kirchhoff's current law at each junction** (current through the disc below = current through the disc above + current to earth − current from the line):
+
+- Junction A: $u_2=u_1+0.2u_1-0.1(u_2+u_3)=1.2u_1-0.1(1-u_1)$, so $\mathbf{1.3u_1-u_2=0.1}$.
+- Junction B, no ring: $u_3=u_2+0.2(u_1+u_2)-0.1u_3$, so $1.1u_3=0.2u_1+1.2u_2$. Put $u_3=1-u_1-u_2$: $\mathbf{1.3u_1+2.3u_2=1.1}$.
+- Junction B, with ring (line capacitance $0.3C$): $1.3u_3=0.2u_1+1.2u_2$, so $\mathbf{1.5u_1+2.5u_2=1.3}$.
+
+**With the guard ring.**
+
+1. From A: $u_2=1.3u_1-0.1$. Into the B equation: $1.5u_1+2.5(1.3u_1-0.1)=1.3$, so $4.75u_1=1.55$ and $u_1=0.3263$.
+2. $u_2=1.3(0.3263)-0.1=0.3242$, and $u_3=1-0.3263-0.3242=0.3495$.
+3. $\eta=\dfrac{1}{3u_{max}}=\dfrac{1}{3\times0.3495}=$ **95.4 %**.
+
+**Without the ring.**
+
+4. $1.3u_1+2.3(1.3u_1-0.1)=1.1$, so $4.29u_1=1.33$ and $u_1=0.3100$.
+5. $u_2=0.3030$, $u_3=0.3870$.
+6. $\eta=\dfrac{1}{3\times0.387}=$ **86.1 %**. The ring improves the string efficiency by about 9 points.
 :::
 
 <span class="tag">GATE 2010 · EE</span> Two-disc string on an 11 kV system; self capacitance is 5 times the link-to-earth capacitance. Find the disc voltages.
 
 :::answer
-Phase voltage 6.35 kV. $K=0.2$: $V_{bottom}=1.2V_{top}$. $V_{top}=2.89$ kV, $V_{bottom}=3.46$ kV.
+**Reference equations** (two discs; $K=C_{earth}/C_{disc}$ with the earth capacitance at the junction):
+$$V_2=V_1(1+K),\qquad V_1+V_2=V_{ph}$$
+(From the junction equation $\omega CV_2=\omega CV_1+\omega KCV_1$.)
+
+1. $V_{ph}=\dfrac{11}{\sqrt3}=6.351$ kV.
+2. Self capacitance is 5 times the earth capacitance, so $K=\dfrac15=0.2$.
+3. $V_2=1.2V_1$, so $V_1+1.2V_1=6.351$ and $V_1=\dfrac{6.351}{2.2}=$ **2.89 kV** (the disc next to the tower).
+4. $V_2=1.2\times2.887=$ **3.46 kV** (the disc next to the line).
 :::
 
 <span class="tag">GATE 2010 · EE</span> A three-core 11 kV, 50 Hz cable has 0.2 µF between each pair of conductors and 0.4 µF from each conductor to sheath. Find the charging current per phase.
 
 :::answer
-$C_{ph}=C_s+3C_c=1.0$ µF. $I=314.16\times10^{-6}\times6351=2.0$ A.
+**Reference equations** (three-core belted or screened cable; $C_c$ between each pair of cores, $C_s$ from each core to the sheath).
+
+Equivalent capacitance of one core to neutral: the three $C_c$ in delta convert to a star of $3C_c$ each, in parallel with $C_s$:
+$$C_{ph}=C_s+3C_c,\qquad I_c=\omega C_{ph}V_{ph}$$
+1. $C_{ph}=0.4+3(0.2)=1.0$ μF.
+2. $V_{ph}=\dfrac{11000}{\sqrt3}=6351$ V, $\omega=2\pi\times50=314.16$ rad/s.
+3. $I_c=314.16\times1.0\times10^{-6}\times6351=$ **2.0 A** per phase.
 :::
 
 <span class="tag">IES 2010 · style</span> Why is a coaxial line's breakdown voltage highest when $\ln(b/a)=1$?
 
 :::answer
-$V_{bd}=E_{bd}\,a\ln(b/a)$ for fixed outer radius $b$. Differentiating, $\ln(b/a)-1=0$.
+**Reference equations.** For a coaxial line (inner radius $a$, outer radius $b$, voltage $V$), Gauss's law gives the field at radius $x$: $E_x=\dfrac{V}{x\ln(b/a)}$, maximum at the inner conductor: $E_{max}=\dfrac{V}{a\ln(b/a)}$.
+
+1. Breakdown occurs when $E_{max}=E_{bd}$, so $V_{bd}=E_{bd}\,a\ln\dfrac ba$.
+2. With $b$ fixed and $a$ varied, maximise $f(a)=a\ln\dfrac ba$: $\dfrac{df}{da}=\ln\dfrac ba+a\left(-\dfrac1a\right)=\ln\dfrac ba-1=0$.
+3. So $\ln\dfrac ba=1$, i.e. $b/a=e=2.718$.
+4. Second derivative $-1/a<0$, so this is a maximum: $V_{bd,max}=E_{bd}\dfrac be$.
+5. Meaning: if $a$ is too small the field at the inner conductor is too high; if $a$ is too big the voltage across the insulation thickness is small. The best is at $b/a=e$.
 :::
 
 ## Interview questions
@@ -721,29 +805,51 @@ $V_{bd}=E_{bd}\,a\ln(b/a)$ for fixed outer radius $b$. Differentiating, $\ln(b/a
 **Why are ACSR conductors used?**
 
 :::answer
-Aluminium carries the current cheaply and lightly; the steel core gives strength, so spans can be longer. The larger diameter also reduces corona.
+**Reasoning.**
+
+1. **Aluminium strands** carry the current: lower density (2.7 g/cm³) and cost than copper, for the same resistance a conductor about half the weight.
+2. **Steel core** supplies the tensile strength that aluminium lacks, so sag stays small, spans can be longer and fewer towers are needed.
+3. For a given current rating the aluminium makes the conductor **larger in diameter** than a copper one. A larger radius lowers the surface gradient $E=\dfrac{q}{2\pi\varepsilon_0r}$, so corona is reduced.
+4. Skin effect pushes current to the outer aluminium anyway, so the steel carries little current: a useful pairing.
 :::
 
 **Why is DC used to test long cables?**
 
 :::answer
-AC testing would need a very large charging current, so a very large test set.
+**Reasoning with the equation.** The charging current of a cable is $I_c=\omega CV$.
+
+1. A long cable has a large capacitance (tens of μF), so at 50 Hz and test voltage (about 2 to 3 times rated) the charging current can be hundreds of amps, requiring a huge test transformer.
+2. In dc the capacitor charges once, then takes only a tiny leakage current ($\omega=0$). The test set can be small and light.
+3. Also dc stresses the insulation fairly like service: for example, a dc test does not overstress with partial discharge at the same rate as ac.
 :::
 
 **Why is the disc nearest the line most stressed?**
 
 :::answer
-Shunt capacitance to the tower draws current that has to pass through the lower discs as well.
+**Reasoning.**
+
+1. Each junction in the string has a stray capacitance to the earthed tower (and to the line). The currents to earth are *drawn* from the string at each junction.
+2. These leakage currents add to the disc current as we go from the tower end towards the line end. So the disc nearest the line carries the largest capacitive current: $I_3=I_2+i_{g2}$.
+3. Same capacitance $C$ in each disc, so the voltage $V=I/\omega C$ is largest on the disc with the largest current: the one nearest the line, so it is the most highly stressed, and it fails first.
+4. This is why grading rings, graded discs and longer strings are used at the line end.
 :::
 
 **Why grade a cable?**
 
 :::answer
-Stress falls as $1/x$ from the core; grading spreads it so less insulation is needed.
+**Reasoning with the equation.** For a single-core cable (core radius $r$, sheath radius $R$) the stress at radius $x$ is $E_x=\dfrac{V}{x\ln(R/r)}$, with maximum at the core $E_{max}=\dfrac{V}{r\ln(R/r)}$.
+
+1. Stress falls as $1/x$ away from the core, so the outer insulation is lightly loaded while the part next to the core is highly stressed.
+2. The insulation thickness is set by the maximum stress, so ordinary cables waste most of the insulation.
+3. Grading (layers of insulation of different permittivity, highest nearest the core, or intersheath grading) makes the stress more nearly uniform ($E\propto1/(\varepsilon x)$). The same voltage then needs less insulation, or the same insulation can take a higher voltage.
 :::
 
 **Why is corona sometimes useful?**
 
 :::answer
-It dissipates part of the energy of a travelling surge.
+**Reasoning.**
+
+1. Corona is partial breakdown of the air round a conductor when the surface gradient exceeds about 30 kV/cm (peak). It consumes energy as heat, light and chemical action.
+2. When a lightning or switching surge travels along the line, the voltage above the corona threshold produces corona. This draws extra energy from the wave and also increases the effective conductor radius, which increases the capacitance.
+3. So the wave front is **attenuated and its steepness reduced**: the peak falls as it travels, and the surge reaching the substation is less severe.
 :::

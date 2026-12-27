@@ -391,25 +391,47 @@ Slightly fast means the machine leads the bus; after closing it supplies a small
 **1.** $IC_1=20+0.1P_1$, $IC_2=25+0.08P_2$ (₹/MWh), load 300 MW. Dispatch.
 
 :::answer
-$20+0.1P_1=25+0.08(300-P_1)$ gives $0.18P_1=29$, $P_1=161.1$ MW, $P_2=138.9$ MW, $\lambda=36.11$.
+**Reference equations** (economic dispatch, neglecting losses). For minimum cost, all units must run at the same incremental cost $\lambda$, and the sum of outputs must equal the demand:
+$$IC_1=IC_2=\lambda,\qquad P_1+P_2=P_D$$
+**Why.** Minimise $C_1(P_1)+C_2(P_2)$ with $P_2=P_D-P_1$: set $\dfrac{dC_1}{dP_1}-\dfrac{dC_2}{dP_2}=0$.
+
+1. $20+0.1P_1=25+0.08(300-P_1)=49-0.08P_1$.
+2. $0.18P_1=29\Rightarrow P_1=$ **161.1 MW**.
+3. $P_2=300-161.1=$ **138.9 MW**.
+4. $\lambda=20+0.1\times161.1=$ **36.11 ₹/MWh** (also $25+0.08\times138.9=36.11$ ✓).
 :::
 
 **2.** Two generators of 200 MW and 400 MW, each 4% droop, share a 300 MW load increase. Find each share.
 
 :::answer
-Equal per-unit droop means shares in proportion to rating: 100 MW and 200 MW.
+**Reference equation** (governor droop). Droop $R$ in per unit means a frequency change of $R$ pu moves the output by 1 pu. In natural units: $\Delta P_i=-\dfrac{\Delta f}{R_{Hz/MW,i}}$ with $R_{Hz/MW,i}=\dfrac{R_{pu}\,f_0}{P_{rated,i}}$.
+
+1. Machine 1: $R_1=\dfrac{0.04\times50}{200}=0.01$ Hz/MW, so its stiffness is $\dfrac1{R_1}=100$ MW/Hz.
+2. Machine 2: $R_2=\dfrac{0.04\times50}{400}=0.005$ Hz/MW, stiffness $200$ MW/Hz.
+3. Common frequency change for 300 MW: $\Delta f=-\dfrac{300}{100+200}=-1$ Hz (2 % of 50 Hz).
+4. Shares: $\Delta P_1=100\times1=$ **100 MW**, $\Delta P_2=200\times1=$ **200 MW**. They are in proportion to the ratings because the droops are equal in per unit.
 :::
 
 **3.** $R=2.4$ Hz/pu, $D=0.00833$ pu/Hz, load step 0.01 pu. Find $\Delta f$.
 
 :::answer
-$\beta=0.4167+0.0083=0.425$. $\Delta f=-0.0235$ Hz.
+**Reference equations** (steady-state frequency deviation after a load step $\Delta P_L$, all in pu on the system base):
+$$\Delta f=-\frac{\Delta P_L}{\beta},\qquad\beta=\frac1R+D$$
+$\beta$ is the area frequency-response characteristic (pu/Hz): $1/R$ is the governor's response, and $D$ the load's own reduction with frequency.
+
+1. $\dfrac1R=\dfrac1{2.4}=0.4167$ pu/Hz.
+2. $\beta=0.4167+0.00833=0.425$ pu/Hz.
+3. $\Delta f=-\dfrac{0.01}{0.425}=$ **−0.0235 Hz**.
 :::
 
 **4.** A system loses 0.1 pu of generation. $H=5$ s, $f_0=50$ Hz. Find the initial RoCoF and the time to reach 49 Hz if nothing else acts.
 
 :::answer
-$-0.1\times50/10=-0.5$ Hz/s; 2 s.
+**Reference equations.** From the swing equation $\dfrac{2H}{f_0}\dfrac{df}{dt}=\Delta P_m-\Delta P_L$ in per unit:
+$$\text{RoCoF}=\frac{df}{dt}=\frac{f_0\,(\Delta P_m-\Delta P_L)}{2H}$$
+1. Loss of 0.1 pu generation: $\Delta P_m-\Delta P_L=-0.1$.
+2. $\dfrac{df}{dt}=\dfrac{50\times(-0.1)}{2\times5}=$ **−0.5 Hz/s**.
+3. Time to fall from 50 to 49 Hz ($\Delta f=-1$ Hz) at constant rate: $t=\dfrac{1}{0.5}=$ **2 s**. (In practice governors and load damping act first and slow the fall.)
 :::
 
 ## More worked numericals
@@ -417,25 +439,43 @@ $-0.1\times50/10=-0.5$ Hz/s; 2 s.
 **A.** <span class="tag">GATE</span> Practice (NAT). $IC_1=0.02P_1+20$, $IC_2=0.04P_2+16$, $P_D=300$ MW, no losses.
 
 :::answer
-$0.02P_1+20=0.04(300-P_1)+16$, $P_1=133.3$, $P_2=166.7$ MW, $\lambda=22.67$.
+**Reference equations:** $IC_1=IC_2=\lambda$ and $P_1+P_2=P_D$.
+
+1. $P_2=300-P_1$.
+2. $0.02P_1+20=0.04(300-P_1)+16=28-0.04P_1$.
+3. $0.06P_1=8\Rightarrow P_1=$ **133.3 MW**, $P_2=$ **166.7 MW**.
+4. $\lambda=0.02\times133.3+20=$ **22.67**.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. $P_L=0.001P_1^2$, plant 1 at 100 MW. Penalty factor.
 
 :::answer
-$\partial P_L/\partial P_1=0.002\times100=0.2$, $L_1=1/(1-0.2)=1.25$.
+**Reference equations** (coordination with losses). Minimum cost requires $\dfrac{dC_i}{dP_i}\,L_i=\lambda$, with the penalty factor
+$$L_i=\frac{1}{1-\dfrac{\partial P_L}{\partial P_i}}$$
+**Why.** An extra MW at plant $i$ delivers only $1-\partial P_L/\partial P_i$ MW to the load (the rest is extra loss), so its effective cost is $IC_i/(1-\partial P_L/\partial P_i)$.
+
+1. $\dfrac{\partial P_L}{\partial P_1}=0.002P_1=0.002\times100=0.2$.
+2. $L_1=\dfrac1{1-0.2}=$ **1.25**.
 :::
 
 **C.** <span class="tag">PSC / KSEB</span> Practice. Two 1000 MW areas, $\beta=520$ MW/Hz each. A 100 MW load rises in area 1. Find $\Delta f$ and the tie flow without AGC.
 
 :::answer
-$\Delta f=-100/1040=-0.096$ Hz; tie flow 50 MW into area 1.
+**Reference equations** (two areas, no AGC; the load rise is in area 1):
+$$\Delta f=-\frac{\Delta P_L}{\beta_1+\beta_2},\qquad P_{tie,2\to1}=\beta_2\,\lvert\Delta f\rvert$$
+1. $\Delta f=-\dfrac{100}{520+520}=$ **−0.0962 Hz**.
+2. Area 2's governors also respond to the fall in frequency: extra generation $=\beta_2\lvert\Delta f\rvert=520\times0.0962=$ **50 MW**, all of which flows over the tie into area 1.
+3. Area 1 produces 50 MW more itself. Total $50+50=100$ MW matches the load rise ✓. (Without AGC the frequency and the tie flow remain off-nominal; AGC corrects both.)
 :::
 
 **D.** <span class="tag">GATE</span> Practice. A 3-bus system has equal line reactances. A 1 pu transfer from bus 1 to bus 2 is made. What flow appears on the direct line?
 
 :::answer
-$2/3$ pu on the direct line and $1/3$ pu through bus 3.
+**Reference equation** (parallel paths share in inverse proportion to reactance, from the DC power-flow equation $P=\Delta\delta/X$ with the same $\Delta\delta$ across both paths).
+
+1. Direct line: reactance $X$. Indirect path through bus 3: two lines in series, $2X$.
+2. Flow $\propto1/X$: direct : indirect $=\dfrac1X:\dfrac1{2X}=2:1$.
+3. Direct $=\dfrac23\times1=$ **2/3 pu**; through bus 3 $=\dfrac13$ pu.
 :::
 
 ## Past exam questions (worked)
@@ -443,20 +483,40 @@ $2/3$ pu on the direct line and $1/3$ pu through bus 3.
 <span class="tag">IES 2010</span> Load 1260 MW at 50 Hz varies 1.5% for 1% frequency change; $R=0.0025$ Hz/MW. 60 MW is suddenly tripped. Find the steady frequency change.
 
 :::answer
-$D=1.5\times1260/(100\times0.5)=37.8$ MW/Hz, $1/R=400$ MW/Hz. $\Delta f=60/437.8=+0.137$ Hz.
+**Reference equations:**
+$$\Delta f=-\frac{\Delta P_{gen}-\Delta P_{load}}{1/R+D}\ \ (\text{Hz}),\qquad D=\frac{\%\text{ load change}}{\%\text{ frequency change}}\times\frac{P_L}{f_0\times\%}$$
+1. Load frequency sensitivity: 1.5 % of 1260 MW $=18.9$ MW for 1 % of 50 Hz $=0.5$ Hz, so $D=\dfrac{18.9}{0.5}=37.8$ MW/Hz.
+2. Governor: $\dfrac1R=\dfrac1{0.0025}=400$ MW/Hz.
+3. Combined stiffness $=400+37.8=437.8$ MW/Hz.
+4. The 60 MW is **load that is tripped** (the system generates 60 MW more than it needs), so the frequency rises: $\Delta f=+\dfrac{60}{437.8}=$ **+0.137 Hz**. (If 60 MW of generation were tripped, the change would be $-0.137$ Hz.)
 :::
 
 <span class="tag">IES 2015</span> A 3-phase, 4-pole alternator is to be synchronised to a 50 Hz bus. Find the lamp beat frequency at 1490 and 1510 rpm, and the better case for closing.
 
 :::answer
-49.67 Hz and 50.33 Hz, so both beat at 0.33 Hz. Close at **1510 rpm**: the machine then delivers power on closing instead of motoring.
+**Reference equations:**
+$$f=\frac{PN}{120}\ (\text{Hz, with }N\text{ in rpm}),\qquad f_{beat}=\lvert f-f_{bus}\rvert$$
+1. At 1490 rpm: $f=\dfrac{4\times1490}{120}=49.67$ Hz, so $f_{beat}=\lvert49.67-50\rvert=0.33$ Hz.
+2. At 1510 rpm: $f=\dfrac{4\times1510}{120}=50.33$ Hz, so $f_{beat}=0.33$ Hz.
+3. Both give the same beat frequency (the lamps flicker once every 3 s). The lamp rate does not show which side the machine is on.
+4. Close at **1510 rpm** (slightly fast). The rotor is then a little ahead of the bus, so at closing it delivers real power as a generator. If it were slow it would take power from the bus and motor, and the reverse-power relay could trip.
 :::
 
 <span class="tag">IES 2015</span> Generator 1 (no-load 51.5 Hz, slope 1 MW/Hz) and generator 2 (51 Hz, 0.8 MW/Hz; value as read from a scanned paper) share 2.5 MW. Find frequency and sharing, then raise set point 2 by 0.5 Hz.
 
 :::answer
-$(51.5-f)+0.8(51-f)=2.5$: $f=49.89$ Hz, $P_1=1.61$, $P_2=0.89$ MW.
-After raising: $f=50.11$ Hz, $P_1=1.39$, $P_2=1.11$ MW. To shift load at constant frequency, raise set point 2 and lower set point 1 together.
+**Reference equations** (droop lines). Output $P_i=s_i\,(f_{0i}-f)$, where $s_i$ is the slope in MW/Hz and $f_{0i}$ the no-load frequency. Sharing: both machines run at the same frequency and the outputs add to the load.
+
+1. $P_1=1.0\,(51.5-f)$ and $P_2=0.8\,(51-f)$.
+2. $P_1+P_2=2.5$: $51.5-f+40.8-0.8f=2.5\Rightarrow92.3-1.8f=2.5$.
+3. $f=\dfrac{89.8}{1.8}=$ **49.89 Hz**.
+4. $P_1=51.5-49.89=$ **1.61 MW**, $P_2=0.8(51-49.89)=$ **0.89 MW**.
+
+**Raise the set point of machine 2 by 0.5 Hz** (no-load 51.5 Hz).
+
+5. $P_2=0.8(51.5-f)$. $51.5-f+41.2-0.8f=2.5\Rightarrow92.7-1.8f=2.5\Rightarrow f=$ **50.11 Hz**.
+6. $P_1=51.5-50.11=$ **1.39 MW**, $P_2=0.8\times1.39=$ **1.11 MW**.
+7. The frequency rises and the load moves towards machine 2. To move load without changing the frequency, raise set point 2 and lower set point 1 together.
 :::
 
 ## Interview questions
@@ -464,29 +524,50 @@ After raising: $f=50.11$ Hz, $P_1=1.39$, $P_2=1.11$ MW. To shift load at constan
 **Why does frequency indicate real-power balance?**
 
 :::answer
-Any mismatch is taken from or stored in rotor kinetic energy, changing speed everywhere. Voltage is local and follows reactive balance.
+**Reasoning with the swing equation.**
+
+1. All synchronous machines are locked together at one frequency. The rotor kinetic energy $E_k=\tfrac12J\omega^2$ is a store: $\dfrac{dE_k}{dt}=P_{gen}-P_{load}$ (more exactly $\dfrac{2H}{f_0}\dfrac{df}{dt}=\Delta P$).
+2. If generation exceeds load, the surplus goes into the rotors, which speed up (frequency rises); if load is greater the rotors give up energy and slow down.
+3. So frequency is the same everywhere in the system and shows the **real-power** balance. Voltage, by contrast, is a local quantity set by reactive power flows at each bus.
 :::
 
 **Why equal incremental cost and not equal load?**
 
 :::answer
-If two units differ in $IC$, moving 1 MW from the dearer to the cheaper saves money until they are equal.
+**Reasoning.** Two units supply a fixed total. Unit 1 has incremental cost $IC_1$ and unit 2 has $IC_2$ (cost of the next MW).
+
+1. Move $\delta P$ MW from the dearer unit (say unit 1, $IC_1>IC_2$) to the cheaper one. The cost falls by $IC_1\delta P$ and rises by $IC_2\delta P$: a net saving $(IC_1-IC_2)\delta P>0$.
+2. Savings continue until $IC_1=IC_2$. At that point no shift can help, which is the minimum.
+3. Equal *loads* would be optimal only for identical cost curves. In general units have different curves, so the optimum has unequal loads but equal $IC$ (with limits $P_{min}\le P\le P_{max}$ respected).
 :::
 
 **Why does integral control restore frequency when droop cannot?**
 
 :::answer
-Droop needs a steady error to keep the valve open; an integrator stops only at zero error.
+**Reasoning with the equations.**
+
+1. Droop control: $\Delta P_m=-\dfrac1R\Delta f$. To keep the valve open by a nonzero $\Delta P_m$ needs a nonzero steady $\Delta f$ ($\Delta f=-R\,\Delta P_m$). So droop alone leaves an offset.
+2. Add an integrator to the speed-changer (AGC): $\Delta P_{ref}=-K_i\int\Delta f\,dt$.
+3. The integral keeps changing as long as $\Delta f\neq0$, so equilibrium is possible only at $\Delta f=0$. The offset is removed.
 :::
 
 **Why does a hydro turbine first respond the wrong way?**
 
 :::answer
-Water inertia: opening the gate first lowers the head at the turbine, so power dips before the flow builds up (zero in the right half-plane).
+**Reasoning with the transfer function.** For a hydro turbine, with water starting time $T_w=\dfrac{L\,v}{gH}$:
+$$\frac{\Delta P_m(s)}{\Delta G(s)}=\frac{1-T_ws}{1+\tfrac12T_ws}$$
+1. The zero is at $s=+1/T_w$ (right half-plane): a **non-minimum-phase** system.
+2. When the gate suddenly opens, the water in the penstock cannot accelerate at once. The flow is still the old value, but the area is larger, so the velocity head at the turbine drops. So the turbine power first **falls** (initial value $=-2\times$ the final change) and only then rises as the water accelerates.
+3. This is why hydro governors need transient droop compensation (a large temporary droop) to avoid instability.
 :::
 
 **Why do nodal prices differ?**
 
 :::answer
-When a line reaches its limit, cheap power cannot reach all buses, so the marginal source differs at each bus.
+**Reasoning with an example.** The nodal (locational marginal) price at a bus is the cost of supplying one more MW at that bus. It has three parts: energy, loss and congestion.
+
+1. Example: bus 1 has cheap generation (₹20/MWh), bus 2 has dear generation (₹40/MWh), connected by a line limited to 100 MW.
+2. If the load at bus 2 is below 100 MW, cheap power covers it and both buses cost ₹20.
+3. Once the line is full, an extra MW at bus 2 must come from the local dear unit, so the price there is ₹40 while bus 1 stays at ₹20. The difference ₹20 is the **congestion cost**.
+4. Losses also make a MW at a remote bus cost more than the same MW near the generators.
 :::

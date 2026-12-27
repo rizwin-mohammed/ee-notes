@@ -346,19 +346,35 @@ Gain is 1 at every frequency; only the phase moves ($0$ to $-180^\circ$, lagging
 **1.** $V_{CC}=12$ V, $R_1=40$ k, $R_2=10$ k, $R_E=1$ k, $\beta=100$, $V_{BE}=0.7$. Find $I_C$.
 
 :::answer
-$V_{th}=2.4$ V, $R_{th}=8$ k. $I_C=100(1.7)/(8+101)$ mA $=1.56$ mA.
+**Reference equations** (voltage-divider bias, Thevenin equivalent seen by the base):
+$$V_{th}=V_{CC}\frac{R_2}{R_1+R_2},\quad R_{th}=R_1\parallel R_2,\quad I_B=\frac{V_{th}-V_{BE}}{R_{th}+(\beta+1)R_E},\quad I_C=\beta I_B$$
+**Why.** KVL on the base loop: $V_{th}=I_BR_{th}+V_{BE}+I_ER_E$ with $I_E=(\beta+1)I_B$.
+
+1. $V_{th}=12\times\dfrac{10}{40+10}=2.4$ V.
+2. $R_{th}=\dfrac{40\times10}{50}=8$ kΩ.
+3. $I_B=\dfrac{2.4-0.7}{8+101\times1}\ \text{mA}=\dfrac{1.7}{109}=15.6\ \mu$A.
+4. $I_C=100\times15.6\ \mu\text{A}=$ **1.56 mA**.
 :::
 
 **2.** Op-amp slew rate 0.5 V/µs, output peak 10 V. Full-power bandwidth?
 
 :::answer
-$0.5\times10^6/(2\pi\times10)=7.96$ kHz.
+**Reference equation** (full-power bandwidth, the highest frequency at which the output can swing to its peak $V_p$ without slew-rate distortion):
+$$f_{FP}=\frac{SR}{2\pi V_p}$$
+**Why.** For $v=V_p\sin\omega t$ the maximum slope is $V_p\omega$; this must not exceed the slew rate.
+
+1. $SR=0.5$ V/µs $=0.5\times10^6$ V/s.
+2. $f_{FP}=\dfrac{0.5\times10^6}{2\pi\times10}=\dfrac{0.5\times10^6}{62.83}=$ **7.96 kHz**.
 :::
 
 **3.** $A=1000$, $\beta=0.099$. Find $A_f$.
 
 :::answer
-$1000/100=10$.
+**Reference equation** (negative feedback, open-loop gain $A$, feedback factor $\beta$):
+$$A_f=\frac{A}{1+A\beta}$$
+1. Loop gain $A\beta=1000\times0.099=99$.
+2. $A_f=\dfrac{1000}{1+99}=$ **10**.
+3. This is nearly $\dfrac1\beta=10.1$: the closed-loop gain is set by the feedback network.
 :::
 
 ## Rectifier efficiency
@@ -399,13 +415,24 @@ Transformer-coupled class A: $\eta_{max}=50\%$; class B: $78.5\%$. Total harmoni
 <span class="tag">IES 2010</span> A microphone (15 mV open circuit, 100 kΩ) feeds an amplifier of input resistance 50 kΩ that must deliver 2 W into 8 Ω. Find the voltage gain.
 
 :::answer
-$V_{in}=15\times\frac{50}{150}=5$ mV. $V_o=\sqrt{2\times8}=4$ V. Gain $=800$.
+**Reference equations:**
+
+- Source loading (voltage divider): $V_{in}=V_s\dfrac{R_{in}}{R_s+R_{in}}$.
+- Load power: $P=\dfrac{V_o^2}{R_L}$ (rms), so $V_o=\sqrt{PR_L}$.
+- Gain $A_v=V_o/V_{in}$.
+
+1. $V_{in}=15\times\dfrac{50}{100+50}=15\times\dfrac13=5$ mV.
+2. $V_o=\sqrt{2\times8}=4$ V.
+3. $A_v=\dfrac{4}{5\times10^{-3}}=$ **800** (58 dB).
 :::
 
 <span class="tag">IES 2015 · style</span> A FET with $g_m=4$ mS and $r_d=30$ kΩ drives $R_D=10$ kΩ (source bypassed). Find the voltage gain.
 
 :::answer
-$A_v=-g_m(r_d\parallel R_D)=-4\times7.5=-30$.
+**Reference equation** (small-signal common-source stage, source bypassed): the drain current source $g_mv_{gs}$ flows through $r_d$ in parallel with $R_D$:
+$$A_v=-g_m\,(r_d\parallel R_D)$$
+1. $r_d\parallel R_D=\dfrac{30\times10}{40}=7.5$ kΩ.
+2. $A_v=-4\times10^{-3}\times7.5\times10^3=$ **−30** (inverting).
 :::
 
 ## More worked numericals
@@ -413,19 +440,31 @@ $A_v=-g_m(r_d\parallel R_D)=-4\times7.5=-30$.
 **A.** <span class="tag">GATE</span> Practice (NAT). $I_C=1.3$ mA, $\beta=100$, $R_C=2$ kΩ, $C_\mu=2$ pF. $g_m$ and Miller capacitance.
 
 :::answer
-$g_m=50$ mS; $2(1+100)=202$ pF.
+**Reference equations** (BJT small-signal):
+$$g_m=\frac{I_C}{V_T},\ V_T\approx26\ \text{mV};\qquad C_M=C_\mu(1+g_mR_C)$$
+1. $g_m=\dfrac{1.3\ \text{mA}}{26\ \text{mV}}=$ **50 mS**.
+2. Stage gain magnitude $g_mR_C=50\times10^{-3}\times2000=100$.
+3. $C_M=2\times(1+100)=$ **202 pF** (the Miller effect, see below).
 :::
 
 **B.** <span class="tag">GATE</span> Practice. $k_n=2$ mA/V², $I_D=1$ mA, $R_D=5$ kΩ, $r_o$ large. CS gain.
 
 :::answer
-$g_m=2$ mS, gain $-10$.
+**Reference equations** (MOSFET in saturation, $I_D=\tfrac12k_nV_{ov}^2$):
+$$g_m=k_nV_{ov}=\sqrt{2k_nI_D},\qquad A_v=-g_m(R_D\parallel r_o)\approx-g_mR_D$$
+1. $g_m=\sqrt{2\times2\ \text{mA/V}^2\times1\ \text{mA}}=\sqrt4=2$ mS.
+2. $A_v=-2\times10^{-3}\times5\times10^3=$ **−10**.
 :::
 
 **C.** <span class="tag">IES</span> Practice. Simple mirror, $\beta=50$, $I_{ref}=1.04$ mA.
 
 :::answer
-$1.04/1.04=1.00$ mA.
+**Reference equation** (BJT mirror: the two base currents are drawn from the reference current):
+$$I_O=\frac{I_{ref}}{1+2/\beta}$$
+**Why.** $I_{ref}=I_C+2I_B=I_C(1+2/\beta)$, and $I_O=I_C$ for the matched transistors.
+
+1. $1+\dfrac2{50}=1.04$.
+2. $I_O=\dfrac{1.04}{1.04}=$ **1.00 mA**.
 :::
 
 ## Interview questions
@@ -433,17 +472,31 @@ $1.04/1.04=1.00$ mA.
 **What is the Miller effect?**
 
 :::answer
-A capacitance $C$ between input and output of an inverting stage of gain $-A$ appears at the input as $C(1+A)$, cutting the bandwidth.
+**Derivation of the Miller capacitance.** Let the capacitor $C$ join the input to the output of an inverting stage of gain $-A$.
+
+1. $v_o=-Av_i$. The voltage across $C$ is $v_i-v_o=v_i(1+A)$.
+2. The current drawn from the input is $i=sC\,v_i(1+A)$.
+3. This is the current of a capacitor $C(1+A)$ from the input to ground, so $C_{in}=C(1+A)$.
+4. With a source resistance $R_s$, the input pole $f=\dfrac1{2\pi R_sC(1+A)}$ falls, so the bandwidth is cut. Cascodes avoid this by making the gain of the first stage about 1.
 :::
 
 **Why does the emitter resistor stabilise the bias?**
 
 :::answer
-A rise in current raises the emitter voltage, reducing $V_{BE}$.
+**Reasoning with the bias loop.**
+
+1. Suppose $I_C$ rises (temperature increase or a higher $\beta$).
+2. $I_E\approx I_C$ rises, so $V_E=I_ER_E$ rises.
+3. With the base voltage held by the divider, $V_{BE}=V_B-V_E$ falls, and since $I_C\propto e^{V_{BE}/V_T}$ the current falls back.
+4. This is negative feedback by $R_E$. Stability factor $S\approx1+\dfrac{R_{th}}{R_E}$: the smaller $R_{th}/R_E$, the better the stability (the bias is more independent of $\beta$).
 :::
 
 **Why is the CC stage used as a buffer?**
 
 :::answer
-High input and low output resistance avoid loading either side.
+**Reasoning with the impedances** (common-collector, emitter-follower):
+$$R_{in}\approx(\beta+1)(r_e+R_E\parallel R_L),\qquad R_{out}\approx r_e+\frac{R_s'}{\beta+1},\qquad A_v\approx1$$
+1. The input resistance is high (the load is multiplied by $\beta+1$), so it takes little current from the source.
+2. The output resistance is low (the source resistance is divided by $\beta+1$), so it can drive a heavy load with little drop in voltage.
+3. The voltage gain is just under 1, but the current gain is large. It "buffers" between a high-impedance source and a low-impedance load.
 :::

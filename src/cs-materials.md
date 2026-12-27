@@ -157,49 +157,90 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 **A.** <span class="tag">GATE</span> Practice (NAT). Copper winding 10 Ω at 20 °C, $\alpha_{20}=0.00393$. At 75 °C?
 
 :::answer
-$10(1+0.00393\times55)=12.16$ Ω.
+**Reference equation** (resistance–temperature law of a metal, linearised about the reference temperature $T_0$):
+$$R_T=R_{T_0}\left[1+\alpha_{T_0}(T-T_0)\right]$$
+$\alpha_{T_0}$ is the temperature coefficient **at** $T_0$ (per °C).
+
+1. $T-T_0=75-20=55$ °C.
+2. $\alpha\Delta T=0.00393\times55=0.2162$.
+3. $R_{75}=10\times1.2162=$ **12.16 Ω**.
 :::
 
 **B.** <span class="tag">IES</span> Practice. $H_0=0.08$ T, $T_c=7.2$ K. Critical field at 4.2 K.
 
 :::answer
-$0.08[1-(4.2/7.2)^2]=0.0528$ T.
+**Reference equation** (parabolic temperature law of the critical field of a superconductor):
+$$H_c(T)=H_0\left[1-\left(\frac T{T_c}\right)^2\right]$$
+1. $\dfrac T{T_c}=\dfrac{4.2}{7.2}=0.5833$; squared $=0.3403$.
+2. $1-0.3403=0.6597$.
+3. $H_c=0.08\times0.6597=$ **0.0528 T**.
+4. At $T=T_c$ the field is zero; at $T=0$ it is $H_0$.
 :::
 
 **C.** <span class="tag">PSC / KSEB</span> Practice. $\tan\delta_d=0.002$, $C=1$ µF at 1 kV, 50 Hz. Dielectric loss.
 
 :::answer
-$V^2\omega C\tan\delta_d=10^6\times314\times10^{-6}\times0.002=0.628$ W.
+**Reference equations** (a lossy capacitor is an ideal $C$ in parallel with a loss resistance; the loss angle $\delta_d$ is the angle by which the current falls short of $90^\circ$ lead):
+$$P_d=VI\cos\varphi=VI_C\tan\delta_d=V^2\omega C\tan\delta_d$$
+**Why.** $I_C=V\omega C$ and the loss component is $I_R=I_C\tan\delta_d$, so $P=VI_R$.
+
+1. $\omega=2\pi\times50=314.16$ rad/s.
+2. $V^2=(10^3)^2=10^6$ V².
+3. $P_d=10^6\times314.16\times10^{-6}\times0.002=$ **0.628 W**.
 :::
 
 **D.** <span class="tag">ISRO</span> Practice. Hysteresis loop area 200 J/m³ per cycle, 50 Hz, core volume $10^{-3}$ m³.
 
 :::answer
-10 W.
+**Reference equation** (hysteresis loss = loop area × frequency × volume):
+$$P_h=W_h\,f\,\mathrm{Vol}$$
+$W_h$ in J/m³ per cycle is the area of the $B$–$H$ loop. **Why.** Each cycle dissipates $W_h$ in every cubic metre.
+
+1. $P_h=200\times50\times10^{-3}=$ **10 W**.
 :::
 
 **E.** <span class="tag">GATE</span> Practice. Wire of 1.7×10⁻⁸ Ω·m, 100 m, 1 mm². Resistance.
 
 :::answer
-1.7 Ω.
+**Reference equation:**
+$$R=\frac{\rho\,l}{A}$$
+1. $A=1\ \text{mm}^2=1\times10^{-6}$ m².
+2. $R=\dfrac{1.7\times10^{-8}\times100}{10^{-6}}=$ **1.7 Ω**.
 :::
 
 **F.** <span class="tag">PSC / KSEB</span> Practice. Temperature limits of classes Y, A, E, B, F, H.
 
 :::answer
-90, 105, 120, 130, 155, 180 °C.
+**Reference (IEC insulation classes**, the maximum continuous operating temperature, set by the life of the insulation):
+
+| Class | Y | A | E | B | F | H |
+|---|---|---|---|---|---|---|
+| Limit (°C) | 90 | 105 | 120 | 130 | 155 | 180 |
+
+**Why it matters.** Insulation life roughly halves for every 8 to 10 °C above the limit (the Montsinger rule). Typical materials: Y cotton, silk and paper (unimpregnated); A impregnated paper; B mica, glass fibre with resin; F, H silicone resins, glass and mica.
 :::
 
 **G.** <span class="tag">IES</span> Practice. $\varepsilon_r=5$. Polarisation at $E=10^6$ V/m.
 
 :::answer
-$\varepsilon_0(5-1)E=35.4$ µC/m².
+**Reference equations** (dielectric polarisation):
+$$\vec P=\varepsilon_0\chi_e\vec E=\varepsilon_0(\varepsilon_r-1)\vec E,\qquad\vec D=\varepsilon_0\vec E+\vec P$$
+1. $\varepsilon_r-1=5-1=4$.
+2. $P=8.854\times10^{-12}\times4\times10^6=3.54\times10^{-5}$ C/m² $=$ **35.4 µC/m²**.
 :::
 
 **H.** <span class="tag">ISRO</span> Practice. A material has $\mu_r=0.99999$. Class?
 
 :::answer
-Diamagnetic.
+**Reference** (classification by $\mu_r$):
+
+| $\mu_r$ | Class |
+|---|---|
+| slightly less than 1 | diamagnetic |
+| slightly more than 1 | paramagnetic |
+| much greater than 1 | ferromagnetic |
+
+1. $\mu_r=0.99999<1$ (susceptibility $\chi_m=\mu_r-1=-10^{-5}$, negative): **diamagnetic**. The field is slightly expelled from the material (as in copper, bismuth and, in the extreme, a superconductor with $\mu_r=0$).
 :::
 
 ## Further numericals
@@ -207,37 +248,58 @@ Diamagnetic.
 **P.** <span class="tag">GATE</span> Practice. Copper with $n=8.5\times10^{28}$ m⁻³ carries 5 A in 1 mm². Drift speed?
 
 :::answer
-$J/ne=5\times10^6/(8.5\times10^{28}\times1.6\times10^{-19})=0.37$ mm/s.
+**Reference equation** (drift speed, from $J=nqv_d$ and $J=I/A$):
+$$v_d=\frac{J}{nq}=\frac{I}{nqA}$$
+1. $J=\dfrac{5}{10^{-6}}=5\times10^6$ A/m².
+2. $nq=8.5\times10^{28}\times1.6\times10^{-19}=1.36\times10^{10}$ C/m³.
+3. $v_d=\dfrac{5\times10^6}{1.36\times10^{10}}=3.7\times10^{-4}$ m/s $=$ **0.37 mm/s**.
+4. The drift is tiny, yet the signal moves at nearly the speed of light because the field propagates along the wire.
 :::
 
 ## Interview questions
 
 :::answer
-- Why is silicon preferred to germanium? Lower leakage, higher temperature, a good oxide.
-- Why are ferrites used at high frequency? High resistivity keeps eddy loss low.
-- Why are transformer laminations silicon steel? Higher resistivity and less hysteresis loss.
+- **Why is silicon preferred to germanium?** The saturation current is proportional to $n_i^2$ and $n_i$ is much smaller in Si ($1.5\times10^{10}$ against $2.4\times10^{13}$ cm⁻³), so the leakage is lower. The wider gap (1.12 against 0.67 eV) lets it work to about 150 °C (Ge about 75 °C). Its stable native oxide SiO₂ allows planar processing and MOS devices.
+- **Why are ferrites used at high frequency?** The eddy-current loss is $\propto f^2B^2/\rho$, and ferrites are ceramic with a very high resistivity ($10^2$ to $10^{6}$ Ω·m, against $5\times10^{-7}$ Ω·m for steel), so the loss stays small.
+- **Why are transformer laminations of silicon steel?** About 3 % Si raises the resistivity (less eddy loss, $\propto1/\rho$) and narrows the hysteresis loop (less hysteresis loss), at the cost of some brittleness.
 :::
 
 **Why is silicon steel used for cores?**
 
 :::answer
-Silicon raises resistivity (less eddy loss) and narrows the loop.
+**Reasoning with the loss formulas.**
+$$P_e\propto\frac{f^2B_m^2t^2}{\rho},\qquad P_h=\eta f B_m^{1.6}\ (\text{Steinmetz})$$
+1. Silicon (up to about 4 %) dissolved in iron raises the resistivity $\rho$ three to four times, cutting the eddy-current loss.
+2. It also narrows the $B$–$H$ loop (low coercivity), reducing $P_h$.
+3. Too much silicon makes the sheet brittle, so about 3 to 4 % is used. Grain-oriented steel (CRGO) adds low loss along the rolling direction.
 :::
 
 **Why does a ferromagnet lose magnetism above the Curie point?**
 
 :::answer
-Thermal agitation overcomes the alignment within domains.
+**Reasoning with the Curie–Weiss law.** A ferromagnet has domains whose spins are aligned by the exchange interaction.
+
+1. Heating adds thermal agitation of energy $\approx kT$.
+2. At the **Curie temperature** $T_C$ the thermal energy overcomes the exchange energy, the alignment inside domains is lost, and the material becomes paramagnetic.
+3. Above $T_C$, $\chi=\dfrac{C}{T-T_C}$ (Curie–Weiss). For iron $T_C=770$ °C, nickel 358 °C. Magnetisation returns on cooling.
 :::
 
 **Why is aluminium used for overhead lines?**
 
 :::answer
-It gives more conductance per kilogram and per rupee than copper.
+**Reasoning with the numbers.** Compare copper and aluminium for a line of the same resistance $R=\rho l/A$.
+
+1. The resistivity of Al is $2.8\times10^{-8}$ against $1.7\times10^{-8}$ Ω·m for Cu: Al needs an area $\dfrac{2.8}{1.7}=1.65$ times larger.
+2. The density of Al is 2.7 against 8.9 g/cm³, so the mass of Al is $1.65\times\dfrac{2.7}{8.9}\approx0.5$ of that of Cu: **half the weight**, and the cost per unit conductance is lower.
+3. Lighter conductors give longer spans and lighter towers. The larger diameter also reduces corona. Steel strands (ACSR) give the tensile strength.
 :::
 
 **Why is SF6 a good insulant?**
 
 :::answer
-It captures free electrons, stopping avalanches.
+**Reasoning with the breakdown process.** Breakdown of a gas is an avalanche: a free electron gains energy in the field, ionises molecules and releases more electrons.
+
+1. SF₆ is **electronegative**: its molecules attach free electrons, forming heavy, slow negative ions, $\text{SF}_6+e\to\text{SF}_6^-$.
+2. The electrons are removed before they can gain enough energy to ionise, so the avalanche is stopped.
+3. Result: a dielectric strength about 2.5 times that of air at the same pressure, and good arc-quenching (it re-forms quickly after the arc), which is why it is used in circuit-breakers and GIS. It is a strong greenhouse gas, so it must be handled and recovered with care.
 :::

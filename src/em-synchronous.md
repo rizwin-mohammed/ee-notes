@@ -247,19 +247,35 @@ $$P=\frac{E_fV_t}{X_d}\sin\delta+\frac{V_t^2}{2}\left(\frac1{X_q}-\frac1{X_d}\ri
 **1.** $X_s=0.8$ pu, $R_a=0$, rated current at 0.8 lag. Find regulation.
 
 :::answer
-$E=\sqrt{0.8^2+(0.6+0.8)^2}=1.612$. VR $=61.2\%$.
+**Reference equations** (cylindrical-rotor alternator, per phase, $R_a=0$):
+$$\vec E=\vec V+jX_s\vec I,\qquad\text{VR}=\frac{E-V}{V}\times100\%$$
+Taking $\vec V=1\angle0$ as reference and $\vec I=1\angle-\phi$ (lagging), $\vec E=V+jX_sI(\cos\phi-j\sin\phi)=(V+X_sI\sin\phi)+jX_sI\cos\phi$.
+
+1. $\cos\phi=0.8$, $\sin\phi=0.6$, $I=1$.
+2. Real part of $E$: $V+X_sI\sin\phi=1+0.8\times0.6=1.48$. Imaginary part: $X_sI\cos\phi=0.8\times0.8=0.64$. (The same result in another form: $E=\sqrt{(V\cos\phi+IR_a)^2+(V\sin\phi+IX_s)^2}$ with $V=1$ and $R_a=0$.)
+3. $E=\sqrt{1.48^2+0.64^2}=\sqrt{2.19+0.41}=\sqrt{2.60}=1.612$ pu. Check with the other form: $\sqrt{0.8^2+(0.6+0.8)^2}=\sqrt{0.64+1.96}=1.612$ ✓ (a different split of the same triangle, with $V$ taken along the real axis).
+4. $\text{VR}=\dfrac{1.612-1}{1}=$ **61.2 %**.
 :::
 
 **2.** Find $k_d$ for 3 slots per pole per phase, $\beta=20^\circ$, and $k_p$ for coil span 160°.
 
 :::answer
-$k_d=\sin30^\circ/(3\sin10^\circ)=0.960$. $k_p=\cos10^\circ=0.985$.
+**Reference equations:**
+$$k_d=\frac{\sin(m\beta/2)}{m\sin(\beta/2)},\qquad k_p=\cos\frac{\alpha}{2}$$
+$m$ slots per pole per phase, $\beta$ slot angle (electrical), $\alpha$ the angle by which the coil span falls short of $180^\circ$ (the short-pitch angle). **Why:** $k_d$ is the ratio of the phasor sum of the $m$ coil emfs to their arithmetic sum; $k_p$ is the cosine of half the angle by which the two coil sides' emfs are out of phase.
+
+1. $k_d=\dfrac{\sin(3\times20^\circ/2)}{3\sin(20^\circ/2)}=\dfrac{\sin30^\circ}{3\sin10^\circ}=\dfrac{0.5}{3\times0.1736}=$ **0.960**.
+2. Short-pitch angle $\alpha=180^\circ-160^\circ=20^\circ$. $k_p=\cos10^\circ=$ **0.985**.
+3. Winding factor $k_w=k_pk_d=0.946$.
 :::
 
 **3.** $E=1.5$, $V=1$, $X_s=1$ pu, $P=0.75$ pu. Find δ and Q.
 
 :::answer
-$\sin\delta=0.5$, $\delta=30^\circ$. $Q=1.5(0.866)-1=0.30$ pu delivered.
+**Reference equations** (round rotor, $R_a=0$, over a reactance $X_s$ to an infinite bus):
+$$P=\frac{EV}{X_s}\sin\delta,\qquad Q=\frac{EV\cos\delta-V^2}{X_s}\ (\text{delivered by the machine})$$
+1. $\sin\delta=\dfrac{PX_s}{EV}=\dfrac{0.75\times1}{1.5\times1}=0.5$, so $\delta=$ **30°**.
+2. $Q=\dfrac{1.5\times1\times\cos30^\circ-1}{1}=1.5\times0.866-1=$ **0.30 pu** delivered (over-excited, so it supplies lagging vars).
 :::
 
 ## Rotating field and speed voltage
@@ -292,14 +308,36 @@ Armature current against field current is a V; its minimum is unity pf (**normal
 <span class="tag">IES 2012</span> A 7 MVA, 11 kV alternator with $X_s=12$ Ω, synchronised at rated voltage, has its steam raised until $\delta=40^\circ$. Find current, pf, P and Q. Then make Q zero at the same steam input.
 
 :::answer
-$I=2V\sin20^\circ/12=362$ A at 0.94 leading. $P=6.48$ MW, $Q=2.36$ MVAr **absorbed**.
-For unity pf: $I=340$ A, $E=\sqrt{6351^2+(340\times12)^2}=7550$ V per phase, $\delta=32.7^\circ$.
+**Reference equations** (per phase, synchronised at rated voltage so $E=V=\dfrac{11000}{\sqrt3}=6351$ V; $X_s=12$ Ω):
+$$I=\frac{\lvert E\angle\delta-V\rvert}{X_s}=\frac{2V\sin(\delta/2)}{X_s},\qquad P=\frac{3EV}{X_s}\sin\delta,\qquad Q=\frac{3(EV\cos\delta-V^2)}{X_s}$$
+**Part 1: raise the steam until $\delta=40^\circ$** ($E$ unchanged).
+
+1. $I=\dfrac{2\times6351\times\sin20^\circ}{12}=\dfrac{4344}{12}=$ **362 A**.
+2. $\vec E-\vec V=V(-0.234+j0.643)$ has angle $110^\circ$; dividing by $jX_s$ rotates it by $-90^\circ$: the current is at $+20^\circ$, i.e. $\delta/2$ **leading** the terminal voltage. pf $=\cos20^\circ=$ **0.94 leading**.
+3. $P=\dfrac{3\times6351^2\sin40^\circ}{12}=\dfrac{3\times4.034\times10^7\times0.6428}{12}=$ **6.48 MW**.
+4. $Q=\dfrac{3\times6351^2(\cos40^\circ-1)}{12}=\dfrac{3\times4.034\times10^7\times(-0.2340)}{12}=-2.36$ MVAr: the machine **absorbs** 2.36 MVAr.
+
+**Part 2: make $Q=0$ at the same steam input** ($P=6.48$ MW kept).
+
+5. Unity pf: $I=\dfrac{P}{3V}=\dfrac{6.48\times10^6}{3\times6351}=$ **340 A**.
+6. $E=\sqrt{V^2+(IX_s)^2}=\sqrt{6351^2+(340\times12)^2}=\sqrt{4.034\times10^7+1.665\times10^7}=$ **7550 V** per phase.
+7. $\tan\delta=\dfrac{IX_s}{V}=\dfrac{4080}{6351}$, so $\delta=$ **32.7°** (the angle falls as excitation rises).
 :::
 
 <span class="tag">IES 2013</span> A 44 MVA, 10.5 kV salient-pole generator, $X_d=1.83$ Ω, $X_q=1.21$ Ω, delivers rated load at 0.8 lagging. Find power and regulation.
 
 :::answer
-$I=2419$ A. $\tan\delta=\dfrac{IX_q\cos\phi}{V+IX_q\sin\phi}$, $\delta=16.7^\circ$. $I_d=I\sin(\delta+\phi)=1946$ A. $E=V\cos\delta+I_dX_d=9368$ V. $P=35.2$ MW, regulation $54.5\%$.
+**Reference equations** (salient pole, lagging $\phi$; per phase $V=\dfrac{10500}{\sqrt3}=6062$ V):
+$$\tan\delta=\frac{IX_q\cos\phi}{V+IX_q\sin\phi},\qquad I_d=I\sin(\delta+\phi),\qquad E=V\cos\delta+I_dX_d$$
+**Why.** Draw the phasor $E'=V+jIX_q$ (the emf behind $X_q$). It lies along the quadrature axis, which fixes the power angle $\delta$. The $d$-axis component of the current $I_d$ flows through $X_d$, so the field emf (also on the $q$-axis) is $E=V\cos\delta+I_dX_d$.
+
+1. $I=\dfrac{44\times10^6}{\sqrt3\times10500}=2419$ A. $\cos\phi=0.8$, $\sin\phi=0.6$.
+2. $IX_q=2419\times1.21=2927$ V.
+3. $\tan\delta=\dfrac{2927\times0.8}{6062+2927\times0.6}=\dfrac{2342}{7818}=0.2995$, so $\delta=16.7^\circ$.
+4. $I_d=2419\times\sin(16.7^\circ+36.87^\circ)=2419\times0.8043=1946$ A.
+5. $E=6062\cos16.7^\circ+1946\times1.83=5806+3561=$ **9367 V** per phase.
+6. $P=3VI\cos\phi=3\times6062\times2419\times0.8=$ **35.2 MW**.
+7. Regulation $=\dfrac{9367-6062}{6062}=$ **54.5 %**.
 :::
 
 ## More worked numericals
@@ -307,19 +345,30 @@ $I=2419$ A. $\tan\delta=\dfrac{IX_q\cos\phi}{V+IX_q\sin\phi}$, $\delta=16.7^\cir
 **A.** <span class="tag">GATE</span> Practice (NAT). $E_f=1.6$, $V=1$, $X_s=1.2$ pu. $\delta$ and $Q$ delivered at $P=0.8$.
 
 :::answer
-$\sin\delta=0.8\times1.2/1.6=0.6$, $\delta=36.87^\circ$. $Q=(E_fV\cos\delta-V^2)/X_s=(1.28-1)/1.2=0.233$ pu.
+**Reference equations** (round rotor):
+$$P=\frac{E_fV}{X_s}\sin\delta,\qquad Q=\frac{E_fV\cos\delta-V^2}{X_s}$$
+1. $\sin\delta=\dfrac{PX_s}{E_fV}=\dfrac{0.8\times1.2}{1.6\times1}=0.6$, so $\delta=$ **36.87°**, $\cos\delta=0.8$.
+2. $Q=\dfrac{1.6\times1\times0.8-1}{1.2}=\dfrac{1.28-1}{1.2}=$ **0.233 pu** delivered.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. $X_d=1.0$, $X_q=0.6$, $E_f=1.5$, $V=1$, $\delta=30^\circ$. Power.
 
 :::answer
-$1.5\sin30+\tfrac12(1/0.6-1)\sin60=0.75+0.289=1.039$ pu.
+**Reference equation** (salient-pole machine; the second term is the reluctance power, which exists even with $E_f=0$):
+$$P=\frac{E_fV}{X_d}\sin\delta+\frac{V^2}{2}\left(\frac{1}{X_q}-\frac1{X_d}\right)\sin2\delta$$
+1. $\dfrac{E_fV}{X_d}\sin\delta=\dfrac{1.5\times1}{1.0}\sin30^\circ=1.5\times0.5=0.75$.
+2. $\dfrac{V^2}2\left(\dfrac1{0.6}-\dfrac11\right)=0.5\times0.6667=0.3333$. $\sin2\delta=\sin60^\circ=0.866$. Term $=0.2887$.
+3. $P=0.75+0.289=$ **1.039 pu**.
 :::
 
 **C.** <span class="tag">PSC / KSEB</span> Practice. Pitch and distribution factors: coil span 150°, 2 slots per pole per phase, slot angle 30°.
 
 :::answer
-$k_p=\cos15^\circ=0.966$; $k_d=\sin30^\circ/(2\sin15^\circ)=0.966$.
+**Reference equations:** $k_p=\cos\dfrac\alpha2$ with $\alpha=180^\circ-$ coil span; $k_d=\dfrac{\sin(m\beta/2)}{m\sin(\beta/2)}$.
+
+1. Short-pitch angle $\alpha=180^\circ-150^\circ=30^\circ$. $k_p=\cos15^\circ=$ **0.966**.
+2. $m=2$, $\beta=30^\circ$: $k_d=\dfrac{\sin(2\times15^\circ)}{2\sin15^\circ}=\dfrac{0.5}{2\times0.2588}=$ **0.966**.
+3. $k_w=0.966\times0.966=0.933$.
 :::
 
 ## Interview questions
@@ -327,17 +376,30 @@ $k_p=\cos15^\circ=0.966$; $k_d=\sin30^\circ/(2\sin15^\circ)=0.966$.
 **Why is the armature on the stator?**
 
 :::answer
-High voltage and current are easier to insulate and tap from a stationary winding; only the low-power field needs slip rings.
+**Reasoning.**
+
+1. The armature carries the large power: high voltage (11 to 25 kV) and thousands of amps. A stationary winding can be fully insulated, braced and cooled, and connected to the output by fixed cables.
+2. If it were on the rotor, all the output would pass through slip rings and brushes, which cannot carry that current at that voltage (sparking, wear).
+3. The field winding takes only about 0.5 to 1 % of the rated power at low voltage, so slip rings (or a brushless exciter) handle it easily.
+4. The rotor then has the field winding only, which makes it mechanically simple for high speed.
 :::
 
 **Why does an over-excited motor take leading current?**
 
 :::answer
-It has more rotor MMF than the flux needs, so the stator current must oppose the excess: it exports lagging vars.
+**Reasoning with the equations.** For a synchronous motor, the machine's reactive output into the system is
+$$Q=\frac{V\,(E\cos\delta-V)}{X_s}$$
+1. **Over-excited** means $E\cos\delta>V$, so $Q>0$: the machine delivers lagging reactive power to the system. A source of lagging vars is equivalent to a load drawing **leading** current.
+2. With a phasor view: $\vec I=\dfrac{\vec V-\vec E}{jX_s}$. A larger $E$ makes $\vec V-\vec E$ point further towards the negative real direction, so $\vec I$ leads $\vec V$.
+3. The rotor supplies more flux than the terminal voltage needs, so the stator current must **demagnetise** (weaken) the net flux: a leading current does this. This is how over-excited synchronous motors (condensers) correct the power factor.
 :::
 
 **Why is SCR related to stability?**
 
 :::answer
-High SCR means low $X_s$, so a larger $P_{max}$ and stiffer synchronising power.
+**Reasoning with the equation.** The short-circuit ratio is $\text{SCR}=\dfrac{I_{f}\text{ for rated }V\text{ (open circuit)}}{I_f\text{ for rated }I\text{ (short circuit)}}=\dfrac{1}{X_{s}\ (\text{pu})}$.
+
+1. $P_{max}=\dfrac{EV}{X_s}=EV\times\text{SCR}$: a high SCR gives a high maximum power and stronger synchronising power $P_s=P_{max}\cos\delta$.
+2. A machine with a large SCR has a large air gap, so a low armature reaction and a lower $X_s$, which makes it more stable and gives better voltage regulation.
+3. The price: it needs more field copper and a larger machine, so it costs more.
 :::

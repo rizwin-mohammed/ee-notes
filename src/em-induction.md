@@ -231,19 +231,38 @@ The last place assumes the capacitor-start capacitor is also used at starting; a
 **1.** 4-pole 50 Hz motor runs at 1440 rpm with 10 kW air-gap power. Find slip, rotor copper loss and torque.
 
 :::answer
-$s=0.04$, loss $=400$ W, $T=10000/157.08=63.7$ N·m.
+**Reference equations** (induction motor, $f$ supply frequency, $P$ poles):
+$$N_s=\frac{120f}{P},\quad s=\frac{N_s-N}{N_s},\quad P_{cu,rotor}=sP_g,\quad P_{mech}=(1-s)P_g,\quad T=\frac{P_g}{\omega_s},\ \omega_s=\frac{2\pi N_s}{60}$$
+$P_g$ is the air-gap power crossing from stator to rotor. **Why $sP_g$:** the rotor receives $P_g$; a fraction $s$ of it is lost as $I^2R$ heat and the rest becomes mechanical.
+
+1. $N_s=\dfrac{120\times50}{4}=1500$ rpm.
+2. $s=\dfrac{1500-1440}{1500}=$ **0.04**.
+3. Rotor copper loss $=0.04\times10\,000=$ **400 W**.
+4. $\omega_s=\dfrac{2\pi\times1500}{60}=157.08$ rad/s.
+5. $T=\dfrac{10\,000}{157.08}=$ **63.7 N·m**.
 :::
 
 **2.** $s_m=0.2$, $T_{max}=2\,T_{fl}$. Find full-load slip.
 
 :::answer
-$0.5=2/(s/0.2+0.2/s)$. With $u=s/0.2$: $u^2-4u+1=0$, $u=0.268$, $s=5.4\%$.
+**Reference equation** (torque–slip curve, stator impedance neglected):
+$$\frac{T}{T_{max}}=\frac{2}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$$
+1. At full load $\dfrac{T_{fl}}{T_{max}}=\dfrac12$, so $\dfrac{s}{s_m}+\dfrac{s_m}{s}=4$.
+2. Let $u=\dfrac{s}{s_m}$: $u+\dfrac1u=4\Rightarrow u^2-4u+1=0$.
+3. $u=\dfrac{4\pm\sqrt{16-4}}{2}=2\pm\sqrt3$, so $u=0.268$ or $3.73$. The stable operating point is on the low-slip side, $u<1$.
+4. $s=0.268\times0.2=0.0536=$ **5.4 %**.
 :::
 
 **3.** DOL starting current is 6 times full load, $s_{fl}=4\%$. Find star–delta starting torque.
 
 :::answer
-DOL: $36\times0.04=1.44\,T_{fl}$. Star–delta: $0.48\,T_{fl}$.
+**Reference equation** (torque is proportional to the square of the rotor current, and to slip at low slip):
+$$\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}$$
+**Why.** $T\propto I_2^2R_2/s$, and at starting $s=1$, at full load $s=s_{fl}$. So $\dfrac{T_{st}}{T_{fl}}=\dfrac{I_{2,st}^2}{I_{2,fl}^2}\cdot s_{fl}$.
+
+1. DOL: $\dfrac{T_{st}}{T_{fl}}=6^2\times0.04=1.44$.
+2. Star–delta starting applies $1/\sqrt3$ of the voltage per phase, so the phase current and the line current fall to $1/3$ of the DOL values, and torque falls to $\left(\dfrac1{\sqrt3}\right)^2=\dfrac13$.
+3. Star–delta torque $=\dfrac{1.44}{3}=$ **0.48 $T_{fl}$** (line current $2\times I_{fl}$).
 :::
 
 ## Rotor-fed induction motor
@@ -273,20 +292,49 @@ The tip of $\bar I_2$ moves on a circle of diameter $E_2/x_2$.
 <span class="tag">IES 2014</span> A 4-pole, 50 Hz slip-ring motor is fed on the rotor side with the stator shorted, and runs at 1440 rpm. Find stator frequency and the field speeds.
 
 :::answer
-$s=0.04$, stator frequency 2 Hz. Stator field: 60 rpm w.r.t. stator, opposite to rotation; 1500 rpm w.r.t. rotor; zero w.r.t. rotor field.
+**Reference equations** (frequencies and speeds):
+$$N_s=\frac{120f}{P},\quad s=\frac{N_s-N}{N_s},\quad f_{other\ winding}=sf$$
+**Reasoning.** With the supply on the rotor, the rotor field rotates at $N_s=1500$ rpm *relative to the rotor*, in a direction opposite to the rotor's own rotation (motor action). The stator is shorted and sees this field moving at the difference of the speeds.
+
+1. $N_s=\dfrac{120\times50}{4}=1500$ rpm.
+2. The rotor turns at 1440 rpm. The field relative to the stator turns at $1500-1440=60$ rpm in the direction **opposite** to the rotor.
+3. Slip $s=\dfrac{1500-1440}{1500}=0.04$. **Stator frequency** $=sf=0.04\times50=$ **2 Hz** (check: $\dfrac{4\times60}{120}=2$ Hz).
+4. Stator field speed: 60 rpm relative to the stator (opposite to rotation); $60+1440=$ **1500 rpm relative to the rotor**.
+5. The stator field and the rotor field both rotate at the same speed in space, so the speed of one relative to the other is **zero**.
 :::
 
 <span class="tag">IES 2013</span> 400 V, 6-pole, 50 Hz star motor, $R_1=R_2'=1$ Ω, $X_1=X_2'=2$ Ω, turns ratio 2.3. (a) Speed when regenerating 100 N·m. (b) Plugging from 950 rpm with current limited to 1.5 times full-load value: external resistance and braking torque.
 
 :::answer
-(a) With $a=R_2'/s$: $a^2+17.28a+17=0$, stable root $a=-16.23$, $s=-0.0616$, $N=1062$ rpm.
-(b) $I_{fl}=230.9/\lvert21+j4\rvert=10.80$ A, limit 16.2 A. Plugging slip 1.95 gives $R'=24.7$ Ω, so external $=23.7$ Ω referred, $4.48$ Ω in the rotor. Torque $=95.4$ N·m.
+**Reference equations** (per-phase equivalent circuit, rotor referred to the stator; $V_{ph}=400/\sqrt3=230.9$ V; $X=X_1+X_2'=4$ Ω; $\omega_s=\dfrac{2\pi\times1000}{60}=104.72$ rad/s; $N_s=\dfrac{120\times50}6=1000$ rpm):
+$$T=\frac{3}{\omega_s}\cdot\frac{V_{ph}^2\,(R_2'/s)}{(R_1+R_2'/s)^2+X^2},\qquad I=\frac{V_{ph}}{\sqrt{(R_1+R_2'/s)^2+X^2}}$$
+**(a) Regenerating at 100 N·m.** Torque is negative; let $a=R_2'/s=1/s$.
+
+1. $-100=\dfrac{3\times230.9^2\,a}{104.72\,[(1+a)^2+16]}$. $3\times230.9^2=160\,000$.
+2. $-100\times104.72\,[(1+a)^2+16]=160\,000a$, so $(1+a)^2+16=-15.28a$.
+3. $a^2+2a+17+15.28a=0\Rightarrow a^2+17.28a+17=0$.
+4. $a=\dfrac{-17.28\pm\sqrt{298.6-68}}{2}=\dfrac{-17.28\pm15.19}{2}$: $a=-1.045$ or $-16.23$. The root $-16.23$ is on the stable (low-slip) side.
+5. $s=\dfrac1a=-0.0616$. $N=N_s(1-s)=1000\times1.0616=$ **1062 rpm** (above synchronous speed).
+
+**(b) Plugging from 950 rpm.** Full-load current is the current at $s=\dfrac{1000-950}{1000}=0.05$.
+
+6. $Z=\left\lvert1+\dfrac{1}{0.05}+j4\right\rvert=\lvert21+j4\rvert=21.38$ Ω, so $I_{fl}=\dfrac{230.9}{21.38}=10.80$ A. Limit $=1.5\times10.80=16.2$ A.
+7. On plugging, the field reverses and the slip becomes $s=\dfrac{1000-(-950)}{1000}=1.95$.
+8. $\dfrac{230.9}{16.2}=14.25$ Ω $=\sqrt{(1+R'/1.95)^2+16}$, so $(1+R'/1.95)^2=203.1-16=187.1$ and $1+R'/1.95=13.68$.
+9. $R'=12.68\times1.95=24.7$ Ω total referred rotor resistance. External referred $=24.7-1=23.7$ Ω.
+10. Actual rotor resistance $=\dfrac{23.7}{2.3^2}=$ **4.48 Ω** per phase.
+11. Torque $=\dfrac{3I^2(R'/s)}{\omega_s}=\dfrac{3\times16.2^2\times(24.7/1.95)}{104.72}=$ **95 N·m** (braking).
 :::
 
 <span class="tag">IES 2016</span> A 12-pole, 50 Hz motor takes 250 A, 100 kW on short circuit; rotor resistance (referred) equals stator resistance. Find starting torque.
 
 :::answer
-Half the input crosses to rotor copper: $P_g=50$ kW. $\omega_s=52.36$ rad/s, so $T=955$ N·m (at the test voltage).
+**Reference equations** (blocked-rotor test; the rotor is stationary, $s=1$). The input power $P_{sc}$ is lost as stator copper ($I^2R_1$) and rotor copper ($I^2R_2'$) (core loss is neglected at the low test voltage). The air-gap power at start is the power entering the rotor:
+$$P_g=I^2R_2',\qquad T_{st}=\frac{P_g}{\omega_s},\qquad N_s=\frac{120f}{P}$$
+1. $R_2'=R_1$ and the same current flows, so rotor copper $=$ stator copper $=\dfrac{100}{2}=50$ kW.
+2. $P_g=I^2R_2'=$ **50 kW** (at $s=1$ all of it is rotor copper).
+3. $N_s=\dfrac{120\times50}{12}=500$ rpm, $\omega_s=\dfrac{2\pi\times500}{60}=52.36$ rad/s.
+4. $T_{st}=\dfrac{50\,000}{52.36}=$ **955 N·m** (at the test voltage; at rated voltage it would be larger by $(V_{rated}/V_{test})^2$).
 :::
 
 ## More worked numericals
@@ -294,19 +342,31 @@ Half the input crosses to rotor copper: $P_g=50$ kW. $\omega_s=52.36$ rad/s, so 
 **A.** <span class="tag">GATE</span> Practice (NAT). 4-pole, 50 Hz motor at 1440 rpm draws air-gap power 10 kW. Rotor copper loss and developed power.
 
 :::answer
-$s=0.04$: 400 W and 9.6 kW.
+**Reference equations:** $s=\dfrac{N_s-N}{N_s}$, $P_{cu,rotor}=sP_g$, $P_{mech}=(1-s)P_g$.
+
+1. $N_s=1500$ rpm, $s=\dfrac{1500-1440}{1500}=0.04$.
+2. Rotor copper loss $=0.04\times10=$ **0.4 kW (400 W)**.
+3. Developed (mechanical) power $=(1-0.04)\times10=$ **9.6 kW**.
+4. Check: $400+9600=10\,000$ W ✓.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. $s_m=0.2$, $T_{max}=200$ N·m, stator impedance neglected. Torque at $s=0.04$ and at start.
 
 :::answer
-$2T_m/(s/s_m+s_m/s)$: $400/5.2=76.9$ N·m; start $400/5.2=76.9$ N·m (because $0.04\times1=s_m^2$).
+**Reference equation:** $T=\dfrac{2T_{max}}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$.
+
+1. **At $s=0.04$:** $\dfrac{s}{s_m}=0.2$, $\dfrac{s_m}{s}=5$, sum $=5.2$. $T=\dfrac{2\times200}{5.2}=$ **76.9 N·m**.
+2. **At start ($s=1$):** $\dfrac{1}{0.2}=5$, $\dfrac{0.2}{1}=0.2$, sum $=5.2$. $T_{st}=\dfrac{400}{5.2}=$ **76.9 N·m**.
+3. They are equal because the torque expression is unchanged when $s\to s_m^2/s$, and $s_m^2=0.04$, which is exactly $0.04\times1$.
 :::
 
 **C.** <span class="tag">PSC / KSEB</span> Practice. Direct-on-line starting current is 6 times full-load and full-load slip 4%. Starting torque with DOL and with star–delta.
 
 :::answer
-$36\times0.04=1.44$ pu; one third, 0.48 pu.
+**Reference equation:** $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$.
+
+1. DOL: $6^2\times0.04=$ **1.44** $T_{fl}$.
+2. Star–delta: line current falls to $\dfrac13$ and torque also to $\dfrac13$: $\dfrac{1.44}{3}=$ **0.48** $T_{fl}$.
 :::
 
 ## Interview questions
@@ -314,17 +374,31 @@ $36\times0.04=1.44$ pu; one third, 0.48 pu.
 **Why can an induction motor never run at synchronous speed?**
 
 :::answer
-There would be no relative motion, so no rotor emf, current or torque.
+**Reasoning with the equation.** The rotor emf is $E_2=sE_{20}$ and its frequency $f_2=sf$.
+
+1. At synchronous speed $s=0$, so $E_2=0$: the rotor conductors are carried round with the field and cut no flux.
+2. No emf means no rotor current, so no torque ($T\propto sE_{20}\cdot I_2\cos\phi_2$).
+3. The motor therefore always runs slightly below synchronous speed ($s$ about 0.02 to 0.06 at full load): just enough slip to give the torque the load requires.
 :::
 
 **Why is the no-load current of an induction motor much larger than a transformer's?**
 
 :::answer
-The flux must cross an air gap, which needs a large magnetising current.
+**Reasoning with reluctance.**
+
+1. Magnetising current $I_m=\dfrac{\Phi\,\mathcal R}{N}$ is set by the circuit's reluctance.
+2. A transformer has a closed iron core with no air gap: $\mathcal R$ is tiny, so $I_m$ is only 2 to 5 % of the rated current.
+3. An induction motor must send flux across the **air gap** (0.3 to 1 mm), of reluctance $\dfrac{g}{\mu_0A}$, which is about a thousand times that of the same length of iron. Most of the mmf is used on the gap.
+4. So the no-load current is 30 to 50 % of the rated current and the no-load power factor is low (0.1 to 0.2).
 :::
 
 **Why does a single-phase motor not start by itself?**
 
 :::answer
-Its pulsating field is two equal counter-rotating fields whose torques cancel at standstill.
+**Reasoning with the double-revolving field theory.**
+
+1. One stator winding carrying alternating current produces a **pulsating** (not rotating) mmf: $F\cos\omega t\cos\theta=\tfrac F2\cos(\omega t-\theta)+\tfrac F2\cos(\omega t+\theta)$.
+2. This is two rotating fields of equal magnitude, one forward and one backward.
+3. At standstill the rotor has equal slip with respect to both, so the forward and backward torques are equal and opposite: the net starting torque is zero.
+4. A push in either direction makes one torque larger than the other, and the motor then runs: so it needs an auxiliary starting method (a second winding with a capacitor or resistance, to make a rotating field at start).
 :::

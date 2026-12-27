@@ -111,49 +111,77 @@ Capacitive: $C=\varepsilon A/d$. Changing $d$ is very sensitive but non-linear; 
 **1.** <span class="tag">PSC / KSEB</span> Practice. LVDT sensitivity 30 mV/mm, amplifier gain 4, core moved 5 mm.
 
 :::answer
-$30\times5\times4=600$ mV.
+**Reference equation** (LVDT output is proportional to the core displacement from null):
+$$V_{out}=S\,x\times G$$
+1. $S=30$ mV/mm, $x=5$ mm: LVDT voltage $=30\times5=150$ mV.
+2. Amplifier gain 4: $150\times4=$ **600 mV**.
 :::
 
 **2.** <span class="tag">GATE</span> Practice (NAT). $G_f=2$, $R=120$ Ω, strain 500 µε. $\Delta R$.
 
 :::answer
-$2\times500\times10^{-6}\times120=0.12$ Ω.
+**Reference equation** (strain gauge, with gauge factor $G_f$):
+$$G_f=\frac{\Delta R/R}{\varepsilon}\ \Rightarrow\ \Delta R=G_f\,\varepsilon\,R$$
+1. $\varepsilon=500\ \mu\varepsilon=500\times10^{-6}$.
+2. $\dfrac{\Delta R}{R}=2\times500\times10^{-6}=10^{-3}$.
+3. $\Delta R=10^{-3}\times120=$ **0.12 Ω**.
 :::
 
 **3.** <span class="tag">GATE</span> Practice. Same gauge, quarter bridge on 10 V.
 
 :::answer
-$10\times10^{-3}/4=2.5$ mV.
+**Reference equation** (quarter bridge, one active gauge, small $\Delta R$):
+$$V_o=V_s\left(\frac{R+\Delta R}{2R+\Delta R}-\frac12\right)\approx\frac{V_s}{4}\frac{\Delta R}R$$
+1. $\dfrac{\Delta R}{R}=10^{-3}$ (question 2).
+2. $V_o=\dfrac{10}{4}\times10^{-3}=2.5\times10^{-3}$ V $=$ **2.5 mV**.
+3. Check: with 4 active gauges the output is $V_s\dfrac{\Delta R}R=10$ mV, four times larger.
 :::
 
 **4.** <span class="tag">PSC / KSEB</span> Practice. Pt100 with $\alpha_T=0.00385$ reads 138.5 Ω. Temperature.
 
 :::answer
-100 °C.
+**Reference equation** (RTD, linear model):
+$$R_T=R_0\,(1+\alpha_T\,\Delta T)\ \Rightarrow\ \Delta T=\frac{R_T/R_0-1}{\alpha_T}$$
+1. Pt100: $R_0=100$ Ω at 0 °C.
+2. $\dfrac{138.5}{100}-1=0.385$.
+3. $\Delta T=\dfrac{0.385}{0.00385}=$ **100 °C**.
 :::
 
 **5.** <span class="tag">ISRO</span> Practice. Hall output 20 mV at 0.4 T, 2 A. At 0.6 T, 3 A?
 
 :::answer
-$20\times1.5\times1.5=45$ mV.
+**Reference equation** (Hall voltage):
+$$V_H=\frac{BI}{nqt}\ \Rightarrow\ V_H\propto BI$$
+($n$ carrier density, $q$ charge, $t$ thickness: constants for a given sensor.)
+
+1. $\dfrac{V_2}{V_1}=\dfrac{B_2I_2}{B_1I_1}=\dfrac{0.6}{0.4}\times\dfrac32=1.5\times1.5=2.25$.
+2. $V_2=20\times2.25=$ **45 mV**.
 :::
 
 **6.** <span class="tag">IES</span> Practice. A 300° potentiometer on 12 V gives 5 V. Angle.
 
 :::answer
-$300\times5/12=125^\circ$.
+**Reference equation** (potentiometer divider: the output voltage is proportional to the wiper position):
+$$\theta=\theta_{max}\frac{V_o}{V_s}$$
+1. $\theta=300\times\dfrac5{12}=$ **125°**.
 :::
 
 **7.** <span class="tag">GATE</span> Practice. Speed pick-up with a 60-tooth wheel reads 1500 Hz.
 
 :::answer
-25 rev/s $=1500$ rpm.
+**Reference equations** (toothed-wheel pick-up gives one pulse per tooth):
+$$f=\frac{N\,n}{60}\ (n\text{ in rpm}),\qquad n_{rps}=\frac fN$$
+1. $n_{rps}=\dfrac{1500}{60}=$ **25 rev/s**.
+2. $n=25\times60=$ **1500 rpm**.
 :::
 
 **8.** <span class="tag">PSC / KSEB</span> Practice. Piezo crystal $d=2$ pC/N, force 100 N, total capacitance 1 nF. Voltage.
 
 :::answer
-$200$ pC$/1$ nF $=0.2$ V.
+**Reference equations** (piezo-electric crystal acts as a charge source $Q=dF$ in parallel with its capacitance):
+$$Q=dF,\qquad V=\frac QC$$
+1. $Q=2\times10^{-12}\times100=200\times10^{-12}$ C $=200$ pC.
+2. $V=\dfrac{200\times10^{-12}}{1\times10^{-9}}=$ **0.2 V**.
 :::
 
 ## Concept questions
@@ -161,23 +189,39 @@ $200$ pC$/1$ nF $=0.2$ V.
 **Why a three-wire RTD connection?**
 
 :::answer
-It puts equal lead resistances in adjacent bridge arms so that they cancel.
+**Reasoning with the bridge.** A two-wire RTD adds the lead resistance $R_L$ to the sensor, giving an error: the bridge measures $R_T+2R_L$.
+
+1. In the three-wire connection the two sensor leads go into **adjacent** arms of the bridge: one in series with the RTD, the other in series with the neighbouring arm.
+2. The bridge balance condition $\dfrac{R_1}{R_2}=\dfrac{R_T+R_L}{R_3+R_L}$ shows that the equal lead resistances affect both arms, so the effect cancels (exactly when $R_1=R_2$).
+3. The third wire is only a sense lead and carries negligible current.
 :::
 
 **Why cannot a piezo sensor read a steady force?**
 
 :::answer
-The charge leaks through the finite insulation and input resistance.
+**Reasoning with the equivalent circuit.** The sensor is a charge source $Q$ in parallel with $C$ and the leakage resistance $R$ (insulation plus amplifier input).
+
+1. After a step of force the charge leaks away with time constant $\tau=RC$: $Q(t)=Q_0e^{-t/\tau}$.
+2. The voltage therefore falls to zero. The low-frequency cut-off is $f_L=\dfrac1{2\pi RC}$.
+3. So it can measure dynamic forces (vibration, impact) but not a static one. A very high input resistance (charge amplifier) lowers $f_L$ but never to zero.
 :::
 
 **Why is a phase-sensitive detector needed with an LVDT?**
 
 :::answer
-The magnitude is the same either side of null; only the phase gives direction.
+**Reasoning.** An LVDT output is $V_o\propto x$, with a phase of $0^\circ$ on one side of null and $180^\circ$ on the other.
+
+1. A plain rectifier or an RMS reading gives only $\lvert V_o\rvert$: a displacement of +2 mm and −2 mm gives identical readings.
+2. A phase-sensitive demodulator multiplies the output by the reference (the primary excitation) and filters it, giving a signed DC voltage: positive for one direction, negative for the other.
+3. It also rejects noise not locked in phase with the excitation, and the residual quadrature null voltage.
 :::
 
 **Why must a thermocouple have a reference junction?**
 
 :::answer
-It responds to the difference of junction temperatures, not to one temperature.
+**Reasoning with the Seebeck effect.** The emf is
+$$E=\alpha\,(T_{hot}-T_{ref})$$
+1. The emf depends on the **difference** of the temperatures of the measuring and reference junctions. Connecting the wires to the meter forms a second junction, which also generates an emf.
+2. So the reading is only an absolute temperature if $T_{ref}$ is known: an ice bath (0 °C) or an electronic cold-junction compensation (a thermistor at the terminals adds the correction).
+3. Without it, the room temperature changes would appear as errors in the measured one.
 :::

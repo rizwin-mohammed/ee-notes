@@ -331,19 +331,39 @@ $L$: plate centre to screen; $l_d$: plate length; $d$: plate spacing; $V_a$: acc
 **1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.
 
 :::answer
-Shunt $=100/9999=0.01$ Ω. Multiplier $=100/0.001-100=99.9$ kΩ.
+**Reference equations** (meter with full-scale current $I_m$ and resistance $R_m$):
+$$\text{Ammeter shunt: }R_{sh}=\frac{I_mR_m}{I-I_m},\qquad\text{Voltmeter multiplier: }R_s=\frac{V}{I_m}-R_m$$
+**Why.** The shunt carries the excess current $I-I_m$ at the same voltage $I_mR_m$ as the meter. The multiplier drops the excess voltage $V-I_mR_m$ at the current $I_m$.
+
+**Ammeter (10 A).**
+
+1. $I_mR_m=0.001\times100=0.1$ V across the meter.
+2. $I_{sh}=10-0.001=9.999$ A.
+3. $R_{sh}=\dfrac{0.1}{9.999}=$ **0.01 Ω** (≈ 100/9999).
+
+**Voltmeter (100 V).**
+
+4. $R_s=\dfrac{100}{0.001}-100=100\,000-100=$ **99.9 kΩ**.
 :::
 
 **2.** $P=I^2R$ with $I$ ±1% and $R$ ±2%. Limiting error?
 
 :::answer
-±4%.
+**Reference rule** (limiting error of a product $y=x_1^{a}x_2^{b}$): the percentage errors add, each multiplied by its power:
+$$\frac{\delta y}{y}=\left\lvert a\right\rvert\frac{\delta x_1}{x_1}+\left\lvert b\right\rvert\frac{\delta x_2}{x_2}$$
+**Why.** Take logs: $\ln P=2\ln I+\ln R$; differentiate, $\dfrac{dP}P=2\dfrac{dI}I+\dfrac{dR}R$, and in the worst case all the errors add in the same direction.
+
+1. $\dfrac{\delta P}P=2\times1\%+1\times2\%=$ **±4 %**.
 :::
 
 **3.** A 0–150 V meter of 1% full-scale accuracy reads 50 V. Possible error?
 
 :::answer
-±1.5 V, that is ±3% of reading.
+**Reference equation** (a full-scale accuracy class gives a fixed absolute error):
+$$\delta=\pm\frac{\text{class}}{100}\times\text{full scale}$$
+1. $\delta=\pm0.01\times150=\pm1.5$ V at every point of the scale.
+2. At a reading of 50 V: $\dfrac{1.5}{50}\times100=$ **±3 %** of the reading.
+3. Lesson: use the upper part of the scale; at 150 V the same error is only 1 %.
 :::
 
 ## Moving iron torque
@@ -371,13 +391,29 @@ Current coil in line a, pressure coil across b–c. The meter reads $V_{bc}I_a\c
 <span class="tag">IES 2015</span> Voltage readings: 532, 548, 543, 535, 546, 531, 543, 536 V. Find the average deviation, standard deviation and probable error of one reading.
 
 :::answer
-Mean 539.25 V, average deviation 5.75 V, $s=6.54$ V, probable error $0.6745s=4.41$ V.
+**Reference equations** (readings $x_i$, $n$ of them):
+$$\bar x=\frac{\sum x_i}n,\quad d_i=x_i-\bar x,\quad\text{AD}=\frac{\sum\lvert d_i\rvert}{n},\quad s=\sqrt{\frac{\sum d_i^2}{n-1}},\quad\text{PE}=0.6745\,s$$
+(PE: probable error, the deviation that is exceeded by half of the readings.)
+
+1. $\sum x_i=4314$, $n=8$, so $\bar x=$ **539.25 V**.
+2. Deviations: −7.25, +8.75, +3.75, −4.25, +6.75, −8.25, +3.75, −3.25.
+3. $\sum\lvert d_i\rvert=46$, so AD $=\dfrac{46}{8}=$ **5.75 V**.
+4. Squares: 52.56, 76.56, 14.06, 18.06, 45.56, 68.06, 14.06, 10.56; sum $=299.5$.
+5. $s=\sqrt{299.5/7}=\sqrt{42.79}=$ **6.54 V**.
+6. PE $=0.6745\times6.54=$ **4.41 V**.
 :::
 
 <span class="tag">IES 2014 · style</span> A moving-iron ammeter has $L=10+3\theta-\theta^2/4$ µH and spring constant $25\times10^{-6}$ N·m/rad. Find the deflection at 5 A.
 
 :::answer
-$\tfrac12(25)(3-\theta/2)=25\theta$, so $\theta=1.2$ rad.
+**Reference equations** (moving-iron instrument, energy method):
+$$T_d=\frac12I^2\frac{dL}{d\theta},\qquad T_c=K\theta,\qquad\text{at rest }T_d=T_c$$
+**Why.** The magnetic energy is $\tfrac12LI^2$. A small rotation $d\theta$ at constant current gives a mechanical work $T_d\,d\theta=\tfrac12I^2dL$.
+
+1. $\dfrac{dL}{d\theta}=\left(3-\dfrac\theta2\right)\mu$H/rad $=(3-0.5\theta)\times10^{-6}$ H/rad.
+2. $T_d=\dfrac12\times5^2\times(3-0.5\theta)\times10^{-6}=\dfrac{25}2(3-0.5\theta)\times10^{-6}$.
+3. $T_c=25\times10^{-6}\theta$.
+4. Equate: $\tfrac12(3-0.5\theta)=\theta\Rightarrow1.5-0.25\theta=\theta\Rightarrow\theta=\dfrac{1.5}{1.25}=$ **1.2 rad** ($68.8^\circ$).
 :::
 
 ## More worked numericals
@@ -385,19 +421,38 @@ $\tfrac12(25)(3-\theta/2)=25\theta$, so $\theta=1.2$ rad.
 **A.** <span class="tag">GATE</span> Practice (NAT). A 100 µA, 1 kΩ movement is made into a 10 V voltmeter and a 10 mA ammeter. Resistances?
 
 :::answer
-Series $99$ kΩ; shunt $1000/99=10.1$ Ω.
+**Reference equations** (same as question 1):
+$$R_s=\frac{V}{I_m}-R_m,\qquad R_{sh}=\frac{I_mR_m}{I-I_m}$$
+**Voltmeter, 10 V.**
+
+1. $R_s=\dfrac{10}{100\times10^{-6}}-1000=100\,000-1000=$ **99 kΩ**.
+
+**Ammeter, 10 mA.**
+
+2. $V_m=100\times10^{-6}\times1000=0.1$ V.
+3. $I_{sh}=10-0.1=9.9$ mA.
+4. $R_{sh}=\dfrac{0.1}{9.9\times10^{-3}}=\dfrac{1000}{99}=$ **10.1 Ω**.
 :::
 
 **B.** <span class="tag">PSC / KSEB</span> Practice. A counter reads with 1 s gate at 50 Hz. Worst error, and using period mode with a 1 MHz clock?
 
 :::answer
-±1 count in 50: 2%. Period mode: ±1 in 20 000: 0.005%.
+**Reference equations** (digital counter, the count is an integer, so the end error is ±1 count):
+$$\text{Frequency mode: }N=f\,T_{gate},\qquad\text{Period mode: }N=\frac{T_x}{T_{clk}}$$
+$$\text{relative error}=\frac{\pm1}{N}$$
+1. **Frequency mode:** $N=50\times1=50$ counts, so error $=\dfrac1{50}=$ **±2 %**.
+2. **Period mode:** $T_x=\dfrac1{50}=20$ ms, clock $T_{clk}=1\ \mu$s, so $N=\dfrac{20\times10^{-3}}{10^{-6}}=20\,000$.
+3. Error $=\dfrac1{20\,000}=$ **±0.005 %**.
+4. Rule: use period mode for low frequencies and frequency mode for high ones.
 :::
 
 **C.** <span class="tag">ISRO</span> Practice. Slide-wire balances the 1.0186 V cell at 101.86 cm and an unknown at 76.0 cm.
 
 :::answer
-0.760 V.
+**Reference equation** (potentiometer: the voltage across a slide wire is proportional to its length, so $E\propto l$, as no current flows from the cells at balance):
+$$\frac{E_x}{E_s}=\frac{l_x}{l_s}$$
+1. $E_x=1.0186\times\dfrac{76.0}{101.86}=1.0186\times0.74612=$ **0.760 V**.
+2. Because balance means zero current from the source, the result does not depend on its internal resistance.
 :::
 
 ## Interview questions
@@ -405,17 +460,29 @@ Series $99$ kΩ; shunt $1000/99=10.1$ Ω.
 **Why is a moving-coil meter useless on AC?**
 
 :::answer
-The torque reverses every half cycle and its average is zero.
+**Reasoning with the torque.** In a moving-coil meter $T_d=BNAI$: it is proportional to the **instantaneous** current.
+
+1. On AC, $i=I_m\sin\omega t$, so the torque reverses every half cycle.
+2. The moving system is too slow to follow at 50 Hz, so it responds to the average torque, $\dfrac1T\int_0^Tk\,i\,dt=0$ for a sine wave.
+3. The pointer just trembles about zero. A rectifier (for average-responding AC meters) or a dynamometer or moving-iron type (torque $\propto i^2$, which never reverses) is used for AC.
 :::
 
 **Why is a null method more accurate than a deflection method?**
 
 :::answer
-It does not depend on the detector's calibration and draws no current at balance.
+**Reasoning.**
+
+1. A deflection method reads the value from the pointer position, so the result depends on the calibration of the whole scale, spring, friction and on the meter drawing current (which disturbs the circuit: a loading error).
+2. In a null method (bridge, potentiometer), the unknown is compared with a known standard and the detector is only used to show **zero**. At balance, no current flows through the detector, so there is no loading.
+3. Accuracy depends only on the standards (resistors, standard cell) and the sensitivity of the detector, not on its calibration.
 :::
 
 **Why does a dual-slope DVM reject mains hum?**
 
 :::answer
-Integrating over a whole number of mains periods averages it to zero.
+**Reasoning.** A dual-slope converter integrates the input for a fixed time $T_1$, then discharges at a fixed reference rate.
+
+1. Integration of a sinusoidal interference of frequency $f_n$ over a time $T_1$ gives $\int_0^{T_1}A\sin(2\pi f_nt)dt=0$ when $T_1$ is a whole number of periods.
+2. Choose $T_1=\dfrac{k}{f_{mains}}$ ($k$ an integer: 100 ms for 50 Hz).
+3. So the mains hum (and its harmonics) integrates to zero: the series-mode rejection is very high (60 dB or more) at the mains frequency. The result is a slower conversion.
 :::

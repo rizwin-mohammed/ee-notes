@@ -104,13 +104,46 @@ Rule: the field current must produce flux in the same direction as the residual.
 
 ## Practice
 
-**1.** A 6-pole wave-wound armature with 600 conductors at 1000 rpm has flux 0.03 Wb. Find $E_a$. *Answer:* $E_a=\dfrac{6\times600\times0.03\times1000}{60\times2}=900$ V.
+**1.** A 6-pole wave-wound armature with 600 conductors at 1000 rpm has flux 0.03 Wb. Find $E_a$.
 
-**2.** A series motor takes 20 A at 600 rpm. The current falls to 10 A at the same voltage (neglect resistance, unsaturated). *Answer:* flux halves, so speed doubles: 1200 rpm; torque quarters.
+:::answer
+**Reference equation** (generated emf):
+$$E_a=\frac{P\,Z\,\Phi\,N}{60\,A}$$
+$P$ poles, $Z$ conductors, $\Phi$ flux per pole (Wb), $N$ rpm, $A$ parallel paths ($A=2$ for wave, $A=P$ for lap).
 
-**3.** A generator has $P_k=1$ kW and $R_a=0.25\ \Omega$. Current at maximum efficiency? *Answer:* $\sqrt{1000/0.25}=63.2$ A.
+1. $A=2$ (wave winding).
+2. $E_a=\dfrac{6\times600\times0.03\times1000}{60\times2}=\dfrac{108\,000}{120}=$ **900 V**.
+:::
 
-**4.** $Z=500$, $P=4$ (lap), $I_a=40$ A. Total armature ampere-turns per pole? *Answer:* $\dfrac{500}{8}\times\dfrac{40}4=625$ AT per pole.
+**2.** A series motor takes 20 A at 600 rpm. The current falls to 10 A at the same voltage (neglect resistance, unsaturated).
+
+:::answer
+**Reference equations** (series motor, unsaturated, $\Phi\propto I$; the resistance is neglected so $E\approx V$):
+$$N\propto\frac{E}{\Phi}\propto\frac1I,\qquad T\propto\Phi I\propto I^2$$
+1. $I_2=\dfrac{I_1}2$, so $\Phi_2=\dfrac{\Phi_1}2$.
+2. $N_2=N_1\times\dfrac{I_1}{I_2}=600\times2=$ **1200 rpm**.
+3. $T_2=\dfrac14T_1$ (the torque is $\propto I^2$).
+:::
+
+**3.** A generator has $P_k=1$ kW and $R_a=0.25\ \Omega$. Current at maximum efficiency?
+
+:::answer
+**Reference equation** (maximum efficiency of a generator: the variable copper loss equals the constant loss $P_k$):
+$$I_a^2R_a=P_k\ \Rightarrow\ I_a=\sqrt{\frac{P_k}{R_a}}$$
+1. $I_a=\sqrt{\dfrac{1000}{0.25}}=\sqrt{4000}=$ **63.2 A**.
+:::
+
+**4.** $Z=500$, $P=4$ (lap), $I_a=40$ A. Total armature ampere-turns per pole?
+
+:::answer
+**Reference equation** (total armature ampere-turns per pole, from the conductors under one pole):
+$$AT_a=\frac{Z}{2P}\times\frac{I_a}{A}$$
+**Why.** $\dfrac ZP$ conductors lie under each pole pitch, and two conductors make one turn, giving $\dfrac{Z}{2P}$ turns per pole. Each carries the conductor current $\dfrac{I_a}A$.
+
+1. Lap winding: $A=P=4$, so $I_{cond}=\dfrac{40}{4}=10$ A.
+2. Turns per pole $=\dfrac{500}{2\times4}=62.5$.
+3. $AT_a=62.5\times10=$ **625 AT per pole**..
+:::
 
 ## Key points
 

@@ -180,15 +180,55 @@ A single converter gives current in one direction only. A **dual converter** put
 
 ## 8. Practice
 
-**1.** A 1-φ bridge converter with large $L$ is fed from 230 V. What $\alpha$ gives $V_{dc}=100$ V? *Answer:* $\cos\alpha=\dfrac{100\pi}{2\times325.3}=0.483$, $\alpha=61.1^\circ$.
+**1.** A 1-φ bridge converter with large $L$ is fed from 230 V. What $\alpha$ gives $V_{dc}=100$ V?
 
-**2.** Ripple frequency of a 3-φ full converter fed at 50 Hz? *Answer:* $6f=300$ Hz.
+:::answer
+**Reference equation** (single-phase full converter, large $L$, so continuous current):
+$$V_{dc}=\frac{2V_m}{\pi}\cos\alpha,\qquad V_m=\sqrt2V_{rms}$$
+1. $V_m=230\sqrt2=325.3$ V.
+2. $\cos\alpha=\dfrac{V_{dc}\,\pi}{2V_m}=\dfrac{100\pi}{650.6}=0.483$.
+3. $\alpha=\cos^{-1}0.483=$ **61.1°**.
+:::
 
-**3.** The semi-converter and the full converter are both set to $\alpha=90^\circ$. Compare $V_{dc}$. *Answer:* full $=0$; semi $=V_m/\pi=0.318V_m$.
+**2.** Ripple frequency of a 3-φ full converter fed at 50 Hz?
 
-**4.** 3-φ half-wave converter, phase voltage 230 V rms, $\alpha=30^\circ$, large $L$. *Answer:* $V_m=325.3$ V; $V_{dc}=0.827\times325.3\times0.866=233$ V.
+:::answer
+**Reference rule** (pulse number $p$ is the number of output pulses per supply cycle): the ripple frequency is $p\,f$.
 
-**5.** Why must the inverter-mode firing angle be limited below 180°? *Answer:* the overlap $\mu$ and turn-off time $t_q$ must fit before the supply voltage reverses, so $\alpha+\mu\le\pi-\omega t_q$.
+1. A three-phase full converter has $p=6$.
+2. $f_{ripple}=6\times50=$ **300 Hz**.
+:::
+
+**3.** The semi-converter and the full converter are both set to $\alpha=90^\circ$. Compare $V_{dc}$.
+
+:::answer
+**Reference equations** (continuous current, large $L$):
+$$V_{dc,full}=\frac{2V_m}\pi\cos\alpha,\qquad V_{dc,semi}=\frac{V_m}\pi(1+\cos\alpha)$$
+1. $\alpha=90^\circ$: $\cos\alpha=0$.
+2. Full converter: $V_{dc}=$ **0**. The positive and negative areas of the output are equal.
+3. Semi-converter: $\dfrac{V_m}\pi(1+0)=$ **$0.318V_m$**. The freewheeling diode prevents the negative part, so the semi-converter cannot go negative (it is a one-quadrant converter).
+:::
+
+**4.** 3-φ half-wave converter, phase voltage 230 V rms, $\alpha=30^\circ$, large $L$.
+
+:::answer
+**Reference equation** (three-phase half-wave converter, $V_m$ the peak **phase** voltage, large $L$):
+$$V_{dc}=\frac{3\sqrt3}{2\pi}V_m\cos\alpha=0.827\,V_m\cos\alpha$$
+1. $V_m=230\sqrt2=325.3$ V.
+2. $\cos30^\circ=0.866$.
+3. $V_{dc}=0.827\times325.3\times0.866=$ **233 V**.
+:::
+
+**5.** Why must the inverter-mode firing angle be limited below 180°?
+
+:::answer
+**Reasoning with the commutation.** In the inverting mode ($\alpha>90^\circ$) the thyristor that has to turn off must be reverse-biased by the following phase **before** the supply voltage swings back in its favour.
+
+1. The incoming thyristor takes over the current over the overlap angle $\mu$ (finite source inductance).
+2. After that the outgoing device needs a reverse-bias time $t_q$, i.e. an angle $\omega t_q$.
+3. Both must fit before the crossing at $\pi$: $\alpha+\mu\le\pi-\omega t_q$, so $\alpha_{max}=180^\circ-\mu-\omega t_q$ (the **extinction angle** $\gamma=\pi-\alpha-\mu$ must exceed $\omega t_q$).
+4. Otherwise **commutation failure**: the outgoing thyristor takes the current again and the output voltage changes sign (a short circuit through the converter).
+:::
 
 ## Key points
 

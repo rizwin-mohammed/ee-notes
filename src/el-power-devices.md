@@ -331,15 +331,54 @@ GTO turn-off time: $t_{off}=t_s+t_f+t_t$. During $t_s$ the excess charge is remo
 
 ## 8. Practice
 
-**1.** A thyristor string of 5 devices blocks $V_s=4$ kV. Each is rated $V_{bm}=1$ kV. Find the string efficiency and DRF. *Answer:* $4/5=80\,\%$; $DRF=0.2$.
+**1.** A thyristor string of 5 devices blocks $V_s=4$ kV. Each is rated $V_{bm}=1$ kV. Find the string efficiency and DRF.
 
-**2.** A thyristor has $t_q=60\ \mu$s and a safety factor of 2. Find the minimum circuit turn-off time. *Answer:* $t_c=120\ \mu$s.
+:::answer
+**Reference equations** (series-connected thyristors share the blocking voltage unequally):
+$$\text{String efficiency}=\frac{V_s}{n\,V_{bm}},\qquad DRF=1-\text{string efficiency}$$
+$n$ number in series, $V_{bm}$ the rating of one device, $V_s$ the voltage the string blocks.
 
-**3.** A device switches 300 V, 10 A with $t_{on}=t_{off}=0.5\ \mu$s at 50 kHz. Switching loss? *Answer:* $E=300\times10\times0.5\times10^{-6}/6=0.25$ mJ per transition; $P_{sw}=50\,000\times0.5\text{ mJ}=25$ W.
+1. $n\,V_{bm}=5\times1=5$ kV of total rating.
+2. Efficiency $=\dfrac{4}{5}=$ **80 %**.
+3. $DRF=1-0.8=$ **0.2**: 20 % of the rating is given up to allow for the unequal sharing.
+:::
 
-**4.** $C_s$ for a snubber: supply peak 400 V, load 20 Ω, $dv/dt$ limit 100 V/µs. *Answer:* $C_s=\dfrac{400}{20\times10^8}=0.2\ \mu$F.
+**2.** A thyristor has $t_q=60\ \mu$s and a safety factor of 2. Find the minimum circuit turn-off time.
 
-**5.** SCR rated 50 A rms is used in a circuit where its current is a half sine wave. Find the maximum average current. *Answer:* $FF=\pi/2$: $I_{av}=50/1.57=31.8$ A.
+:::answer
+**Reference equation** (the circuit must keep the SCR reverse-biased for at least $t_q$; a safety factor $k$ is applied):
+$$t_c\ge k\,t_q$$
+1. $t_c=2\times60=$ **120 µs**.
+:::
+
+**3.** A device switches 300 V, 10 A with $t_{on}=t_{off}=0.5\ \mu$s at 50 kHz. Switching loss?
+
+:::answer
+**Reference equations** (linear voltage and current crossover during each transition):
+$$E_{sw}=\frac{V\,I\,t_{sw}}{6}\ \text{per transition},\qquad P_{sw}=f\,(E_{on}+E_{off})$$
+**Why.** $v$ falls linearly and $i$ rises linearly over $t_{sw}$, so $\int vi\,dt=VI\int_0^{t}\tfrac tT\left(1-\tfrac tT\right)dt=\tfrac{VIt}6$.
+
+1. $E_{on}=E_{off}=\dfrac{300\times10\times0.5\times10^{-6}}{6}=0.25$ mJ.
+2. Per cycle: $0.25+0.25=0.5$ mJ.
+3. $P_{sw}=50\,000\times0.5\times10^{-3}=$ **25 W**.
+:::
+
+**4.** $C_s$ for a snubber: supply peak 400 V, load 20 Ω, $dv/dt$ limit 100 V/µs.
+
+:::answer
+**Reference equation** (RC snubber limits $dv/dt$ at turn-off; the rate is $\dfrac{V_m}{RC_s}$ in the first moment, when the capacitor looks like a short circuit):
+$$\frac{dv}{dt}\approx\frac{V_m}{R_LC_s}\ \Rightarrow\ C_s=\frac{V_m}{R_L\,(dv/dt)_{max}}$$
+1. $(dv/dt)_{max}=100$ V/µs $=10^8$ V/s.
+2. $C_s=\dfrac{400}{20\times10^8}=2\times10^{-7}$ F $=$ **0.2 µF**.
+:::
+
+**5.** SCR rated 50 A rms is used in a circuit where its current is a half sine wave. Find the maximum average current.
+
+:::answer
+**Reference equations** (form factor of the current wave $FF=\dfrac{I_{rms}}{I_{av}}$; the rated rms current limits the heating):
+$$I_{av,max}=\frac{I_{rms,rated}}{FF},\qquad FF_{half\ sine}=\frac{I_m/2}{I_m/\pi}=\frac\pi2=1.571$$
+1. $I_{av}=\dfrac{50}{1.571}=$ **31.8 A**.
+:::
 
 ## Key points
 

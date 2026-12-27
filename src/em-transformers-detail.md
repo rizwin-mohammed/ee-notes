@@ -201,13 +201,45 @@ Saturation makes the magnetising current non-sinusoidal for a sinusoidal flux. I
 
 ## Practice
 
-**1.** A 3-phase bank of three 10 kVA single-phase units is delta–delta. One unit fails and the bank runs open-delta. Capacity? *Answer:* $\sqrt3\times10=17.3$ kVA (57.7 %).
+**1.** A 3-phase bank of three 10 kVA single-phase units is delta–delta. One unit fails and the bank runs open-delta. Capacity?
 
-**2.** The OC test gives $P_{oc}=300$ W at 230 V and 1.5 A. Find $R_c$ and $X_m$. *Answer:* $\cos\phi_0=300/345=0.87$, $I_c=1.30$ A, $I_m=0.74$ A; $R_c=177\ \Omega$, $X_m=311\ \Omega$.
+:::answer
+**Reference equations** (open-delta, V–V connection: each remaining unit carries the line current, but the load voltage and current are at $30^\circ$ out of phase with the units' voltages):
+$$S_{V}=\sqrt3\,S_{unit},\qquad\frac{S_V}{S_{\Delta}}=\frac{\sqrt3S}{3S}=0.577$$
+1. $S_V=\sqrt3\times10=$ **17.3 kVA**.
+2. Original capacity $=3\times10=30$ kVA, so the ratio is $\dfrac{17.32}{30}=$ **57.7 %**. (The units' output is $2\times10=20$ kVA, which is 86.6 % utilised.)
+:::
 
-**3.** A transformer has $P_i=2$ kW and $P_{cu}(fl)=3$ kW. At what fraction of full load is efficiency highest? *Answer:* $\sqrt{2/3}=0.816$.
+**2.** The OC test gives $P_{oc}=300$ W at 230 V and 1.5 A. Find $R_c$ and $X_m$.
 
-**4.** An auto with $V_H=400$ V, $V_L=300$ V, $S=20$ kVA (auto rating). Conductive and inductive kVA? *Answer:* $a=4/3$, conductive $20\times0.75=15$ kVA, inductive $5$ kVA.
+:::answer
+**Reference equations** (open-circuit test, all on the HV or LV side where it was measured):
+$$\cos\phi_0=\frac{P_{oc}}{V_0I_0},\quad I_c=I_0\cos\phi_0,\quad I_m=I_0\sin\phi_0,\quad R_c=\frac{V_0}{I_c},\quad X_m=\frac{V_0}{I_m}$$
+1. $V_0I_0=230\times1.5=345$ VA, $\cos\phi_0=\dfrac{300}{345}=0.870$, $\sin\phi_0=0.494$.
+2. $I_c=1.5\times0.870=1.304$ A; $I_m=1.5\times0.494=0.741$ A.
+3. $R_c=\dfrac{230}{1.304}=$ **176 Ω** (also $\dfrac{V_0^2}{P_{oc}}=\dfrac{52\,900}{300}=176$ Ω ✓).
+4. $X_m=\dfrac{230}{0.741}=$ **310 Ω**.
+:::
+
+**3.** A transformer has $P_i=2$ kW and $P_{cu}(fl)=3$ kW. At what fraction of full load is efficiency highest?
+
+:::answer
+**Reference equation** (maximum efficiency occurs when the variable loss equals the fixed loss, $x^2P_{cu}=P_i$):
+$$x=\sqrt{\frac{P_i}{P_{cu,fl}}}$$
+1. $x=\sqrt{\dfrac23}=$ **0.816**, i.e. at 81.6 % of full load.
+2. At that load the copper loss $=0.667\times3=2$ kW $=P_i$ ✓.
+:::
+
+**4.** An auto with $V_H=400$ V, $V_L=300$ V, $S=20$ kVA (auto rating). Conductive and inductive kVA?
+
+:::answer
+**Reference equations** (autotransformer with ratio $a=\dfrac{V_H}{V_L}>1$): of the rating $S_{auto}$, the part transferred by conduction is $\dfrac{S_{auto}}a$ and by transformer action (induction) $S_{auto}\left(1-\dfrac1a\right)$.
+
+1. $a=\dfrac{400}{300}=\dfrac43$, so $\dfrac1a=0.75$.
+2. Conductive: $20\times0.75=$ **15 kVA**.
+3. Inductive: $20\times(1-0.75)=$ **5 kVA** (the size of the two-winding transformer needed).
+4. Check: $15+5=20$ kVA ✓.
+:::
 
 ## Key points
 

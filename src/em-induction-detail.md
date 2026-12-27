@@ -177,15 +177,53 @@ Because the rotor frequency at standstill is the supply frequency, the blocked-r
 
 ## Practice
 
-**1.** An 8-pole 50 Hz motor runs at 720 rpm. Slip and rotor frequency? *Answer:* $N_s=750$, $s=0.04$, $f_2=2$ Hz.
+**1.** An 8-pole 50 Hz motor runs at 720 rpm. Slip and rotor frequency?
 
-**2.** Air-gap power 15 kW, slip 0.03. Rotor copper loss and mechanical power? *Answer:* $0.45$ kW; $14.55$ kW.
+:::answer
+**Reference equations:**
+$$N_s=\frac{120f}P,\qquad s=\frac{N_s-N}{N_s},\qquad f_2=sf$$
+1. $N_s=\dfrac{120\times50}8=750$ rpm.
+2. $s=\dfrac{750-720}{750}=$ **0.04**.
+3. $f_2=0.04\times50=$ **2 Hz**.
+:::
 
-**3.** $R_2'=0.3\ \Omega$, $X_2'=1.5\ \Omega$. Slip at maximum torque; starting torque as a fraction of the maximum? *Answer:* $s_m=0.2$; $T_{st}/T_{max}=0.4/1.04=0.385$.
+**2.** Air-gap power 15 kW, slip 0.03. Rotor copper loss and mechanical power?
 
-**4.** A motor has $T_{max}=2.5T_{fl}$ and $s_m=0.2$. Find the full-load slip. *Answer:* $\dfrac{T}{T_{max}}=0.4=\dfrac2{s/0.2+0.2/s}$, so $\dfrac s{0.2}+\dfrac{0.2}s=5$. Multiply by $0.2s$: $s^2-s+0.04=0$, $s=\dfrac{1-\sqrt{0.84}}2=0.0417$.
+:::answer
+**Reference equations** (air-gap power $P_g$ is split in the ratio $s:(1-s)$):
+$$P_{cu2}=sP_g,\qquad P_m=(1-s)P_g$$
+1. $P_{cu2}=0.03\times15=$ **0.45 kW**.
+2. $P_m=0.97\times15=$ **14.55 kW**.
+:::
 
-**5.** Voltage falls by 10 %. Maximum torque changes by? *Answer:* $0.9^2=0.81$, a fall of 19 %.
+**3.** $R_2'=0.3\ \Omega$, $X_2'=1.5\ \Omega$. Slip at maximum torque; starting torque as a fraction of the maximum?
+
+:::answer
+**Reference equations** (slip at maximum torque, and the torque ratio):
+$$s_m=\frac{R_2'}{X_2'},\qquad\frac T{T_{max}}=\frac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$$
+1. $s_m=\dfrac{0.3}{1.5}=$ **0.2**.
+2. At start $s=1$: $\dfrac{T_{st}}{T_{max}}=\dfrac2{\frac1{0.2}+\frac{0.2}1}=\dfrac2{5.2}=\dfrac{0.4}{1.04}=$ **0.385**.
+:::
+
+**4.** A motor has $T_{max}=2.5T_{fl}$ and $s_m=0.2$. Find the full-load slip.
+
+:::answer
+**Reference equation** (as in question 3): $\dfrac T{T_{max}}=\dfrac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$.
+
+1. At full load $\dfrac{T_{fl}}{T_{max}}=\dfrac1{2.5}=0.4$.
+2. $0.4=\dfrac{2}{\frac s{0.2}+\frac{0.2}s}\Rightarrow\dfrac s{0.2}+\dfrac{0.2}s=5$.
+3. Multiply by $0.2s$: $s^2+0.04=s\Rightarrow s^2-s+0.04=0$.
+4. $s=\dfrac{1\pm\sqrt{1-0.16}}2=\dfrac{1\pm0.9165}{2}$: the small root $s=$ **0.0417** is the stable operating point (the other, 0.958, is on the unstable side of $s_m$).
+:::
+
+**5.** Voltage falls by 10 %. Maximum torque changes by?
+
+:::answer
+**Reference relation** ($T_{max}=\dfrac{3}{2\omega_s}\dfrac{V_1^2}{R_1+\sqrt{R_1^2+(X_1+X_2')^2}}$, so $T_{max}\propto V^2$; the slip $s_m$ does not depend on $V$).
+
+1. $\dfrac{T_{max,new}}{T_{max}}=(0.9)^2=0.81$.
+2. A fall of **19 %**. (The starting torque falls by the same factor.)
+:::
 
 ## Key points
 

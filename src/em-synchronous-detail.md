@@ -114,13 +114,43 @@ With the rotor driven slowly (slip about 1 %) with the field open and low voltag
 
 ## Practice
 
-**1.** A 4-pole alternator runs at 1500 rpm. Frequency? *Answer:* $f=\dfrac{4\times1500}{120}=50$ Hz.
+**1.** A 4-pole alternator runs at 1500 rpm. Frequency?
 
-**2.** What short pitch eliminates the 3rd harmonic? *Answer:* $\gamma=180^\circ/3=60^\circ$ (span $120^\circ$); $K_{c3}=\cos90^\circ=0$.
+:::answer
+**Reference equation:**
+$$f=\frac{P\,N}{120}$$
+1. $f=\dfrac{4\times1500}{120}=$ **50 Hz**.
+:::
 
-**3.** $V=1$, $E_f=1.5$, $X_s=1.2$ (per unit). Find $P_{max}$ and $P$ at $30^\circ$. *Answer:* $P_{max}=1.25$; $P=1.25\sin30^\circ=0.625$ pu.
+**2.** What short pitch eliminates the 3rd harmonic?
 
-**4.** Slip test gives $V_{max}=105$ V, $V_{min}=100$ V, $I_{min}=10$ A, $I_{max}=14$ A. *Answer:* $X_d=10.5\ \Omega$, $X_q=7.14\ \Omega$ (phase values).
+:::answer
+**Reference equations** (pitch factor for the $n$th harmonic, chording angle $\gamma$ = by how much the coil span falls short of $180^\circ$):
+$$K_{cn}=\cos\frac{n\gamma}2$$
+1. For $n=3$ to vanish: $\cos\dfrac{3\gamma}2=0\Rightarrow\dfrac{3\gamma}2=90^\circ$.
+2. $\gamma=$ **60°**, so the coil span is $180-60=$ **120°** (two-thirds pitch).
+3. Check: $K_{c3}=\cos90^\circ=0$ ✓; the fundamental is reduced only to $K_{c1}=\cos30^\circ=0.866$.
+:::
+
+**3.** $V=1$, $E_f=1.5$, $X_s=1.2$ (per unit). Find $P_{max}$ and $P$ at $30^\circ$.
+
+:::answer
+**Reference equation** (cylindrical rotor, resistance neglected, per unit):
+$$P=\frac{V E_f}{X_s}\sin\delta$$
+1. $P_{max}=\dfrac{1\times1.5}{1.2}=$ **1.25 pu** (at $\delta=90^\circ$).
+2. $P(30^\circ)=1.25\sin30^\circ=1.25\times0.5=$ **0.625 pu**.
+:::
+
+**4.** Slip test gives $V_{max}=105$ V, $V_{min}=100$ V, $I_{min}=10$ A, $I_{max}=14$ A.
+
+:::answer
+**Reference equations** (slip test: the field is open and the rotor is driven slowly; the armature terminal voltage and current vary between the limits as the rotor passes the $d$ and $q$ axes):
+$$X_d=\frac{V_{max}}{I_{min}},\qquad X_q=\frac{V_{min}}{I_{max}}$$
+**Why.** The current is lowest when the armature mmf lines up with the direct axis (the larger reactance), and highest when it lines up with the quadrature axis.
+
+1. $X_d=\dfrac{105}{10}=$ **10.5 Ω**.
+2. $X_q=\dfrac{100}{14}=$ **7.14 Ω** (per phase, using phase voltage and line current).
+:::
 
 ## Key points
 

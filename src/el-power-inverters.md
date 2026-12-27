@@ -97,13 +97,43 @@ In a **current-source inverter** a large inductor makes the DC-link current cons
 
 ## 6. Practice
 
-**1.** What is the rms fundamental voltage of a single-phase full-bridge inverter with $V_s=100$ V? *Answer:* $0.9\times100=90$ V.
+**1.** What is the rms fundamental voltage of a single-phase full-bridge inverter with $V_s=100$ V?
 
-**2.** A series-inverter load has $R=10\ \Omega$, $L=0.1$ mH, $C=1\ \mu$F. Is it underdamped? Find the resonant frequency. *Answer:* $2\sqrt{L/C}=2\sqrt{100}=20\ \Omega>10$ yes; $\omega_r=\sqrt{10^{10}-2.5\times10^{9}}=8.66\times10^4$ rad/s, $f_r=13.8$ kHz.
+:::answer
+**Reference equation** (square-wave output $\pm V_s$ of the full bridge: the fundamental has peak $\dfrac{4V_s}\pi$):
+$$V_{o1,rms}=\frac{4V_s}{\pi\sqrt2}=0.9\,V_s$$
+1. $V_{o1,rms}=0.9\times100=$ **90 V**.
+:::
 
-**3.** Which harmonics does the six-step three-phase inverter's line voltage contain? *Answer:* $6k\pm1$ ($5,7,11,13,\ldots$); no triplens.
+**2.** A series-inverter load has $R=10\ \Omega$, $L=0.1$ mH, $C=1\ \mu$F. Is it underdamped? Find the resonant frequency.
 
-**4.** At what pulse width does single-pulse PWM remove the third harmonic? *Answer:* $\delta=120^\circ$.
+:::answer
+**Reference conditions** (series $RLC$ load): underdamped (oscillatory) if $R<2\sqrt{L/C}$; the ringing frequency is
+$$\omega_r=\sqrt{\frac1{LC}-\frac{R^2}{4L^2}}$$
+1. $\sqrt{L/C}=\sqrt{\dfrac{10^{-4}}{10^{-6}}}=10\ \Omega$, so $2\sqrt{L/C}=20\ \Omega>R=10\ \Omega$: **underdamped** ✓.
+2. $\dfrac1{LC}=\dfrac1{10^{-4}\times10^{-6}}=10^{10}$; $\dfrac{R^2}{4L^2}=\dfrac{100}{4\times10^{-8}}=2.5\times10^9$.
+3. $\omega_r=\sqrt{7.5\times10^9}=$ **$8.66\times10^4$ rad/s**.
+4. $f_r=\dfrac{\omega_r}{2\pi}=$ **13.8 kHz**.
+:::
+
+**3.** Which harmonics does the six-step three-phase inverter's line voltage contain?
+
+:::answer
+**Reasoning.** In the six-step (180° conduction) inverter the phase voltage is a square-like wave with only odd harmonics.
+
+1. The harmonic orders present are $n=6k\pm1$: 5, 7, 11, 13, ...
+2. The triplens (3, 9, 15) are equal in phase in all three phases, so they cancel in the line voltage ($v_{ab}=v_a-v_b$) and in a balanced load without a neutral.
+3. The amplitude of the $n$th is $\dfrac1n$ of the fundamental.
+:::
+
+**4.** At what pulse width does single-pulse PWM remove the third harmonic?
+
+:::answer
+**Reference equation** (single pulse of width $\delta$ centred in each half-cycle, $\pm V_s$): the $n$th harmonic is
+$$V_n=\frac{4V_s}{n\pi}\sin\frac{n\delta}2$$
+1. The third harmonic vanishes when $\sin\dfrac{3\delta}2=0\Rightarrow\dfrac{3\delta}{2}=180^\circ$.
+2. $\delta=$ **120°**. (The fundamental, $\sin60^\circ=0.866$ of its maximum, is somewhat reduced.)
+:::
 
 ## Key points
 

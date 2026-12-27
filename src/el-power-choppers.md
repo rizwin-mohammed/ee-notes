@@ -124,13 +124,44 @@ An SCR in a chopper cannot be turned off by its gate, so a **commutation circuit
 
 ## 6. Practice
 
-**1.** A chopper has $V_s=220$ V, $D=0.25$ and a resistive load $R=10\ \Omega$. Find $V_o$, $V_{rms}$ and $R_{eq}$. *Answer:* $55$ V; $\sqrt{0.25}\times220=110$ V; $R_{eq}=40\ \Omega$.
+**1.** A chopper has $V_s=220$ V, $D=0.25$ and a resistive load $R=10\ \Omega$. Find $V_o$, $V_{rms}$ and $R_{eq}$.
 
-**2.** A boost converter with $V_s=12$ V must give 36 V. *Answer:* $D=1-\dfrac{12}{36}=0.667$.
+:::answer
+**Reference equations** (class A step-down chopper, resistive load):
+$$V_o=DV_s,\qquad V_{rms}=\sqrt D\,V_s,\qquad R_{eq}=\frac RD$$
+**Why.** $V_o$ is the mean of the pulse $V_s$ for a fraction $D$ of the period. The mean square is $DV_s^2$. The source current averages $DV_s/R$ for the supply voltage $V_s$, giving $R_{eq}=V_s/I_{s,av}=R/D$.
 
-**3.** A buck converter at $f=20$ kHz, $R=10\ \Omega$, $D=0.5$. Find the critical inductance. *Answer:* $L_c=\dfrac{0.5\times10}{2\times20\,000}=125\ \mu$H.
+1. $V_o=0.25\times220=$ **55 V**.
+2. $V_{rms}=\sqrt{0.25}\times220=0.5\times220=$ **110 V**.
+3. $R_{eq}=\dfrac{10}{0.25}=$ **40 Ω**.
+:::
 
-**4.** $C$ for a voltage-commutated chopper with $V_s=200$ V, $I_o=50$ A, $t_q=20\ \mu$s, safety factor 2. *Answer:* $C=\dfrac{50\times40\times10^{-6}}{200}=10\ \mu$F.
+**2.** A boost converter with $V_s=12$ V must give 36 V.
+
+:::answer
+**Reference equation** (boost converter, volt–second balance on the inductor):
+$$V_o=\frac{V_s}{1-D}\ \Rightarrow\ D=1-\frac{V_s}{V_o}$$
+1. $D=1-\dfrac{12}{36}=1-0.333=$ **0.667**.
+:::
+
+**3.** A buck converter at $f=20$ kHz, $R=10\ \Omega$, $D=0.5$. Find the critical inductance.
+
+:::answer
+**Reference equation** (critical inductance of a buck converter, below which the current becomes discontinuous):
+$$L_c=\frac{(1-D)R}{2f}$$
+**Why.** At the boundary the inductor current just reaches zero: $I_L=\dfrac{\Delta I}2$, with $I_L=\dfrac{DV_s}R$ and $\Delta I=\dfrac{V_sD(1-D)}{fL}$.
+
+1. $L_c=\dfrac{(1-0.5)\times10}{2\times20\,000}=\dfrac{5}{40\,000}=$ **125 µH**.
+:::
+
+**4.** $C$ for a voltage-commutated chopper with $V_s=200$ V, $I_o=50$ A, $t_q=20\ \mu$s, safety factor 2.
+
+:::answer
+**Reference equation** (voltage-commutated chopper): the commutating capacitor must hold the main thyristor reverse-biased for at least $t_q$ while it discharges at the load current:
+$$t_c=\frac{V_sC}{I_o}\ge k\,t_q\ \Rightarrow\ C=\frac{k\,t_qI_o}{V_s}$$
+1. $k\,t_q=2\times20=40\ \mu$s.
+2. $C=\dfrac{50\times40\times10^{-6}}{200}=10^{-5}$ F $=$ **10 µF**.
+:::
 
 ## Key points
 

@@ -279,25 +279,47 @@ Reactive power has the same form with its own three coefficients.
 **1.** Base impedance for 100 MVA, 11 kV?
 
 :::answer
-$11^2/100=1.21$ Ω.
+**Reference equation:**
+$$Z_{base}=\frac{V_{base}^2}{S_{base}}\quad(\text{kV}^2/\text{MVA}=\Omega)$$
+**Why.** $S_{base}=\sqrt3V_{base}I_{base}$ and $Z_{base}=\dfrac{V_{base}/\sqrt3}{I_{base}}$. Eliminating $I_{base}$ gives the formula (line voltage, three-phase MVA).
+
+1. $Z_{base}=\dfrac{11^2}{100}=\dfrac{121}{100}=$ **1.21 Ω**.
 :::
 
 **2.** A generator reactance is 0.2 pu on 50 MVA, 11 kV. Find it on 100 MVA, 10 kV.
 
 :::answer
-$0.2\times(100/50)\times(11/10)^2=0.484$ pu.
+**Reference equation** (changing base for a per-unit impedance):
+$$Z_{pu,new}=Z_{pu,old}\times\frac{S_{new}}{S_{old}}\times\Big(\frac{V_{old}}{V_{new}}\Big)^2$$
+**Why.** Ohms are unchanged: $Z_\Omega=Z_{pu,old}\dfrac{V_{old}^2}{S_{old}}=Z_{pu,new}\dfrac{V_{new}^2}{S_{new}}$. Solve for $Z_{pu,new}$.
+
+1. $\dfrac{S_{new}}{S_{old}}=\dfrac{100}{50}=2$.
+2. $\left(\dfrac{V_{old}}{V_{new}}\right)^2=\left(\dfrac{11}{10}\right)^2=1.21$.
+3. $Z_{pu,new}=0.2\times2\times1.21=$ **0.484 pu**.
 :::
 
 **3.** A 500 kW load at 0.6 lag is to be raised to 0.9 lag. Find the capacitor rating.
 
 :::answer
-$Q_c=500(\tan53.13^\circ-\tan25.84^\circ)=500(1.3333-0.4843)=424.5$ kvar.
+**Reference equations** (the real power $P$ is unchanged; only $Q$ is cancelled):
+$$Q=P\tan\phi,\qquad Q_c=P(\tan\phi_1-\tan\phi_2)$$
+$\phi_1$ the old power-factor angle, $\phi_2$ the new one.
+
+1. $\phi_1=\cos^{-1}0.6=53.13^\circ$, $\tan\phi_1=1.3333$.
+2. $\phi_2=\cos^{-1}0.9=25.84^\circ$, $\tan\phi_2=0.4843$.
+3. $Q_c=500\times(1.3333-0.4843)=500\times0.8490=$ **424.5 kvar**.
 :::
 
 **4.** A station of 60 MW installed capacity has 40 MW maximum demand and generates 175,200 MWh a year. Find load factor and capacity factor.
 
 :::answer
-Average load $=175200/8760=20$ MW. Load factor $=0.5$, capacity factor $=0.333$.
+**Reference equations:**
+$$\text{Load factor}=\frac{\text{average demand}}{\text{maximum demand}},\qquad\text{Capacity factor}=\frac{\text{average demand}}{\text{installed capacity}}$$
+$$\text{Average demand}=\frac{\text{energy generated}}{\text{hours}}$$
+1. Average demand $=\dfrac{175\,200\ \text{MWh}}{8760\ \text{h}}=20$ MW.
+2. Load factor $=\dfrac{20}{40}=$ **0.5**.
+3. Capacity factor $=\dfrac{20}{60}=$ **0.333**.
+4. Note: capacity factor $\le$ load factor always, since maximum demand $\le$ installed capacity.
 :::
 
 ## Symmetrical component power
@@ -324,20 +346,45 @@ Pick $S_B$ once for the whole system and one $V_B$ in one zone. Every other zone
 <span class="tag">IES 2015</span> A plant takes 100 kVA at 0.6 lagging. A 10 kW synchronous motor running at 0.5 leading is added. Find the overall pf. What motor pf would raise it to 0.9 lagging?
 
 :::answer
-Plant: $60+j80$. Motor: $10-j17.32$. Total $70+j62.68$, pf $=0.745$ lag.
-For 0.9 lag: $Q=70\tan25.84^\circ=33.9$, so the motor supplies $46.1$ kvar. Motor pf $=10/\sqrt{10^2+46.1^2}=0.212$ leading.
+**Reference equations** (add complex powers; $S=P+jQ$, lagging $Q>0$, leading $Q<0$):
+$$P=S\cos\phi,\quad Q=S\sin\phi,\quad\text{pf}=\frac{P_{tot}}{\sqrt{P_{tot}^2+Q_{tot}^2}}$$
+**Overall pf with the motor of 10 kW at 0.5 leading.**
+
+1. Plant: $P=100\times0.6=60$ kW, $Q=100\times0.8=80$ kvar (lag).
+2. Motor: $S=10/0.5=20$ kVA, $Q=-20\sin60^\circ=-17.32$ kvar (leading).
+3. Total: $P=70$ kW, $Q=80-17.32=62.68$ kvar.
+4. $S=\sqrt{70^2+62.68^2}=93.96$ kVA, pf $=70/93.96=$ **0.745 lagging**.
+
+**Motor power factor needed for 0.9 lagging overall.**
+
+5. $\tan\phi=\tan(\cos^{-1}0.9)=0.4843$, so the total allowed $Q=70\times0.4843=33.9$ kvar.
+6. The motor must supply $33.9-80=-46.1$ kvar, i.e. 46.1 kvar leading, with $P=10$ kW.
+7. Motor $S=\sqrt{10^2+46.1^2}=47.2$ kVA, so pf $=\dfrac{10}{47.2}=$ **0.212 leading**.
 :::
 
 <span class="tag">GATE 2010 · EE</span> Two buses with voltages $100\angle30^\circ$ V and $100\angle0^\circ$ V are joined by $j5$ Ω. Find P and Q supplied by bus 1.
 
 :::answer
-$P=\dfrac{100\times100}{5}\sin30^\circ=1000$ W. $Q=\dfrac{100^2}{5}-\dfrac{100^2}{5}\cos30^\circ=268$ var.
+**Reference equations** (bus 1 voltage $V_1\angle\delta$, bus 2 voltage $V_2\angle0$, joined by $jX$):
+$$P=\frac{V_1V_2}{X}\sin\delta,\qquad Q_1=\frac{V_1^2-V_1V_2\cos\delta}{X}$$
+(Derived by $S_1=V_1I^*$ with $I=\dfrac{V_1\angle\delta-V_2}{jX}$.)
+
+1. $\delta=30^\circ$, $V_1=V_2=100$ V, $X=5$ Ω, $\dfrac{V_1V_2}{X}=2000$.
+2. $P=2000\sin30^\circ=$ **1000 W**.
+3. $Q_1=\dfrac{100^2-100^2\cos30^\circ}{5}=2000(1-0.866)=$ **268 var** (leaving bus 1).
 :::
 
 <span class="tag">IES 2013</span> A 400 V, three-phase star motor takes 20 A at 0.8 lagging (50 Hz). Find the capacitance per phase of a delta bank for unity pf, and the new line current.
 
 :::answer
-$Q=\sqrt3(400)(20)(0.6)=8314$ var, $2771$ var per delta phase. $C=2771/(314.16\times400^2)=55.1$ µF. New current $=20\times0.8=16$ A.
+**Reference equations:**
+$$Q=\sqrt3V_LI_L\sin\phi,\qquad C_\Delta=\frac{Q_{per\ phase}}{\omega V_L^2}$$
+For a delta bank, each capacitor has the full line voltage $V_L$ across it, and to give unity pf the bank must supply the load's whole $Q$.
+
+1. $\sin\phi=\sqrt{1-0.8^2}=0.6$. $Q=\sqrt3\times400\times20\times0.6=8314$ var.
+2. Per delta phase: $Q/3=2771$ var.
+3. $\omega=2\pi\times50=314.16$ rad/s. $C=\dfrac{2771}{314.16\times400^2}=\dfrac{2771}{5.027\times10^7}=$ **55.1 μF** per phase.
+4. After correction, $P$ is unchanged: $P=\sqrt3\times400\times20\times0.8=11\,085$ W, and now pf $=1$, so $I=\dfrac{P}{\sqrt3V_L}=\dfrac{11085}{692.8}=$ **16 A** (that is $20\times0.8$).
 :::
 
 ## Further numericals
@@ -345,7 +392,11 @@ $Q=\sqrt3(400)(20)(0.6)=8314$ var, $2771$ var per delta phase. $C=2771/(314.16\t
 **P.** <span class="tag">PSC / KSEB</span> Practice. A load of 100 kW at 0.8 lagging. kVA and kvar?
 
 :::answer
-125 kVA, 75 kvar.
+**Reference equations:**
+$$S=\frac{P}{\cos\phi},\qquad Q=S\sin\phi=P\tan\phi$$
+1. $S=\dfrac{100}{0.8}=$ **125 kVA**.
+2. $\sin\phi=\sqrt{1-0.64}=0.6$, so $Q=125\times0.6=$ **75 kvar**.
+3. Check: $\sqrt{100^2+75^2}=125$ ✓ (the 3-4-5 triangle).
 :::
 
 ## Interview questions
@@ -353,29 +404,50 @@ $Q=\sqrt3(400)(20)(0.6)=8314$ var, $2771$ var per delta phase. $C=2771/(314.16\t
 **Does reactive power do any work?**
 
 :::answer
-No net work over a cycle. It still causes current, so it causes $I^2R$ loss and voltage drop and uses up equipment rating.
+**Reasoning.**
+
+1. Instantaneous power for $v=V_m\sin\omega t$ and $i=I_m\sin(\omega t-\phi)$ is $p=VI\cos\phi-VI\cos(2\omega t-\phi)$. Its average is $P=VI\cos\phi$.
+2. The reactive part $VI\sin\phi\,\sin2\omega t$ oscillates at twice the supply frequency with zero average: it moves energy into the field of the inductor or capacitor and back.
+3. So no net work is done over a cycle. But the current $I=\sqrt{P^2+Q^2}/V$ includes the reactive component, which heats the lines ($I^2R$), causes voltage drop and uses up the kVA rating of generators and transformers.
 :::
 
 **Why is three-phase preferred?**
 
 :::answer
-Constant instantaneous power, a naturally rotating field, and less conductor material for the same power.
+**Reasoning.**
+
+1. **Constant instantaneous power.** For three currents 120° apart, $p=v_ai_a+v_bi_b+v_ci_c=3VI\cos\phi$ with the $2\omega$ terms summing to zero. Single-phase power pulsates, which causes vibration in machines.
+2. **Rotating field.** Three windings 120° apart carry currents 120° apart and produce a constant-magnitude rotating mmf. This starts and drives motors without extra devices.
+3. **Less copper.** For the same power and voltage, a three-phase line needs 75 % of the conductor of a single-phase two-wire line (with the same losses), and the three-wire system carries three phases on three conductors.
 :::
 
 **Why do utilities penalise low power factor?**
 
 :::answer
-The same kW needs more current, so more kVA of plant, more loss and more voltage drop.
+**Reasoning with the equation.**
+$$I=\frac{P}{\sqrt3V_L\cos\phi}$$
+1. At fixed $P$ and $V$, current rises as $\cos\phi$ falls: halving pf doubles the current.
+2. Losses are $I^2R$, so they grow as $1/\cos^2\phi$. Voltage drop and the kVA of generators, transformers and lines also grow.
+3. The utility must provide this larger capacity but bills only kWh, so tariffs add a kVA-based demand charge or a low-pf penalty to push consumers to correct their pf.
 :::
 
 **Why is diversity factor never below 1?**
 
 :::answer
-The system peak cannot exceed the sum of individual peaks, which equals it only if all peak together.
+**Definition and reasoning.**
+$$\text{Diversity factor}=\frac{\sum\text{individual maximum demands}}{\text{maximum demand of the whole system}}$$
+1. The system's maximum demand is the peak of the **sum** of the loads at each instant: $\max_t\sum_iP_i(t)$.
+2. The sum of the individual peaks is $\sum_i\max_tP_i(t)$.
+3. For any $t$, $\sum_iP_i(t)\le\sum_i\max P_i$, so the numerator is never less than the denominator: diversity factor $\ge1$.
+4. It equals 1 only when every load peaks at the same instant. A higher value means the generating plant can be smaller than the sum of the consumers' peaks.
 :::
 
 **Why does per unit remove the transformer from the diagram?**
 
 :::answer
-With bases in the turns ratio, the referred impedance has the same pu value on both sides.
+**Reasoning.**
+
+1. Choose the voltage bases on the two sides of a transformer in the ratio of its turns, $V_{b1}/V_{b2}=N_1/N_2$, and the same $S_{base}$ everywhere.
+2. An impedance referred across the transformer changes by $(N_1/N_2)^2$, and so does the base impedance: $Z_{b1}=\left(\dfrac{N_1}{N_2}\right)^2Z_{b2}$.
+3. Hence $Z_{pu}=\dfrac{Z}{Z_b}$ is the same on both sides. The ideal transformer ratio becomes $1:1$ and can be dropped, leaving only the leakage impedance (in pu) in the diagram.
 :::

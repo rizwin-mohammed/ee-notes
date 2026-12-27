@@ -51,6 +51,29 @@ $\delta$ in electrical radians. With $\delta$ in electrical degrees: $\dfrac{H}{
 $J$ varies from 10³ to 10⁶ kg·m² and depends on the machine size. $H$ falls in a narrow band (about 2–10 s for steam and gas turbines, 2–4 s for hydro) whatever the size, so typical values can be used when data are missing. $H$ is also the number of seconds the machine could supply its rated power from its stored energy alone.
 :::
 
+### Which "P" is it? Pm, Pe, Pa and Ps are different things
+
+The swing equation looks the same everywhere, but the quantity on its right-hand side changes with the situation. There is only one equation; what changes is what you substitute for $P_e$.
+
+| Symbol | What it is | Value in a given problem |
+|---|---|---|
+| $P_m$ | **Mechanical** power from the turbine | A constant (governor is slow), set by the load before the disturbance |
+| $P_e$ | **Electrical** power delivered to the network | Depends on the angle: $P_e=P_{max}\sin\delta$ (healthy), reduced $P_{max}'\sin\delta$ (fault), or $0$ (solid 3φ fault at the terminals) |
+| $P_a=P_m-P_e$ | **Accelerating** power: the surplus that speeds the rotor up | Changes with time as $\delta$ moves |
+| $P_s=dP_e/d\delta$ | **Slope** of the power–angle curve at the operating point | A constant for a given $\delta_0$; used only for small swings |
+
+Everything starts from one equation: $\dfrac{2H}{\omega_s}\ddot\delta=P_a=P_m-P_e$. Here are the forms you meet, and what each is used for.
+
+1. **Large disturbance, healthy network (nonlinear):** $\ddot\delta=\dfrac{\omega_s}{2H}\left(P_m-P_{max}\sin\delta\right)$. Used in transient stability and step-by-step solutions.
+2. **During a solid fault at the machine terminals** ($P_e=0$, so $P_a=P_m$): $\ddot\delta=\dfrac{\omega_sP_m}{2H}$. **This is where $P_m\omega_s/2H$ appears.** It is constant, so $\delta=\delta_0+\dfrac{\omega_sP_m}{4H}t^2$, which gives the critical clearing time.
+3. **Small oscillation about $\delta_0$ (linearised):** $\Delta\ddot\delta=-\dfrac{\omega_sP_s}{2H}\Delta\delta$, with $P_s=P_{max}\cos\delta_0$. **This is where $\omega_n=\sqrt{\omega_sP_s/2H}$ appears.**
+
+**Why $P_m$ disappears in form 3.** Write $P_m-P_e=P_m-P_{e0}-P_s\Delta\delta$. At the operating point $P_m=P_{e0}$, so the first two terms cancel and only $-P_s\Delta\delta$ is left. So the natural frequency involves the slope $P_s$, not $P_m$.
+
+**Why $P_m$ stays in form 2.** With $P_e=0$ nothing cancels it, so the full $P_m$ accelerates the rotor.
+
+**How to decide in a problem.** Ask whether the swing is large or small. A fault or sudden step: use form 1 or 2 (equal-area, clearing time). A tiny disturbance and "natural frequency" or "stability": use form 3, with $P_s=P_{max}\cos\delta_0$, where $\delta_0$ comes from $P_m=P_{max}\sin\delta_0$.
+
 ### Equivalent inertia
 - Machines in one station that swing together (coherent): their kinetic energies add, $H_{eq}=\dfrac{\sum H_iG_i}{G_{base}}$.
 - Two groups swinging **against** each other: only the relative motion matters, so $M_{eq}=\dfrac{M_1M_2}{M_1+M_2}$ (like two resistors in parallel).

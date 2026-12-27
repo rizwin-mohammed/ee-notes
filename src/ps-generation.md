@@ -214,13 +214,21 @@ $$\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_
 **1.** Head 100 m, flow 50 m³/s, overall efficiency 85%. Find output.
 
 :::answer
-$9.81\times0.85\times50\times100=41.7$ MW.
+**Reference equation** (hydro power):
+$$P=\rho g\,Q\,H\,\eta\quad(\text{W})$$
+$\rho=1000$ kg/m³ water density, $g=9.81$ m/s², $Q$ flow (m³/s), $H$ net head (m), $\eta$ overall efficiency. **Why:** water of mass flow $\rho Q$ falling through $H$ loses potential energy at the rate $\rho QgH$; only the fraction $\eta$ becomes electrical power.
+
+1. $P=1000\times9.81\times50\times100\times0.85$.
+2. $=4.17\times10^7$ W $=$ **41.7 MW**.
 :::
 
 **2.** A plant with 40 MW maximum demand and 60% load factor: annual energy?
 
 :::answer
-$40\times0.6\times8760=210$ GWh.
+**Reference equation:**
+$$\text{Load factor}=\frac{\text{energy in a period}}{\text{max demand}\times\text{hours}}\ \Rightarrow\ E=\text{MD}\times\text{LF}\times\text{hours}$$
+1. $E=40\ \text{MW}\times0.6\times8760\ \text{h}=210\,240$ MWh.
+2. That is **210 GWh** per year (average load $=24$ MW).
 :::
 
 ## More worked numericals
@@ -228,19 +236,28 @@ $40\times0.6\times8760=210$ GWh.
 **A.** <span class="tag">PSC / KSEB</span> Practice. $Q_w=10$ m³/s, head 100 m, efficiency 0.85. Power.
 
 :::answer
-$9.81\times10\times100\times0.85=8338$ kW.
+**Reference equation:** $P=\rho gQH\eta$ (in kW: $P=9.81\,Q\,H\,\eta$ with $Q$ in m³/s and $H$ in m, since $\rho g=9.81$ kN/m³).
+
+1. $P=9.81\times10\times100\times0.85$.
+2. $=$ **8338 kW** $\approx$ 8.34 MW.
 :::
 
 **B.** <span class="tag">GATE</span> Practice (NAT). A station of 100 MW peak, load factor 0.6. Energy in a year.
 
 :::answer
-$60\times8760=525\,600$ MWh.
+**Reference equation:** annual energy $=$ peak demand × load factor × 8760 h.
+
+1. Average load $=100\times0.6=60$ MW.
+2. $E=60\times8760=$ **525 600 MWh** (525.6 GWh).
 :::
 
 **C.** <span class="tag">IES</span> Practice. Overall efficiency 30%, coal of 20 MJ/kg. Coal per kWh.
 
 :::answer
-$3.6/(0.3\times20)=0.6$ kg.
+**Reference equations:**
+$$1\ \text{kWh}=3.6\ \text{MJ},\qquad\eta=\frac{\text{electrical energy out}}{\text{heat energy in}}$$
+1. Heat needed for 1 kWh: $\dfrac{3.6}{0.30}=12$ MJ.
+2. Coal $=\dfrac{12\ \text{MJ}}{20\ \text{MJ/kg}}=$ **0.6 kg per kWh**.
 :::
 
 ## Further numericals
@@ -248,19 +265,35 @@ $3.6/(0.3\times20)=0.6$ kg.
 **P.** <span class="tag">GATE</span> Practice. Maximum demand 80 MW, average 48 MW, installed 100 MW. Load and capacity factors?
 
 :::answer
-0.6 and 0.48.
+**Reference equations:**
+$$\text{LF}=\frac{\text{average demand}}{\text{maximum demand}},\qquad\text{CF}=\frac{\text{average demand}}{\text{installed capacity}}$$
+1. LF $=\dfrac{48}{80}=$ **0.6**.
+2. CF $=\dfrac{48}{100}=$ **0.48**.
 :::
 
 **Q.** <span class="tag">PSC / KSEB</span> Practice. Wind turbine, rotor diameter 40 m, wind 10 m/s, air 1.2 kg/m³, $C_p=0.4$. Power?
 
 :::answer
-$\tfrac12(1.2)(1256.6)(1000)(0.4)=301.6$ kW.
+**Reference equations** (wind power):
+$$P=\tfrac12\rho Av^3C_p,\qquad A=\frac{\pi D^2}4$$
+**Why.** Kinetic energy of the air mass $m=\rho Av\,t$ passing in time $t$ is $\tfrac12mv^2$; per second that is $\tfrac12\rho Av^3$. The rotor can extract only the fraction $C_p$ (the Betz limit is $16/27=0.593$).
+
+1. $A=\dfrac{\pi\times40^2}{4}=1256.6$ m².
+2. $v^3=10^3=1000$.
+3. $P=0.5\times1.2\times1256.6\times1000\times0.4=301\,593$ W $=$ **301.6 kW**.
 :::
 
 **R.** <span class="tag">IES</span> Practice. Specific speed $N\sqrt P/H^{5/4}$ with $N=300$ rpm, $P=8100$ kW, $H=81$ m?
 
 :::answer
-$300\times90/243=111$: a Francis range.
+**Reference equation** (specific speed of a turbine, with $N$ in rpm, $P$ in kW, $H$ in m):
+$$N_s=\frac{N\sqrt P}{H^{5/4}}$$
+It is the speed of a geometrically similar turbine that gives 1 kW at 1 m head, and so classifies the turbine type.
+
+1. $\sqrt P=\sqrt{8100}=90$.
+2. $H^{5/4}=81^{1.25}=81\times81^{0.25}=81\times3=243$.
+3. $N_s=\dfrac{300\times90}{243}=$ **111**.
+4. Ranges: Pelton about 10 to 60, Francis about 60 to 300, Kaplan about 300 to 1000. So 111 is a **Francis** turbine.
 :::
 
 ## Interview questions
@@ -268,35 +301,59 @@ $300\times90/243=111$: a Francis range.
 **Why can a thermal plant not reach 100% efficiency even with no friction?**
 
 :::answer
-A heat engine must reject heat to a cold sink; the limit is $1-T_c/T_h$.
+**Reasoning with the equation.** The second law says a heat engine taking heat $Q_h$ at $T_h$ must reject some heat $Q_c$ at $T_c$ to a cold sink. The best possible (Carnot) efficiency is
+$$\eta_{max}=1-\frac{T_c}{T_h}$$
+1. Example: steam at 540 °C ($T_h=813$ K) and condenser at 35 °C ($T_c=308$ K): $\eta_{max}=1-\dfrac{308}{813}=62\%$.
+2. $\eta=100\%$ would need $T_c=0$ K or $T_h=\infty$, both impossible. Real plants reach about 40 % because of this limit plus friction, boiler and other losses.
 :::
 
 **Why is a Pelton runner not submerged?**
 
 :::answer
-It is an impulse turbine: the jet's kinetic energy turns it at atmospheric pressure, and water around the runner would only drag it.
+**Reasoning.**
+
+1. In an impulse turbine, the nozzle converts the whole available head into kinetic energy of a free jet at **atmospheric pressure** ($v=C_v\sqrt{2gH}$). The jet strikes the buckets, which turn at constant pressure.
+2. If the runner were submerged, water around it would act as a viscous fluid: the buckets would have to push water against drag, the free jet would be quenched and the energy transfer would no longer be by momentum change of a free jet.
+3. So the runner is kept in air, above the tail-race level, with the casing only guarding against splash. (A reaction turbine, such as Francis or Kaplan, runs full of water because the pressure drop occurs in the runner.)
 :::
 
 **Why is nuclear plant run at base load?**
 
 :::answer
-Its capital cost is high and fuel cost low, and xenon poisoning hampers fast changes.
+**Reasoning.**
+
+1. **Cost structure.** A nuclear station has very high capital cost (fixed, paid regardless of output) and a very low fuel cost per kWh. To spread the capital cost, it must generate as many kWh as possible, so it is run flat out as base load.
+2. **Xenon poisoning.** After a power decrease, xenon-135 (a strong neutron absorber) builds up for several hours because iodine-135 keeps decaying, and reactivity falls. Fast changes in power are therefore hard to follow.
+3. **Slow response and thermal stress.** Fuel and the steam system limit the rate of change in power.
+4. So fast-changing load is left to hydro, gas and pumped storage.
 :::
 
 **Why is a surge tank used?**
 
 :::answer
-It absorbs water-hammer and supplies water during sudden load changes.
+**Reasoning.**
+
+1. A long penstock holds a large mass of moving water. If the turbine gates close quickly, the water's momentum is stopped suddenly, and a pressure wave (**water hammer**) travels up the pipe. The pressure rise is $\Delta p=\rho a\Delta v$ ($a$ = wave speed, about 1000 m/s).
+2. A surge tank is an open tank connected at the end of the tunnel, near the turbine. It gives a free surface near the turbine, so the pressure wave reflects there and the long tunnel only sees slow level oscillations (a few minutes' period).
+3. On a sudden load increase it **supplies** water to the turbine while the long tunnel accelerates; on load rejection it **absorbs** the surplus.
 :::
 
 **Why does combined cycle raise efficiency?**
 
 :::answer
-The hot gas-turbine exhaust raises steam for a second turbine.
+**Reasoning with the equation.** A gas turbine (Brayton cycle, efficiency $\eta_g$) exhausts gas at 500 to 600 °C, much heat that would be wasted. A heat-recovery boiler uses it to raise steam for a steam turbine (Rankine, $\eta_s$ on the recovered heat). The overall efficiency is
+$$\eta_{cc}=\eta_g+(1-\eta_g)\,\eta_s$$
+1. Example: $\eta_g=0.38$, $\eta_s=0.30$: $\eta_{cc}=0.38+0.62\times0.30=0.57$.
+2. Both cycles run across a wide temperature range (high $T_h$ of the gas turbine, low $T_c$ of the steam condenser), so the combined plant approaches the Carnot limit more closely than either one alone. Real plants reach 55 to 60 %.
 :::
 
 **Why is a pumped-storage station useful though it loses energy?**
 
 :::answer
-It buys cheap off-peak energy and sells at the peak.
+**Reasoning with an example.**
+
+1. At night the system has surplus cheap base-load energy. The station pumps water uphill; at the peak it releases the water through the turbines.
+2. Round-trip efficiency is about 70 to 80 %, so for 1 kWh bought, 0.75 kWh is sold.
+3. Example: buying at 3 per kWh off-peak and selling at 8 per kWh at the peak gives $0.75\times8-3=3$ per kWh bought: a profit even after losses.
+4. Further benefits: thermal and nuclear plants can run steadily at high efficiency, the station starts in seconds, and it helps with frequency regulation and black start.
 :::

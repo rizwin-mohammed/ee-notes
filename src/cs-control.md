@@ -278,19 +278,46 @@ $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 **1.** $G=25/(s(s+6))$, unity feedback. Find $\zeta$, $\omega_n$, overshoot.
 
 :::answer
-$\omega_n=5$, $\zeta=0.6$, $M_p=9.5\%$.
+**Reference equations** (standard second-order system, unity feedback, $G=\dfrac{\omega_n^2}{s(s+2\zeta\omega_n)}$):
+$$\text{closed loop: }s^2+2\zeta\omega_ns+\omega_n^2=0,\qquad M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}\times100\%$$
+1. Closed-loop characteristic equation: $s(s+6)+25=s^2+6s+25=0$.
+2. Compare coefficients: $\omega_n^2=25\Rightarrow\omega_n=$ **5 rad/s**. $2\zeta\omega_n=6\Rightarrow\zeta=\dfrac{6}{10}=$ **0.6**.
+3. $\dfrac{\pi\zeta}{\sqrt{1-\zeta^2}}=\dfrac{\pi\times0.6}{0.8}=2.356$.
+4. $M_p=e^{-2.356}=0.0948=$ **9.5 %**.
 :::
 
 **2.** For what $K$ is $s^3+6s^2+8s+K=0$ stable?
 
 :::answer
-$0<K<48$. At 48 it oscillates at $\sqrt8$ rad/s.
+**Reference method** (Routh–Hurwitz): for $a_3s^3+a_2s^2+a_1s+a_0$, stable iff all coefficients are positive and $a_2a_1>a_3a_0$.
+
+| Row | | |
+|---|---|---|
+| $s^3$ | 1 | 8 |
+| $s^2$ | 6 | $K$ |
+| $s^1$ | $\dfrac{6\times8-K}{6}=\dfrac{48-K}{6}$ | 0 |
+| $s^0$ | $K$ | |
+
+1. First column all positive: $K>0$ and $\dfrac{48-K}6>0\Rightarrow K<48$.
+2. So $0<K<$ **48**.
+3. At $K=48$ the $s^1$ row is zero: the auxiliary equation $6s^2+48=0$ gives $s=\pm j\sqrt8=\pm j2.83$ rad/s: sustained oscillation at $\sqrt8$ rad/s.
 :::
 
 **3.** Unity feedback $G=K/[s(s+2)(s^2+2s+2)]$. $K$ for marginal stability? *(GATE 2014 Paper 2, reworded)*
 
 :::answer
-$s^4+4s^3+6s^2+4s+K$. Routh: third row $5,\ K$; next $(20-4K)/5=0$, so $K=5$.
+**Reference method:** the closed-loop characteristic equation is $1+G(s)=0$. Marginal stability: the first element of the $s^1$ row of the Routh array becomes zero.
+
+1. $s(s+2)(s^2+2s+2)=(s^2+2s)(s^2+2s+2)=s^4+2s^3+2s^2+2s^3+4s^2+4s=s^4+4s^3+6s^2+4s$.
+2. Characteristic equation: $s^4+4s^3+6s^2+4s+K=0$.
+3. Routh array:
+   - $s^4$: 1, 6, $K$
+   - $s^3$: 4, 4
+   - $s^2$: $\dfrac{4\times6-1\times4}{4}=5$, $K$
+   - $s^1$: $\dfrac{5\times4-4K}{5}=\dfrac{20-4K}{5}$
+   - $s^0$: $K$
+4. Marginal stability: $20-4K=0\Rightarrow K=$ **5**.
+5. The oscillation frequency from the $s^2$ row: $5s^2+5=0\Rightarrow s=\pm j1$ rad/s.
 :::
 
 ## Derivative (rate) feedback
@@ -330,13 +357,42 @@ $$T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad\Delta=1-\sum L_i+\sum L_iL_j-\dots$$
 <span class="tag">IES 2012</span> Find the range of K for stability: $s(s-1)(s^2+4s+20)+K(s+1)=0$.
 
 :::answer
-$s^4+3s^3+16s^2+(K-20)s+K$. Routh needs $-K^2+79K-1360>0$: $25.35<K<53.65$ (conditionally stable).
+**Reference method:** expand the characteristic equation $1+G(s)=0$ and apply the Routh test.
+
+1. $s(s-1)(s^2+4s+20)=(s^2-s)(s^2+4s+20)=s^4+4s^3+20s^2-s^3-4s^2-20s=s^4+3s^3+16s^2-20s$.
+2. Add $K(s+1)$: $s^4+3s^3+16s^2+(K-20)s+K=0$.
+3. Routh array:
+   - $s^4$: 1, 16, $K$
+   - $s^3$: 3, $K-20$
+   - $s^2$: $\dfrac{3\times16-(K-20)}{3}=\dfrac{68-K}{3}$, $K$
+   - $s^1$: $\dfrac{\frac{68-K}3(K-20)-3K}{\frac{68-K}3}=\dfrac{(68-K)(K-20)-9K}{68-K}$
+   - $s^0$: $K$
+4. Conditions: $K>0$; $68-K>0$; and the $s^1$ element $>0$: numerator $(68-K)(K-20)-9K=-K^2+79K-1360>0$.
+5. Roots of $K^2-79K+1360=0$: $K=\dfrac{79\pm\sqrt{6241-5440}}{2}=\dfrac{79\pm28.3}{2}$, so $25.35$ and $53.65$.
+6. The quadratic is positive between the roots: **25.35 < K < 53.65**. The system is **conditionally stable** (unstable for small and for large $K$), because the open loop has a right-half-plane pole at $s=1$.
 :::
 
 <span class="tag">IES 2012 · style</span> Take $G=10/s(s+2)$. Find $\zeta$ and ramp error; then derivative feedback for ζ = 0.8; then the gain that restores the error.
 
 :::answer
-$\zeta=0.316$, $e_{ss}=0.2$. $d=0.306$, $e_{ss}=0.506$. With gain $K$: $K=64$, $d=0.169$.
+**Reference equations:**
+$$\omega_n^2=\text{loop gain constant},\quad2\zeta\omega_n=\text{damping term},\quad K_v=\lim_{s\to0}sG(s),\quad e_{ss,ramp}=\frac1{K_v}$$
+Derivative (tachometer) feedback adds $ds$ to the feedback path, changing the characteristic equation to $s^2+(2+10d)s+10=0$.
+
+**(i) Original system.**
+
+1. $s^2+2s+10=0$: $\omega_n=\sqrt{10}=3.162$, $2\zeta\omega_n=2\Rightarrow\zeta=\dfrac{2}{2\times3.162}=$ **0.316**.
+2. $K_v=\lim sG=\dfrac{10}{2}=5$, so $e_{ss}=\dfrac15=$ **0.2**.
+
+**(ii) Derivative feedback for $\zeta=0.8$.**
+
+3. $2\zeta\omega_n=2\times0.8\times3.162=5.06=2+10d\Rightarrow d=$ **0.306**.
+4. $K_v=\dfrac{10}{2+10d}=\dfrac{10}{5.06}$, so $e_{ss}=\dfrac{2+10d}{10}=$ **0.506** (the error rises, the cost of damping).
+
+**(iii) Raise the forward gain to restore $e_{ss}=0.2$ with $\zeta=0.8$.** Let the forward gain constant be $K$ (it was 10): $\omega_n=\sqrt K$, $e_{ss}=\dfrac{2\zeta}{\omega_n}$.
+
+5. $0.2=\dfrac{2\times0.8}{\omega_n}\Rightarrow\omega_n=8$, so $K=\omega_n^2=$ **64** (6.4 times the original 10).
+6. $2\zeta\omega_n=12.8=2+Kd\Rightarrow d=\dfrac{10.8}{64}=$ **0.169**.
 :::
 
 ## More worked numericals
@@ -344,19 +400,37 @@ $\zeta=0.316$, $e_{ss}=0.2$. $d=0.306$, $e_{ss}=0.506$. With gain $K$: $K=64$, $
 **A.** <span class="tag">GATE</span> Practice (NAT). $G=1/s(s+1)$ with unity feedback has delay $e^{-sT}$ added. Largest $T$ for stability.
 
 :::answer
-$\omega_{gc}^2(\omega_{gc}^2+1)=1$ gives $\omega_{gc}=0.786$; $PM=90-38.17=51.83^\circ=0.905$ rad; $T_{max}=1.15$ s.
+**Reference method** (a delay $e^{-sT}$ has $\lvert\cdot\rvert=1$ and phase $-\omega T$; it reduces the phase margin by $\omega_{gc}T$). Stability limit: $PM=\omega_{gc}T$.
+
+1. Gain crossover: $\lvert G(j\omega)\rvert=\dfrac1{\omega\sqrt{\omega^2+1}}=1\Rightarrow\omega^2(\omega^2+1)=1$, i.e. $\omega^4+\omega^2-1=0$.
+2. $\omega^2=\dfrac{-1+\sqrt5}{2}=0.618$, so $\omega_{gc}=$ **0.786 rad/s**.
+3. Phase of $G$ at $\omega_{gc}$: $-90^\circ-\tan^{-1}0.786=-90^\circ-38.17^\circ=-128.17^\circ$. Phase margin $=180-128.17=51.83^\circ=0.9046$ rad.
+4. The delay adds $-\omega_{gc}T$ rad: stable while $\omega_{gc}T<0.9046$.
+5. $T_{max}=\dfrac{0.9046}{0.786}=$ **1.15 s**.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=[0,1]^T$. Find $K$ to place poles at $-4,-5$.
 
 :::answer
-Desired $s^2+9s+20$. $K=[20-2,\;9-3]=[18,\,6]$.
+**Reference equations** (state feedback $u=-Kx$, with $K=[k_1,\ k_2]$): the closed-loop matrix is $A-BK$, and its characteristic polynomial must equal the desired one.
+
+1. $A-BK=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}-\begin{bmatrix}0\\1\end{bmatrix}[k_1\ k_2]=\begin{bmatrix}0&1\\-2-k_1&-3-k_2\end{bmatrix}$.
+2. $\det(sI-(A-BK))=s^2+(3+k_2)s+(2+k_1)$.
+3. Desired poles $-4,-5$: $(s+4)(s+5)=s^2+9s+20$.
+4. $3+k_2=9\Rightarrow k_2=6$. $2+k_1=20\Rightarrow k_1=18$.
+5. $K=$ **[18, 6]**. (The system is controllable, which is why any poles can be placed.)
 :::
 
 **C.** <span class="tag">IES</span> Practice. Maximum phase of $(1+s)/(1+0.2s)$.
 
 :::answer
-$\sin\phi_m=0.8/1.2$, $\phi_m=41.8^\circ$ at $\omega=2.24$ rad/s.
+**Reference equations** (lead network $\dfrac{1+sT}{1+\alpha sT}$, $\alpha<1$):
+$$\sin\phi_m=\frac{1-\alpha}{1+\alpha},\qquad\omega_m=\frac{1}{T\sqrt\alpha}$$
+**Why.** $\phi(\omega)=\tan^{-1}\omega T-\tan^{-1}\alpha\omega T$. Setting $\dfrac{d\phi}{d\omega}=0$ gives $\omega_m^2=\dfrac1{\alpha T^2}$.
+
+1. $T=1$, $\alpha=0.2$.
+2. $\sin\phi_m=\dfrac{1-0.2}{1+0.2}=\dfrac{0.8}{1.2}=0.667$, so $\phi_m=$ **41.8°**.
+3. $\omega_m=\dfrac1{1\times\sqrt{0.2}}=\dfrac1{0.4472}=$ **2.24 rad/s**.
 :::
 
 ## Interview questions
@@ -364,17 +438,29 @@ $\sin\phi_m=0.8/1.2$, $\phi_m=41.8^\circ$ at $\omega=2.24$ rad/s.
 **What does a pole in the right half plane mean?**
 
 :::answer
-A term growing with time: the system is unstable.
+**Reasoning with the time response.** A pole at $s=p$ contributes a term $e^{pt}$ to the response.
+
+1. A pole in the right half plane has $\operatorname{Re}(p)>0$, so the term $e^{pt}$ **grows** without limit (or oscillates with growing amplitude for a complex pair).
+2. Any disturbance, however small, excites it: so the system is **unstable**.
+3. Stability needs all poles in the open left half plane; poles on the $j\omega$ axis are marginally stable (sustained oscillation).
 :::
 
 **Why is derivative action never used alone?**
 
 :::answer
-It responds only to change, so a constant error is ignored, and it amplifies noise.
+**Reasoning with the transfer function.** Pure derivative action is $u=K_d\dfrac{de}{dt}$, with transfer function $K_ds$.
+
+1. For a constant error $e=E$ the derivative is zero, so the controller produces no output however large the steady error is: it can not remove an offset.
+2. $\lvert K_dj\omega\rvert=K_d\omega$ increases with frequency: high-frequency measurement noise is amplified without limit.
+3. So derivative action is added to proportional (and integral) action (PD, PID) to anticipate the trend, usually with a filter, $\dfrac{K_ds}{1+sT_f}$, to limit the noise gain.
 :::
 
 **Why can a right-half-plane zero not be cancelled?**
 
 :::answer
-Cancelling it needs an unstable controller pole; any mismatch leaves a growing mode.
+**Reasoning.** A cancellation in the product $C(s)G(s)$ removes a factor from the transfer function, but not from the system itself.
+
+1. To cancel a right-half-plane zero at $s=z>0$, the controller would need a pole at the same place: itself an unstable pole $e^{zt}$.
+2. In the transfer function from reference to output the factor cancels, but the internal state still has the growing mode. Any small mismatch of parameters, or any disturbance entering elsewhere, excites it, and the signal inside the loop diverges.
+3. Only cancellations of left-half-plane poles and zeros are safe. A right-half-plane zero (non-minimum phase) places a fundamental limit on bandwidth, and the response first moves in the wrong direction.
 :::

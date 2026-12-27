@@ -349,25 +349,48 @@ Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$
 **1.** A 7 kHz tone sampled at 10 kHz appears at?
 
 :::answer
-3 kHz.
+**Reference equation** (aliasing): a tone of frequency $f$ sampled at $f_s$ appears at
+$$f_a=\lvert f-kf_s\rvert\ \ \text{for the integer }k\text{ that brings it into }\left[0,\tfrac{f_s}2\right]$$
+The Nyquist condition is $f_s>2f$; here $2f=14>10$ kHz, so aliasing occurs.
+
+1. $f=7$ kHz, $f_s=10$ kHz, so $\dfrac{f_s}2=5$ kHz.
+2. $7$ kHz is above 5 kHz. $k=1$: $\lvert7-10\rvert=$ **3 kHz**.
+3. The spectrum of the sampled signal repeats around multiples of $f_s$: the component at $7$ kHz and the one at $10-7=3$ kHz are indistinguishable once sampled.
 :::
 
 **2.** Multiplications for 1024-point DFT and FFT?
 
 :::answer
-1,048,576 and 5120.
+**Reference equations** (complex multiplications):
+$$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
+**Why.** The DFT $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$ has $N$ terms for each of $N$ outputs. The FFT splits it into $\log_2N$ stages, each with $N/2$ butterflies of one multiplication.
+
+1. $N=1024=2^{10}$.
+2. DFT: $1024^2=$ **1 048 576**.
+3. FFT: $\dfrac{1024}{2}\times10=512\times10=$ **5120**.
+4. Ratio $\approx205$: the FFT is about 200 times faster.
 :::
 
 **3.** Convolve $\{1,2,3\}$ with $\{1,1\}$.
 
 :::answer
-$\{1,3,5,3\}$.
+**Reference equation** (linear convolution): $y[n]=\sum_kx[k]h[n-k]$, of length $L_x+L_h-1=3+2-1=4$.
+
+1. $y[0]=x[0]h[0]=1\times1=1$.
+2. $y[1]=x[0]h[1]+x[1]h[0]=1+2=3$.
+3. $y[2]=x[1]h[1]+x[2]h[0]=2+3=5$.
+4. $y[3]=x[2]h[1]=3\times1=3$.
+5. $y=$ **{1, 3, 5, 3}**. (Check: the sum of outputs $=12=(1+2+3)(1+1)$ ✓.)
 :::
 
 **4.** $H(z)=1/(1-0.5z^{-1})$: impulse response and DC gain?
 
 :::answer
-$0.5^nu[n]$; DC gain 2.
+**Reference equations** (first-order IIR filter):
+$$H(z)=\frac1{1-az^{-1}}\ \Rightarrow\ h[n]=a^nu[n],\qquad\text{DC gain}=H(z)\big|_{z=1}$$
+1. $a=0.5$: $\dfrac{1}{1-0.5z^{-1}}=\sum_{n=0}^\infty0.5^nz^{-n}$, so $h[n]=$ **$0.5^nu[n]$**.
+2. DC gain: $H(1)=\dfrac1{1-0.5}=$ **2** (also $\sum h[n]=1+0.5+0.25+\ldots=2$ ✓).
+3. The pole at $z=0.5$ is inside the unit circle, so the filter is stable.
 :::
 
 ## Testing system properties
@@ -387,37 +410,71 @@ $0.5^nu[n]$; DC gain 2.
 **A.** <span class="tag">GATE</span> Practice (NAT). A 7 kHz tone is sampled at 10 kHz. Apparent frequency?
 
 :::answer
-$10-7=3$ kHz.
+**Reference equation** (aliasing): a tone of frequency $f$ sampled at $f_s$ appears at
+$$f_a=\lvert f-kf_s\rvert\ \ \text{for the integer }k\text{ that brings it into }\left[0,\tfrac{f_s}2\right]$$
+The Nyquist condition is $f_s>2f$; here $2f=14>10$ kHz, so aliasing occurs.
+
+1. $f=7$ kHz, $f_s=10$ kHz, so $\dfrac{f_s}2=5$ kHz.
+2. $7$ kHz is above 5 kHz. $k=1$: $\lvert7-10\rvert=$ **3 kHz**.
+3. The spectrum of the sampled signal repeats around multiples of $f_s$: the component at $7$ kHz and the one at $10-7=3$ kHz are indistinguishable once sampled.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. Linear convolution of $\{1,2,3\}$ and $\{1,1\}$; then 3-point circular convolution of $\{1,2,3\}$ and $\{1,1,0\}$.
 
 :::answer
-Linear $\{1,3,5,3\}$. Circular: the 4th term wraps to the first: $\{4,3,5\}$.
+**Reference equations:** linear convolution as in question 3; circular convolution of length $N=3$: wrap the part of the linear result beyond index $N-1$ back to the start: $y_c[n]=\sum_{m}y[n+mN]$.
+
+1. **Linear convolution:** $\{1,2,3\}*\{1,1\}=\{1,3,5,3\}$ (as before).
+2. **3-point circular convolution** of $\{1,2,3\}$ and $\{1,1,0\}$: the same arithmetic, but the 4th term (index 3) wraps to index 0.
+3. $y_c[0]=1+3=4$, $y_c[1]=3$, $y_c[2]=5$.
+4. $y_c=$ **{4, 3, 5}**. (Zero-padding both sequences to length $\ge4$ would give the linear result.)
 :::
 
 **C.** <span class="tag">IES</span> Practice (NAT). Energy of $e^{-2t}u(t)$.
 
 :::answer
-$\int_0^\infty e^{-4t}dt=0.25$.
+**Reference equation** (energy of a continuous-time signal):
+$$E=\int_{-\infty}^{\infty}\lvert x(t)\rvert^2dt$$
+1. $x(t)=e^{-2t}u(t)$, so $\lvert x\rvert^2=e^{-4t}$ for $t\ge0$.
+2. $E=\int_0^\infty e^{-4t}dt=\left[-\dfrac{e^{-4t}}4\right]_0^\infty=\dfrac14=$ **0.25**.
 :::
 
 **D.** <span class="tag">GATE</span> Practice (NAT). Multiplications for a 1024-point DFT and FFT.
 
 :::answer
-1 048 576 against $512\times10=5120$.
+**Reference equations** (complex multiplications):
+$$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
+**Why.** The DFT $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$ has $N$ terms for each of $N$ outputs. The FFT splits it into $\log_2N$ stages, each with $N/2$ butterflies of one multiplication.
+
+1. $N=1024=2^{10}$.
+2. DFT: $1024^2=$ **1 048 576**.
+3. FFT: $\dfrac{1024}{2}\times10=512\times10=$ **5120**.
+4. Ratio $\approx205$: the FFT is about 200 times faster.
 :::
 
 **E.** <span class="tag">GATE</span> Practice. $y[n]=0.5y[n-1]+x[n]$. DC gain and gain at $\Omega=\pi$.
 
 :::answer
-$1/(1-0.5)=2$ and $1/1.5=0.667$: a low-pass filter.
+**Reference equations** (difference equation $y[n]=ay[n-1]+x[n]$, $H(z)=\dfrac1{1-az^{-1}}$, frequency response $H(e^{j\Omega})$):
+
+- DC gain at $\Omega=0$: $z=e^{j0}=1$.
+- Gain at $\Omega=\pi$: $z=e^{j\pi}=-1$.
+
+1. $H(1)=\dfrac{1}{1-0.5}=$ **2**.
+2. $H(-1)=\dfrac1{1+0.5}=$ **0.667**.
+3. The gain falls from 2 at DC to 0.667 at the highest frequency: a **low-pass** filter.
 :::
 
 **F.** <span class="tag">ISRO</span> Practice. 4-point DFT of $\{1,0,-1,0\}$.
 
 :::answer
-$\{0,2,0,2\}$.
+**Reference equation** (N-point DFT): $X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-j2\pi kn/N}$. For $N=4$: $e^{-j2\pi kn/4}=(-j)^{kn}$.
+
+1. $x=\{1,0,-1,0\}$: only $x[0]=1$ and $x[2]=-1$ are non-zero.
+2. $X[k]=x[0]+x[2](-j)^{2k}=1-(-1)^k$.
+3. $k=0$: $1-1=0$. $k=1$: $1-(-1)=2$. $k=2$: $1-1=0$. $k=3$: $1-(-1)=2$.
+4. $X=$ **{0, 2, 0, 2}**.
+5. Check: $x[n]=\cos(\pi n/2)$, which has a frequency at bins $k=1$ and $k=3$ (a real cosine) ✓. Parseval: $\sum\lvert x\rvert^2=2$ and $\dfrac14\sum\lvert X\rvert^2=\dfrac{8}{4}=2$ ✓.
 :::
 
 ## Interview questions
@@ -425,29 +482,50 @@ $\{0,2,0,2\}$.
 **Why are FIR filters used when phase matters?**
 
 :::answer
-Symmetric coefficients give the same delay to all frequencies, so the waveform shape is preserved.
+**Reasoning with the phase response.** A filter delays each frequency component by the **group/phase delay** $\tau(\omega)=-\dfrac{d\theta}{d\omega}$.
+
+1. If the impulse response is symmetric, $h[n]=h[M-n]$, the frequency response is $H(e^{j\Omega})=e^{-j\Omega M/2}\times(\text{real amplitude function})$: the phase is exactly linear.
+2. So every frequency is delayed by the same $\dfrac M2$ samples, and the waveform shape is preserved, only delayed. Audio, data transmission and image processing need this.
+3. A causal IIR filter cannot have exactly linear phase, which is why FIR filters are used when phase matters (at the price of more coefficients).
 :::
 
 **Why is a causal ideal low-pass filter impossible?**
 
 :::answer
-Its impulse response is a sinc that extends to negative time: it would answer before the input arrives.
+**Reasoning with the impulse response.** An ideal low-pass filter has $H(j\omega)=1$ for $\lvert\omega\rvert<\omega_c$ and $0$ otherwise. Its inverse transform is
+$$h(t)=\frac{\sin\omega_ct}{\pi t}$$
+1. $h(t)$ is non-zero for $t<0$ (it extends to $-\infty$, with the main lobe at $t=0$).
+2. A causal system needs $h(t)=0$ for $t<0$: the output cannot start before the input.
+3. The ideal filter would produce an output before the input arrives. Real filters approximate it with a finite transition band, and with a delay (e.g. FIR filters with a delayed, truncated sinc).
 :::
 
 **Why do periodic signals have line spectra?**
 
 :::answer
-Only frequencies that repeat in the same period can be present: multiples of $1/T_0$.
+**Reasoning with the Fourier series.** For a signal of period $T_0$, $x(t+T_0)=x(t)$.
+
+1. $e^{j\omega t}$ repeats after $T_0$ only if $e^{j\omega T_0}=1$, i.e. $\omega=k\dfrac{2\pi}{T_0}$ ($k$ an integer).
+2. So the signal is a sum of **harmonics** of the fundamental, $x(t)=\sum c_ke^{jk\omega_0t}$, with $\omega_0=\dfrac{2\pi}{T_0}$.
+3. In the frequency domain the energy sits on discrete lines at $k\omega_0$; the Fourier transform consists of impulses $2\pi c_k\delta(\omega-k\omega_0)$. A non-periodic signal has a continuous spectrum (the limit $T_0\to\infty$).
 :::
 
 **Why does truncating a signal smear its spectrum?**
 
 :::answer
-Truncation multiplies by a window, which convolves the spectrum with the window's transform (leakage).
+**Reasoning with the convolution theorem.** A finite-length record is the signal multiplied by a window $w(t)$ (1 inside, 0 outside).
+
+1. Multiplication in time is convolution in frequency: $X_w(f)=X(f)*W(f)$.
+2. For a rectangular window, $W(f)$ is a sinc with a main lobe of width $\dfrac{2}{T_w}$ and side lobes of $-13$ dB. A single line therefore spreads into a main lobe (loss of resolution) and side lobes (**leakage**).
+3. Leakage is worst when the window does not hold an integer number of periods. Tapered windows (Hann, Hamming) lower the side lobes, at the price of a wider main lobe.
 :::
 
 **Why can an FIR filter have exactly linear phase?**
 
 :::answer
-Symmetric coefficients delay every frequency by the same half-length.
+**Reasoning with symmetry.** For a symmetric FIR filter of length $M+1$ ($h[n]=h[M-n]$), pair up the terms:
+
+$$H(e^{j\Omega})=\sum_{n=0}^Mh[n]e^{-j\Omega n}=e^{-j\Omega M/2}\sum_{n=0}^{M}h[n]e^{-j\Omega(n-M/2)}$$
+1. Pairing $n$ with $M-n$ gives $2h[n]\cos\Omega\left(n-\dfrac M2\right)$, a real quantity.
+2. So $H=e^{-j\Omega M/2}A(\Omega)$ with $A$ real: the phase is exactly $-\dfrac M2\Omega$, linear in $\Omega$.
+3. The delay is $\dfrac M2$ samples for all frequencies (an integer if $M$ is even, a half-sample if $M$ is odd). An anti-symmetric filter also gives linear phase (with a constant $90^\circ$ shift).
 :::

@@ -142,55 +142,112 @@ Delta connection needs one third of the capacitance, though each capacitor must 
 **1.** <span class="tag">IES 2012</span> A 440 V motor at 0.8 pf takes 25 kW, measured by two wattmeters. Find the readings.
 
 :::answer
-$W_1+W_2=25$, $W_1-W_2=25\tan36.87^\circ/\sqrt3=10.83$. So 17.9 kW and 7.1 kW.
+**Reference equations** (two-wattmeter method, balanced load, lagging):
+$$W_1+W_2=P,\qquad W_1-W_2=\frac{Q}{\sqrt3}=\frac{P\tan\phi}{\sqrt3}$$
+**Why.** $W_1=V_LI_L\cos(30^\circ-\phi)$, $W_2=V_LI_L\cos(30^\circ+\phi)$; the sum is $\sqrt3V_LI_L\cos\phi=P$ and the difference is $V_LI_L\sin\phi=Q/\sqrt3$.
+
+1. $\cos\phi=0.8$, so $\phi=36.87^\circ$, $\tan\phi=0.75$.
+2. $W_1+W_2=25$ kW.
+3. $W_1-W_2=\dfrac{25\times0.75}{\sqrt3}=\dfrac{18.75}{1.732}=10.83$ kW.
+4. $W_1=\dfrac{25+10.83}{2}=$ **17.9 kW**, $W_2=\dfrac{25-10.83}{2}=$ **7.1 kW**.
 :::
 
 **2.** <span class="tag">GATE</span> Practice (NAT). $8+j6$ Ω per phase on 400 V. Power in delta and in star?
 
 :::answer
-Delta: $I_{ph}=40$ A, $I_L=69.3$ A, $P=38.4$ kW. Star: 23.1 A, $P=12.8$ kW.
+**Reference equations** ($Z_{ph}=8+j6$, $\lvert Z\rvert=10$ Ω, $R=8$ Ω, $V_L=400$ V):
+
+- Delta: $V_{ph}=V_L$, $I_{ph}=\dfrac{V_{ph}}{\lvert Z\rvert}$, $I_L=\sqrt3I_{ph}$, $P=3I_{ph}^2R$.
+- Star: $V_{ph}=\dfrac{V_L}{\sqrt3}$, $I_L=I_{ph}$, $P=3I_{ph}^2R$.
+
+**Delta.**
+
+1. $I_{ph}=\dfrac{400}{10}=40$ A, $I_L=1.732\times40=69.3$ A.
+2. $P=3\times40^2\times8=$ **38 400 W (38.4 kW)**.
+
+**Star.**
+
+3. $V_{ph}=\dfrac{400}{1.732}=230.9$ V, $I_{ph}=I_L=\dfrac{230.9}{10}=23.1$ A.
+4. $P=3\times23.1^2\times8=$ **12 800 W (12.8 kW)**.
+5. Delta power is three times the star power for the same load impedance.
 :::
 
 **3.** <span class="tag">GATE</span> Practice. Delta on 400 V: 40 Ω across ab, 80 Ω across bc, ca open. Line currents?
 
 :::answer
-$I_{ab}=10\angle0$, $I_{bc}=5\angle-120^\circ$. $I_a=10$ A, $I_b=13.23$ A, $I_c=5$ A.
+**Reference equations** (delta, line current = difference of phase currents; $V_{ab}$ as reference, phase sequence $abc$):
+$$I_a=I_{ab}-I_{ca},\quad I_b=I_{bc}-I_{ab},\quad I_c=I_{ca}-I_{bc}$$
+1. $I_{ab}=\dfrac{400\angle0^\circ}{40}=10\angle0^\circ$ A. $I_{bc}=\dfrac{400\angle-120^\circ}{80}=5\angle-120^\circ=-2.5-j4.33$ A. $I_{ca}=0$ (open).
+2. $I_a=10-0=$ **10 A**.
+3. $I_b=I_{bc}-I_{ab}=(-2.5-j4.33)-10=-12.5-j4.33$, magnitude $\sqrt{156.25+18.75}=$ **13.23 A**.
+4. $I_c=0-I_{bc}=2.5+j4.33$, magnitude **5 A**.
+5. Check: $I_a+I_b+I_c=10-12.5+2.5+j(-4.33+4.33)=0$ ✓.
 :::
 
 **4.** <span class="tag">PSC / KSEB</span> Practice. Four-wire, 230 V per phase, resistive loads 10, 5 and 2 A. Neutral current?
 
 :::answer
-$10+5a^2+2a=6.5-j2.60$; magnitude 7.0 A.
+**Reference equation** (four-wire star, neutral current is the phasor sum of the line currents):
+$$\vec I_N=\vec I_a+\vec I_b+\vec I_c,\qquad\vec I_b=I_b\angle-120^\circ=a^2I_b,\ \ \vec I_c=I_c\angle+120^\circ=aI_c$$
+Resistive loads, so each current is in phase with its own phase voltage.
+
+1. $\vec I_a=10$, $\vec I_b=5(-0.5-j0.866)=-2.5-j4.33$, $\vec I_c=2(-0.5+j0.866)=-1+j1.732$.
+2. $\vec I_N=10-2.5-1+j(-4.33+1.732)=6.5-j2.60$ A.
+3. $\lvert I_N\rvert=\sqrt{6.5^2+2.6^2}=\sqrt{42.25+6.76}=\sqrt{49.0}=$ **7.0 A**.
 :::
 
 **5.** <span class="tag">GATE</span> Practice. 230 V per phase, star of 10, 20, 20 Ω, no neutral. Phase voltages of the load?
 
 :::answer
-$V_{nN}=230\times0.05/0.2=57.5$ V along $E_a$. $V_{an}=172.5$ V; $V_{bn}=V_{cn}=263.5$ V.
+**Reference equation** (unbalanced star load without neutral; Millman's theorem for the neutral shift $V_{nN}$ of the load star point $n$ from the source neutral $N$):
+$$V_{nN}=\frac{E_aY_a+E_bY_b+E_cY_c}{Y_a+Y_b+Y_c}$$
+1. $Y_a=\dfrac1{10}=0.1$ S, $Y_b=Y_c=\dfrac1{20}=0.05$ S, so $\Sigma Y=0.2$ S.
+2. $E_a=230$, $E_b=230a^2$, $E_c=230a$. $\Sigma EY=230\,(0.1+0.05a^2+0.05a)=230\,(0.1+0.05(a^2+a))=230\,(0.1-0.05)=11.5$.
+3. $V_{nN}=\dfrac{11.5}{0.2}=57.5$ V, in phase with $E_a$.
+4. $V_{an}=E_a-V_{nN}=230-57.5=$ **172.5 V**.
+5. $V_{bn}=E_b-V_{nN}=230(-0.5-j0.866)-57.5=-172.5-j199.2$, magnitude $\sqrt{172.5^2+199.2^2}=$ **263.5 V**, and $V_{cn}$ the same.
+6. The lightly loaded phases (20 Ω) get the higher voltage: the lamps in them can burn out.
 :::
 
 **6.** <span class="tag">IES</span> Practice. In the phase-sequence indicator find $V_{nN}/E$.
 
 :::answer
-$(j+a^2+a)/(2+j)=(-1+j)/(2+j)=-0.2+j0.6$.
+**Reference equation** (phase sequence indicator: a capacitor in phase $a$ and two equal lamps in $b$ and $c$, with $R=\dfrac1{\omega C}$). In admittance units where $Y_a=j$ (capacitor) and $Y_b=Y_c=1$ (lamps):
+$$\frac{V_{nN}}{E}=\frac{Y_a+Y_ba^2+Y_ca}{Y_a+Y_b+Y_c}$$
+1. Numerator: $j+a^2+a=j-1$ (using $a+a^2=-1$).
+2. Denominator: $j+1+1=2+j$.
+3. $\dfrac{V_{nN}}{E}=\dfrac{-1+j}{2+j}=\dfrac{(-1+j)(2-j)}{(2+j)(2-j)}=\dfrac{-2+j+2j-j^2}{5}=\dfrac{-1+3j}{5}=$ **−0.2 + j0.6**.
+4. The lamp in phase $b$ then has $V_{bn}=Ea^2-V_{nN}$, whose magnitude is larger than that of the lamp in phase $c$ (for sequence $abc$), so the brighter lamp tells the sequence.
 :::
 
 **7.** <span class="tag">GATE</span> Practice (NAT). Readings are 8 kW and 4 kW. Power factor?
 
 :::answer
-$\tan\phi=\sqrt3\times4/12=0.577$, pf 0.866.
+**Reference equation** (two-wattmeter method):
+$$\tan\phi=\sqrt3\,\frac{W_1-W_2}{W_1+W_2}$$
+1. $W_1+W_2=12$ kW, $W_1-W_2=4$ kW.
+2. $\tan\phi=\sqrt3\times\dfrac{4}{12}=0.5774$, so $\phi=30^\circ$.
+3. pf $=\cos30^\circ=$ **0.866** (lagging if the larger reading is on the leading-phase wattmeter side, i.e. for an inductive load).
 :::
 
 **8.** <span class="tag">ISRO</span> Practice. The single wattmeter for reactive power reads 2 kW. $Q$?
 
 :::answer
-3.46 kvar.
+**Reference equation** (one wattmeter for $Q$: connect its current coil in one line, e.g. $a$, and its pressure coil across the other two lines, $b$ and $c$; it reads $V_{bc}I_a\cos(90^\circ-\phi)=V_LI_L\sin\phi$):
+$$Q_{3\phi}=\sqrt3\times W$$
+1. $W=V_LI_L\sin\phi=2$ kW.
+2. $Q=\sqrt3V_LI_L\sin\phi=\sqrt3\times2=$ **3.46 kvar**.
 :::
 
 **9.** <span class="tag">PSC / KSEB</span> Practice. 20 kW at 0.7 pf lagging on 400 V, 50 Hz is corrected to 0.95. Capacitance per phase in delta?
 
 :::answer
-$Q_C=20(1.020-0.329)=13.83$ kvar; $C_\Delta=13830/(3\times314.16\times400^2)=91.7$ µF.
+**Reference equations:**
+$$Q_C=P(\tan\phi_1-\tan\phi_2),\qquad C_\Delta=\frac{Q_C}{3\,\omega\,V_L^2}\quad(\text{delta bank: each capacitor sees }V_L)$$
+1. $\cos\phi_1=0.7$: $\phi_1=45.57^\circ$, $\tan\phi_1=1.0202$. $\cos\phi_2=0.95$: $\phi_2=18.19^\circ$, $\tan\phi_2=0.3287$.
+2. $Q_C=20\times(1.0202-0.3287)=20\times0.6915=$ **13.83 kvar**.
+3. $\omega=2\pi\times50=314.16$ rad/s.
+4. $C_\Delta=\dfrac{13\,830}{3\times314.16\times400^2}=\dfrac{13830}{1.508\times10^8}=$ **91.7 μF** per phase. (In star it would need 3 times as much: $275\ \mu$F.)
 :::
 
 ## Concept questions
@@ -198,23 +255,38 @@ $Q_C=20(1.020-0.329)=13.83$ kvar; $C_\Delta=13830/(3\times314.16\times400^2)=91.
 **Why is the neutral current zero in a balanced load but not with harmonics?**
 
 :::answer
-Fundamentals are 120° apart and cancel. Triplen harmonics of the three phases are in phase and add.
+**Reasoning with phasors.**
+
+1. For the fundamental, the three phase currents are equal in magnitude and 120° apart: $I(1+a^2+a)=0$, so $I_N=0$ in a balanced load.
+2. For the $h$th harmonic, the phase shift of each phase is $h\times120^\circ$. For triplen harmonics ($h=3,9,15$) this is a multiple of $360^\circ$, so the three phase currents are **in phase**.
+3. They add: $I_N=3I_h$. A 3rd-harmonic content of 30 % in each phase gives a neutral current of $0.9$ times the phase current, so neutrals in computer or lighting circuits can be overloaded.
 :::
 
 **Why do two wattmeters work for unbalanced loads?**
 
 :::answer
-With three wires $i_c=-(i_a+i_b)$, so $v_ai_a+v_bi_b+v_ci_c=v_{ac}i_a+v_{bc}i_b$.
+**Reasoning (Blondel's theorem).** In a three-wire system $i_a+i_b+i_c=0$, so $i_c=-(i_a+i_b)$. The instantaneous power is
+$$p=v_ai_a+v_bi_b+v_ci_c=v_ai_a+v_bi_b-v_c(i_a+i_b)=(v_a-v_c)\,i_a+(v_b-v_c)\,i_b=v_{ac}i_a+v_{bc}i_b$$
+1. The two terms are exactly what two wattmeters read: one with current coil in line $a$ and pressure coil across $a$–$c$, the other in line $b$ across $b$–$c$.
+2. No assumption of balance was used, so the sum of the two readings is the total power for any load (and any waveform) on a three-wire system.
 :::
 
 **Why does the sequence of phases matter?**
 
 :::answer
-It sets the direction of the rotating field and hence of motor rotation, and must match for paralleling.
+**Reasoning.**
+
+1. The sequence $abc$ or $acb$ fixes the direction of the rotating magnetic field of a three-phase machine. Interchanging two lines reverses it, and a motor runs backwards (dangerous for cranes, lifts, pumps).
+2. When paralleling alternators or connecting a plant to a grid, the phase sequence must match; otherwise the machines would be $120^\circ$ out of step at different moments (large currents).
+3. A phase-sequence indicator or a synchroscope is therefore used before connecting.
 :::
 
 **Why is a neutral not fused?**
 
 :::answer
-If it opens, the star point shifts and lightly loaded phases see overvoltage.
+**Reasoning with Millman's equation.**
+
+1. In a four-wire star, the neutral holds the load star point at the source neutral: $V_{nN}=0$ whatever the imbalance, so each load has its rated phase voltage.
+2. If a fuse in the neutral blows (or a connection opens), the system becomes a three-wire star: $V_{nN}=\dfrac{\sum E_kY_k}{\sum Y_k}\ne0$ when the loads are unequal.
+3. The star point shifts towards the heavily loaded phase, so lightly loaded phases get a voltage up to $\sqrt3$ times normal. This overvoltage can destroy equipment, so the neutral must never be fused or switched alone (and a solid neutral connection is used at the earth).
 :::

@@ -159,57 +159,102 @@ Every square matrix satisfies its own characteristic equation: if $p(\lambda)=\l
 **1.** <span class="tag">GATE</span> Practice (NAT). For what $k$ does $x+y+z=6$, $x+2y+3z=14$, $x+4y+kz=36$ fail to have a unique solution, and what happens then?
 
 :::answer
-Determinant: $(2k-12)-(k-3)+(4-2)=k-7$. So $k=7$. Subtract equation 1 from the others: $y+2z=8$ and $3y+6z=30$, that is $y+2z=10$. These contradict, so **no solution**.
+**Reference tests** (system $A\mathbf x=\mathbf b$, $A$ square): a unique solution exists iff $\det A\ne0$. If $\det A=0$, compare the rank of $A$ with the rank of the augmented matrix $[A\,|\,\mathbf b]$: equal gives infinitely many solutions; unequal gives none.
+
+1. $\det\begin{bmatrix}1&1&1\\1&2&3\\1&4&k\end{bmatrix}=1(2k-12)-1(k-3)+1(4-2)=2k-12-k+3+2=k-7$.
+2. Not unique when $k-7=0$, i.e. **$k=7$**.
+3. For $k=7$: subtract equation 1 from equations 2 and 3: $y+2z=8$ and $3y+6z=30$, i.e. $y+2z=10$.
+4. $y+2z=8$ and $y+2z=10$ contradict: ranks differ (2 and 3), so **no solution**. (Had the right side been 8, it would have had infinitely many.)
 :::
 
 **2.** <span class="tag">GATE</span> Practice (NAT). Find the eigenvalues and eigenvectors of $\begin{bmatrix}4&1\\2&3\end{bmatrix}$.
 
 :::answer
-$\lambda^2-7\lambda+10=0$: $\lambda=2,5$. For 2: $2x+y=0$, $v=(1,-2)$. For 5: $-x+y=0$, $v=(1,1)$.
+**Reference equations:** eigenvalues satisfy $\det(A-\lambda I)=0$, i.e. $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$; each eigenvector solves $(A-\lambda I)\mathbf v=0$.
+
+1. $\operatorname{tr}A=4+3=7$, $\det A=12-2=10$.
+2. $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\Rightarrow\lambda=$ **2, 5**.
+3. $\lambda=2$: $(A-2I)=\begin{bmatrix}2&1\\2&1\end{bmatrix}$, so $2x+y=0$, $\mathbf v=$ **$(1,-2)^T$**.
+4. $\lambda=5$: $\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$, so $-x+y=0$, $\mathbf v=$ **$(1,1)^T$**.
+5. Check: $A(1,1)^T=(5,5)^T=5(1,1)^T$ ✓.
 :::
 
 **3.** <span class="tag">IES</span> Practice. Use Cayley–Hamilton to find the inverse of the same matrix.
 
 :::answer
-$A^2-7A+10I=0$ gives $A^{-1}=(7I-A)/10=\begin{bmatrix}0.3&-0.1\\-0.2&0.4\end{bmatrix}$.
+**Reference theorem** (Cayley–Hamilton): a matrix satisfies its own characteristic equation.
+
+1. From question 2: $\lambda^2-7\lambda+10=0$, so $A^2-7A+10I=0$.
+2. Multiply by $A^{-1}$: $A-7I+10A^{-1}=0\Rightarrow A^{-1}=\dfrac{7I-A}{10}$.
+3. $7I-A=\begin{bmatrix}3&-1\\-2&4\end{bmatrix}$.
+4. $A^{-1}=$ **$\begin{bmatrix}0.3&-0.1\\-0.2&0.4\end{bmatrix}$**.
+5. Check: $AA^{-1}$, first row: $4(0.3)+1(-0.2)=1$ and $4(-0.1)+1(0.4)=0$ ✓.
 :::
 
 **4.** <span class="tag">GATE</span> Practice (NAT). For $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$ find $A^{10}$'s trace.
 
 :::answer
-$\lambda=-1,-2$. Trace of $A^{10}=(-1)^{10}+(-2)^{10}=1025$.
+**Reference property:** the eigenvalues of $A^k$ are $\lambda^k$, and the trace is the sum of the eigenvalues.
+
+1. $\det(A-\lambda I)=\lambda(\lambda+3)+2=\lambda^2+3\lambda+2=0\Rightarrow\lambda=-1,-2$.
+2. $\operatorname{tr}A^{10}=(-1)^{10}+(-2)^{10}=1+1024=$ **1025**.
 :::
 
 **5.** <span class="tag">GATE</span> Practice (NAT). Find $e^{At}$ for the same $A$.
 
 :::answer
-$e^{\lambda t}=\alpha_0+\alpha_1\lambda$: $\alpha_1=e^{-t}-e^{-2t}$, $\alpha_0=2e^{-t}-e^{-2t}$.
+**Reference method** (Cayley–Hamilton form of the matrix exponential): for a $2\times2$ matrix, $e^{At}=\alpha_0I+\alpha_1A$, where $e^{\lambda t}=\alpha_0+\alpha_1\lambda$ holds for each eigenvalue.
+
+1. $\lambda=-1$: $e^{-t}=\alpha_0-\alpha_1$. $\lambda=-2$: $e^{-2t}=\alpha_0-2\alpha_1$.
+2. Subtract: $\alpha_1=e^{-t}-e^{-2t}$. Then $\alpha_0=e^{-t}+\alpha_1=2e^{-t}-e^{-2t}$.
+3. $\alpha_0I+\alpha_1A=\begin{bmatrix}\alpha_0&\alpha_1\\-2\alpha_1&\alpha_0-3\alpha_1\end{bmatrix}$.
+4. Entries: $\alpha_0-3\alpha_1=-e^{-t}+2e^{-2t}$; $-2\alpha_1=-2e^{-t}+2e^{-2t}$.
 $$e^{At}=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}$$
-At $t=0$ it is $I$, as it must be.
+5. Check: $t=0$ gives $I$ ✓; and the derivative at $t=0$ gives $\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=A$ ✓.
 :::
 
 **6.** <span class="tag">PSC / KSEB</span> Practice. Find the rank of $\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}$.
 
 :::answer
-Row 2 is twice row 1; rows 1 and 3 are not proportional. Rank **2**, so one eigenvalue is 0.
+**Reference definition:** the rank is the number of linearly independent rows (equivalently columns); eigenvalue zero exists iff $\det A=0$ (rank $<n$).
+
+1. $R_2=2R_1$: dependent.
+2. $R_1=(1,2,3)$ and $R_3=(1,1,1)$ are not proportional: independent.
+3. Rank **2**.
+4. $\det A=0$, so one eigenvalue is 0. (Check: the determinant, expanding along row 3, is $1(12-12)-1(6-6)+1(6-4\cdot...)$; easier: a zero row appears after $R_2-2R_1$.)4. Check: $R_2-2R_1$ gives a row of zeros, so $\det A=0$ ✓.
 :::
 
 **7.** <span class="tag">GATE</span> Practice (MSQ). $A$ is a real $3\times3$ matrix with eigenvalues $1,2,3$. Which are true? (a) $\lvert A\rvert=6$ (b) $\lvert\operatorname{adj}A\rvert=36$ (c) $\lvert 2A\rvert=12$ (d) trace of $A^{-1}=11/6$.
 
 :::answer
-(a), (b), (d). $\lvert\operatorname{adj}A\rvert=6^2=36$; $\lvert2A\rvert=2^3\times6=48$, so (c) is false; $1+\tfrac12+\tfrac13=\tfrac{11}6$.
+**Reference properties** (for an $n\times n$ matrix $A$ with eigenvalues $\lambda_i$):
+$$\lvert A\rvert=\prod\lambda_i,\quad\lvert\operatorname{adj}A\rvert=\lvert A\rvert^{n-1},\quad\lvert cA\rvert=c^n\lvert A\rvert,\quad\operatorname{tr}A^{-1}=\sum\frac1{\lambda_i}$$
+1. (a) $\lvert A\rvert=1\times2\times3=6$: **true**.
+2. (b) $\lvert\operatorname{adj}A\rvert=6^{3-1}=36$: **true**.
+3. (c) $\lvert2A\rvert=2^3\times6=48\ne12$: **false**.
+4. (d) $\operatorname{tr}A^{-1}=1+\dfrac12+\dfrac13=\dfrac{11}6$: **true**.
+5. Answer: **(a), (b), (d)**.
 :::
 
 **8.** <span class="tag">ISRO</span> Practice. Is $Q=2x^2+2xy+2y^2$ positive definite?
 
 :::answer
-$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$; minors $2>0$, $3>0$. Yes; $\lambda=1,3$.
+**Reference tests** (symmetric $A$, form $\mathbf x^TA\mathbf x$): positive definite iff all leading principal minors are positive, or all eigenvalues are positive.
+
+1. $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ (off-diagonal entries are half the $xy$ coefficient: $2xy\to1$).
+2. Minors: $2>0$; $\det=4-1=3>0$.
+3. Eigenvalues: $\lambda^2-4\lambda+3=0\Rightarrow\lambda=1,3$, both positive.
+4. **Yes, positive definite**.
 :::
 
 **9.** <span class="tag">GATE</span> Practice (NAT). $u=(1,2,3)^T$, $v=(4,5,6)^T$. Eigenvalues of $uv^T$?
 
 :::answer
-Rank 1: $0,0$ and $v^Tu=32$.
+**Reference reasoning:** $uv^T$ is an outer product, a matrix of rank 1, so it has $n-1=2$ zero eigenvalues; the trace is the sum of eigenvalues.
+
+1. $\operatorname{tr}(uv^T)=v^Tu=4+10+18=32$.
+2. The non-zero eigenvalue is 32, with eigenvector $u$: $(uv^T)u=u(v^Tu)=32u$.
+3. Eigenvalues: **0, 0, 32**.
 :::
 
 ## Concept questions
@@ -217,23 +262,39 @@ Rank 1: $0,0$ and $v^Tu=32$.
 **Why does a zero determinant mean no inverse?**
 
 :::answer
-The transformation squashes space into fewer dimensions. Different inputs give the same output, so it cannot be undone.
+**Reasoning with the geometry.** $\det A$ is the factor by which the transformation $\mathbf y=A\mathbf x$ scales volumes.
+
+1. $\det=0$ means the volume of the image is zero: space is flattened onto a plane or line (rank $<n$).
+2. Then many different inputs (a whole line of them) give the same output, and $A\mathbf x=\mathbf b$ may have no solution or infinitely many.
+3. A map that merges points cannot be reversed, so $A^{-1}$ does not exist; also $A^{-1}=\operatorname{adj}A/\det A$ would divide by zero.
 :::
 
 **Why are eigenvalues important in state-space control?**
 
 :::answer
-Each gives a natural mode $e^{\lambda t}$. Stability needs every real part negative.
+**Reasoning with the state equation** $\dot{\mathbf x}=A\mathbf x$.
+
+1. In coordinates along the eigenvectors, $\mathbf x=\sum c_i\mathbf v_ie^{\lambda_it}$: each eigenvalue gives a natural mode.
+2. $e^{\lambda t}$ decays only if $\operatorname{Re}\lambda<0$, so the system is asymptotically stable iff every eigenvalue is in the left half plane. The eigenvalues are the poles of the transfer function.
+3. State feedback $u=-Kx$ moves them to $\det(sI-A+BK)$ roots: pole placement (question B, control).
 :::
 
 **Why can a real rotation matrix have complex eigenvalues?**
 
 :::answer
-A rotation turns every real direction, so no real vector keeps its direction. The pair $e^{\pm j\theta}$ records the angle.
+**Reasoning with the algebra.** $R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$.
+
+1. $\det(R-\lambda I)=(\cos\theta-\lambda)^2+\sin^2\theta=0\Rightarrow\lambda=\cos\theta\pm j\sin\theta=e^{\pm j\theta}$.
+2. A real eigenvector would be a direction kept (only scaled) by the turn; for $\theta\ne0,\pi$ none exists. The eigenvectors $(1,\mp j)^T$ are complex.
+3. $\lvert\lambda\rvert=1$ (no stretching) and $\arg\lambda=\pm\theta$ records the angle.
 :::
 
 **Why is $Y_{bus}$ singular without any shunt path?**
 
 :::answer
-Raising all bus voltages together drives no current, so $(1,\dots,1)^T$ is an eigenvector with eigenvalue 0.
+**Reasoning with the nodal equation** $\mathbf I=Y_{bus}\mathbf V$.
+
+1. Each row of $Y_{bus}$ sums to the shunt admittance at that bus (the off-diagonal terms are the negative of the line admittances, the diagonal the sum).
+2. With no shunt path to ground, every row sums to zero: $Y_{bus}\mathbf 1=0$, where $\mathbf 1=(1,\dots,1)^T$.
+3. So $\mathbf 1$ is an eigenvector with eigenvalue 0 and $\det Y_{bus}=0$: it cannot be inverted. Physically, only voltage **differences** drive currents, and the absolute level is undetermined until a reference node is chosen. Deleting the reference row and column (the standard practice) restores the invertibility.
 :::

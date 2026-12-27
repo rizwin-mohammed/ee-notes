@@ -137,55 +137,93 @@ $$P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn},\qquad\text{mean}=\frac{nK}
 **1.** <span class="tag">GATE</span> Practice (NAT). Machines A and B make 60% and 40% of items with 2% and 5% defective. A defective item is found. Probability it came from B?
 
 :::answer
-$\dfrac{0.4\times0.05}{0.6\times0.02+0.4\times0.05}=\dfrac{0.020}{0.032}=0.625$.
+**Reference formula** (Bayes' theorem):
+$$P(B\mid D)=\frac{P(D\mid B)P(B)}{P(D\mid A)P(A)+P(D\mid B)P(B)}$$
+The denominator is the total probability of a defect, $P(D)$.
+
+1. $P(D\cap A)=0.6\times0.02=0.012$; $P(D\cap B)=0.4\times0.05=0.020$.
+2. $P(D)=0.012+0.020=0.032$.
+3. $P(B\mid D)=\dfrac{0.020}{0.032}=$ **0.625**.
 :::
 
 **2.** <span class="tag">GATE</span> Practice (NAT). A fair coin is tossed 5 times. Probability of at least 4 heads?
 
 :::answer
-$(5+1)/32=0.1875$.
+**Reference formula** (binomial, $n$ trials, success probability $p$):
+$$P(X=k)=\binom nkp^k(1-p)^{n-k}$$
+1. $n=5$, $p=\tfrac12$, so $P(X=k)=\dbinom5k/32$.
+2. $P(X=4)=\dfrac{5}{32}$, $P(X=5)=\dfrac1{32}$.
+3. $P(X\ge4)=\dfrac{5+1}{32}=\dfrac6{32}=$ **0.1875**.
 :::
 
 **3.** <span class="tag">PSC / KSEB</span> Practice. Faults occur as Poisson with mean 2 a month. Probability of none in a month, and of at most 1?
 
 :::answer
-$e^{-2}=0.135$; $3e^{-2}=0.406$.
+**Reference formula** (Poisson, mean $\lambda$): $P(X=k)=\dfrac{e^{-\lambda}\lambda^k}{k!}$.
+
+1. $\lambda=2$: $P(0)=e^{-2}=$ **0.135**.
+2. $P(1)=e^{-2}\times2=0.271$.
+3. $P(\le1)=e^{-2}(1+2)=3e^{-2}=$ **0.406**.
 :::
 
 **4.** <span class="tag">GATE</span> Practice (NAT). Relay life is exponential with mean 1000 h. Probability it lasts beyond 1500 h given it has already run 500 h?
 
 :::answer
-Memoryless: $P(X>1000)=e^{-1}=0.368$.
+**Reference formula** (exponential distribution, mean $\mu$): $P(X>t)=e^{-t/\mu}$, with the **memoryless** property $P(X>s+t\mid X>s)=P(X>t)$.
+
+1. Given 500 h already survived, the remaining life has the same distribution as a new relay.
+2. Beyond 1500 h means a further $1500-500=1000$ h.
+3. $P=e^{-1000/1000}=e^{-1}=$ **0.368**.
 :::
 
 **5.** <span class="tag">IES</span> Practice. Resistors are normal with mean 100 Ω and $\sigma=2$ Ω. Fraction within 96–104 Ω?
 
 :::answer
-$\pm2\sigma$: 95.45%.
+**Reference rule** (normal distribution): the probability within $\pm1\sigma$, $\pm2\sigma$, $\pm3\sigma$ of the mean is 68.27 %, 95.45 %, 99.73 %.
+
+1. The limits 96 and 104 are $100\pm4$ Ω.
+2. $\dfrac{4}{\sigma}=\dfrac42=2$: they are $\pm2\sigma$.
+3. Fraction $=$ **95.45 %**.
 :::
 
 **6.** <span class="tag">GATE</span> Practice (NAT). $X$ is uniform on $[0,6]$. Find $E[X^2]$.
 
 :::answer
-$\operatorname{Var}=3$, mean 3, so $E[X^2]=12$.
+**Reference formulas** (uniform on $[a,b]$): mean $\dfrac{a+b}2$, variance $\dfrac{(b-a)^2}{12}$, and $E[X^2]=\operatorname{Var}+(\text{mean})^2$.
+
+1. Mean $=3$; variance $=\dfrac{36}{12}=3$.
+2. $E[X^2]=3+3^2=$ **12**.
+3. Check: $\displaystyle\int_0^6x^2\dfrac{dx}6=\dfrac{216}{18}=12$ ✓.
 :::
 
 **7.** <span class="tag">GATE</span> Practice. Fit a line to $(1,2),(2,3),(3,5),(4,6)$ and find $r$.
 
 :::answer
-$\bar x=2.5$, $\bar y=4$, $S_{xy}=7$, $S_{xx}=5$, $S_{yy}=10$. $y=0.5+1.4x$, $r=7/\sqrt{50}=0.990$.
+**Reference formulas** (least squares):
+$$b=\frac{S_{xy}}{S_{xx}},\quad a=\bar y-b\bar x,\quad r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\quad S_{xy}=\sum(x-\bar x)(y-\bar y)$$
+1. $\bar x=2.5$, $\bar y=\dfrac{2+3+5+6}4=4$.
+2. $S_{xx}=2.25+0.25+0.25+2.25=5$; $S_{yy}=4+1+1+4=10$; $S_{xy}=(-1.5)(-2)+(-0.5)(-1)+(0.5)(1)+(1.5)(2)=7$.
+3. $b=\dfrac75=1.4$; $a=4-1.4\times2.5=0.5$: **$y=0.5+1.4x$**.
+4. $r=\dfrac7{\sqrt{50}}=$ **0.990** (a very strong positive correlation).
 :::
 
 **8.** <span class="tag">ISRO</span> Practice. Regression slopes are $b_{yx}=0.8$ and $b_{xy}=0.45$. Find $r$.
 
 :::answer
-$r=+\sqrt{0.36}=0.6$.
+**Reference relation:** the two regression slopes multiply to $r^2$:
+$$b_{yx}\,b_{xy}=r^2,\qquad\text{and }r\text{ has the sign of both slopes}$$
+1. $r^2=0.8\times0.45=0.36$.
+2. Both slopes are positive, so $r=+\sqrt{0.36}=$ **0.6**.
 :::
 
 **9.** <span class="tag">GATE</span> Practice (NAT). Two dice. Probability the sum is 7 given that at least one shows 3?
 
 :::answer
-11 outcomes have a 3; two of them, (3,4) and (4,3), sum to 7: $2/11=0.182$.
+**Reference formula** (conditional probability): $P(A\mid B)=\dfrac{n(A\cap B)}{n(B)}$ for equally likely outcomes.
+
+1. At least one 3: $36-5^2=11$ outcomes ($6+6-1$).
+2. Of these, sum 7: $(3,4)$ and $(4,3)$: 2 outcomes.
+3. $P=\dfrac2{11}=$ **0.182**.
 :::
 
 ## Concept questions
@@ -193,23 +231,39 @@ $r=+\sqrt{0.36}=0.6$.
 **Why can two exclusive events not be independent (if both are possible)?**
 
 :::answer
-If one happens the other cannot, so knowing one changes the probability of the other completely.
+**Reasoning with the definitions.** Exclusive: $P(A\cap B)=0$. Independent: $P(A\cap B)=P(A)P(B)$.
+
+1. If both were true, $P(A)P(B)=0$, so one of them must have probability zero.
+2. If both are possible ($P>0$), then $P(A\cap B)=0\ne P(A)P(B)$: they are **dependent**.
+3. Intuitively, $P(A\mid B)=0$ whereas $P(A)>0$: learning that $B$ occurred changes everything about $A$.
 :::
 
 **Why divide by $n-1$ in the sample variance?**
 
 :::answer
-Deviations are taken from the sample mean, which was fitted to the same data, so they are a little too small. One degree of freedom is used up.
+**Reasoning with the expectation.** For the sample variance with the sample mean $\bar x$:
+$$E\left[\sum(x_i-\bar x)^2\right]=(n-1)\sigma^2$$
+1. $\sum(x_i-\mu)^2=\sum(x_i-\bar x)^2+n(\bar x-\mu)^2$. The sample mean is the point nearest the data, so the sum of squares about it is smaller than about the true $\mu$.
+2. Taking expectations: $n\sigma^2=E[\sum(x_i-\bar x)^2]+n\cdot\dfrac{\sigma^2}n$, so $E[\sum(x_i-\bar x)^2]=(n-1)\sigma^2$.
+3. Dividing by $n-1$ therefore gives an **unbiased** estimate: $s^2=\dfrac{\sum(x_i-\bar x)^2}{n-1}$ (this is the standard deviation used in the measurements page).
 :::
 
 **Why does averaging reduce noise only as $\sqrt n$?**
 
 :::answer
-Independent errors add in variance, not in amplitude.
+**Reasoning with variances.** For independent readings $x_i$, each of standard deviation $\sigma$: $\operatorname{Var}\left(\sum x_i\right)=\sum\operatorname{Var}x_i=n\sigma^2$.
+
+1. The mean $\bar x=\dfrac1n\sum x_i$ has $\operatorname{Var}(\bar x)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}n$.
+2. So $\sigma_{\bar x}=\dfrac\sigma{\sqrt n}$: to halve the noise, 4 times as many readings are needed.
+3. Errors that are correlated (e.g. a calibration offset) do not average away.
 :::
 
 **Why is quantisation error variance $\Delta^2/12$?**
 
 :::answer
-The error is taken as uniform over one step of width $\Delta$, and a uniform variable has variance width²/12.
+**Derivation.** Rounding to the nearest level of step $\Delta$ gives an error $e$ uniformly distributed on $\left[-\tfrac\Delta2,\tfrac\Delta2\right]$ with density $\dfrac1\Delta$.
+
+1. Mean $=0$ by symmetry.
+2. $\sigma_q^2=\displaystyle\int_{-\Delta/2}^{\Delta/2}e^2\frac{de}\Delta=\frac1\Delta\cdot\frac{2}{3}\left(\frac\Delta2\right)^3=\frac{\Delta^2}{12}$.
+3. For an $n$-bit converter with full-scale range $V_{FS}$, $\Delta=V_{FS}/2^n$, and for a full-scale sine the SNR $=6.02n+1.76$ dB.
 :::

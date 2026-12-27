@@ -109,49 +109,84 @@ Pumped hydro, flywheel, supercapacitor (high power, little energy), fuel cell (f
 **1.** <span class="tag">PSC / KSEB</span> Practice. Twelve cells of 2 V, 100 Ah: two parallel strings of six. Rating and energy.
 
 :::answer
-12 V, 200 Ah, 2.4 kWh.
+**Reference rules** (cells of emf $E$ and capacity $Q$ in a battery of $n_s$ in series and $n_p$ parallel strings):
+$$V=n_sE,\qquad Q_{batt}=n_pQ,\qquad\text{Energy}=V\times Q_{batt}$$
+**Why.** Series cells add voltage with the same current; parallel strings add current capacity at the same voltage.
+
+1. Two parallel strings of six: $n_s=6$, $n_p=2$ ($6\times2=12$ cells ✓).
+2. $V=6\times2=$ **12 V**; $Q=2\times100=$ **200 Ah**.
+3. Energy $=12\times200=2400$ Wh $=$ **2.4 kWh**.
 :::
 
 **2.** <span class="tag">PSC / KSEB</span> Practice. Eight cells, 1.5 V and 0.25 Ω each, in series feed 10 Ω. Current.
 
 :::answer
-$12/(10+2)=1$ A.
+**Reference equation** (series cells, load $R$):
+$$I=\frac{n\,E}{R+n\,r}$$
+1. Total emf $=8\times1.5=12$ V; total internal resistance $=8\times0.25=2$ Ω.
+2. $I=\dfrac{12}{10+2}=$ **1 A**.
+3. Check: terminal voltage $=10\times1=10$ V (internal drop 2 V) ✓.
 :::
 
 **3.** <span class="tag">PSC / KSEB</span> Practice. 30 Ah battery discharged at $0.5C$. Current and ideal time.
 
 :::answer
-15 A, 2 h.
+**Reference definitions** ($C$-rate: a discharge at $1C$ is the current that empties the rated capacity in one hour):
+$$I=x\,C_{Ah}\ \text{(A)},\qquad t=\frac{C_{Ah}}{I}=\frac1x\ \text{(h)}$$
+1. $I=0.5\times30=$ **15 A**.
+2. $t=\dfrac{30}{15}=$ **2 h** (ideal; real batteries deliver less at a higher current, the Peukert effect).
 :::
 
 **4.** <span class="tag">GATE</span> Practice (NAT). Charged at 10 A for 12 h at 14 V, discharged at 8 A for 12 h at 12 V. Both efficiencies.
 
 :::answer
-$\eta_{Ah}=96/120=80\%$; $\eta_{Wh}=1152/1680=68.6\%$.
+**Reference equations:**
+$$\eta_{Ah}=\frac{Ah_{out}}{Ah_{in}},\qquad\eta_{Wh}=\frac{V_{dis}\,Ah_{out}}{V_{ch}\,Ah_{in}}$$
+1. $Ah_{in}=10\times12=120$ Ah; $Ah_{out}=8\times12=96$ Ah.
+2. $\eta_{Ah}=\dfrac{96}{120}=$ **80 %**.
+3. $Wh_{in}=120\times14=1680$ Wh; $Wh_{out}=96\times12=1152$ Wh.
+4. $\eta_{Wh}=\dfrac{1152}{1680}=$ **68.6 %**.
 :::
 
 **5.** <span class="tag">IES</span> Practice. 24 cells (2 V, 0.02 Ω) are arranged to give maximum current into 0.12 Ω. Arrangement?
 
 :::answer
-$R=n_sr/n_p$ with $n_sn_p=24$: $n_s/n_p=6$, so $n_s=12$, $n_p=2$. $I=24/0.24=100$ A.
+**Reference equations** (series–parallel group with $n_s$ cells per string and $n_p$ strings): total emf $=n_sE$; total internal resistance $=\dfrac{n_sr}{n_p}$. For maximum current into a fixed load, the load takes the maximum power when $R=\dfrac{n_sr}{n_p}$ (internal resistance equal to the load resistance).
+
+1. $n_sn_p=24$ and $\dfrac{n_s\times0.02}{n_p}=0.12\Rightarrow\dfrac{n_s}{n_p}=6$.
+2. $n_s=6n_p$ and $6n_p^2=24\Rightarrow n_p=2$, $n_s=$ **12**.
+3. Arrangement: **2 parallel strings of 12 cells**.
+4. $E_{tot}=12\times2=24$ V, $R_{int}=\dfrac{12\times0.02}{2}=0.12$ Ω.
+5. $I=\dfrac{24}{0.12+0.12}=$ **100 A**.
 :::
 
 **6.** <span class="tag">ISRO</span> Practice. A 48 V, 100 Ah bank at 80% DoD and 90% inverter efficiency supplies 600 W. Backup time.
 
 :::answer
-$48\times100\times0.8\times0.9/600=5.76$ h.
+**Reference equation** (usable energy and runtime):
+$$t=\frac{V\,Q\,\text{DoD}\,\eta_{inv}}{P_{load}}$$
+**Why.** Stored energy $=VQ$ (Wh), only the fraction DoD may be used, only $\eta_{inv}$ of it reaches the load.
+
+1. $VQ=48\times100=4800$ Wh.
+2. Usable at load: $4800\times0.8\times0.9=3456$ Wh.
+3. $t=\dfrac{3456}{600}=$ **5.76 h**.
 :::
 
 **7.** <span class="tag">PSC / KSEB</span> Practice. A cell reads 1.5 V open and 1.2 V with 2 A. Internal resistance.
 
 :::answer
-0.15 Ω.
+**Reference equation** (cell on load):
+$$V_t=E-I\,r\ \Rightarrow\ r=\frac{E-V_t}{I}$$
+1. $r=\dfrac{1.5-1.2}{2}=$ **0.15 Ω**.
 :::
 
 **8.** <span class="tag">GATE</span> Practice. How many 2 V lead–acid cells for a 220 V station battery, allowing discharge to 1.8 V per cell with at least 198 V at the end?
 
 :::answer
-$198/1.8=110$ cells.
+**Reference reasoning.** The battery voltage at the end of discharge must stay above the minimum the loads accept (198 V = 90 % of 220 V). With $n$ cells, each falling to 1.8 V: $n\times1.8\ge198$.
+
+1. $n=\dfrac{198}{1.8}=$ **110 cells**.
+2. At float (2.25 V per cell) $110\times2.25=247.5$ V, which is above 220 V, so in practice end-cells or a drop-diode string are used to hold the voltage within limits.
 :::
 
 ## Concept questions
@@ -159,23 +194,38 @@ $198/1.8=110$ cells.
 **Why does specific gravity show the state of a lead–acid cell but not of a Ni–Cd cell?**
 
 :::answer
-Lead–acid consumes acid on discharge; the Ni–Cd electrolyte takes no net part.
+**Reasoning with the cell reactions.**
+
+- Lead–acid: $\text{Pb}+\text{PbO}_2+2\text{H}_2\text{SO}_4\rightleftharpoons2\text{PbSO}_4+2\text{H}_2\text{O}$. The discharge **uses up sulphuric acid** and produces water, so the density (specific gravity, about 1.28 charged to 1.12 discharged) falls in proportion to the charge removed.
+- Ni–Cd (KOH electrolyte): $\text{Cd}+2\text{NiOOH}+2\text{H}_2\text{O}\rightleftharpoons\text{Cd(OH)}_2+2\text{Ni(OH)}_2$. The KOH only carries ions, with no net consumption, so its density stays almost constant, and it can not indicate the state of charge.
 :::
 
 **Why is the watt-hour efficiency lower than the ampere-hour efficiency?**
 
 :::answer
-Charging voltage is above discharging voltage because of the drop in internal resistance and polarisation.
+**Reasoning with the definitions.** Charge (Ah) in and out are almost the same apart from the small loss (about 80 to 90 %); energy is charge × voltage.
+
+1. During charging the terminal voltage is $V_{ch}=E+Ir$ (above the emf): higher, about 2.3 to 2.7 V per cell.
+2. During discharge $V_{dis}=E-Ir$: lower, about 1.8 to 2.0 V per cell.
+3. So $\eta_{Wh}=\eta_{Ah}\times\dfrac{V_{dis}}{V_{ch}}<\eta_{Ah}$ (question 4: $0.8\times\dfrac{12}{14}=0.686$ ✓).
 :::
 
 **Why is a battery used for substation tripping supply?**
 
 :::answer
-Breakers must operate exactly when the AC supply may have collapsed.
+**Reasoning.** A breaker trips by energising a trip coil from a supply.
+
+1. A fault brings down the AC voltage, perhaps to zero, at the exact moment the breaker must clear it. An AC supply for the trip coil would therefore fail when it is needed.
+2. A battery on float charge is independent of the AC system, and always ready (also for closing coils, protection relays and emergency lighting).
+3. It is designed for a low internal resistance for the high short-duration current (tens of amperes) of the coil. The standard voltages are 110 V and 220 V DC for stations, 30 V or 48 V for small ones.
 :::
 
 **Why should unlike cells not be paralleled?**
 
 :::answer
-The stronger drives a circulating current into the weaker.
+**Reasoning with the circulating current.** Connect cells of emf $E_1>E_2$ and resistances $r_1,r_2$ in parallel with no load.
+
+1. A loop current flows: $I_c=\dfrac{E_1-E_2}{r_1+r_2}$ (from the stronger cell into the weaker one).
+2. With, for example, $E_1-E_2=0.1$ V and $r_1+r_2=0.02$ Ω, $I_c=5$ A even with no load: the energy is wasted as heat and the stronger cell is discharged, the weaker overcharged.
+3. Cells of the same type, age and state of charge are therefore used in parallel strings.
 :::

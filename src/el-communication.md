@@ -113,19 +113,35 @@ The oscillator is kept above the signal so the tuning capacitor needs a smaller 
 <span class="tag">IES 2012</span> Antenna current is 8 A unmodulated and 8.93 A modulated by one tone. Find the depth of modulation, and the current at 80%.
 
 :::answer
-$m=\sqrt{2\left((8.93/8)^2-1\right)}=0.701$. At 0.8: $8\sqrt{1.32}=9.19$ A.
+**Reference equations** (single-tone AM, modulation index $m$): the total transmitted power, and so the antenna current at fixed resistance, rises with modulation:
+$$P_t=P_c\left(1+\frac{m^2}2\right)\ \Rightarrow\ I_t=I_c\sqrt{1+\frac{m^2}2}$$
+**Why.** The carrier carries $P_c$ and the two sidebands carry $\dfrac{m^2}{4}P_c$ each; $P=I^2R$ with the same $R$.
+
+1. Solve for $m$: $\left(\dfrac{I_t}{I_c}\right)^2=1+\dfrac{m^2}2\Rightarrow m=\sqrt{2\left[\left(\dfrac{I_t}{I_c}\right)^2-1\right]}$.
+2. $\dfrac{8.93}{8}=1.1163$; squared $=1.2461$.
+3. $m=\sqrt{2\times0.2461}=\sqrt{0.4922}=$ **0.701** (70 %).
+4. At $m=0.8$: $1+\dfrac{0.64}2=1.32$.
+5. $I_t=8\sqrt{1.32}=8\times1.1489=$ **9.19 A**.
 :::
 
 <span class="tag">IES 2010</span> RF amplifier: NF 9 dB, gain 15 dB; mixer: NF 20 dB, gain 10 dB; IF amplifier: NF 10 dB. Find the overall noise figure.
 
 :::answer
-$F=7.94+\dfrac{99}{31.6}+\dfrac{9}{316}=11.1$, or **10.45 dB**.
+**Reference equation** (Friis formula for a cascade, **ratios not dB**):
+$$F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}$$
+**Why.** The noise of a later stage is divided by the gain that precedes it, so the first stage dominates.
+
+1. Convert from dB: $F_1=10^{0.9}=7.943$, $G_1=10^{1.5}=31.62$; $F_2=10^{2.0}=100$, $G_2=10^{1.0}=10$; $F_3=10^{1.0}=10$.
+2. $\dfrac{F_2-1}{G_1}=\dfrac{99}{31.62}=3.131$.
+3. $\dfrac{F_3-1}{G_1G_2}=\dfrac{9}{316.2}=0.0285$.
+4. $F=7.943+3.131+0.0285=11.10$.
+5. In dB: $10\log_{10}11.10=$ **10.45 dB**.
 :::
 
 ## Interview questions
 
 :::answer
-- Why modulate? Practical antenna size and channel separation.
-- Why is FM less noisy than AM? Noise mainly disturbs amplitude, which a limiter removes.
-- Nyquist rate? Twice the highest signal frequency.
+- **Why modulate?** (i) An efficient antenna needs a size of about $\lambda/4$; for a 5 kHz audio signal $\lambda=60$ km, so impractical, while a 1 MHz carrier needs only 75 m. (ii) Many stations would overlap in the same band; each takes its own carrier frequency (frequency-division multiplexing). (iii) Higher frequencies propagate better (and can carry more bandwidth).
+- **Why is FM less noisy than AM?** Noise adds mainly to the **amplitude** of a signal. FM carries the information in the frequency, so a limiter can strip the amplitude variations. In addition, the deviation ratio gives a noise improvement of $3\beta^2$ in power over AM (above the FM threshold), at the cost of bandwidth, $B\approx2(\Delta f+f_m)$ (Carson's rule).
+- **Nyquist rate?** $f_s=2f_{max}$ (twice the highest frequency in the signal): below it, aliasing makes the frequencies indistinguishable.
 :::

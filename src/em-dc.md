@@ -254,19 +254,35 @@ For a series motor with an unsaturated field $\omega=\dfrac{V}{\sqrt{K_sT}}-\dfr
 **1.** A 230 V shunt motor, $R_a=0.5$ Ω, runs at 1000 rpm taking $I_a=20$ A. A 2 Ω resistor is added at the same torque. New speed?
 
 :::answer
-$E_1=220$, $E_2=230-20\times2.5=180$. $N=1000\times180/220=818$ rpm.
+**Reference equations** (dc shunt motor; $V$ terminal voltage, $I_a$ armature current, $R_a$ armature resistance, $E_b$ back emf):
+$$E_b=V-I_a(R_a+R_{ext}),\qquad N\propto\frac{E_b}{\Phi},\qquad T\propto\Phi I_a$$
+For the same torque and constant flux (shunt field unchanged), $I_a$ stays the same, and $N\propto E_b$.
+
+1. $E_{b1}=230-20\times0.5=220$ V at 1000 rpm.
+2. With the 2 Ω resistor in the armature circuit: $E_{b2}=230-20\times(0.5+2)=180$ V.
+3. $N_2=1000\times\dfrac{180}{220}=$ **818 rpm**.
 :::
 
 **2.** A series motor takes 20 A at 1000 rpm, 240 V, total resistance 1 Ω. Torque is doubled; flux unsaturated. Find current and speed.
 
 :::answer
-$I=20\sqrt2=28.28$ A. $N=1000\times\dfrac{(240-28.28)/28.28}{220/20}=681$ rpm.
+**Reference equations** (series motor, unsaturated: $\Phi\propto I$):
+$$T\propto\Phi I_a\propto I^2,\qquad E_b=V-IR,\qquad N\propto\frac{E_b}{\Phi}\propto\frac{E_b}{I}$$
+1. Torque doubled: $\dfrac{T_2}{T_1}=\dfrac{I_2^2}{I_1^2}=2$, so $I_2=20\sqrt2=$ **28.28 A**.
+2. $E_1=240-20\times1=220$ V. $E_2=240-28.28\times1=211.72$ V.
+3. $\dfrac{N_2}{N_1}=\dfrac{E_2/I_2}{E_1/I_1}=\dfrac{211.72/28.28}{220/20}=\dfrac{7.486}{11}=0.6806$.
+4. $N_2=1000\times0.6806=$ **681 rpm**. (More torque is at a lower speed, which is the series motor's characteristic.)
 :::
 
 **3.** 4-pole lap armature, 720 conductors, 0.02 Wb, 1000 rpm. Find emf.
 
 :::answer
-$0.02\times720\times1000/60=240$ V ($P=A$).
+**Reference equation** (generated emf):
+$$E=\frac{\Phi ZNP}{60A}$$
+$\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $P$ poles, $A$ parallel paths ($A=P$ for lap, $A=2$ for wave).
+
+1. Lap winding: $A=P=4$, so $\dfrac PA=1$.
+2. $E=\dfrac{0.02\times720\times1000}{60}\times1=$ **240 V**.
 :::
 
 ## Build-up of a shunt generator: what happens if…
@@ -292,25 +308,49 @@ For two machines on one shaft, write each back EMF as $E_k=c_kNI$, using its own
 <span class="tag">IES 2013</span> A 220 V shunt motor takes 20 A at 2500 rpm; $R_a=0.4$ Ω, $R_{sh}=176$ Ω. A 0.1 Ω series winding makes it long-shunt differential compound, changing flux by 11% at the same torque. Find the new speed.
 
 :::answer
-$I_a=18.75$ A, new $I_a=18.75/0.89=21.07$ A. $E_1=212.5$ V, $E_2=220-21.07(0.5)=209.5$ V. $N_2=2500\times\dfrac{209.5}{212.5}\times\dfrac1{0.89}=2769$ rpm.
+**Reference equations:** $E_b=V-I_aR$, $T\propto\Phi I_a$, $N\propto E_b/\Phi$. A *differential* compound field has the series winding opposing the shunt field, so it **weakens** the flux (here by 11 %). For a long-shunt connection the shunt winding sees the full supply voltage, so $I_{sh}$ is unchanged.
+
+1. $I_{sh}=\dfrac{220}{176}=1.25$ A, so $I_{a1}=20-1.25=18.75$ A.
+2. $E_1=220-18.75\times0.4=212.5$ V at 2500 rpm.
+3. Same torque with flux $\Phi_2=0.89\Phi_1$: $I_{a2}=\dfrac{I_{a1}}{0.89}=21.07$ A.
+4. Armature plus series winding: $R=0.4+0.1=0.5$ Ω. $E_2=220-21.07\times0.5=209.5$ V.
+5. $N_2=N_1\dfrac{E_2}{E_1}\cdot\dfrac{\Phi_1}{\Phi_2}=2500\times\dfrac{209.5}{212.5}\times\dfrac1{0.89}=$ **2769 rpm**.
 :::
 
 <span class="tag">IES 2013</span> Two series motors, total resistance 0.36 Ω each, run at 700 and 750 rpm taking 50 A at 500 V. Coupled and connected in series on 500 V, drawing 50 A, find the speed.
 
 :::answer
-Each $E=482$ V at its own speed. $482N\left(\dfrac1{700}+\dfrac1{750}\right)=500-36$, so $N=348.5$ rpm.
+**Reference equations** (series motors, unsaturated): at the same current $I$ the flux is the same, so $E\propto N$. When coupled, both turn at the same speed $N$ and carry the same current.
+
+1. Each motor on its own: $E=500-50\times0.36=482$ V. So at 50 A, $E_1=482$ V at 700 rpm and $E_2=482$ V at 750 rpm. Hence $E_1=\dfrac{482}{700}N$ and $E_2=\dfrac{482}{750}N$ at speed $N$.
+2. In series on 500 V with 50 A: $E_1+E_2=500-50\times(0.36+0.36)=464$ V.
+3. $482N\left(\dfrac1{700}+\dfrac1{750}\right)=464$. $\dfrac1{700}+\dfrac1{750}=0.0014286+0.0013333=0.0027619$.
+4. $N=\dfrac{464}{482\times0.0027619}=\dfrac{464}{1.3312}=$ **348.5 rpm**.
 :::
 
 <span class="tag">IES 2016</span> A 240 V series motor takes 40 A at rated output, 1500 rpm; resistance 0.3 Ω. Find the added resistance for rated torque at starting and at 1000 rpm.
 
 :::answer
-Rated torque means 40 A. Start: $240/40-0.3=5.7$ Ω. At 1000 rpm: $E=228\times2/3=152$ V, $R=(240-152)/40-0.3=1.9$ Ω.
+**Reference equations** (series motor; rated torque means rated current, since $T\propto I^2$ when unsaturated, so $I=40$ A throughout):
+$$R_{total}=\frac{V-E_b}{I},\qquad R_{added}=R_{total}-R_a,\qquad E_b\propto N\ (\text{same current, same flux})$$
+1. **At starting:** $E_b=0$, so $R_{total}=\dfrac{240}{40}=6$ Ω. Added $=6-0.3=$ **5.7 Ω**.
+2. **Rated condition:** $E_{b}=240-40\times0.3=228$ V at 1500 rpm.
+3. **At 1000 rpm, same current:** $E_b=228\times\dfrac{1000}{1500}=152$ V.
+4. $R_{total}=\dfrac{240-152}{40}=2.2$ Ω. Added $=2.2-0.3=$ **1.9 Ω**.
 :::
 
 <span class="tag">IES 2016</span> A 220 V series motor driving a fan takes 25 A at 300 rpm; $R_a=0.6$ Ω, $R_{se}=0.4$ Ω. Find fan power, torque, and the resistance for 200 rpm.
 
 :::answer
-$E=195$ V, $P=4875$ W, $T=155$ N·m. At 200 rpm $I=25\times\tfrac23=16.67$ A and $E=195\times\tfrac23\times\tfrac23=86.7$ V. $R=(220-86.7)/16.67-1=7$ Ω. Power $=1444$ W.
+**Reference equations** (series motor driving a fan). Fan torque $T\propto N^2$ and power $\propto N^3$. For a series motor (unsaturated) $T\propto I^2$ and $E\propto N\,I$. So $I\propto N$.
+
+1. $E=220-25\times(0.6+0.4)=195$ V.
+2. **Fan power** $=EI=195\times25=$ **4875 W**.
+3. $\omega=\dfrac{2\pi\times300}{60}=31.42$ rad/s, so **torque** $=\dfrac{4875}{31.42}=$ **155 N·m**.
+4. For 200 rpm: $I_2=25\times\dfrac{200}{300}=16.67$ A.
+5. $E_2=195\times\dfrac{200}{300}\times\dfrac{16.67}{25}=195\times\dfrac23\times\dfrac23=86.7$ V.
+6. $R_{total}=\dfrac{220-86.7}{16.67}=8$ Ω, so the added resistance $=8-1=$ **7 Ω**.
+7. Fan power at 200 rpm $=86.7\times16.67=$ **1444 W** ($=4875\times(2/3)^3$ ✓).
 :::
 
 ## More worked numericals
@@ -318,19 +358,32 @@ $E=195$ V, $P=4875$ W, $T=155$ N·m. At 200 rpm $I=25\times\tfrac23=16.67$ A and
 **A.** <span class="tag">GATE</span> Practice (NAT). 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm. Speed at the same torque with 2 Ω added.
 
 :::answer
-$E_1=210$, $E_2=220-50=170$. $N=1000\times170/210=809.5$ rpm.
+**Reference equations:** same as the first question. At the same torque with constant flux, $I_a$ is unchanged, and $N\propto E_b$.
+
+1. $E_1=220-20\times0.5=210$ V at 1000 rpm.
+2. $E_2=220-20\times(0.5+2)=170$ V.
+3. $N_2=1000\times\dfrac{170}{210}=$ **809.5 rpm**.
 :::
 
 **B.** <span class="tag">GATE</span> Practice. The motor of A is plugged at 1000 rpm with current limited to 40 A. External resistance?
 
 :::answer
-$(220+210)/40=10.75$, so $R=10.25$ Ω.
+**Reference equation** (plugging: the supply polarity is reversed so the supply voltage adds to the back emf):
+$$I_a=\frac{V+E_b}{R_a+R_{ext}}$$
+1. $E_b=210$ V at 1000 rpm (before plugging).
+2. $R_a+R_{ext}=\dfrac{220+210}{40}=10.75$ Ω.
+3. $R_{ext}=10.75-0.5=$ **10.25 Ω**.
+4. Without the resistor the plugging current would be $\dfrac{430}{0.5}=860$ A, so the external resistance is essential.
 :::
 
 **C.** <span class="tag">PSC / KSEB</span> Practice. 4-pole lap armature, 480 conductors, 0.03 Wb, 1000 rpm. EMF, and EMF if wave wound.
 
 :::answer
-$\phi ZNP/60A$: lap $240$ V, wave $480$ V.
+**Reference equation:** $E=\dfrac{\Phi ZNP}{60A}$, with $A=P$ for lap and $A=2$ for wave.
+
+1. Lap: $A=4$. $E=\dfrac{0.03\times480\times1000\times4}{60\times4}=$ **240 V**.
+2. Wave: $A=2$. $E=\dfrac{0.03\times480\times1000\times4}{60\times2}=$ **480 V**.
+3. The wave winding gives twice the emf (and half the current for the same conductors and ratings).
 :::
 
 ## Interview questions
@@ -338,17 +391,29 @@ $\phi ZNP/60A$: lap $240$ V, wave $480$ V.
 **Why never start a series motor without load?**
 
 :::answer
-Current and flux become very small, so speed must rise dangerously to build the back emf.
+**Reasoning with the equation.** For a series motor $N\propto\dfrac{E_b}{\Phi}$ and the flux is produced by the load current: $\Phi\propto I$.
+
+1. On no load, the armature current is very small, so $\Phi$ is tiny.
+2. The motor must still generate $E_b\approx V$, so $N=\dfrac{E_b}{k\Phi}$ must become very large.
+3. The speed rises until the machine (or its load) flies apart: **runaway**. So a series motor must have a load permanently coupled (a gear, never a belt) with a minimum of about 15 to 25 % of rated load.
 :::
 
 **Why is a series motor never run unloaded?**
 
 :::answer
-With little current the flux is tiny, so the speed needed to build back EMF becomes dangerously high.
+**Reasoning with the equation** ($N\propto E_b/\Phi$, with $\Phi\propto I_a$ in a series motor).
+
+1. With the load removed, torque $T\propto I_a^2$ falls to a small value, so the current falls.
+2. The flux falls with it, so the motor must speed up to build up the back emf $E_b\approx V$.
+3. There is no no-load speed limit (it tends to infinity in theory), so the speed rises dangerously. That is why a series motor is never run unloaded and is not used with belt drives.
 :::
 
 **Why do interpoles carry armature current?**
 
 :::answer
-The reactance voltage to be cancelled is proportional to it.
+**Reasoning.**
+
+1. During commutation the current in a coil reverses ($+I_c\to-I_c$) in the time $T_c$ the brush takes to pass a segment. The coil's inductance produces a **reactance voltage** $e_r=L\dfrac{di}{dt}\approx L\dfrac{2I_c}{T_c}$, proportional to the armature current $I_c=I_a/2$ (per parallel path).
+2. Interpoles produce a flux in the commutating zone that induces a **cancelling** rotational emf, proportional to $I_a$ (their flux is proportional to the exciting current).
+3. If the interpole winding were excited with a fixed current, the cancellation would be right for one load only. In series with the armature the cancelling emf grows with the load exactly as the reactance voltage does, so the cancellation holds over the whole range (below saturation).
 :::

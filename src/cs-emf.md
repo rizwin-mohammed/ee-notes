@@ -344,19 +344,31 @@ $$\nabla V=\sum\frac{1}{h_i}\frac{\partial V}{\partial u_i}\hat a_i,\qquad\nabla
 **1.** Skin depth of copper ($\sigma=5.8\times10^7$ S/m) at 50 Hz?
 
 :::answer
-$1/\sqrt{\pi(50)(4\pi\times10^{-7})(5.8\times10^7)}=9.35$ mm.
+**Reference equation** (skin depth in a good conductor):
+$$\delta_s=\sqrt{\frac{2}{\omega\mu\sigma}}=\frac{1}{\sqrt{\pi f\mu\sigma}}$$
+$f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity. **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
+
+1. $\pi f\mu\sigma=\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7=157.08\times1.2566\times10^{-6}\times5.8\times10^7=11\,449$.
+2. $\sqrt{11449}=107.0$.
+3. $\delta_s=\dfrac1{107.0}=0.00935$ m $=$ **9.35 mm**.
 :::
 
 **2.** Wave speed and impedance in a non-magnetic medium with $\varepsilon_r=4$?
 
 :::answer
-$1.5\times10^8$ m/s, 188.5 Ω.
+**Reference equations** (plane wave in a lossless non-magnetic dielectric, $\mu_r=1$):
+$$v=\frac{c}{\sqrt{\varepsilon_r}},\qquad\eta=\sqrt{\frac\mu\varepsilon}=\frac{\eta_0}{\sqrt{\varepsilon_r}}=\frac{377}{\sqrt{\varepsilon_r}}$$
+1. $v=\dfrac{3\times10^8}{\sqrt4}=$ **1.5 × 10⁸ m/s**.
+2. $\eta=\dfrac{377}{2}=$ **188.5 Ω**.
 :::
 
 **3.** H at 2 cm from a long wire carrying 10 A?
 
 :::answer
-$10/(2\pi\times0.02)=79.6$ A/m.
+**Reference equation** (Ampère's circuital law for a long straight wire, symmetry gives a constant $H$ on a circle of radius $r$):
+$$\oint\vec H\cdot d\vec l=H\,2\pi r=I\ \Rightarrow\ H=\frac{I}{2\pi r}$$
+1. $H=\dfrac{10}{2\pi\times0.02}=\dfrac{10}{0.1257}=$ **79.6 A/m** (azimuthal, by the right-hand rule).
+2. $B=\mu_0H=100\ \mu$T.
 :::
 
 ## Lossy media
@@ -383,7 +395,13 @@ $$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\
 <span class="tag">IES 2012</span> A dielectric has $2\times10^{19}$ polar molecules/m³ of dipole moment $1.8\times10^{-27}$ C·m, all aligned by $E=10^5$ V/m. Find P and $\varepsilon_r$.
 
 :::answer
-$P=Np=3.6\times10^{-8}$ C/m². $\varepsilon_r=1+P/\varepsilon_0E=1.041$.
+**Reference equations** (polarisation):
+$$P=Np,\qquad\vec D=\varepsilon_0\vec E+\vec P,\qquad\varepsilon_r=1+\frac{P}{\varepsilon_0E}$$
+$N$ dipoles per m³, $p$ the dipole moment (C·m).
+
+1. $P=2\times10^{19}\times1.8\times10^{-27}=$ **3.6 × 10⁻⁸ C/m²**.
+2. $\varepsilon_0E=8.854\times10^{-12}\times10^5=8.854\times10^{-7}$ C/m².
+3. $\varepsilon_r=1+\dfrac{3.6\times10^{-8}}{8.854\times10^{-7}}=1+0.0407=$ **1.041**.
 :::
 
 ## More worked numericals
@@ -391,37 +409,65 @@ $P=Np=3.6\times10^{-8}$ C/m². $\varepsilon_r=1+P/\varepsilon_0E=1.041$.
 **A.** <span class="tag">GATE</span> Practice (NAT). Skin depth of copper ($\sigma=5.8\times10^7$ S/m) at 50 Hz.
 
 :::answer
-$1/\sqrt{\pi(50)(4\pi\times10^{-7})(5.8\times10^7)}=9.35$ mm.
+**Reference equation** (skin depth in a good conductor):
+$$\delta_s=\sqrt{\frac{2}{\omega\mu\sigma}}=\frac{1}{\sqrt{\pi f\mu\sigma}}$$
+$f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity. **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
+
+1. $\pi f\mu\sigma=\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7=157.08\times1.2566\times10^{-6}\times5.8\times10^7=11\,449$.
+2. $\sqrt{11449}=107.0$.
+3. $\delta_s=\dfrac1{107.0}=0.00935$ m $=$ **9.35 mm**.
 :::
 
 **B.** <span class="tag">PSC / KSEB</span> Practice. Force per metre between conductors 0.5 m apart carrying 1000 A each.
 
 :::answer
-$2\times10^{-7}\times10^6/0.5=0.4$ N/m.
+**Reference equation** (force per unit length between parallel conductors, currents $I_1$ and $I_2$, spacing $d$):
+$$\frac Fl=\frac{\mu_0I_1I_2}{2\pi d}=\frac{2\times10^{-7}I_1I_2}{d}$$
+**Why.** The field of one conductor at the other is $B=\dfrac{\mu_0I_1}{2\pi d}$, and the force on a length $l$ carrying $I_2$ is $BI_2l$.
+
+1. $\dfrac Fl=\dfrac{2\times10^{-7}\times1000\times1000}{0.5}=\dfrac{0.2}{0.5}=$ **0.4 N/m** (attraction if the currents are in the same direction, repulsion if opposite).
 :::
 
 **C.** <span class="tag">GATE</span> Practice (NAT). Coaxial cable $b/a=3$, $\varepsilon_r=2.3$. Find $C$ per metre and $Z_0$.
 
 :::answer
-$C=2\pi(8.854\times10^{-12})(2.3)/\ln3=116.5$ pF/m; $Z_0=60\ln3/\sqrt{2.3}=43.5$ Ω.
+**Reference equations** (coaxial cable, inner radius $a$, outer radius $b$):
+$$C=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)}\ \text{F/m},\qquad Z_0=\sqrt{\frac LC}=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac ba\ \Omega$$
+($L=\dfrac{\mu_0}{2\pi}\ln\dfrac ba$, giving $Z_0=\dfrac{\eta}{2\pi}\ln\dfrac ba$ and $\dfrac{377}{2\pi}=60$.)
+
+1. $\ln3=1.0986$.
+2. $C=\dfrac{2\pi\times8.854\times10^{-12}\times2.3}{1.0986}=\dfrac{1.2795\times10^{-10}}{1.0986}=$ **116.5 pF/m**.
+3. $Z_0=\dfrac{60\times1.0986}{\sqrt{2.3}}=\dfrac{65.9}{1.5166}=$ **43.5 Ω**.
 :::
 
 **D.** <span class="tag">IES</span> Practice. $\mathbf E$ in medium 1 ($\varepsilon_r=1$) makes $60^\circ$ with the normal; medium 2 has $\varepsilon_r=3$. Angle in medium 2?
 
 :::answer
-$\tan\theta_2=3\tan60^\circ=5.196$, $\theta_2=79.1^\circ$.
+**Reference equation** (boundary condition at a charge-free dielectric interface): tangential $E$ is continuous and normal $D$ is continuous, which gives
+$$\frac{\tan\theta_1}{\tan\theta_2}=\frac{\varepsilon_1}{\varepsilon_2}$$
+($\theta$ measured from the normal.) **Why.** $E_{t1}=E_{t2}$ and $\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$; dividing, $\tan\theta=\dfrac{E_t}{E_n}$.
+
+1. $\tan\theta_2=\dfrac{\varepsilon_2}{\varepsilon_1}\tan\theta_1=3\times\tan60^\circ=3\times1.732=5.196$.
+2. $\theta_2=\tan^{-1}5.196=$ **79.1°**. (The field bends away from the normal in the higher-permittivity medium.)
 :::
 
 **E.** <span class="tag">ISRO</span> Practice. A plane wave in free space has $E_{rms}=10$ V/m. Power density?
 
 :::answer
-$E^2/\eta_0=100/377=0.265$ W/m².
+**Reference equations** (plane wave in free space):
+$$S=\frac{E_{rms}^2}{\eta_0},\qquad\eta_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}\approx377\ \Omega$$
+(the time-average Poynting vector, with $E$ in rms.)
+
+1. $S=\dfrac{10^2}{377}=$ **0.265 W/m²**.
 :::
 
 **F.** <span class="tag">GATE</span> Practice. $V=10x^2$ V in a region with $\varepsilon=\varepsilon_0$. Charge density?
 
 :::answer
-$\rho_v=-\varepsilon_0\nabla^2V=-20\varepsilon_0=-177$ pC/m³.
+**Reference equation** (Poisson's equation):
+$$\nabla^2V=-\frac{\rho_v}{\varepsilon}\ \Rightarrow\ \rho_v=-\varepsilon\nabla^2V$$
+1. $V=10x^2$, so $\dfrac{\partial^2V}{\partial x^2}=20$ and the other derivatives are zero: $\nabla^2V=20$ V/m².
+2. $\rho_v=-\varepsilon_0\times20=-8.854\times10^{-12}\times20=-1.77\times10^{-10}$ C/m³ $=$ **−177 pC/m³**.
 :::
 
 ## Interview questions
@@ -429,29 +475,50 @@ $\rho_v=-\varepsilon_0\nabla^2V=-20\varepsilon_0=-177$ pC/m³.
 **What is the meaning of zero divergence of B?**
 
 :::answer
-Flux lines close on themselves; there are no isolated magnetic poles.
+**Reasoning with Gauss's law.** $\nabla\cdot\vec B=0$ means that the net flux of $\vec B$ out of any closed surface is zero.
+
+1. Whatever flux lines enter a closed surface must also leave it: lines never start or end.
+2. In electricity $\nabla\cdot\vec D=\rho_v$: charges are sources and sinks of $\vec D$ lines. The absence of such a source for $\vec B$ means there are **no isolated magnetic charges (monopoles)**; $B$ lines are closed loops (as in a bar magnet: they continue inside from S to N).
+3. It also lets us write $\vec B=\nabla\times\vec A$ (the magnetic vector potential).
 :::
 
 **Why is there no field inside a conductor in electrostatics?**
 
 :::answer
-Any field would move the free charges until their own field cancelled it.
+**Reasoning.**
+
+1. A conductor contains free charges. If an electric field $\vec E$ existed inside, the force $q\vec E$ would drive the charges.
+2. The charges move until they have piled up on the surface in a pattern whose field cancels $\vec E$ inside, in a time of about $\dfrac{\varepsilon}{\sigma}\approx10^{-19}$ s for copper.
+3. Hence, in electrostatic equilibrium, $\vec E=0$ inside, the conductor is an equipotential, all charge sits on the surface, and the field just outside is normal to the surface ($E=\sigma_s/\varepsilon_0$). This is the principle of shielding.
 :::
 
 **Why did Maxwell need the displacement current?**
 
 :::answer
-Ampère's law with conduction current alone gives different answers for two surfaces on the same loop round a charging capacitor, and violates continuity.
+**Reasoning with a charging capacitor.** Ampère's law in the static form is $\oint\vec H\cdot d\vec l=I_{enc}$.
+
+1. Take a loop round a wire feeding a capacitor plate. Surface 1 (a disc cut by the wire) has the conduction current $I$ through it, so $\oint H\,dl=I$.
+2. Surface 2 (a bulge that passes between the plates) has no conduction current through it, so the same loop would give $0$. Contradiction.
+3. Between the plates the changing electric flux $\dfrac{d\Psi}{dt}=\dfrac{dQ}{dt}=I$. Maxwell added the **displacement current** $I_d=\dfrac{d\Psi}{dt}$, so $\nabla\times\vec H=\vec J+\dfrac{\partial\vec D}{\partial t}$.
+4. Now both surfaces give $I$. Taking the divergence also gives $\nabla\cdot\vec J+\dfrac{\partial\rho_v}{\partial t}=0$ (continuity), which the unmodified law violates. The addition also predicts electromagnetic waves.
 :::
 
 **Why are transformer cores laminated?**
 
 :::answer
-Changing flux drives eddy currents; thin insulated sheets shorten their paths and cut the loss as thickness squared.
+**Reasoning with the loss formula.** A changing flux induces emfs in the core (Faraday), driving **eddy currents**, with loss
+$$P_e=k_e\,f^2B_m^2t^2\quad(\text{per unit volume, thin sheet of thickness }t)$$
+1. A solid core gives a large cross-sectional loop for the eddy current, with a large induced emf and low resistance, so large current.
+2. Laminations (0.3 to 0.5 mm thick, insulated by varnish or oxide) force the current into narrow loops with small emf. The loss falls as $t^2$.
+3. Silicon steel also has a high resistivity (to reduce $I$ further). The lamination planes must be parallel to the flux so as not to obstruct it.
 :::
 
 **Why does AC resistance exceed DC resistance?**
 
 :::answer
-Current crowds into a skin of depth $\delta_s$, reducing the useful area.
+**Reasoning with the skin depth.** At high frequency the current density falls as $J=J_se^{-x/\delta_s}$ with depth $x$.
+
+1. The effective cross-section for the current is only a layer of thickness $\delta_s$ at the surface: area $\approx2\pi r\delta_s$ for a wire of radius $r\gg\delta_s$, instead of $\pi r^2$.
+2. $R_{ac}=\dfrac{\rho l}{2\pi r\delta_s}>R_{dc}=\dfrac{\rho l}{\pi r^2}$. The ratio is about $\dfrac{r}{2\delta_s}$.
+3. Example: copper at 50 Hz has $\delta_s=9.35$ mm. Conductors above about 15 mm radius suffer a noticeable increase, so large lines use hollow or stranded (Milliken) conductors. At 1 MHz, $\delta_s=0.066$ mm.
 :::

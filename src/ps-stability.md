@@ -455,7 +455,28 @@ Causes of hunting: sudden load or excitation changes, pulsating prime-mover or l
 <span class="tag">IES 2014</span> A 500 MVA, 20 kV, 60 Hz, 4-pole generator with $H=6$ delivers 1.0 pu. A fault reduces output to zero. Find the acceleration, and speed and angle change after 15 cycles.
 
 :::answer
-$\alpha=1.0\times376.99/12=31.42$ elec rad/s² $=1800$ elec °/s². $t=0.25$ s. $\Delta\delta=56.25^\circ$. $\Delta\omega=450$ elec °/s $=37.5$ mechanical rpm, so $N=1837.5$ rpm.
+**Electrical and mechanical speed: the one idea to keep straight.** The angle $\delta$ and the swing equation are in **electrical** radians or degrees. A machine with $P$ poles completes $P/2$ electrical cycles for each mechanical revolution, so
+$$\theta_{elec}=\frac P2\,\theta_{mech},\qquad \omega_{elec}=\frac P2\,\omega_{mech},\qquad N_s=\frac{120f}{P}\ \text{rpm}\ \ (\text{mechanical}).$$
+Everything in the swing equation comes out in electrical units. The rpm you are asked for is mechanical, so convert once at the end, dividing by $P/2$.
+
+**Reference equations** (fault with $P_e=0$, so $P_a=P_m$):
+
+1. Acceleration: $\alpha=\dfrac{\omega_s}{2H}P_m$ in elec rad/s², with $\omega_s=2\pi f$ (elec rad/s).
+2. Angle gained from rest-relative start: $\Delta\delta=\tfrac12\alpha t^2$.
+3. Speed gained: $\Delta\omega=\alpha t$ (elec rad/s, or elec °/s if $\alpha$ is in °/s²).
+4. Mechanical speed: $N=N_s+\dfrac{60}{2\pi}\cdot\dfrac{\Delta\omega}{P/2}$ rpm, with $\Delta\omega$ in elec rad/s.
+
+**Numbers** ($f=60$ Hz, $P=4$, $H=6$ s, $P_m=1.0$ pu):
+
+1. $\omega_s=2\pi\times60=376.99$ elec rad/s, and $N_s=\dfrac{120\times60}{4}=1800$ rpm.
+2. $\alpha=\dfrac{376.99}{2\times6}\times1.0=31.42$ elec rad/s². In degrees: $31.42\times\dfrac{180}{\pi}=1800$ elec °/s².
+3. Time: 15 cycles at 60 Hz, $t=\dfrac{15}{60}=0.25$ s.
+4. $\Delta\delta=\tfrac12\times1800\times0.25^2=56.25^\circ$ (electrical).
+5. $\Delta\omega=1800\times0.25=450$ elec °/s $=\dfrac{450\pi}{180}=7.854$ elec rad/s.
+6. Convert to mechanical: divide by $P/2=2$, giving $225$ mech °/s, which is $\dfrac{225}{360}=0.625$ rev/s $=37.5$ rpm. Using equation 4: $\dfrac{60}{2\pi}\times\dfrac{7.854}{2}=37.5$ rpm.
+7. $N=1800+37.5=$ **1837.5 rpm**.
+
+Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle that appears in $P_{max}\sin\delta$. Only the speed is converted to mechanical rpm. A 4-pole machine's rotor turns physically through half of $56.25^\circ$, which is $28.1^\circ$ mechanical.
 :::
 
 <span class="tag">IES 2015</span> Pre-fault peak power is 5 pu with 2.5 pu being transmitted; peaks are 2 pu during and 4 pu after the fault. Find the critical clearing angle.

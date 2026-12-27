@@ -312,55 +312,120 @@ The load current must never be interrupted (an open circuit would cause arcing a
 **1.** <span class="tag">PSC / KSEB</span> Practice. Uniform load 0.5 A/m on 400 m, loop resistance 0.2 mΩ/m. Drop fed at one end, and fed at both ends.
 
 :::answer
-$I=200$ A, $R=0.08$ Ω. One end: $IR/2=8$ V. Both ends: $IR/8=2$ V.
+**Reference equations** (uniform load $i$ A/m over length $l$, total $I=il$; loop resistance $r$ Ω/m so $R=rl$):
+
+- Fed at one end: $\Delta V=\dfrac{IR}{2}$. Fed at both ends with equal voltages: $\Delta V_{max}=\dfrac{IR}{8}$.
+
+**Derivation.** At distance $x$ from the feeding end the current is $i(l-x)$ and the drop in a length $dx$ is $i(l-x)\,r\,dx$. Integrating from 0 to $l$: $\Delta V=ir\dfrac{l^2}{2}=\dfrac{IR}{2}$. For two ends, each half of length $l/2$ carries half the load, $I/2$ with $R/2$: $\Delta V=\dfrac{(I/2)(R/2)}{2}=\dfrac{IR}{8}$.
+
+1. $I=0.5\times400=200$ A. $R=0.2\times10^{-3}\times400=0.08$ Ω.
+2. One end: $\dfrac{200\times0.08}{2}=$ **8 V**.
+3. Both ends: $\dfrac{200\times0.08}{8}=$ **2 V** (a quarter of the drop).
 :::
 
 **2.** <span class="tag">PSC / KSEB</span> Practice. Fed at A: 30 A at 100 m, 40 A at 250 m, 20 A at 400 m; loop 0.4 mΩ/m. Total drop.
 
 :::answer
-Sections 90, 60, 20 A with 0.04, 0.06, 0.06 Ω: $3.6+3.6+1.2=8.4$ V.
+**Reference equation.** The drop in each section is (current carried by the section) × (resistance of the section); add the sections:
+$$\Delta V=\sum_k I_kR_k,\qquad R_k=r\,\ell_k$$
+$r=0.4$ mΩ/m is the loop resistance (go and return already included).
+
+| Section | Length (m) | Current carried (A) | $R_k$ (Ω) | Drop (V) |
+|---|---|---|---|---|
+| A to 100 m | 100 | $30+40+20=90$ | $0.0004\times100=0.04$ | $90\times0.04=3.6$ |
+| 100 to 250 m | 150 | $40+20=60$ | $0.06$ | $60\times0.06=3.6$ |
+| 250 to 400 m | 150 | $20$ | $0.06$ | $20\times0.06=1.2$ |
+
+Total drop $=3.6+3.6+1.2=$ **8.4 V**.
 :::
 
 **3.** <span class="tag">GATE</span> Practice. 400 m fed at both ends at 250 V; 40 A at 100 m, 60 A at 300 m; loop 0.5 mΩ/m. Currents and lowest voltage.
 
 :::answer
-$I_B=(4000+18000)/400=55$ A, $I_A=45$ A. Minimum at the 300 m load: $250-55\times0.05=247.25$ V.
+**Reference equations** (two ends fed at equal voltage). Take moments of the load currents about end A. With equal end voltages the total drop from A and from B to any point must match, which gives
+$$I_B=\frac{\sum I_kx_k}{l},\qquad I_A=I_{total}-I_B$$
+where $x_k$ is the distance of load $k$ from A. The point of minimum voltage is where the feeding currents meet.
+
+1. $I_B=\dfrac{40\times100+60\times300}{400}=\dfrac{22000}{400}=$ **55 A**.
+2. $I_A=100-55=$ **45 A**.
+3. Currents along the line: A to 100 m: 45 A; 100 to 300 m: $45-40=5$ A (towards the 300 m load); 300 to 400 m: 55 A from B. So the 300 m load is fed from both sides: this is the minimum point.
+4. Loop resistance $=0.5$ mΩ/m $=0.0005$ Ω/m. From B: $R=0.0005\times100=0.05$ Ω.
+5. $V_{min}=250-55\times0.05=$ **247.25 V**.
+6. Check from A: $250-(45\times100+5\times200)\times0.0005=250-2.75=247.25$ V ✓.
 :::
 
 **4.** <span class="tag">GATE</span> Practice. Same, but $V_A=255$ V, $V_B=250$ V.
 
 :::answer
-$R=0.2$ Ω, circulating 25 A: $I_A=70$, $I_B=30$ A. Minimum $=250-30\times0.05=248.5$ V.
+**Reference equations.** When the end voltages differ, add a **circulating current** driven by the difference:
+$$I_{circ}=\frac{V_A-V_B}{R_{total}},\qquad I_A=I_A^{(0)}+I_{circ},\quad I_B=I_B^{(0)}-I_{circ}$$
+where $I^{(0)}$ are the currents for equal voltages (from the previous question: 45 A and 55 A).
+
+1. $R_{total}=0.0005\times400=0.2$ Ω.
+2. $I_{circ}=\dfrac{255-250}{0.2}=25$ A (flows from A to B).
+3. $I_A=45+25=$ **70 A**, $I_B=55-25=$ **30 A**. Check: $70+30=100$ ✓.
+4. Section A to 100 m carries 70 A, 100 to 300 m carries $70-40=30$ A, and from B 30 A. Both sides give 30 A into the 300 m load (60 A): minimum point at 300 m.
+5. $V_{min}=250-30\times0.05=$ **248.5 V**.
 :::
 
 **5.** <span class="tag">IES</span> Practice. 500 m, 1 A/m, loop 0.2 mΩ/m, ends at 245 V and 240 V. Minimum point and voltage.
 
 :::answer
-$x=250+5/(0.0002\times500)=300$ m from A. $V=245-0.0002\times300^2/2=236$ V.
+**Reference equations** (uniform load $i$ A/m, length $l$, loop resistance $r$ Ω/m, end voltages $V_A>V_B$). Let $x_0$ be the distance of the minimum-voltage point from A, where the current from A is exhausted: $I_A=ix_0$. The drop from A to that point is $\dfrac{r\,i\,x_0^2}{2}$, and from B it is $\dfrac{r\,i\,(l-x_0)^2}{2}$. The two must end at the same voltage:
+$$V_A-\tfrac12ri\,x_0^2=V_B-\tfrac12ri\,(l-x_0)^2\ \Rightarrow\ x_0=\frac l2+\frac{V_A-V_B}{ril}$$
+1. $ri=0.0002\times1=0.0002$ V/m². $ril=0.0002\times500=0.1$ V/m·... so $\dfrac{V_A-V_B}{ril}=\dfrac{5}{0.1}=50$ m.
+2. $x_0=250+50=$ **300 m** from A.
+3. $V_{min}=245-\dfrac{0.0002\times1\times300^2}{2}=245-9=$ **236 V**.
+4. Check from B: $240-\dfrac{0.0002\times200^2}{2}=240-4=236$ V ✓.
 :::
 
 **6.** <span class="tag">IES</span> Practice. Ring fed at A with loads B 20 A, C 30 A, D 50 A; loop resistances AB 0.1, BC 0.1, CD 0.05, DA 0.05 Ω. Section currents.
 
 :::answer
-$0.1I+0.1(I-20)+0.05(I-50)+0.05(I-100)=0$, $I=31.67$ A. BC 11.67 A, D to C 18.33 A, A to D 68.33 A. Lowest point C, drop 4.33 V.
+**Reference equations** (ring main fed at A). Let the current in section AB be $I$ (unknown, flowing A→B→C→D). By Kirchhoff's current law each section current is reduced by the load at the node before it. Kirchhoff's voltage law round the closed ring (the ring starts and ends at the same point A, so the total drop is zero):
+$$\sum I_kR_k=0$$
+1. Section currents: AB $=I$; BC $=I-20$; CD $=I-50$ (after C's 30 A); DA $=I-100$ (after D's 50 A).
+2. $0.1I+0.1(I-20)+0.05(I-50)+0.05(I-100)=0$.
+3. $0.3I-2-2.5-5=0\Rightarrow0.3I=9.5\Rightarrow I=31.67$ A.
+4. AB $=$ **31.67 A**; BC $=11.67$ A (B to C); CD $=-18.33$ A (that is, **18.33 A flows from D to C**); DA $=-68.33$ A (**68.33 A flows from A to D**).
+5. Both directions feed point C (11.67 A from B, 18.33 A from D, total 30 A), so C is the **lowest-voltage** point.
+6. Drop to C via B: $31.67\times0.1+11.67\times0.1=3.17+1.17=$ **4.33 V**. (Via D: $68.33\times0.05+18.33\times0.05=3.42+0.92=4.33$ V ✓.)
 :::
 
 **7.** <span class="tag">ISRO</span> Practice. A uniformly loaded distributor fed at one end: $I=150$ A, $R=0.06$ Ω. Drop and loss.
 
 :::answer
-4.5 V; $150^2\times0.06/3=450$ W.
+**Reference equations** (uniform load, fed at one end, total current $I$, total loop resistance $R$):
+$$\Delta V=\frac{IR}{2},\qquad P_{loss}=\frac{I^2R}{3}$$
+**Derivation of the loss.** Current at distance $x$ from the far end is $i=\dfrac{Ix}{l}$. Loss $=\int_0^l i^2\,r\,dx=\dfrac{I^2r}{l^2}\cdot\dfrac{l^3}{3}=\dfrac{I^2(rl)}{3}=\dfrac{I^2R}{3}$.
+
+1. $\Delta V=\dfrac{150\times0.06}{2}=$ **4.5 V**.
+2. $P_{loss}=\dfrac{150^2\times0.06}{3}=\dfrac{1350}{3}=$ **450 W**.
+3. Compare with a lumped load $I$ at the far end: loss $I^2R=1350$ W. The uniform load gives one third of it.
 :::
 
 **8.** <span class="tag">GATE</span> Practice. Voltage raised from 11 kV to 33 kV for the same power and percentage loss. Conductor volume.
 
 :::answer
-One ninth.
+**Reference equations.** For fixed power $P$ and fixed *percentage* loss:
+$$I=\frac PV,\qquad\%\text{loss}=\frac{I^2R}{P}=\frac{P\rho l}{aV^2}\ \Rightarrow\ a\propto\frac1{V^2}$$
+(the conductor length $l$ is the same).
+
+1. Volume of conductor $\propto a\,l\propto\dfrac1{V^2}$.
+2. Voltage ratio $n=\dfrac{33}{11}=3$, so volume ratio $=\dfrac1{n^2}=\dfrac19$.
+3. The new volume is **one ninth** of the old. (If the criterion were instead a fixed current density, the area would only fall to $1/3$.)
 :::
 
 **9.** A three-wire DC system and a two-wire system deliver the same power at the same loss, with the neutral half of an outer. Copper ratio?
 
 :::answer
-$5/16$ (derived in section 8).
+**Reference setup** (derived in section 8). Compare a two-wire dc system at voltage $V$ with a three-wire system of $\pm V$ (so $2V$ across the outers), balanced, neutral half the area of an outer.
+
+1. Two-wire: current $I=P/V$, conductor area $a$ each. Loss $=2I^2\rho l/a$. Copper $=2al$.
+2. Three-wire: each outer carries $P/2V=I/2$; the neutral carries nothing.
+3. Equal loss: $2(I/2)^2\dfrac{\rho l}{a'}=2I^2\dfrac{\rho l}{a}$, so $a'=\dfrac a4$.
+4. Copper: $2a'l+\dfrac{a'}2l=2.5\times\dfrac a4\,l=\dfrac58\,al$.
+5. Ratio $=\dfrac{5a/8}{2a}=$ **5/16** $=31.25\%$ of the two-wire copper.
 :::
 
 ## 14. Concept questions
@@ -368,23 +433,41 @@ $5/16$ (derived in section 8).
 **Why does feeding both ends help so much?**
 
 :::answer
-Each half behaves as a single-fed distributor of half length: half the current over half the resistance, giving a quarter of the drop.
+**Reasoning with the equations.**
+
+1. One end: $\Delta V=\dfrac{IR}{2}$.
+2. Fed at both ends with equal voltages, the load splits at the mid-point: each half carries $\dfrac I2$ over a resistance $\dfrac R2$, and is like a single-fed distributor of half the length.
+3. Its maximum drop is $\dfrac{(I/2)(R/2)}{2}=\dfrac{IR}{8}$: a quarter of the single-ended drop.
+4. The two factors help together: half the current times half the resistance gives a quarter of the drop (and the loss falls to a quarter as well, $2\times\dfrac{(I/2)^2(R/2)}3=\dfrac{I^2R}{12}$ against $\dfrac{I^2R}3$).
 :::
 
 **Why is the loss $I^2R/3$ and not $I^2R/4$?**
 
 :::answer
-The loss averages the square of the current. The average of the square is larger than the square of the average, so it is $1/3$ and not $1/4$.
+**Derivation.**
+
+1. The loss is $\int i^2\,dR$, the *average of the square* of the current along the line, not the square of the average.
+2. Current at distance $x$ from the far end: $i=Ix/l$. Loss $=\int_0^l\left(\dfrac{Ix}{l}\right)^2r\,dx=\dfrac{I^2r}{l^2}\dfrac{l^3}{3}=\dfrac{I^2R}{3}$.
+3. If you used the average current $I/2$ over the whole resistance you would get $\dfrac{(I/2)^2R}{1}=\dfrac{I^2R}{4}$. That is smaller, because $\overline{i^2}>(\bar i)^2$ (the larger currents near the source count more). The exact value is $\dfrac13$.
 :::
 
 **Why must an isolator not break load current?**
 
 :::answer
-It has no arc-quenching means.
+**Reasoning.**
+
+1. An isolator is a switch with visible air gap, used to isolate a section for maintenance when the current is already zero. It has no arc-control chamber, no blast of air or SF₆, no oil or vacuum.
+2. Opening a circuit with current $I$ in an inductive circuit makes a voltage $L\,di/dt$ across the opening contacts, enough to strike an arc.
+3. An arc in free air keeps burning at the contact gap, becoming longer, and could last for seconds: the contacts melt, and it endangers the operator.
+4. A circuit breaker has arc-quenching means; the isolator must be opened only after the breaker has cleared the current (interlock).
 :::
 
 **Why does a shunt capacitor raise the voltage at the end of a feeder?**
 
 :::answer
-It supplies reactive power locally, so less reactive current flows through the feeder reactance, and the $XQ$ part of the drop falls.
+**Reasoning with the equation.** For a feeder with $R+jX$ carrying $P+jQ$ at voltage $V$, the approximate drop is
+$$\Delta V\approx\frac{PR+QX}{V}$$
+1. A shunt capacitor at the load supplies reactive power $Q_c$ locally.
+2. The feeder now carries only $Q-Q_c$, so $\Delta V\approx\dfrac{PR+(Q-Q_c)X}{V}$.
+3. The drop falls by $\dfrac{Q_cX}{V}$. On an inductive feeder ($X>R$) this is the larger part, so the voltage at the end rises by about this amount. Less reactive current also means a smaller $I^2R$ loss.
 :::

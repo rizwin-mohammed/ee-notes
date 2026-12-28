@@ -276,9 +276,16 @@ For the same torque and constant flux (shunt field unchanged), $I_a$ stays the s
 :::answer
 **Reference equations** (series motor, unsaturated: $\Phi\propto I$):
 $$T\propto\Phi I_a\propto I^2,\qquad E_b=V-IR,\qquad N\propto\frac{E_b}{\Phi}\propto\frac{E_b}{I}$$
-1. Torque doubled: $\dfrac{T_2}{T_1}=\dfrac{I_2^2}{I_1^2}=2$, so $I_2=20\sqrt2=$ **28.28 A**.
-2. $E_1=240-20\times1=220$ V. $E_2=240-28.28\times1=211.72$ V.
-3. $\dfrac{N_2}{N_1}=\dfrac{E_2/I_2}{E_1/I_1}=\dfrac{211.72/28.28}{220/20}=\dfrac{7.486}{11}=0.6806$.
+1. **Torque doubled.** For a series motor $T\propto I^2$ (flux $\propto I$).
+   - $\dfrac{T_2}{T_1}=\dfrac{I_2^2}{I_1^2}=2$.
+   - $I_2^2=2I_1^2$, so $I_2=\sqrt2\,I_1=1.4142\times20=$ **28.28 A**.
+2. **Back EMFs** (series resistance $1$ Ω, supply $240$ V).
+   - $E_1=240-20\times1=220$ V.
+   - $E_2=240-28.28\times1=211.72$ V.
+3. **Speed ratio.** For a series motor $E\propto\Phi N\propto IN$, so $N\propto\dfrac{E}{I}$.
+   - $\dfrac{E_1}{I_1}=\dfrac{220}{20}=11$.
+   - $\dfrac{E_2}{I_2}=\dfrac{211.72}{28.28}=7.486$.
+   - $\dfrac{N_2}{N_1}=\dfrac{7.486}{11}=0.6806$.
 4. $N_2=1000\times0.6806=$ **681 rpm**. (More torque is at a lower speed, which is the series motor's characteristic.)
 :::
 

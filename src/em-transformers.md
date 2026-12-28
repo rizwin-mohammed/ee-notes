@@ -328,7 +328,12 @@ $$\mathcal R=\frac{l}{\mu_0\mu_rA},\qquad L_1=\frac{N_1^2}{\mathcal R},\qquad L_
 **Reference equations** (regulation with $r$ and $x$ the pu resistance and reactance, full load):
 $$\text{Reg}=r\cos\phi+x\sin\phi,\qquad\text{Reg}_{max}\ \text{at}\ \cos\phi=\frac{r}{\sqrt{r^2+x^2}},\qquad\eta=\frac{1}{1+P_i+P_{cu}}\ (\text{pu, unity pf, full load})$$
 1. At 0.8 lag: $0.8r+0.6x=6$. At 0.6 lag: $0.6r+0.8x=6.6$.
-2. Multiply the first by 0.8 and the second by 0.6: $0.64r+0.48x=4.8$ and $0.36r+0.48x=3.96$. Subtracting: $0.28r=0.84$, so $r=$ **3 %**.
+2. **Eliminate $x$.**
+   - Multiply the first equation by 0.8: $0.64r+0.48x=4.8$.
+   - Multiply the second equation by 0.6: $0.36r+0.48x=3.96$.
+   - Subtract the second from the first: $(0.64-0.36)r=4.8-3.96$.
+   - $0.28r=0.84$.
+   - $r=\dfrac{0.84}{0.28}=$ **3 %**.
 3. From the first: $0.6x=6-2.4=3.6$, so $x=$ **6 %**.
 4. $z=\sqrt{3^2+6^2}=6.708$. Maximum regulation at $\cos\phi=\dfrac{3}{6.708}=$ **0.447 lagging**.
 5. The copper loss at full load $=r=3$ % of the rating, and the iron loss equals it: 3 %. So $\eta=\dfrac{1}{1+0.03+0.03}=$ **94.3 %**.

@@ -344,6 +344,8 @@ Damping rises but ramp error rises too; raising $K$ as well restores the error.
 $$T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad\Delta=1-\sum L_i+\sum L_iL_j-\dots$$
 (products only of **non-touching** loops; $\Delta_k$ drops loops touching path $k$).
 
+> Every symbol, the six-step procedure and six fully worked examples with figures: [Mason's gain formula in detail](cs-control-detail.html).
+
 ## Mechanical analogies
 
 | Mechanical | Force–voltage | Force–current |

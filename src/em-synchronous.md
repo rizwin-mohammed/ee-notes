@@ -320,7 +320,12 @@ $$I=\frac{\lvert E\angle\delta-V\rvert}{X_s}=\frac{2V\sin(\delta/2)}{X_s},\qquad
 **Part 2: make $Q=0$ at the same steam input** ($P=6.48$ MW kept).
 
 5. Unity pf: $I=\dfrac{P}{3V}=\dfrac{6.48\times10^6}{3\times6351}=$ **340 A**.
-6. $E=\sqrt{V^2+(IX_s)^2}=\sqrt{6351^2+(340\times12)^2}=\sqrt{4.034\times10^7+1.665\times10^7}=$ **7550 V** per phase.
+6. **Excitation EMF.** At unity pf the current is in phase with $V$, so $E=\sqrt{V^2+(IX_s)^2}$.
+   - $IX_s=340\times12=4080$ V.
+   - $V^2=6351^2=4.034\times10^7$.
+   - $(IX_s)^2=4080^2=1.665\times10^7$.
+   - Sum: $4.034\times10^7+1.665\times10^7=5.699\times10^7$.
+   - $E=\sqrt{5.699\times10^7}=\mathbf{7550}$ V per phase.
 7. $\tan\delta=\dfrac{IX_s}{V}=\dfrac{4080}{6351}$, so $\delta=$ **32.7°** (the angle falls as excitation rises).
 :::
 
@@ -333,7 +338,11 @@ $$\tan\delta=\frac{IX_q\cos\phi}{V+IX_q\sin\phi},\qquad I_d=I\sin(\delta+\phi),\
 
 1. $I=\dfrac{44\times10^6}{\sqrt3\times10500}=2419$ A. $\cos\phi=0.8$, $\sin\phi=0.6$.
 2. $IX_q=2419\times1.21=2927$ V.
-3. $\tan\delta=\dfrac{2927\times0.8}{6062+2927\times0.6}=\dfrac{2342}{7818}=0.2995$, so $\delta=16.7^\circ$.
+3. **Power angle.**
+   - Numerator: $IX_q\cos\phi=2927\times0.8=2342$.
+   - Denominator: $V+IX_q\sin\phi=6062+2927\times0.6=6062+1756=7818$.
+   - $\tan\delta=\dfrac{2342}{7818}=0.2995$.
+   - $\delta=\tan^{-1}0.2995=16.7^\circ$.
 4. $I_d=2419\times\sin(16.7^\circ+36.87^\circ)=2419\times0.8043=1946$ A.
 5. $E=6062\cos16.7^\circ+1946\times1.83=5806+3561=$ **9367 V** per phase.
 6. $P=3VI\cos\phi=3\times6062\times2419\times0.8=$ **35.2 MW**.
@@ -357,7 +366,11 @@ $$P=\frac{E_fV}{X_s}\sin\delta,\qquad Q=\frac{E_fV\cos\delta-V^2}{X_s}$$
 **Reference equation** (salient-pole machine; the second term is the reluctance power, which exists even with $E_f=0$):
 $$P=\frac{E_fV}{X_d}\sin\delta+\frac{V^2}{2}\left(\frac{1}{X_q}-\frac1{X_d}\right)\sin2\delta$$
 1. $\dfrac{E_fV}{X_d}\sin\delta=\dfrac{1.5\times1}{1.0}\sin30^\circ=1.5\times0.5=0.75$.
-2. $\dfrac{V^2}2\left(\dfrac1{0.6}-\dfrac11\right)=0.5\times0.6667=0.3333$. $\sin2\delta=\sin60^\circ=0.866$. Term $=0.2887$.
+2. **Reluctance term.**
+   - Bracket: $\dfrac{1}{X_q}-\dfrac{1}{X_d}=\dfrac{1}{0.6}-\dfrac{1}{1}=1.6667-1=0.6667$.
+   - $\dfrac{V^2}{2}\times0.6667=0.5\times0.6667=0.3333$.
+   - $\sin2\delta=\sin60^\circ=0.866$.
+   - Term $=0.3333\times0.866=0.2887$.
 3. $P=0.75+0.289=$ **1.039 pu**.
 :::
 

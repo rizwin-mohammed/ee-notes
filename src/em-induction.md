@@ -248,7 +248,9 @@ $P_g$ is the air-gap power crossing from stator to rotor. **Why $sP_g$:** the ro
 **Reference equation** (torque–slip curve, stator impedance neglected):
 $$\frac{T}{T_{max}}=\frac{2}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$$
 1. At full load $\dfrac{T_{fl}}{T_{max}}=\dfrac12$, so $\dfrac{s}{s_m}+\dfrac{s_m}{s}=4$.
-2. Let $u=\dfrac{s}{s_m}$: $u+\dfrac1u=4\Rightarrow u^2-4u+1=0$.
+2. **Solve for $u$.** Let $u=\dfrac{s}{s_m}$, so the equation is $u+\dfrac1u=4$.
+   - Multiply both sides by $u$: $u^2+1=4u$.
+   - Bring all terms to one side: $u^2-4u+1=0$.
 3. $u=\dfrac{4\pm\sqrt{16-4}}{2}=2\pm\sqrt3$, so $u=0.268$ or $3.73$. The stable operating point is on the low-slip side, $u<1$.
 4. $s=0.268\times0.2=0.0536=$ **5.4 %**.
 :::
@@ -318,10 +320,23 @@ $$T=\frac{3}{\omega_s}\cdot\frac{V_{ph}^2\,(R_2'/s)}{(R_1+R_2'/s)^2+X^2},\qquad 
 
 **(b) Plugging from 950 rpm.** Full-load current is the current at $s=\dfrac{1000-950}{1000}=0.05$.
 
-6. $Z=\left\lvert1+\dfrac{1}{0.05}+j4\right\rvert=\lvert21+j4\rvert=21.38$ Ω, so $I_{fl}=\dfrac{230.9}{21.38}=10.80$ A. Limit $=1.5\times10.80=16.2$ A.
+6. **Full-load current.**
+   - Impedance per phase at $s=0.05$: $Z=\left|\left(1+\dfrac{1}{0.05}\right)+j4\right|$.
+   - $\dfrac{1}{0.05}=20$, so the real part is $1+20=21$.
+   - $Z=|21+j4|=\sqrt{21^2+4^2}=\sqrt{441+16}=\sqrt{457}=21.38$ Ω.
+   - $I_{fl}=\dfrac{230.9}{21.38}=10.80$ A.
+   - Limit: $1.5\times10.80=16.2$ A.
 7. On plugging, the field reverses and the slip becomes $s=\dfrac{1000-(-950)}{1000}=1.95$.
-8. $\dfrac{230.9}{16.2}=14.25$ Ω $=\sqrt{(1+R'/1.95)^2+16}$, so $(1+R'/1.95)^2=203.1-16=187.1$ and $1+R'/1.95=13.68$.
-9. $R'=12.68\times1.95=24.7$ Ω total referred rotor resistance. External referred $=24.7-1=23.7$ Ω.
+8. **Impedance needed to hold the current to 16.2 A.**
+   - Required impedance: $\dfrac{230.9}{16.2}=14.25$ Ω.
+   - It equals $\sqrt{\left(1+\dfrac{R'}{1.95}\right)^2+4^2}$.
+   - Square both sides: $14.25^2=203.1=\left(1+\dfrac{R'}{1.95}\right)^2+16$.
+   - Subtract 16: $\left(1+\dfrac{R'}{1.95}\right)^2=187.1$.
+   - Square root: $1+\dfrac{R'}{1.95}=13.68$.
+9. **Resistance.**
+   - $\dfrac{R'}{1.95}=13.68-1=12.68$.
+   - $R'=12.68\times1.95=24.7$ Ω: the total referred rotor resistance.
+   - External referred resistance $=24.7-1=23.7$ Ω.
 10. Actual rotor resistance $=\dfrac{23.7}{2.3^2}=$ **4.48 Ω** per phase.
 11. Torque $=\dfrac{3I^2(R'/s)}{\omega_s}=\dfrac{3\times16.2^2\times(24.7/1.95)}{104.72}=$ **95 N·m** (braking).
 :::

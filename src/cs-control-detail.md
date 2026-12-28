@@ -77,6 +77,152 @@ An SFG replaces blocks by **branches** (with a gain), and signals by **nodes**. 
 6. $T=\dfrac{6\times1}{12}=$ **0.5**.
 :::
 
+### 1.4 Mason's gain formula explained in detail
+
+$$T=\frac{C}{R}=\frac{1}{\Delta}\sum_{k}P_k\,\Delta_k,\qquad\Delta=1-\sum L_i+\sum L_iL_j-\sum L_iL_jL_k+\cdots$$
+
+Read this one symbol at a time. Nothing is left undefined.
+
+| Symbol | Name | Meaning | Unit |
+|---|---|---|---|
+| $T$ | overall gain | output node divided by input node, with every other input set to zero | same as the branch gains (dimensionless for ratios of like quantities) |
+| $k$ | path index | counts the forward paths: $k=1,2,3,\dots$ | none |
+| $P_k$ | forward-path gain | **product of the branch gains** along the $k$th forward path from the input node to the output node. A forward path never visits a node twice | as the branches |
+| $L_i$ | loop gain | product of the branch gains around the $i$th closed path (it starts and ends at the same node and never visits another node twice) | as the branches |
+| $\sum L_i$ | sum of all single-loop gains | add the gain of **every** loop in the graph | |
+| $\sum L_iL_j$ | sum of products of pairs | for every pair of loops that **share no node** (non-touching), multiply their two gains, then add all such products | |
+| $\sum L_iL_jL_k$ | sum of products of triples | the same for every group of three loops that are mutually non-touching | |
+| $\Delta$ | graph determinant | the whole expression $1-\sum L_i+\sum L_iL_j-\cdots$; it depends only on the loops, not on the input or output you choose | |
+| $\Delta_k$ | path cofactor | the same expression as $\Delta$ **after deleting every loop that touches path $k$** (loops with at least one node in common with the path). If no loop is left, $\Delta_k=1$ | |
+
+**Touching** means *sharing a node* (not merely being near each other in the drawing). Two loops that cross at a node touch; two loops that only share a branch also share its nodes, so they touch.
+
+**Why the signs alternate.** With the signs of the loop gains included ($L=-GH$ for negative feedback), the series $1-\sum L+\sum LL-\cdots$ is the expansion of a product of factors $(1-L_i)$ for independent loops. One loop contributes $(1-L_1)$; two independent loops contribute $(1-L_1)(1-L_2)=1-L_1-L_2+L_1L_2$; three contribute $1-L_1-L_2-L_3+L_1L_2+L_1L_3+L_2L_3-L_1L_2L_3$. Loops that touch cannot be independent, so their products are left out.
+
+#### The procedure, in six steps
+
+1. Number every node and write the gain on every branch.
+2. List all forward paths from the input node to the output node. Write $P_1,P_2,\dots$ as products of the branch gains.
+3. List all loops. Write $L_1,L_2,\dots$ as products around each loop.
+4. List every group of loops that do not touch each other: pairs first, then triples, and so on.
+5. Compute $\Delta=1-\sum L_i+\sum L_iL_j-\cdots$.
+6. For each forward path $k$ cross out the loops that touch it, recompute the same expression to get $\Delta_k$, and finish with $T=\dfrac{\sum P_k\Delta_k}{\Delta}$.
+
+#### Example 1: one loop (it is the feedback formula)
+
+{{fig:cd_mas1|One loop and one forward path. The loop touches the path at both x₁ and x₂.}}
+
+:::answer
+**Reference equations:** $T=\dfrac{P_1\Delta_1}{\Delta}$, $\Delta=1-L_1$ (one loop only, so no products), $\Delta_1$ equals $\Delta$ with the loops touching path 1 removed. Branch gains: $R\to x_1$ is $1$, $x_1\to x_2$ is $G$, $x_2\to C$ is $1$, and the feedback branch $x_2\to x_1$ is $-H$. Numbers: $G=4$, $H=0.5$.
+
+1. **Forward paths.** Only one: $R\to x_1\to x_2\to C$. $P_1=1\times G\times1=G=4$.
+2. **Loops.** One loop, $x_1\to x_2\to x_1$. $L_1=G\times(-H)=-GH=-4\times0.5=-2$.
+3. **Non-touching groups.** There is only one loop, so there are no pairs.
+4. $\Delta=1-L_1=1-(-2)=3$.
+5. **Cofactor.** The loop uses the nodes $x_1,x_2$, and path 1 also uses them, so the loop touches the path and is deleted. Nothing is left: $\Delta_1=1$.
+6. $T=\dfrac{P_1\Delta_1}{\Delta}=\dfrac{4\times1}{3}=\mathbf{1.333}$.
+7. **Check by solving the node equations.** $x_1=R-Hx_2$, $x_2=Gx_1$, $C=x_2$. Substitute $x_1$: $x_2=G(R-Hx_2)=GR-GHx_2$. Collect: $x_2(1+GH)=GR$. So $\dfrac CR=\dfrac{G}{1+GH}=\dfrac{4}{1+2}=1.333$ ✓.
+:::
+
+#### Example 2: two loops that do not touch (why the product term appears)
+
+{{fig:cd_mas2|Two loops on different pairs of nodes: they share no node.}}
+
+:::answer
+**Reference equations:** $\Delta=1-(L_1+L_2)+L_1L_2$ because $L_1$ and $L_2$ do not touch; $T=\dfrac{P_1\Delta_1}{\Delta}$. Gains: $G_1=2$, $G_2=3$, $G_3=4$, $H_1=0.5$, $H_2=0.25$; the first and last branches have gain $1$.
+
+1. **Forward path.** $R\to x_1\to x_2\to x_3\to x_4\to C$: $P_1=1\times G_1\times G_2\times G_3\times1=2\times3\times4=24$.
+2. **Loops.**
+   - $L_1$ goes $x_1\to x_2\to x_1$: $L_1=G_1\times(-H_1)=2\times(-0.5)=-1$.
+   - $L_2$ goes $x_3\to x_4\to x_3$: $L_2=G_3\times(-H_2)=4\times(-0.25)=-1$.
+3. **Touching test.** $L_1$ uses the nodes $\{x_1,x_2\}$. $L_2$ uses $\{x_3,x_4\}$. No node is common: they are **non-touching**, so $L_1L_2=(-1)(-1)=+1$ enters $\Delta$.
+4. $\Delta=1-(L_1+L_2)+L_1L_2=1-(-1-1)+1=1+2+1=4$.
+5. **Cofactor.** Both loops touch the path (each shares nodes with it), so both are deleted and $\Delta_1=1$.
+6. $T=\dfrac{24\times1}{4}=\mathbf{6}$.
+7. **Check by the product form.** Independent loops give $\Delta=(1-L_1)(1-L_2)=(1+1)(1+1)=4$ ✓, which is the whole reason for the $+L_1L_2$ term. Solving the four node equations directly also gives $C/R=6$ ✓.
+8. **Meaning.** Each loop alone would divide the gain by $(1+G_1H_1)=2$ and $(1+G_3H_2)=2$ respectively. Because the loops act independently the two reductions multiply: $\dfrac{24}{2\times2}=6$.
+:::
+
+#### Example 3: two forward paths, one loop touches only one of them
+
+{{fig:cd_mas3|Two forward paths. L₁ touches both. The self-loop L₂ at x₂ touches P₁ but not P₂.}}
+
+:::answer
+**Reference equations:** $T=\dfrac{P_1\Delta_1+P_2\Delta_2}{\Delta}$; $\Delta_k$ is $\Delta$ with every loop touching path $k$ removed. Gains: $R\to x_1$ is $1$; $G_1=1$ ($x_1\to x_2$); $G_2=2$ ($x_2\to x_3$); $G_3=1$ ($x_3\to C$); $G_4=3$ ($x_1\to x_3$); feedback $x_2\to x_1$ is $-H_1=-1$; self-loop at $x_2$ has gain $-0.5$.
+
+1. **Forward paths** (there are two).
+   - $P_1$: $R\to x_1\to x_2\to x_3\to C$. $P_1=1\times G_1\times G_2\times G_3=1\times1\times2\times1=2$.
+   - $P_2$: $R\to x_1\to x_3\to C$. $P_2=1\times G_4\times G_3=3\times1=3$.
+2. **Loops.**
+   - $L_1$: $x_1\to x_2\to x_1$. $L_1=G_1\times(-H_1)=1\times(-1)=-1$.
+   - $L_2$: the self-loop at $x_2$. $L_2=-0.5$.
+3. **Touching test between the loops.** $L_1$ uses $\{x_1,x_2\}$ and $L_2$ uses $\{x_2\}$. They share $x_2$, so they touch: there is no product term.
+4. $\Delta=1-(L_1+L_2)=1-(-1-0.5)=2.5$.
+5. **Cofactor of path 1.** Path 1 uses the nodes $x_1,x_2,x_3$. $L_1$ shares $x_1,x_2$ with it and $L_2$ shares $x_2$. Both loops are deleted: $\Delta_1=1$.
+6. **Cofactor of path 2.** Path 2 uses the nodes $x_1,x_3$.
+   - $L_1$ contains $x_1$, so it touches path 2: delete it.
+   - $L_2$ is at $x_2$ only. Path 2 does not visit $x_2$, so $L_2$ does **not** touch path 2: keep it.
+   - $\Delta_2=1-L_2=1-(-0.5)=1.5$.
+7. $T=\dfrac{P_1\Delta_1+P_2\Delta_2}{\Delta}=\dfrac{2\times1+3\times1.5}{2.5}=\dfrac{2+4.5}{2.5}=\dfrac{6.5}{2.5}=\mathbf{2.6}$.
+8. **Check by node equations.** $x_1=R-x_2$; $x_2=x_1-0.5x_2$, so $1.5x_2=x_1$ and $x_2=\dfrac{x_1}{1.5}$; $x_3=2x_2+3x_1$; $C=x_3$. Put $x_2=\dfrac{x_1}{1.5}$ into the first: $x_1=R-\dfrac{x_1}{1.5}$, so $x_1\left(1+\dfrac1{1.5}\right)=R$ and $x_1=\dfrac{R}{1.6667}=0.6R$. Then $x_2=0.4R$, $x_3=2(0.4R)+3(0.6R)=0.8R+1.8R=2.6R$ ✓.
+:::
+
+#### Example 4: three loops, one pair does not touch
+
+{{fig:cd_mas4|Neighbouring loops touch; the two outer loops L₁ and L₃ do not touch each other.}}
+
+:::answer
+**Reference equations:** $\Delta=1-(L_1+L_2+L_3)+(\text{non-touching pairs})$, $T=\dfrac{P_1\Delta_1}{\Delta}$. Gains: $G_1=1$, $G_2=2$, $G_3=3$, $G_4=1$, $H_1=1$, $H_2=0.5$, $H_3=\tfrac13$; the first branch is $1$.
+
+1. **Forward path.** $P_1=1\times G_1G_2G_3G_4=1\times1\times2\times3\times1=6$.
+2. **Loops.**
+   - $L_1=-G_1H_1=-1\times1=-1$ (nodes $x_1,x_2$).
+   - $L_2=-G_2H_2=-2\times0.5=-1$ (nodes $x_2,x_3$).
+   - $L_3=-G_3H_3=-3\times\tfrac13=-1$ (nodes $x_3,x_4$).
+3. **Touching test, pair by pair.**
+   - $L_1,L_2$ share $x_2$: touch.
+   - $L_2,L_3$ share $x_3$: touch.
+   - $L_1,L_3$: $\{x_1,x_2\}$ and $\{x_3,x_4\}$ share nothing: **non-touching**. $L_1L_3=(-1)(-1)=+1$.
+4. **Triples.** All three would need to be mutually non-touching, but $L_2$ touches the others: no triple.
+5. $\Delta=1-(L_1+L_2+L_3)+L_1L_3=1-(-3)+1=5$.
+6. $\Delta_1=1$, because every loop touches the path.
+7. $T=\dfrac{6\times1}{5}=\mathbf{1.2}$.
+8. **Check.** Solving the four node equations gives $C/R=1.2$ ✓. If you forgot the non-touching term you would get $\dfrac{6}{4}=1.5$: a wrong answer, which is why step 3 must be done pair by pair.
+:::
+
+#### Example 5: the six-node graph used earlier (all loops touch)
+
+This is the graph of the earlier figure in this section: every loop touches every other loop and the path, so $\Delta=1-(L_1+L_2+L_3)$ and $\Delta_1=1$. The full numbers are in the answer above ($T=0.5$).
+
+#### Example 6: choosing a different output node
+
+Mason's formula works for **any** node as the output, as long as the input is the source node. In Example 4 take the output at $x_2$ instead of $C$.
+
+:::answer
+**Reference equations:** same $\Delta$ (it depends only on the loops); the forward path now ends at $x_2$; the loop cofactor is recomputed for the new path. Use the gains of Example 4.
+
+1. **Forward path to $x_2$.** $R\to x_1\to x_2$: $P_1=1\times G_1=1$.
+2. $\Delta=5$ (unchanged, as it comes only from the loops).
+3. **Cofactor.** The path uses $x_1,x_2$ (and $R$).
+   - $L_1$ (nodes $x_1,x_2$) touches it: delete.
+   - $L_2$ (nodes $x_2,x_3$) shares $x_2$: delete.
+   - $L_3$ (nodes $x_3,x_4$) shares no node with the path: **keep**.
+   - $\Delta_1=1-L_3=1-(-1)=2$.
+4. $\dfrac{x_2}{R}=\dfrac{P_1\Delta_1}{\Delta}=\dfrac{1\times2}{5}=\mathbf{0.4}$.
+5. **Check.** Solving the four node equations of Example 4 directly gives $x_2=0.4R$ ✓.
+:::
+
+#### Common mistakes
+
+- **Forgetting the sign of a loop.** Negative feedback makes $L=-GH$ (a negative number), so $-\sum L$ becomes a **plus** in $\Delta$. Use the actual signed gain.
+- **Calling loops "non-touching" because they look separate.** Test by node lists, not by the drawing.
+- **Using $\Delta$ instead of $\Delta_k$.** The loops that touch the path are removed only in $\Delta_k$, never in $\Delta$.
+- **Using a path that visits a node twice.** That is not a forward path.
+- **Skipping the bypass paths.** Every extra path from input to output adds its own $P_k\Delta_k$.
+- **A self-loop is a loop.** Its node list is the one node.
+
+**Quick self-check.** Put every branch gain equal to a simple number and solve the node equations once; the answer must equal Mason's. It must also reduce to the feedback formula $\dfrac{G}{1+GH}$ for one loop.
+
 **Rules and limitations.** Mason's formula gives the gain between an input node and any node (including a middle node), but not between two middle nodes. A self-loop of gain 1 at a middle node makes the nodal equation inconsistent ($x=x+\dots$), so it is not used. A self-loop at the **first** node can be ignored.
 
 ## 2. Time response

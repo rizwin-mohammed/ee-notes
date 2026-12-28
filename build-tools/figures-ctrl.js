@@ -416,3 +416,21 @@ exports.cd_nyqrhp=(()=>{const x0=60,y0=20,w=520,h=230;const p=P(x0,y0,w,h,-4.4,1
  b+=T(p.X(-2.05),p.Y(1.1),'K = 2: circle encloses −1','tacc','middle')+T(p.X(-0.25),p.Y(-0.7),'K = 0.5','tred','start')+T(p.X(-2),p.Y(0)-8,'−2','','middle');
  b+=T(330,276,'G = K/(s − 1): one RHP pole, P = 1. K = 2 encircles −1 once counter-clockwise: Z = P + N = 1 − 1 = 0 (stable).','tacc')+T(330,296,'K = 0.5 does not encircle −1: Z = 1 + 0 = 1 (unstable, closed-loop pole at +0.5).','tred');
  return svg(660,310,b)})();
+
+// ---- signal-flow graph builder for the Mason examples ----
+const sfg=(names,fw,arcs,selfs,notes,o={})=>{
+ const w=o.w||660,n=names.length,x0=70,dx=(w-140)/(n-1),y=o.y||150,ny=o.ny||238,xs=names.map((_,i)=>x0+i*dx);let b='';
+ xs.forEach((x,i)=>{b+=dot(x,y)+T(x,y+22,names[i],'','middle')});
+ fw.forEach((g,i)=>{if(g!=null){b+=arr(xs[i]+4,y,xs[i+1]-6,y,'acc')+T((xs[i]+xs[i+1])/2,y-9,g,'tacc','middle')}});
+ arcs.forEach(a=>{const x1=xs[a.f],x2=xs[a.t],h=a.h||60,s=a.up===false?1:-1,cx=(x1+x2)/2,cy=y+s*h*2,ex=x2,ey=y+s*4;
+  b+=`<path d="M ${x1} ${y+s*4} Q ${cx} ${cy} ${ex} ${ey}" class="${a.c||'red'}" fill="none"/>`;
+  const ang=Math.atan2(ey-cy,ex-cx)*180/Math.PI;
+  b+=`<path d="M-8 -4.5L0 0L-8 4.5" transform="translate(${ex} ${ey}) rotate(${ang})" class="${a.c||'red'}"/>`;
+  b+=T(cx,y+s*h-(s<0?4:-12),a.l,a.c==='acc'?'tacc':'tred','middle')});
+ selfs.forEach(s=>{const x=xs[s.n];b+=`<path d="M ${x-12} ${y-4} C ${x-30} ${y-50} ${x+30} ${y-50} ${x+12} ${y-4}" class="red" fill="none"/>`+`<path d="M-8 -4.5L0 0L-8 4.5" transform="translate(${x+12} ${y-4}) rotate(110)" class="red"/>`+T(x,y-52,s.l,'tred','middle')});
+ notes.forEach((t,i)=>b+=T(w/2,ny+i*20,t,i?'':'tacc','middle'));
+ return svg(w,ny+notes.length*20+8,b)};
+exports.cd_mas1=sfg(['R','x₁','x₂','C'],['1','G','1'],[{f:2,t:1,l:'−H',h:55}],[],['One loop, L = −GH. One forward path P = G, and the loop touches it, so Δ₁ = 1.','T = G / (1 + GH): the ordinary feedback formula is Mason with one loop.'],{y:120,ny:190});
+exports.cd_mas2=sfg(['R','x₁','x₂','x₃','x₄','C'],['1','G₁','G₂','G₃','1'],[{f:2,t:1,l:'−H₁ (loop L₁)',h:50},{f:4,t:3,l:'−H₂ (loop L₂)',h:50}],[],['L₁ = −G₁H₁ uses nodes x₁,x₂. L₂ = −G₃H₂ uses nodes x₃,x₄. They share no node: non-touching.','Δ = 1 − (L₁ + L₂) + L₁L₂ = (1 − L₁)(1 − L₂).'],{y:120,ny:190});
+exports.cd_mas3=sfg(['R','x₁','x₂','x₃','C'],['1','G₁','G₂','G₃'],[{f:2,t:1,l:'−H₁ (loop L₁)',h:50,up:false},{f:1,t:3,l:'G₄ (second forward path)',h:85,up:true,c:'acc'}],[{n:2,l:'−0.5 (L₂)'}],['P₁ = G₁G₂G₃ passes x₁,x₂,x₃ (touches both loops). P₂ = G₄G₃ passes x₁,x₃ only.','L₂ (self-loop at x₂) does not touch P₂, so Δ₂ = 1 − L₂; L₁ touches P₂ at x₁.'],{y:170,ny:262});
+exports.cd_mas4=sfg(['R','x₁','x₂','x₃','x₄','C'],['1','G₁','G₂','G₃','G₄'],[{f:2,t:1,l:'−H₁ (L₁)',h:48},{f:3,t:2,l:'−H₂ (L₂)',h:55,up:false},{f:4,t:3,l:'−H₃ (L₃)',h:48}],[],['L₁ (x₁,x₂), L₂ (x₂,x₃), L₃ (x₃,x₄). L₁ and L₃ share no node; L₂ touches both.','Δ = 1 − (L₁ + L₂ + L₃) + L₁L₃, and the path touches every loop, so Δ₁ = 1.'],{y:130,ny:240});

@@ -49,6 +49,62 @@ $$\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad s=-\zeta\omega_n\pm j
 | Overshoot | $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$ |
 | Settling (2%, 5%) | $4/\zeta\omega_n$, $3/\zeta\omega_n$ |
 
+**Proof of the four time-response formulas.** Everything follows from the step response of the standard second-order system, so that is derived first. Each box has its own figure above it.
+
+{{fig:cd_splane|The two poles $-\zeta\omega_n\pm j\omega_d$ lie on a circle of radius $\omega_n$; the angle from the negative real axis is $\theta=\cos^{-1}\zeta$.}}
+
+:::derive Step response of $\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$ for $0<\zeta<1$
+Symbols: $\omega_n$ natural frequency (rad/s); $\zeta$ damping ratio (no unit); $\omega_d=\omega_n\sqrt{1-\zeta^2}$ damped frequency (rad/s).
+
+1. The unit step has $R(s)=\dfrac1s$.
+2. So $C(s)=\dfrac{\omega_n^2}{s\,(s^2+2\zeta\omega_ns+\omega_n^2)}$.
+3. Complete the square in the quadratic: $s^2+2\zeta\omega_ns+\omega_n^2=(s+\zeta\omega_n)^2+\omega_n^2(1-\zeta^2)$.
+4. Since $\omega_d^2=\omega_n^2(1-\zeta^2)$, this is $(s+\zeta\omega_n)^2+\omega_d^2$.
+5. Partial fractions: $C(s)=\dfrac{A}{s}+\dfrac{Bs+D}{(s+\zeta\omega_n)^2+\omega_d^2}$.
+6. Multiply both sides by $s$ and put $s=0$: $A=\dfrac{\omega_n^2}{\zeta^2\omega_n^2+\omega_d^2}$.
+7. The denominator is $\zeta^2\omega_n^2+\omega_n^2-\zeta^2\omega_n^2=\omega_n^2$, so $A=1$.
+8. Clear fractions: $\omega_n^2=\big[(s+\zeta\omega_n)^2+\omega_d^2\big]+(Bs+D)s$.
+9. Expand the bracket: $(s+\zeta\omega_n)^2+\omega_d^2=s^2+2\zeta\omega_ns+\omega_n^2$.
+10. So $\omega_n^2=s^2+2\zeta\omega_ns+\omega_n^2+Bs^2+Ds$.
+11. Compare the $s^2$ terms: $0=1+B$, so $B=-1$.
+12. Compare the $s$ terms: $0=2\zeta\omega_n+D$, so $D=-2\zeta\omega_n$.
+13. Therefore $C(s)=\dfrac1s-\dfrac{s+2\zeta\omega_n}{(s+\zeta\omega_n)^2+\omega_d^2}$.
+14. Split the numerator: $s+2\zeta\omega_n=(s+\zeta\omega_n)+\zeta\omega_n$.
+15. Then $C(s)=\dfrac1s-\dfrac{s+\zeta\omega_n}{(s+\zeta\omega_n)^2+\omega_d^2}-\dfrac{\zeta\omega_n}{(s+\zeta\omega_n)^2+\omega_d^2}$.
+16. Use $\mathcal L^{-1}\dfrac{s+a}{(s+a)^2+\omega^2}=e^{-at}\cos\omega t$ and $\mathcal L^{-1}\dfrac{\omega}{(s+a)^2+\omega^2}=e^{-at}\sin\omega t$, with $a=\zeta\omega_n$, $\omega=\omega_d$.
+17. The last term needs $\omega_d$ in its numerator: $\dfrac{\zeta\omega_n}{(\dots)}=\dfrac{\zeta\omega_n}{\omega_d}\cdot\dfrac{\omega_d}{(\dots)}$.
+18. So $c(t)=1-e^{-\zeta\omega_nt}\cos\omega_dt-\dfrac{\zeta\omega_n}{\omega_d}e^{-\zeta\omega_nt}\sin\omega_dt$.
+19. Note $\dfrac{\zeta\omega_n}{\omega_d}=\dfrac{\zeta}{\sqrt{1-\zeta^2}}$.
+20. Factor: $c(t)=1-\dfrac{e^{-\zeta\omega_nt}}{\sqrt{1-\zeta^2}}\left[\sqrt{1-\zeta^2}\cos\omega_dt+\zeta\sin\omega_dt\right]$.
+21. Define $\theta$ by $\cos\theta=\zeta$; then $\sin\theta=\sqrt{1-\zeta^2}$.
+22. The bracket is $\sin\theta\cos\omega_dt+\cos\theta\sin\omega_dt=\sin(\omega_dt+\theta)$.
+23. Result: $c(t)=1-\dfrac{e^{-\zeta\omega_nt}}{\sqrt{1-\zeta^2}}\sin(\omega_dt+\theta)$, $\theta=\cos^{-1}\zeta$.
+:::
+
+{{fig:cd_step2|Rise time, peak time, overshoot and the 2 % band for $\zeta=0.4$, $\omega_n=1$.}}
+
+:::derive Rise time, peak time, overshoot and settling time
+1. **Rise time $t_r$** (0 to 100 %): the first time $c(t)=1$.
+2. Put $c=1$ in the result above: $\dfrac{e^{-\zeta\omega_nt}}{\sqrt{1-\zeta^2}}\sin(\omega_dt+\theta)=0$.
+3. The exponential never reaches zero, so $\sin(\omega_dt+\theta)=0$.
+4. The first positive solution is $\omega_dt_r+\theta=\pi$.
+5. Solve: $t_r=\dfrac{\pi-\theta}{\omega_d}=\dfrac{\pi-\cos^{-1}\zeta}{\omega_d}$.
+6. **Peak time $t_p$**: maxima and minima occur where $\dfrac{dc}{dt}=0$.
+7. Differentiate: $\dfrac{dc}{dt}=-\dfrac1{\sqrt{1-\zeta^2}}\Big[-\zeta\omega_ne^{-\zeta\omega_nt}\sin(\omega_dt+\theta)+\omega_de^{-\zeta\omega_nt}\cos(\omega_dt+\theta)\Big]$.
+8. Factor out $e^{-\zeta\omega_nt}$: the bracket is $\omega_n\big[-\zeta\sin(\omega_dt+\theta)+\sqrt{1-\zeta^2}\cos(\omega_dt+\theta)\big]$.
+9. Substitute $\zeta=\cos\theta$, $\sqrt{1-\zeta^2}=\sin\theta$: $-\cos\theta\sin(\omega_dt+\theta)+\sin\theta\cos(\omega_dt+\theta)=-\sin(\omega_dt)$.
+10. So $\dfrac{dc}{dt}=\dfrac{\omega_n}{\sqrt{1-\zeta^2}}e^{-\zeta\omega_nt}\sin\omega_dt$.
+11. This is zero when $\omega_dt=\pi,2\pi,\dots$; the first is the overshoot peak: $t_p=\dfrac\pi{\omega_d}$.
+12. **Overshoot**: evaluate $c$ at $t_p$: $\sin(\pi+\theta)=-\sin\theta=-\sqrt{1-\zeta^2}$.
+13. $c(t_p)=1+\dfrac{e^{-\zeta\omega_n\pi/\omega_d}}{\sqrt{1-\zeta^2}}\sqrt{1-\zeta^2}=1+e^{-\zeta\omega_n\pi/\omega_d}$.
+14. Since $\dfrac{\zeta\omega_n}{\omega_d}=\dfrac\zeta{\sqrt{1-\zeta^2}}$: $M_p=c(t_p)-1=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$.
+15. **Settling time $t_s$**: the output stays within a band $\delta$ of 1 when the envelope $\dfrac{e^{-\zeta\omega_nt}}{\sqrt{1-\zeta^2}}\le\delta$ (the sine is at most 1).
+16. For $\delta=0.02$ and moderate $\zeta$, $\sqrt{1-\zeta^2}\approx1$, so $e^{-\zeta\omega_nt_s}=0.02$.
+17. Take logs: $\zeta\omega_nt_s=-\ln0.02=3.91\approx4$.
+18. So $t_s=\dfrac4{\zeta\omega_n}$ (2 %).
+19. For $\delta=0.05$: $-\ln0.05=3.00$, so $t_s=\dfrac3{\zeta\omega_n}$ (5 %).
+:::
+
 ## Steady-state error (unity feedback, stable)
 
 | Input | Type 0 | Type 1 | Type 2 |
@@ -58,6 +114,28 @@ $$\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad s=-\zeta\omega_n\pm j
 | parabola | ∞ | ∞ | $1/K_a$ |
 
 $K_p=\lim G$, $K_v=\lim sG$, $K_a=\lim s^2G$ as $s\to0$.
+
+{{fig:pf_ramp|A type-1 system following a ramp: the error settles at the constant $1/K_v$.}}
+
+:::derive Why the error table has these entries
+Symbols: $G(s)$ open-loop transfer function; $R(s)$ input; $E(s)$ error; $e_{ss}$ steady-state error; type $N$ = number of poles of $G$ at $s=0$.
+
+1. Unity feedback: $E=R-C$ and $C=GE$.
+2. So $E=R-GE$, i.e. $E(1+G)=R$.
+3. Hence $E(s)=\dfrac{R(s)}{1+G(s)}$.
+4. The final value theorem needs $sE(s)$ to have no poles on or right of the imaginary axis (stable loop). Then $e_{ss}=\lim_{s\to0}sE(s)=\lim_{s\to0}\dfrac{sR(s)}{1+G(s)}$.
+5. Write $G(s)=\dfrac{K\,(\dots)}{s^N(\dots)}$, with the brackets tending to 1 as $s\to0$. So $G(s)\to\dfrac K{s^N}$.
+6. **Step**, $R=\dfrac1s$: $e_{ss}=\lim\dfrac{1}{1+G}=\dfrac1{1+G(0)}$.
+7. Type 0: $G(0)=K_p$ finite, so $e_{ss}=\dfrac1{1+K_p}$.
+8. Type 1 or 2: $G(0)=\infty$, so $e_{ss}=0$.
+9. **Ramp**, $R=\dfrac1{s^2}$: $e_{ss}=\lim\dfrac{s\cdot\frac1{s^2}}{1+G}=\lim\dfrac{1}{s+sG}=\lim\dfrac1{s+sG(s)}$.
+10. As $s\to0$ the term $s\to0$, so $e_{ss}=\dfrac1{\lim sG}=\dfrac1{K_v}$.
+11. Type 0: $sG\to0$, so $K_v=0$ and $e_{ss}=\infty$.
+12. Type 1: $sG\to K$, so $e_{ss}=\dfrac1K$.
+13. Type 2: $sG\to\infty$, so $e_{ss}=0$.
+14. **Parabola**, $R=\dfrac1{s^3}$: $e_{ss}=\lim\dfrac{s\cdot\frac1{s^3}}{1+G}=\lim\dfrac1{s^2+s^2G}=\dfrac1{K_a}$ with $K_a=\lim s^2G$.
+15. Types 0, 1: $s^2G\to0$, so $e_{ss}=\infty$. Type 2: $s^2G\to K$, so $e_{ss}=\dfrac1K$.
+:::
 
 ## Stability
 
@@ -73,6 +151,133 @@ $K_p=\lim G$, $K_v=\lim sG$, $K_a=\lim s^2G$ as $s\to0$.
 **Nyquist:** $Z=N+P$, with $N$ clockwise encirclements of $-1$ and $P$ open-loop RHP poles; stable when $Z=0$.
 
 **Bode:** gain margin $=-|GH|_{dB}$ at phase crossover; phase margin $=180^\circ+\angle GH$ at gain crossover. Both positive for a stable minimum-phase system. Second order: $PM\approx100\zeta$ degrees; resonant peak $M_r=\dfrac1{2\zeta\sqrt{1-\zeta^2}}$ at $\omega_r=\omega_n\sqrt{1-2\zeta^2}$ ($\zeta<0.707$).
+
+**Proofs of the stability rules above.** Each proof has its own figure above it.
+
+{{fig:cd_stabpoles|Pole locations in the $s$-plane and the behaviour each gives.}}
+
+:::derive Necessary condition: all coefficients present and of one sign
+Symbols: $P(s)=a_ns^n+\dots+a_0$ the characteristic polynomial; $r_i$ its roots.
+
+1. A real polynomial factors into real linear factors $(s+a)$ and real quadratic factors $(s^2+bs+c)$.
+2. A root in the left half plane at $s=-a$, $a>0$, gives the factor $(s+a)$ with positive coefficients.
+3. A left-half-plane pair $-\alpha\pm j\beta$, $\alpha>0$, gives $(s+\alpha)^2+\beta^2=s^2+2\alpha s+\alpha^2+\beta^2$: all three coefficients positive.
+4. Multiply polynomials whose coefficients are all positive: every coefficient of the product is a sum of products of positive numbers, so it is positive.
+5. So a stable system has all coefficients positive (taking $a_n>0$).
+6. The converse is false. Example: $s^3+s^2+2s+8=(s+2)(s^2-s+4)$ has all coefficients positive but roots $-2$ and $0.5\pm j1.94$.
+:::
+
+:::derive Second and third order: the exact conditions
+1. **Second order** $a_2s^2+a_1s+a_0$, $a_2>0$. Roots $s=\dfrac{-a_1\pm\sqrt{a_1^2-4a_2a_0}}{2a_2}$.
+2. If $a_1^2<4a_2a_0$ the roots are complex with real part $-\dfrac{a_1}{2a_2}$: negative iff $a_1>0$.
+3. If $a_1^2\ge4a_2a_0$ the roots are real; $\sqrt{a_1^2-4a_2a_0}<a_1$ when $a_0>0$, so both numerators are negative iff $a_1>0$, $a_0>0$.
+4. So the quadratic is stable iff all coefficients are positive.
+5. **Third order** $s^3+a_2s^2+a_1s+a_0$ with all $a_i>0$. For $s\ge0$ every term is positive, so there is no non-negative real root; the real root is negative, $-p$ with $p>0$.
+6. Factor: $(s+p)(s^2+bs+c)=s^3+(p+b)s^2+(c+pb)s+pc$.
+7. Match: $a_2=p+b$, $a_1=c+pb$, $a_0=pc$. Since $a_0,p>0$: $c>0$.
+8. Compute $a_2a_1-a_0=(p+b)(c+pb)-pc$.
+9. Expand: $pc+p^2b+bc+pb^2-pc=b\,(p^2+pb+c)$.
+10. Rewrite the bracket: $p^2+pb+c=p(p+b)+c=pa_2+c>0$.
+11. So $a_2a_1-a_0=b\,(pa_2+c)$ has the sign of $b$.
+12. The quadratic factor $s^2+bs+c$ is stable iff $b>0$ (step 4 above, with $c>0$).
+13. Hence the cubic is stable iff $a_2,a_1,a_0>0$ and $a_2a_1>a_0$.
+:::
+
+:::derive Where the Routh array comes from
+1. Write $P(s)=a_0s^n+a_1s^{n-1}+a_2s^{n-2}+\dots$. Row 1 holds $a_0,a_2,a_4,\dots$ and row 2 holds $a_1,a_3,a_5,\dots$.
+2. Eliminate the leading term using row 2: $P_1(s)=P(s)-\dfrac{a_0}{a_1}\,s\,\big(a_1s^{n-1}+a_3s^{n-3}+\dots\big)$.
+3. The $s^n$ term cancels. The $s^{n-2}$ coefficient becomes $a_2-\dfrac{a_0a_3}{a_1}$.
+4. So the new row has $b_1=\dfrac{a_1a_2-a_0a_3}{a_1}$, $b_2=\dfrac{a_1a_4-a_0a_5}{a_1}$, and so on: each entry is $-\dfrac1{\text{pivot}}\begin{vmatrix}\text{two rows above, first column}\\\text{and the next column}\end{vmatrix}$.
+5. Repeating this elimination with the last two rows gives every further row; the pivots are the first-column entries.
+6. **Check with the cubic** $a_0s^3+a_1s^2+a_2s+a_3$: $b_1=\dfrac{a_1a_2-a_0a_3}{a_1}$, and the first column is $a_0,a_1,b_1,a_3$.
+7. All positive iff $a_1a_2>a_0a_3$: the same condition proved in the previous box.
+8. **Counting theorem.** For a general order the number of sign changes in this column equals the number of roots in the right half plane. The proof uses the Sturm/Cauchy-index argument on the even and odd parts of $P(j\omega)$ and is long; it is proved fully above only for orders 2 and 3, and the general statement is the standard theorem (Routh 1877, Hurwitz 1895).
+:::
+
+{{fig:cd_rl_asym|Asymptotes: straight lines at equal angles from one point on the real axis.}}
+
+:::derive Root-locus rules: branches, ends, asymptotes, centroid
+Symbols: $G(s)H(s)=\dfrac{N(s)}{D(s)}$, $D$ of degree $P$ (poles), $N$ of degree $Z$ (zeros); $K>0$.
+
+1. The closed-loop poles satisfy $1+KGH=0$, i.e. $D(s)+KN(s)=0$.
+2. This polynomial has degree $\max(P,Z)$, so it has that many roots: **the number of branches is $P$** when $P\ge Z$.
+3. At $K=0$: $D(s)=0$, so the branches **start at the open-loop poles**.
+4. As $K\to\infty$: divide by $K$: $N(s)+\dfrac1KD(s)=0\to N(s)=0$. $Z$ branches **end at the zeros**.
+5. The other $P-Z$ branches cannot stop at a finite point, so they go to infinity.
+6. **Angle condition.** $KGH=-1$ means $\angle GH=(2q+1)180^\circ$ and $K|GH|=1$.
+7. For large $|s|$: $GH\approx\dfrac1{s^{P-Z}}$.
+8. Put $s=\rho e^{j\phi}$: $\angle GH=-(P-Z)\phi=(2q+1)180^\circ$ (mod $360^\circ$).
+9. So $\phi=\dfrac{(2q+1)180^\circ}{P-Z}$: the **asymptote angles**.
+10. **Centroid.** Write $D=s^P+d_1s^{P-1}+\dots$ with $d_1=-\sum p_i$, and $N=s^Z+n_1s^{Z-1}+\dots$ with $n_1=-\sum z_i$.
+11. For large $s$: $\dfrac ND=\dfrac{s^Z(1+n_1/s+\dots)}{s^P(1+d_1/s+\dots)}\approx s^{-m}\left[1+\dfrac{n_1-d_1}{s}\right]$, with $m=P-Z$ (using $\dfrac1{1+d_1/s}\approx1-\dfrac{d_1}s$).
+12. The asymptotes radiate from one point $\sigma_A$, so far away the locus behaves like $(s-\sigma_A)^{-m}$ with $m=P-Z$: $(s-\sigma_A)^{-m}=s^{-m}\left(1-\dfrac{\sigma_A}s\right)^{-m}\approx s^{-m}\left(1+\dfrac{m\sigma_A}s\right)$.
+13. Match the coefficients of $\dfrac1s$: $m\sigma_A=n_1-d_1$.
+14. Substitute $n_1=-\sum z_i$, $d_1=-\sum p_i$: $\sigma_A=\dfrac{-\sum z_i+\sum p_i}{P-Z}$.
+15. Centroid $\sigma_A=\dfrac{\sum p_i-\sum z_i}{P-Z}$. ✓
+:::
+
+{{fig:pf_realaxis|A test point on the real axis: the angles of complex pairs cancel; each real pole or zero to its right contributes $180^\circ$.}}
+
+:::derive The real-axis rule
+1. Take a test point $s_0$ on the real axis. The angle condition needs $\sum\angle(s_0-z_i)-\sum\angle(s_0-p_i)=(2q+1)180^\circ$.
+2. A complex pole or zero comes with its conjugate. Their vectors to $s_0$ have angles $+\phi$ and $-\phi$, which add to zero.
+3. A real pole or zero **to the left** of $s_0$: the vector $s_0-p$ points along $+\sigma$, angle $0^\circ$.
+4. A real pole or zero **to the right**: the vector points along $-\sigma$, angle $180^\circ$.
+5. So the sum is $180^\circ\times(\text{zeros to the right})-180^\circ\times(\text{poles to the right})$.
+6. This is an odd multiple of $180^\circ$ iff (zeros + poles to the right) is odd.
+7. Therefore $s_0$ lies on the locus iff the count of real poles plus zeros to its right is odd. ✓
+:::
+
+{{fig:cd_rl_break|A break-away point: two branches meet and leave the axis.}}
+
+:::derive Break-away points satisfy $dK/ds=0$
+1. On the locus $K=-\dfrac{D(s)}{N(s)}$.
+2. A break-away point is a repeated root of $F(s)=D+KN$ for that $K$.
+3. A repeated root satisfies both $F=0$ and $\dfrac{dF}{ds}=0$: $D'+KN'=0$.
+4. Substitute $K=-\dfrac DN$: $D'-\dfrac{DN'}{N}=0$, i.e. $D'N-DN'=0$.
+5. Now differentiate $K=-\dfrac DN$: $\dfrac{dK}{ds}=-\dfrac{D'N-DN'}{N^2}$.
+6. So step 4 is exactly $\dfrac{dK}{ds}=0$. ✓
+7. Not every root is a break-away point: keep only those on the locus (the real-axis rule) with $K>0$.
+:::
+
+{{fig:cd_rlcircle|Root loci of a loop with the same poles, with and without an added pole and zero.}}
+
+:::derive Adding a pole pushes the locus right; adding a zero pulls it left
+1. Asymptote angles are $\dfrac{(2q+1)180^\circ}{P-Z}$. Adding a pole raises $P-Z$ by one: the angle falls (for example from $\pm90^\circ$ to $\pm60^\circ$), so the branches lean toward the right half plane.
+2. Adding a zero lowers $P-Z$: the angle rises (for example from $\pm60^\circ$ to $\pm90^\circ$), leaning toward the left.
+3. **Example, extra pole.** $\dfrac K{s(s+1)}$: characteristic polynomial $s^2+s+K$, stable for all $K>0$.
+4. Add a pole at $-2$: $s(s+1)(s+2)+K=s^3+3s^2+2s+K$. Condition $a_2a_1>a_0$: $3\times2>K$, so stable only for $K<6$.
+5. At $K=6$ the roots are on the imaginary axis: $s^2=-2$ gives $\pm j1.414$.
+6. **Example, extra zero.** $\dfrac{K(s+3)}{s(s+1)}$: $s^2+s+Ks+3K=s^2+(1+K)s+3K$: all coefficients positive for all $K>0$, stable for all $K$.
+:::
+
+{{fig:cd_nyqcont|The Nyquist contour: the imaginary axis closed by a large semicircle in the right half plane.}}
+
+:::derive The Nyquist criterion $Z=N+P$
+Symbols: $F(s)=1+G(s)H(s)$; $Z$ zeros of $F$ in the right half plane (= closed-loop poles there); $P$ poles of $F$ in the right half plane (= open-loop poles there); $N$ clockwise encirclements.
+
+1. Argument principle: as $s$ goes once clockwise round a closed contour, $F(s)$ encircles the origin clockwise $N_F=Z-P$ times, where $Z$ and $P$ are the zeros and poles of $F$ inside the contour.
+2. Take the contour as the whole imaginary axis closed by a semicircle of infinite radius: it encloses the entire right half plane.
+3. The poles of $F=1+GH$ are the poles of $GH$, so $P$ is the number of open-loop right-half-plane poles.
+4. The zeros of $F$ are the roots of $1+GH=0$: the closed-loop poles. So $Z$ is the number of closed-loop right-half-plane poles.
+5. $F$ encircling the origin is the same as $GH=F-1$ encircling the point $-1$.
+6. So $N$ (clockwise encirclements of $-1$ by $GH$) $=Z-P$.
+7. Hence $Z=N+P$. Stability needs $Z=0$, i.e. $N=-P$: $P$ anticlockwise encirclements.
+:::
+
+{{fig:cd_gmpm|Gain margin and phase margin on the Nyquist and Bode plots.}}
+
+:::derive Why positive GM and PM mean stability (minimum-phase loop)
+Symbols: $\omega_{pc}$ phase-crossover frequency ($\angle GH=-180^\circ$); $\omega_{gc}$ gain-crossover frequency ($|GH|=1$).
+
+1. A minimum-phase loop has $P=0$, so stability needs $N=0$: the plot must not encircle $-1$.
+2. At $\omega_{pc}$ the plot crosses the negative real axis at the point $-|GH(j\omega_{pc})|$.
+3. If $|GH|<1$ there, the crossing is between $0$ and $-1$: no encirclement. In dB this is $-|GH|_{dB}>0$: $GM>0$.
+4. If $|GH|>1$ there, the crossing is to the left of $-1$: the plot encircles $-1$, unstable. $GM<0$.
+5. At $\omega_{gc}$ the plot is on the unit circle at angle $\angle GH=-180^\circ+PM$.
+6. $PM>0$ puts that point just short of the negative real axis (below it), so the unit-circle crossing is before the plot reaches $-1$.
+7. Together the two conditions say the plot passes the negative axis inside the unit circle: stable.
+:::
 
 ## Compensators and PID
 
@@ -101,6 +306,19 @@ $$\dot x=Ax+Bu,\ y=Cx+Du,\qquad G(s)=C(sI-A)^{-1}B+D,\qquad\phi(t)=e^{At}=\mathc
 {{fig:rootlocus|Root locus of the same loop.}}
 
 **Polar plot start and end** (minimum phase, type $k$, $n$ poles, $m$ zeros): starts at angle $-90k^\circ$, ends at $-90(n-m)^\circ$ going to the origin. **Nyquist:** $N=P-Z_{cl}$ counts anticlockwise encirclements of $-1$, with $P$ open-loop right-half-plane poles; stability needs $Z_{cl}=0$, so $N=P$.
+
+{{fig:cd_polar1|Polar plot of $1/(1+j\omega T)$: a semicircle from $1\angle0^\circ$ to the origin at $-90^\circ$.}}
+
+:::derive Polar plot start and end angles
+Symbols: type $k$ = number of poles at the origin; $n$ poles, $m$ zeros ($n>m$).
+
+1. $G(j\omega)=\dfrac{K\prod(1+j\omega T_z)}{(j\omega)^k\prod(1+j\omega T_p)}$.
+2. As $\omega\to0$ every bracket $\to1$: $G\to\dfrac K{(j\omega)^k}$.
+3. $(j\omega)^k$ has angle $+90k^\circ$, so $G$ has angle $-90k^\circ$.
+4. The magnitude $\dfrac K{\omega^k}\to\infty$ for $k>0$ (the plot starts at infinity along that direction), or $K$ for $k=0$.
+5. As $\omega\to\infty$ each bracket $1+j\omega T\approx j\omega T$: $G\to\dfrac{K'}{(j\omega)^{n-m}}$ with $n-m$ counting the origin poles too.
+6. The angle is $-90(n-m)^\circ$ and the magnitude $\propto\omega^{-(n-m)}\to0$: the plot enters the origin along that angle. ✓
+:::
 
 ## Non-minimum phase and transport lag
 
@@ -161,11 +379,31 @@ Maximum lead $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$ at $\omega_m=\dfrac1{T\sqrt
 - Lead: more bandwidth, faster, more noise. Lag: reduces steady error, slower. PI raises type; PD adds damping.
 - Controllable if $[B\ AB\ldots]$ has full rank; observable if $[C;CA;\ldots]$ has.
 
+**Where each point above is proved:** type, error constants → *Steady-state error* proof; $M_p,t_p,t_s$ → *Time-response* proof; Routh → the stability proofs above; root-locus pole/zero effect → *Adding a pole…*; Nyquist and Bode → the proofs above; lead, lag, PI, PD → *Compensators* proofs below; controllability and observability → *State space* proofs below.
+
 ## Sensitivity and time-response extras
+
+
 
 $$S^T_G=\frac{\partial T/T}{\partial G/G}=\frac1{1+GH},\qquad S^T_H=-\frac{GH}{1+GH}\approx-1$$
 
 Feedback cuts sensitivity to the forward path, but errors in the **sensor** $H$ pass almost directly to the output.
+
+{{fig:cd_dist|The loop used to find how sensitive $T$ is to $G$ and $H$.}}
+
+:::derive Sensitivity of the closed-loop gain
+Symbols: $T=\dfrac G{1+GH}$ closed-loop gain; $S^T_x=\dfrac{\partial T/T}{\partial x/x}$ the sensitivity to a parameter $x$.
+
+1. Definition: $S^T_G=\dfrac GT\dfrac{\partial T}{\partial G}$.
+2. Differentiate $T=\dfrac G{1+GH}$ with the quotient rule: $\dfrac{\partial T}{\partial G}=\dfrac{(1+GH)\cdot1-G\cdot H}{(1+GH)^2}$.
+3. Simplify the numerator: $1+GH-GH=1$, so $\dfrac{\partial T}{\partial G}=\dfrac1{(1+GH)^2}$.
+4. Multiply by $\dfrac GT=\dfrac{G(1+GH)}{G}=1+GH$.
+5. $S^T_G=(1+GH)\cdot\dfrac1{(1+GH)^2}=\dfrac1{1+GH}$.
+6. For $H$: $\dfrac{\partial T}{\partial H}=\dfrac{-G\cdot G}{(1+GH)^2}=\dfrac{-G^2}{(1+GH)^2}$.
+7. Multiply by $\dfrac HT=\dfrac{H(1+GH)}G$.
+8. $S^T_H=\dfrac{H(1+GH)}{G}\cdot\dfrac{-G^2}{(1+GH)^2}=-\dfrac{GH}{1+GH}$.
+9. When $|GH|\gg1$: $S^T_G\to0$ (good) and $S^T_H\to-1$ (a 1 % sensor error gives about a 1 % output error).
+:::
 
 Damped frequency $\omega_d=\omega_n\sqrt{1-\zeta^2}$, pole angle $\theta=\cos^{-1}\zeta$, rise time (0 to 100%) $(\pi-\theta)/\omega_d$. Overshoot depends on $\zeta$ only; $\omega_n$ sets the speed.
 
@@ -177,11 +415,42 @@ Damped frequency $\omega_d=\omega_n\sqrt{1-\zeta^2}$, pole angle $\theta=\cos^{-
 - Breakaway or break-in: roots of $dK/ds=0$ that lie on the locus.
 - **Angle of departure** from a complex pole $p$: $180^\circ-\sum\angle(p-\text{other poles})+\sum\angle(p-\text{zeros})$. For the **angle of arrival** at a complex zero $z$: $180^\circ-\sum\angle(z-\text{other zeros})+\sum\angle(z-\text{poles})$.
 
+{{fig:cd_departure|The angle of departure from a complex pole $p$, found from a test point very near $p$.}}
+
+:::derive Angle of departure and arrival; the zero-row rule
+1. Take a test point $s$ very close to a complex pole $p_k$, at angle $\varphi$ from it. The angle condition: $\sum\angle(s-z_i)-\sum\angle(s-p_i)=(2q+1)180^\circ$.
+2. As $s\to p_k$ every other vector $s-z_i$, $s-p_i$ ($i\ne k$) becomes $p_k-z_i$, $p_k-p_i$. The vector $s-p_k$ has angle $\varphi$.
+3. So $\sum\angle(p_k-z_i)-\sum_{i\ne k}\angle(p_k-p_i)-\varphi=180^\circ$ (mod $360^\circ$).
+4. Solve: $\varphi_{dep}=180^\circ-\sum_{i\ne k}\angle(p_k-p_i)+\sum\angle(p_k-z_i)$. ✓
+5. For a zero $z_k$ the vector $s-z_k$ is in the numerator: $\varphi+\sum_{i\ne k}\angle(z_k-z_i)-\sum\angle(z_k-p_i)=180^\circ$.
+6. So $\varphi_{arr}=180^\circ-\sum_{i\ne k}\angle(z_k-z_i)+\sum\angle(z_k-p_i)$. ✓
+7. **Zero row in the Routh array.** A whole row of zeros means the polynomial has a factor $A(s)$ built from the row above (it contains only alternate powers, so $A$ is even).
+8. If $A(s_0)=0$ then $A(-s_0)=A(s_0)=0$: the roots of $A$ come in pairs $\pm s_0$, symmetric about the origin.
+9. $A(s)$ is also a factor of $P(s)$, so these roots are roots of $P$.
+10. To continue the array, replace the zero row by the coefficients of $\dfrac{dA}{ds}$ ($A$ is even, so $A'$ is odd and the elimination can proceed on the pair $A,A'$).
+11. Roots on the imaginary axis or symmetric pairs: any sign changes below the zero row count the right-half-plane roots, and the symmetric partners are in the left half plane.
+:::
+
 ## Frequency response and compensator forms
 
 - Each pole at the origin gives $-20$ dB/dec and $-90^\circ$. A simple pole or zero bends the slope by $-20$ or $+20$ dB/dec at its corner.
 - Stable minimum-phase system: GM $>0$ dB, PM $>0$, $\omega_{gc}<\omega_{pc}$.
 - Nyquist, counter-clockwise count: $N_{ccw}=P-Z$, so stability needs $N_{ccw}=P$.
+
+{{fig:cd_bode1|A simple pole bends the magnitude slope by $-20$ dB/dec at its corner.}}
+
+:::derive Bode slopes of poles, zeros and the origin
+1. **Pole at the origin:** $G=\dfrac1{j\omega}$, $|G|=\dfrac1\omega$, $20\log|G|=-20\log\omega$ dB.
+2. Each decade ($\omega\to10\omega$) subtracts $20$ dB: slope $-20$ dB/dec. The angle of $\dfrac1j$ is $-90^\circ$.
+3. **Simple pole** $G=\dfrac1{1+j\omega/\omega_c}$: $|G|=\dfrac1{\sqrt{1+(\omega/\omega_c)^2}}$.
+4. For $\omega\ll\omega_c$: $|G|\to1$, $0$ dB (flat).
+5. For $\omega\gg\omega_c$: $|G|\to\dfrac{\omega_c}\omega$, $-20\log\dfrac\omega{\omega_c}$: slope $-20$ dB/dec.
+6. The two asymptotes meet at $\omega=\omega_c$ (the corner). There the true value is $-20\log\sqrt2=-3.01$ dB.
+7. Phase $=-\tan^{-1}\dfrac\omega{\omega_c}$: $0^\circ$ at low frequency, $-45^\circ$ at the corner, $-90^\circ$ at high frequency.
+8. A simple zero is the reciprocal: the signs of slope and phase flip ($+20$ dB/dec, $+90^\circ$).
+9. Cascaded factors multiply, so decibels and degrees **add**: slopes accumulate at each corner.
+10. **Gain–phase link:** for a minimum-phase system a slope of $-20n$ dB/dec over a range goes with a phase near $-90n^\circ$; this is why $-20$ dB/dec through the gain crossover leaves a good phase margin.
+:::
 
 | | Form | Note |
 |---|---|---|
@@ -242,6 +511,46 @@ The last two are for unity feedback with $G=\omega_n^2/s(s+2\zeta\omega_n)$; $PM
 
 For $\zeta\ge0.707$ there is no resonant peak: the magnitude only falls.
 
+{{fig:pf_mr|$|T(j\omega)|$ of the standard second-order system for three damping ratios.}}
+
+:::derive $M_r$, $\omega_r$, bandwidth, gain crossover and phase margin
+Symbols: $u=\omega/\omega_n$ (no unit); $M_r$ resonant peak; $\omega_r$ resonant frequency; $\omega_b$ bandwidth (where $|T|=1/\sqrt2$); $\omega_{gc}$ gain-crossover frequency; PM phase margin.
+
+1. Closed loop: $T(j\omega)=\dfrac{\omega_n^2}{\omega_n^2-\omega^2+j2\zeta\omega_n\omega}=\dfrac1{1-u^2+j2\zeta u}$.
+2. Magnitude squared: $|T|^2=\dfrac1{(1-u^2)^2+4\zeta^2u^2}$.
+3. The peak of $|T|$ is the minimum of the denominator $f$. Put $v=u^2$: $f(v)=(1-v)^2+4\zeta^2v$.
+4. Differentiate: $\dfrac{df}{dv}=-2(1-v)+4\zeta^2$.
+5. Set to zero: $-2+2v+4\zeta^2=0$, so $v=1-2\zeta^2$.
+6. This is positive only for $\zeta<\dfrac1{\sqrt2}=0.707$. Then $\omega_r=\omega_n\sqrt{1-2\zeta^2}$.
+7. Value of $f$ there: $(2\zeta^2)^2+4\zeta^2(1-2\zeta^2)=4\zeta^4+4\zeta^2-8\zeta^4=4\zeta^2-4\zeta^4$.
+8. $f_{min}=4\zeta^2(1-\zeta^2)$, so $M_r=\dfrac1{\sqrt{f_{min}}}=\dfrac1{2\zeta\sqrt{1-\zeta^2}}$.
+9. **Bandwidth**: set $|T|^2=\tfrac12$, i.e. $f=2$: $(1-v)^2+4\zeta^2v=2$.
+10. Expand: $1-2v+v^2+4\zeta^2v-2=0$.
+11. Collect: $v^2+(4\zeta^2-2)v-1=0$.
+12. Quadratic formula: $v=\dfrac{(2-4\zeta^2)+\sqrt{(4\zeta^2-2)^2+4}}2=1-2\zeta^2+\sqrt{(2\zeta^2-1)^2+1}$.
+13. Expand the root: $(2\zeta^2-1)^2+1=4\zeta^4-4\zeta^2+2$.
+14. $\omega_b=\omega_n\sqrt{1-2\zeta^2+\sqrt{4\zeta^4-4\zeta^2+2}}$.
+15. **Gain crossover** for unity feedback with $G=\dfrac{\omega_n^2}{s(s+2\zeta\omega_n)}$: $|G(j\omega)|^2=\dfrac{\omega_n^4}{\omega^2(\omega^2+4\zeta^2\omega_n^2)}$.
+16. Set $=1$ and divide by $\omega_n^4$: $v(v+4\zeta^2)=1$, with $v=\omega^2/\omega_n^2$.
+17. So $v^2+4\zeta^2v-1=0$.
+18. Positive root: $v=-2\zeta^2+\sqrt{4\zeta^4+1}$, so $\omega_{gc}=\omega_n\sqrt{\sqrt{4\zeta^4+1}-2\zeta^2}$.
+19. **Phase margin**: $\angle G=-90^\circ-\tan^{-1}\dfrac{\omega}{2\zeta\omega_n}$.
+20. $PM=180^\circ+\angle G=90^\circ-\tan^{-1}\dfrac{u_{gc}}{2\zeta}=\tan^{-1}\dfrac{2\zeta}{u_{gc}}$.
+21. So $PM=\tan^{-1}\dfrac{2\zeta}{\sqrt{\sqrt{4\zeta^4+1}-2\zeta^2}}$.
+:::
+
+{{fig:pf_pmz|Exact phase margin against $\zeta$, with the line $PM=100\zeta$.}}
+
+:::derive Why $PM\approx100\zeta$ degrees
+1. Take $\zeta=0.1$: $4\zeta^4=0.0004$, $\sqrt{1.0004}=1.0002$, $u_{gc}^2=1.0002-0.02=0.9802$, $u_{gc}=0.990$.
+2. $PM=\tan^{-1}\dfrac{0.2}{0.990}=\tan^{-1}0.2020=11.4^\circ$ (rule: $10^\circ$).
+3. Take $\zeta=0.5$: $4\zeta^4=0.25$, $\sqrt{1.25}=1.1180$, $u_{gc}^2=1.1180-0.5=0.6180$, $u_{gc}=0.786$.
+4. $PM=\tan^{-1}\dfrac{1.0}{0.786}=\tan^{-1}1.272=51.8^\circ$ (rule: $50^\circ$).
+5. Take $\zeta=0.6$: $4\zeta^4=0.5184$, $\sqrt{1.5184}=1.2322$, $u_{gc}^2=1.2322-0.72=0.5122$, $u_{gc}=0.7157$.
+6. $PM=\tan^{-1}\dfrac{1.2}{0.7157}=\tan^{-1}1.677=59.2^\circ$ (rule: $60^\circ$).
+7. The straight line is a fit to this curve, good to about $2^\circ$ up to $\zeta=0.6$. It is a rule of thumb, not an identity.
+:::
+
 ## M circles, N circles and Nichols chart <span class="tag">IES</span>
 
 For unity feedback put $G(j\omega)=x+jy$.
@@ -264,6 +573,32 @@ The circle tangent to the polar plot gives $M_r$. The **Nichols chart** is the s
 Static constants give the error only for step, ramp or parabola. For a general input, expand $\dfrac{E(s)}{R(s)}=\dfrac1{1+G(s)}=k_0+k_1s+\dfrac{k_2}{2!}s^2+\dots$, so
 $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 
+{{fig:pf_dyn|The error transfer function $E/R=1/(1+G)$ expanded as a power series in $s$.}}
+
+:::derive Dynamic error coefficients
+1. $E(s)=\dfrac{R(s)}{1+G(s)}$ (derived under the error-constant table above).
+2. Expand $\dfrac1{1+G(s)}$ in a Taylor series about $s=0$: $k_0+k_1s+\dfrac{k_2}{2!}s^2+\dots$, where $k_n=\dfrac{d^n}{ds^n}\dfrac1{1+G}\Big|_{s=0}$.
+3. Multiply by $R(s)$: $E(s)=k_0R+k_1sR+\dfrac{k_2}{2!}s^2R+\dots$.
+4. With zero initial conditions $\mathcal L[\dot r]=sR$ and $\mathcal L[\ddot r]=s^2R$.
+5. Take the inverse transform term by term: $e(t)=k_0r+k_1\dot r+\dfrac{k_2}{2!}\ddot r+\dots$ (valid once the transient has died).
+6. Link to static constants: $k_0=\dfrac1{1+K_p}$; for type 1, $k_0=0$ and $k_1=\dfrac1{K_v}$.
+:::
+
+:::answer
+**Reference equations:** $\dfrac ER=\dfrac1{1+G}$; expansion $k_0+k_1s+\dfrac{k_2}{2!}s^2$; $e(t)=k_0r+k_1\dot r+\dfrac{k_2}{2!}\ddot r$.
+
+**Problem.** $G=\dfrac{10}{s(s+2)}$. Find $k_0,k_1,k_2$ and the error for $r=t$.
+
+1. $\dfrac ER=\dfrac1{1+\frac{10}{s(s+2)}}=\dfrac{s(s+2)}{s^2+2s+10}$.
+2. Divide numerator and denominator by 10: $\dfrac{(2s+s^2)/10}{1+(2s+s^2)/10}$.
+3. Let $x=\dfrac{2s+s^2}{10}=0.2s+0.1s^2$. Then $\dfrac x{1+x}=x-x^2+\dots$.
+4. $x^2=0.04s^2+\dots$ (higher powers dropped).
+5. $\dfrac ER=0.2s+0.1s^2-0.04s^2=0.2s+0.06s^2$.
+6. So $k_0=0$, $k_1=0.2$, $\dfrac{k_2}{2!}=0.06$, $k_2=0.12$.
+7. Check: $K_v=\lim sG=\dfrac{10}2=5$, and $\dfrac1{K_v}=0.2=k_1$ ✓.
+8. Ramp $r=t$: $\dot r=1$, $\ddot r=0$, so $e_{ss}=0\cdot t+0.2\cdot1=$ **0.2**.
+:::
+
 **Relative stability by shifting the axis:** to test whether every pole lies left of $s=-a$, put $s=z-a$ and apply Routh to the polynomial in $z$.
 
 ## Scaling and proportionality
@@ -274,6 +609,22 @@ $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 | $\omega_n$ doubled, $\zeta$ fixed | all times halved, overshoot same |
 | time constant halved | bandwidth doubled |
 | all poles moved left | faster decay |
+
+**Proof of each row.**
+
+{{fig:pf_scale|Same $\zeta$, $\omega_n=1$ and $\omega_n=2$.}}
+
+:::derive The scaling rules
+1. **$\omega_n$ doubled at fixed $\zeta$.** The step response is $c(t)=f(\omega_nt)$: from the derivation above, every $t$ appears only as $\omega_nt$ (in $e^{-\zeta\omega_nt}$ and $\sin(\omega_nt\sqrt{1-\zeta^2}+\theta)$).
+2. Replace $\omega_n$ by $2\omega_n$: $c_2(t)=f(2\omega_nt)=c_1(2t)$.
+3. The curve reaches each value in half the time: $t_r,t_p,t_s$ halve. $M_p$ depends on $\zeta$ only, so it is unchanged.
+4. **$K$ up on $G=\dfrac K{s(s+a)}$, type 1.** $K_v=\lim sG=\dfrac Ka$, so $e_{ss}=\dfrac aK$ falls as $1/K$.
+5. Closed loop: $s^2+as+K=0$, so $\omega_n=\sqrt K$ and $2\zeta\omega_n=a$.
+6. $\zeta=\dfrac a{2\sqrt K}$: larger $K$ means smaller $\zeta$, so more overshoot.
+7. **Time constant halved.** $\dfrac1{1+sT}$ has $|G|=\dfrac1{\sqrt{1+\omega^2T^2}}=\dfrac1{\sqrt2}$ at $\omega=\dfrac1T$, so $\omega_b=\dfrac1T$.
+8. Halving $T$ doubles $\omega_b$.
+9. **Poles moved left.** A pole at $s=p$ gives a term $e^{pt}$; with $\mathrm{Re}(p)$ more negative it decays faster ($e^{-4t}$ against $e^{-t}$, say).
+:::
 
 ## Practice numericals
 

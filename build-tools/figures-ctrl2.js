@@ -1,0 +1,195 @@
+// control-systems proof figures (one per proof box on src/cs-control.md)
+const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" fill="none" stroke="currentColor" stroke-width="1.6" role="img">${b.replace(/<text /g,'<text stroke="none" ')}</svg>`;
+const T=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L=(a,b,c,d,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${x}/>`;
+const dash='stroke-dasharray="5 4"';
+const arr=(a,b,c,d,cls='')=>L(a,b,c,d,`class="${cls}"`)+`<path d="M-8 -4.5L0 0L-8 4.5" transform="translate(${c} ${d}) rotate(${Math.atan2(d-b,c-a)*180/Math.PI})" class="${cls}"/>`;
+const dot=(x,y,c='')=>`<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor" class="${c}"/>`;
+const circ=(x,y,r,c='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const box=(x,y,w,h,s,cls='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="${cls}" style="fill:var(--bg)"/>`+T(x+w/2,y+h/2+5,s);
+const sum=(x,y,sg='')=>circ(x,y,13)+L(x-9,y-9,x+9,y+9)+L(x-9,y+9,x+9,y-9)+(sg?T(x-20,y+22,sg,'tred','middle'):'');
+const path=(pts,c='',x='')=>`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" class="${c}" ${x}/>`;
+const P=(x0,y0,w,h,xa,xb,ya,yb)=>{const X=x=>x0+(x-xa)/(xb-xa)*w,Y=y=>y0+h-(y-ya)/(yb-ya)*h;
+ return{X,Y,axes:(xl,yl='')=>arr(x0,y0+h,x0+w+8,y0+h)+arr(x0,y0+h,x0,y0-8)+T(x0+w+12,y0+h+5,xl,'','start')+T(x0+8,y0-6,yl,'','start'),
+ curve:(f,c='acc',a=xa,b=xb,n=240)=>path(Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return[X(x),Y(Math.max(ya,Math.min(yb,f(x))))]}),c)}};
+const D=Math.PI/180;
+const arrow=arr;
+
+// ramp response of a type-1 system: constant error e_ss = 1/Kv
+exports.pf_ramp=(()=>{const p=P(60,25,520,210,0,10,0,10);let b=p.axes('t (s)','r, c');
+ b+=L(p.X(0),p.Y(0),p.X(10),p.Y(10),'class="acc"');
+ b+=p.curve(t=>t-1+Math.exp(-t),'red',0,10,200);
+ b+=L(p.X(8),p.Y(8),p.X(8),p.Y(7),'');b+=dot(p.X(8),p.Y(8))+dot(p.X(8),p.Y(7));
+ b+=T(p.X(8)+10,p.Y(7.5)+4,'e_ss = 1/K_v','tred','start')+T(p.X(5),p.Y(5.6),'r(t) = t','tacc','end')+T(p.X(5.5),p.Y(3.3),'c(t)','tred','start');
+ b+=T(330,282,'G = K/(s(s+a)) with K = a = 1: K_v = 1, so the output trails the ramp by 1 unit for ever','tacc');
+ return svg(660,296,b)})();
+
+// symmetric roots for a zero row in the Routh array
+exports.pf_symroots=(()=>{const cx=330,cy=140;let b=arr(60,cy,600,cy)+arr(cx,250,cx,15)+T(606,cy+5,'σ','','start')+T(cx+8,18,'jω','','start');
+ const pts=[[-90,0],[90,0],[0,60],[0,-60],[-90,70],[90,-70]];
+ pts.forEach((q,i)=>{b+=dot(cx+q[0],cy-q[1],i<4?'':'red')});
+ b+=T(cx-90,cy+18,'−a','','middle')+T(cx+90,cy+18,'+a','','middle');
+ b+=T(cx+6,cy-66,'+jb','','start')+T(cx+6,cy+72,'−jb','','start');
+ b+=L(cx-90,cy,cx+90,cy,dash);
+ b+=T(330,278,'Roots of an even polynomial A(s) occur in pairs s, −s: they are symmetric about the origin','tacc');
+ b+=T(330,298,'(red points: a second symmetric set, ±a ∓ jc; both sets are mirror images through the origin)','');
+ return svg(660,312,b)})();
+
+// real-axis rule: test point with poles and zeros either side
+exports.pf_realaxis=(()=>{const x0=60,w=540,cy=100;const X=v=>x0+(v+6)/8*w;let b=arr(x0,cy,x0+w+10,cy)+T(x0+w+14,cy+5,'σ','','start');
+ [[-5,'p','−5'],[-3,'z','−3'],[-1,'p','−1'],[0,'p','0']].forEach(([v,k,l])=>{b+=k==='p'?`<path d="M${X(v)-6} ${cy-6}L${X(v)+6} ${cy+6}M${X(v)-6} ${cy+6}L${X(v)+6} ${cy-6}"/>`:circ(X(v),cy,5);b+=T(X(v),cy+24,l,'','middle')});
+ b+=L(X(-1),cy,X(0),cy,'stroke-width="5" class="acc"')+L(X(-5),cy,X(-3),cy,'stroke-width="5" class="acc"');
+ b+=dot(X(-0.5),cy-34,'red')+T(X(-0.5),cy-44,'s₁','tred','middle')+dot(X(-2),cy-34,'red')+T(X(-2),cy-44,'s₂','tred','middle')+dot(X(-4),cy-34,'red')+T(X(-4),cy-44,'s₃','tred','middle');
+ b+=T(330,170,'s₁ (between −1 and 0): 1 pole to the right → odd → on the locus','tacc');
+ b+=T(330,192,'s₂ (between −3 and −1): 2 poles to the right → even → not on the locus','');
+ b+=T(330,214,'s₃ (between −5 and −3): 2 poles + 1 zero = 3 to the right → odd → on the locus','tacc');
+ b+=T(330,242,'Thick green: the real-axis part of the locus for K(s+3)/[s(s+1)(s+5)]','');
+ return svg(660,256,b)})();
+
+// Ziegler-Nichols ultimate-gain experiment
+exports.pf_zn=(()=>{const p=P(60,25,520,190,0,12,-1.6,1.6);let b=p.axes('t (s)','c(t)');
+ b+=p.curve(t=>Math.sin(2*Math.PI*t/4)*1.0,'acc',0,12,300);
+ b+=L(p.X(1),p.Y(-1.35),p.X(5),p.Y(-1.35),'')+T(p.X(3),p.Y(-1.35)+16,'T_u','tred','middle');
+ b+=dot(p.X(1),p.Y(1),'red')+dot(p.X(5),p.Y(1),'red')+L(p.X(1),p.Y(1),p.X(5),p.Y(1),dash);
+ b+=T(330,262,'Raise K until the loop just oscillates steadily: that gain is K_u, the period of the oscillation is T_u','tacc');
+ b+=T(330,284,'P: K = 0.5K_u · PI: K = 0.45K_u, T_i = T_u/1.2 · PID: K = 0.6K_u, T_i = T_u/2, T_d = T_u/8','');
+ return svg(660,298,b)})();
+
+// controllable canonical form: chain of integrators
+exports.pf_canon=(()=>{let b='';const y=120;
+ b+=T(30,y-8,'r','','middle')+arr(36,y,70,y)+sum(83,y)+arr(96,y,130,y);
+ const xs=[130,260,390];
+ xs.forEach((x,i)=>{b+=box(x,y-20,50,40,'1/s')+arr(x+50,y,x+130,y);b+=T(x+90,y-8,['x₃','x₂','x₁'][i],'tacc','middle');b+=dot(x+90,y)});
+ // feedback gains: x3 -> -a2, x2 -> -a1, x1 -> -a0 (bus below)
+ [['−a₂',0],['−a₁',1],['−a₀',2]].forEach(([g,i])=>{const xt=xs[i]+90;b+=L(xt,y,xt,y+30,'')+box(xt-22,y+30,44,26,g)+L(xt,y+56,xt,y+96,'')});
+ b+=L(100,y+96,xs[2]+90,y+96,'')+arr(100,y+96,100,y+14,'');
+ // output gains: b2 on x3, b1 on x2, b0 on x1 (bus above)
+ [['b₂',0],['b₁',1],['b₀',2]].forEach(([g,i])=>{const xt=xs[i]+90;b+=L(xt,y,xt,y-36,'')+box(xt-16,y-62,32,26,g)+L(xt,y-62,xt,y-92,'')});
+ b+=L(xs[0]+90,y-92,xs[2]+90+60,y-92,'')+arr(xs[2]+90+60,y-92,xs[2]+90+110,y-92,'')+T(xs[2]+90+122,y-88,'y','','start');
+ b+=T(330,y+130,'ẋ₃ = −a₂x₃ − a₁x₂ − a₀x₁ + r, with x₁ = x, x₂ = ẋ, x₃ = ẍ; y = b₀x₁ + b₁x₂ + b₂x₃','tacc');
+ return svg(660,y+148,b)})();
+
+// observable canonical form
+exports.pf_obs=(()=>{let b='';const y=120;
+ const xs=[110,250,390];
+ xs.forEach((x,i)=>{b+=sum(x-30,y)+arr(x-17,y,x,y)+box(x,y-20,50,40,'1/s')+arr(x+50,y,x+120,y)+dot(x+90,y)+T(x+90,y-8,'x'+(i+1),'tacc','middle')});
+ b+=T(40,y-12,'','');
+ // u bus on top with b gains
+ b+=T(30,y-112,'u','','middle')+L(40,y-108,xs[2]-30,y-108,'');
+ [['b₀',0],['b₁',1],['b₂',2]].forEach(([g,i])=>{const xt=xs[i]-30;b+=L(xt,y-108,xt,y-84,'')+box(xt-16,y-84,32,26,g)+arrow(xt,y-58,xt,y-14)});
+ // feedback from x3 (output y) along bottom
+ b+=L(xs[2]+90,y,xs[2]+90,y+90,'')+L(xs[2]+90,y+90,xs[0]-30,y+90,'');
+ [['−a₀',0],['−a₁',1],['−a₂',2]].forEach(([g,i])=>{const xt=xs[i]-30;b+=box(xt+18,y+76,44,26,g)+arrow(xt,y+90,xt,y+14)});
+ b+=arr(xs[2]+90,y,xs[2]+160,y)+T(xs[2]+172,y+4,'y = x₃','','start');
+ b+=T(330,y+138,'ẋ₁ = −a₀x₃ + b₀u,  ẋ₂ = x₁ − a₁x₃ + b₁u,  ẋ₃ = x₂ − a₂x₃ + b₂u,  y = x₃','tacc');
+ return svg(660,y+156,b)})();
+
+// diagonal form: three parallel first-order branches
+exports.pf_diag=(()=>{let b='';
+ [0,1,2].forEach(i=>{const y=40+i*70;b+=arr(40,y,110,y)+box(110,y-18,90,36,'k'+(i+1)+'/(s − p'+(i+1)+')')+arr(200,y,300,y)});
+ b+=L(40,40,40,180,'')+T(26,115,'u','','middle')+L(300,40,300,180,'')+arr(300,110,380,110)+T(396,114,'y','','start');
+ b+=T(330,236,'Distinct poles: G = Σ kᵢ/(s − pᵢ). Each branch is one state ẋᵢ = pᵢxᵢ + u, and y = Σ kᵢxᵢ.','tacc');
+ return svg(660,252,b)})();
+
+// state transition: composition of two intervals
+exports.pf_stm=(()=>{let b=arr(50,100,610,100)+T(616,104,'t','','start');
+ [[100,'0'],[300,'t₁'],[520,'t₁ + t₂']].forEach(([x,l])=>{b+=dot(x,100)+T(x,126,l,'','middle')});
+ b+=arr(100,70,296,70,'acc')+T(200,56,'Φ(t₁)','tacc','middle')+arr(304,70,516,70,'red')+T(410,56,'Φ(t₂)','tred','middle');
+ b+=`<path d="M100 150 Q310 200 520 150" class="" fill="none"/>`+T(310,196,'Φ(t₁ + t₂) = Φ(t₂) Φ(t₁): the state at 0 moves to t₁, then on to t₁ + t₂','tacc','middle');
+ b+=T(330,240,'x(t₁) = Φ(t₁)x(0)   then   x(t₁+t₂) = Φ(t₂)x(t₁) = Φ(t₂)Φ(t₁)x(0)','');
+ return svg(660,256,b)})();
+
+// state feedback loop
+exports.pf_pplace=(()=>{let b='';const y=90;
+ b+=T(24,y+4,'r','','middle')+arr(34,y,70,y)+sum(83,y,'−')+arr(96,y,150,y)+box(150,y-22,110,44,'B')+arr(260,y,300,y)+sum(313,y)+arr(326,y,370,y)+box(370,y-22,70,44,'1/s')+arr(440,y,520,y)+dot(480,y)+box(520,y-22,50,44,'C')+arr(570,y,630,y)+T(640,y+4,'y','','start');
+ b+=L(480,y,480,y+70,'')+L(480,y+70,313,y+70,'')+arr(313,y+70,313,y+14,'')+box(380,y+52,70,36,'A');
+ b+=L(480,y,480,y+120,'')+L(480,y+120,83,y+120,'')+arr(83,y+120,83,y+14,'red')+box(250,y+104,60,32,'K','red');
+ b+=T(330,y+170,'u = r − Kx, so ẋ = Ax + B(r − Kx) = (A − BK)x + Br: the poles are the roots of |sI − A + BK|','tacc');
+ return svg(660,y+188,b)})();
+
+// zero-order hold
+exports.pf_zoh=(()=>{const p=P(60,25,520,190,0,6,-0.2,1.6);let b=p.axes('t / T','');
+ [0,1,2,3,4,5].forEach(k=>{b+=L(p.X(k),p.Y(0),p.X(k),p.Y(1.0+0.1*k),'class="red"')+dot(p.X(k),p.Y(1.0+0.1*k),'red')});
+ [0,1,2,3,4,5].forEach(k=>{b+=L(p.X(k),p.Y(1.0+0.1*k),p.X(k+1),p.Y(1.0+0.1*k),'class="acc"');if(k<5)b+=L(p.X(k+1),p.Y(1.0+0.1*k),p.X(k+1),p.Y(1.0+0.1*(k+1)),'class="acc"')});
+ b+=T(p.X(2.5),p.Y(1.45),'ZOH output: each sample held for T','tacc','middle')+T(p.X(0.1),p.Y(1.3),'samples (red)','tred','start');
+ b+=T(330,262,'One impulse in gives a rectangle of height 1 and width T out: h(t) = u(t) − u(t − T)','tacc');
+ return svg(660,278,b)})();
+
+// gear train
+exports.pf_gear=(()=>{let b='';
+ b+=circ(150,110,60,'acc')+circ(150,110,6)+circ(310,110,100,'red')+circ(310,110,6);
+ b+=T(150,196,'N₁, r₁, θ₁, ω₁, T₁','tacc','middle')+T(310,236,'N₂, r₂, θ₂, ω₂, T₂','tred','middle');
+ b+=T(440,60,'Rim speeds equal:','','start')+T(440,82,'r₁ω₁ = r₂ω₂','tacc','start')+T(440,112,'Power in = power out:','','start')+T(440,134,'T₁ω₁ = T₂ω₂','tacc','start')+T(440,164,'Teeth ∝ radius:','','start')+T(440,186,'N₁/N₂ = r₁/r₂','tacc','start');
+ return svg(660,252,b)})();
+
+// block-diagram moves
+exports.pf_moves=(()=>{let b='';
+ // top: summing point moved past G
+ b+=T(10,22,'(a) Summing point moved after G','tacc','start');
+ b+=arr(20,60,60,60)+T(18,50,'R','','start')+sum(73,60)+arr(86,60,120,60)+box(120,40,50,40,'G')+arr(170,60,230,60)+T(238,64,'C = G(R ± X)','','start');
+ b+=arr(73,100,73,74)+T(73,114,'X','','middle');
+ b+=T(350,64,'⇒','','middle');
+ b+=arr(380,60,420,60)+T(378,50,'R','','start')+box(420,40,50,40,'G')+arr(470,60,505,60)+sum(518,60)+arr(531,60,570,60)+T(578,64,'C = GR ± GX','','start');
+ b+=arr(518,106,518,74)+box(493,106,50,30,'G')+T(518,152,'X','','middle');
+ // bottom: take-off moved past G
+ b+=T(10,184,'(b) Take-off point moved after G','tacc','start');
+ b+=arr(20,226,60,226)+dot(70,226)+arr(70,226,110,226)+box(110,206,50,40,'G')+arr(160,226,240,226)+T(248,230,'C','','start');
+ b+=L(70,226,70,286,'')+arr(70,286,130,286)+T(138,290,'R tapped','','start');
+ b+=T(360,230,'⇒','','middle');
+ b+=arr(390,226,430,226)+box(430,206,50,40,'G')+arr(480,226,520,226)+dot(530,226)+arr(530,226,580,226)+T(588,230,'C','','start');
+ b+=L(530,226,530,286,'')+arr(530,286,470,286)+box(410,270,60,32,'1/G')+arr(410,286,360,286)+T(352,290,'R','','end');
+ return svg(720,316,b)})();
+
+// M and N circles
+exports.pf_mn=(()=>{const x0=430,y0=140,s=62;const X=v=>x0+v*s,Y=v=>y0-v*s;let b=arr(40,y0,640,y0)+arr(x0,262,x0,12)+T(646,y0+5,'Re G','','start')+T(x0+8,16,'Im G','','start');
+ b+=dot(X(-1),Y(0),'red')+T(X(-1)+4,Y(0)+16,'−1','tred','start');
+ [[0.6,-18],[1.5,-26],[2.5,-30]].forEach(([M,dy])=>{const c=M*M/(1-M*M),r=Math.abs(M/(1-M*M));b+=circ(X(c),Y(0),r*s,'acc');b+=T(X(c),Y(0)+dy+(c<0?-r*s-6:-r*s)*0+dy*0,'','');b+=T(X(c-r*(c>0?-1:1)*0)+0,Y(0)+r*s+14,'M = '+M,'tacc','middle')});
+ b+=L(X(-0.5),Y(-1.6),X(-0.5),Y(1.6),dash)+T(X(-0.5)-4,Y(1.6)+10,'M = 1','','end');
+ [1,-1].forEach(N=>{const cy=1/(2*N),r=Math.sqrt(0.25+1/(4*N*N));b+=circ(X(-0.5),Y(cy),r*s,'red')});
+ b+=T(330,290,'Green: M circles (closed-loop magnitude constant).','tacc')+T(330,310,'Red: N circles (closed-loop phase constant), all through 0 and −1.','tred');
+ return svg(660,322,b)})();
+
+// dynamic error coefficients
+exports.pf_dyn=(()=>{let b='';const y=70;
+ b+=T(24,y+4,'r','','middle')+arr(34,y,70,y)+sum(83,y,'−')+arr(96,y,150,y)+dot(120,y)+T(122,y-16,'e','','middle')+box(150,y-22,70,44,'G')+arr(220,y,290,y)+dot(260,y)+T(296,y+4,'c','','start');
+ b+=L(260,y,260,y+60,'')+L(260,y+60,83,y+60,'')+arr(83,y+60,83,y+14,'');
+ b+=T(330,y+100,'E/R = 1/(1 + G) = k₀ + k₁s + k₂s²/2! + …  (Taylor series about s = 0)','tacc');
+ b+=T(330,y+124,'s multiplies by d/dt, so e(t) = k₀r + k₁ṙ + (k₂/2!) r̈ + …','');
+ return svg(660,y+142,b)})();
+
+// scaling: time axis scaling by wn
+exports.pf_scale=(()=>{const p=P(60,25,520,190,0,12,0,1.6);let b=p.axes('t (s)','c(t)');
+ const st=(w,t)=>{const z=0.4,wd=Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)/wd*Math.sin(wd*w*t+Math.acos(z))};
+ b+=p.curve(t=>st(1,t),'acc',0,12,300)+p.curve(t=>st(2,t),'red',0,12,300);
+ b+=T(p.X(7),p.Y(1.45),'ω_n = 1','tacc','start')+T(p.X(2.3),p.Y(1.52),'ω_n = 2','tred','start');
+ b+=T(330,262,'Doubling ω_n at fixed ζ replaces t by 2t: every time is halved, the overshoot is unchanged','tacc');
+ return svg(660,278,b)})();
+
+// transport delay phase
+exports.pf_delay=(()=>{const p=P(60,25,520,190,0,4,-4,0.4);let b=p.axes('ωT','phase (rad)');
+ b+=p.curve(w=>-w,'acc',0,4,100)+p.curve(w=>-2*Math.atan(w/2),'red',0,4,200);
+ b+=T(p.X(2.4),p.Y(-2.6),'e^{−sT}: −ωT','tacc','start')+T(p.X(2.9),p.Y(-1.7),'Padé (1st order)','tred','start');
+ b+=T(330,262,'Delay: |G| = 1, phase −ωT (straight line). Padé: −2tan⁻¹(ωT/2), close only for small ωT','tacc');
+ return svg(660,278,b)})();
+
+// PM against zeta
+exports.pf_pmz=(()=>{const p=P(60,25,520,200,0,1,0,90);let b=p.axes('ζ','PM (°)');
+ b+=p.curve(z=>Math.atan(2*z/Math.sqrt(Math.sqrt(4*z**4+1)-2*z*z))/D,'acc',0,1,200)+L(p.X(0),p.Y(0),p.X(.9),p.Y(90),dash);
+ b+=T(p.X(.55),p.Y(30),'exact: tan⁻¹[2ζ/√(√(1+4ζ⁴) − 2ζ²)]','tacc','start')+T(p.X(.15),p.Y(70),'100ζ line','','start');
+ b+=T(330,268,'The straight line PM ≈ 100ζ is a good fit below about ζ = 0.6','tacc');
+ return svg(660,282,b)})();
+
+// rate feedback
+exports.pf_rate=(()=>{let b='';const y=70;
+ b+=T(24,y+4,'r','','middle')+arr(34,y,70,y)+sum(83,y,'−')+arr(96,y,150,y)+sum(163,y,'−')+arr(176,y,230,y)+box(230,y-22,90,44,'K/(Js + B)')+arr(320,y,380,y)+box(380,y-22,60,44,'1/s')+arr(440,y,560,y)+dot(500,y)+T(570,y+4,'θ','','start');
+ b+=dot(350,y)+L(350,y,350,y+55,'')+box(280,y+42,60,28,'K_t s')+L(280,y+56,163,y+56,'')+arr(163,y+56,163,y+14,'red');
+ b+=L(500,y,500,y+90,'')+L(500,y+90,83,y+90,'')+arr(83,y+90,83,y+14,'');
+ b+=T(330,y+130,'Inner loop (rate feedback) adds K_t K to the damping term; the outer loop is the position loop','tacc');
+ return svg(660,y+148,b)})();
+
+// open-loop to closed-loop magnitude relation for resonance
+exports.pf_mr=(()=>{const p=P(60,25,520,190,0,2.5,0,3.2);let b=p.axes('ω/ωₙ','|T|');
+ [[0.2,'acc'],[0.4,'red'],[0.707,'']].forEach(([z,c])=>b+=p.curve(u=>1/Math.sqrt((1-u*u)**2+4*z*z*u*u),c,0,2.5,300));
+ b+=T(p.X(1.1),p.Y(2.7),'ζ = 0.2','tacc','start')+T(p.X(1.15),p.Y(1.4),'ζ = 0.4','tred','start')+T(p.X(1.6),p.Y(0.35),'ζ = 0.707','','start');
+ b+=T(330,262,'The peak sits at u = √(1 − 2ζ²) and vanishes at ζ = 0.707','tacc');
+ return svg(660,278,b)})();

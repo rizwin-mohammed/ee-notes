@@ -181,15 +181,47 @@ exports.pf_pmz=(()=>{const p=P(60,25,520,200,0,1,0,90);let b=p.axes('ζ','PM (°
 
 // rate feedback
 exports.pf_rate=(()=>{let b='';const y=70;
- b+=T(24,y+4,'r','','middle')+arr(34,y,70,y)+sum(83,y,'−')+arr(96,y,150,y)+sum(163,y,'−')+arr(176,y,230,y)+box(230,y-22,90,44,'K/(Js + B)')+arr(320,y,380,y)+box(380,y-22,60,44,'1/s')+arr(440,y,560,y)+dot(500,y)+T(570,y+4,'θ','','start');
- b+=dot(350,y)+L(350,y,350,y+55,'')+box(280,y+42,60,28,'K_t s')+L(280,y+56,163,y+56,'')+arr(163,y+56,163,y+14,'red');
- b+=L(500,y,500,y+90,'')+L(500,y+90,83,y+90,'')+arr(83,y+90,83,y+14,'');
- b+=T(330,y+130,'Inner loop (rate feedback) adds K_t K to the damping term; the outer loop is the position loop','tacc');
- return svg(660,y+148,b)})();
+ b+=T(24,y+4,'r','','middle')+arr(34,y,70,y)+sum(83,y,'−')+arr(96,y,150,y)+sum(163,y,'−')+arr(176,y,240,y)+box(240,y-22,130,44,'K/(s(s+a))')+arr(370,y,560,y)+dot(450,y)+T(570,y+4,'c','','start');
+ b+=L(450,y,450,y+50,'')+box(380,y+36,70,28,'s d')+L(380,y+50,163,y+50,'')+arr(163,y+50,163,y+14,'red')+T(300,y+44,'rate feedback','tred','middle');
+ b+=L(450,y,450,y+96,'')+L(450,y+96,83,y+96,'')+arr(83,y+96,83,y+14,'');
+ b+=T(330,y+134,'Inner loop gives K/(s(s + a + Kd)); the outer unity loop then gives K/(s² + (a + Kd)s + K)','tacc');
+ return svg(660,y+152,b)})();
 
 // open-loop to closed-loop magnitude relation for resonance
 exports.pf_mr=(()=>{const p=P(60,25,520,190,0,2.5,0,3.2);let b=p.axes('ω/ωₙ','|T|');
  [[0.2,'acc'],[0.4,'red'],[0.707,'']].forEach(([z,c])=>b+=p.curve(u=>1/Math.sqrt((1-u*u)**2+4*z*z*u*u),c,0,2.5,300));
  b+=T(p.X(1.1),p.Y(2.7),'ζ = 0.2','tacc','start')+T(p.X(1.15),p.Y(1.4),'ζ = 0.4','tred','start')+T(p.X(1.6),p.Y(0.35),'ζ = 0.707','','start');
  b+=T(330,262,'The peak sits at u = √(1 − 2ζ²) and vanishes at ζ = 0.707','tacc');
+ return svg(660,278,b)})();
+
+// stability region of s^3 + a2 s^2 + a1 s + a0 (a2 = 3)
+exports.pf_cubic=(()=>{const p=P(60,25,520,200,0,4,0,12);let b=p.axes('a₁','a₀');
+ b+=L(p.X(0),p.Y(0),p.X(4),p.Y(12),'class="red"');
+ b+=`<path d="M${p.X(0)} ${p.Y(0)} L${p.X(4)} ${p.Y(12)} L${p.X(4)} ${p.Y(0)} Z" fill="currentColor" fill-opacity=".08" stroke="none"/>`;
+ b+=T(p.X(3.2),p.Y(3),'stable: a₀ &lt; a₂a₁','tacc','middle')+T(p.X(1),p.Y(9),'unstable: a₀ &gt; a₂a₁','tred','middle');
+ b+=dot(p.X(2),p.Y(6),'red')+T(p.X(2)+8,p.Y(6)-6,'s³+3s²+2s+K: K = 6 on the line','tred','start');
+ b+=T(330,262,'For a₂ = 3 the boundary is the straight line a₀ = 3a₁ (positive coefficients assumed)','tacc');
+ return svg(660,278,b)})();
+
+// Routh array scheme
+exports.pf_routh=(()=>{let b='';const rows=[['s³','a₀','a₂'],['s²','a₁','a₃'],['s¹','b₁','0'],['s⁰','c₁','']];
+ rows.forEach((r,i)=>{const y=40+i*50;b+=T(70,y+5,r[0],'','middle')+L(95,y-20,95,y+22,'')+box(120,y-16,90,32,r[1])+(r[2]!==''?box(240,y-16,90,32,r[2]):'')});
+ b+=T(470,50,'b₁ = (a₁a₂ − a₀a₃)/a₁','tacc','start')+T(470,100,'one new row at a time:','','start')+T(470,122,'−(1/pivot) × det of the','','start')+T(470,142,'two rows above','','start');
+ b+=T(330,250,'Each row is formed from the two rows above it; the sign changes down the first column count the unstable roots','tacc');
+ return svg(660,266,b)})();
+
+// controllable vs uncontrollable: reachable directions
+exports.pf_kalman=(()=>{let b='';
+ b+=T(170,24,'controllable: B, AB independent','tacc','middle')+T(490,24,'uncontrollable: AB parallel to B','tred','middle');
+ const panel=(cx,cy,v1,v2,c)=>{let s=arr(cx-100,cy,cx+110,cy)+arr(cx,cy+90,cx,cy-100)+arr(cx,cy,cx+v1[0],cy-v1[1],'acc')+arr(cx,cy,cx+v2[0],cy-v2[1],'red');return s};
+ b+=panel(170,140,[70,0],[30,70])+T(250,150,'B','tacc','start')+T(210,60,'AB','tred','start')+T(170,236,'span{B, AB} = whole plane','','middle');
+ b+=panel(490,140,[70,0],[110,0])+T(560,134,'B','tacc','start')+T(590,160,'AB','tred','start')+T(490,236,'span = one line: states off it cannot be reached','','middle');
+ return svg(660,252,b)})();
+
+// PI lag and PD lead phase
+exports.pf_pipd=(()=>{const p=P(70,25,520,200,-2,2,-90,90);let b=p.axes('log₁₀ ωT','phase (°)');
+ b+=L(p.X(-2),p.Y(0),p.X(2),p.Y(0),dash);
+ b+=p.curve(k=>-Math.atan(1/Math.pow(10,k))/D,'red',-2,2,200)+p.curve(k=>Math.atan(Math.pow(10,k))/D,'acc',-2,2,200);
+ b+=T(p.X(-1.8),p.Y(60),'PD: +tan⁻¹ωT_d','tacc','start')+T(p.X(0.2),p.Y(-60),'PI: −tan⁻¹(1/ωT_i)','tred','start');
+ b+=T(330,262,'PI lags at every frequency (largest at low ω); PD leads at every frequency','tacc');
  return svg(660,278,b)})();

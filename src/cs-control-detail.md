@@ -30,6 +30,15 @@ The first term is the zero-state response (it uses the transfer function). The s
 | Move a take-off point past a block $G$ | add a block $G$ in the branch that now follows it |
 | Move a summing point past a block $G$ | add a block $1/G$ in the branch that is moved |
 
+Every row is derived in the box *Why each block-diagram move needs the block it needs* on the [main Control page](cs-control.html). The two moves in short:
+
+{{fig:pf_moves|Moving a summing point or a take-off point past a block G.}}
+
+:::derive The moves in two lines each
+1. Take-off before $G$ moved after $G$: the old tap carried $R$; after $G$ the signal is $GR$, so $\dfrac1G$ is needed to restore $R$.
+2. Summing point after $G$ moved before $G$: $C=GR\pm X=G\left(R\pm\dfrac XG\right)$, so the moved input needs $\dfrac1G$.
+:::
+
 {{fig:cd_loop|The standard negative-feedback loop.}}
 
 :::derive The feedback formula
@@ -269,6 +278,17 @@ The poles are $s=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$.
 
 {{fig:cd_zetas|Step responses for the same ω_n and different damping ratios.}}
 
+:::derive Where the damping-ratio table comes from
+1. Poles: roots of $s^2+2\zeta\omega_ns+\omega_n^2=0$. Quadratic formula: $s=\dfrac{-2\zeta\omega_n\pm\sqrt{4\zeta^2\omega_n^2-4\omega_n^2}}2$.
+2. Simplify: $s=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$.
+3. $\zeta=0$: $\sqrt{-1}=j$, so $s=\pm j\omega_n$: purely imaginary, an undamped oscillation.
+4. $0<\zeta<1$: $\zeta^2-1<0$, so $\sqrt{\zeta^2-1}=j\sqrt{1-\zeta^2}$: $s=-\zeta\omega_n\pm j\omega_d$, complex with negative real part: a decaying oscillation.
+5. $\zeta=1$: the root is zero, so $s=-\omega_n$ twice: critically damped, the quickest response with no overshoot.
+6. $\zeta>1$: the root is real and less than $\zeta$, so both poles are real and negative: $-\omega_n(\zeta\mp\sqrt{\zeta^2-1})$, slower than critical.
+7. $-1<\zeta<0$: the real part $-\zeta\omega_n>0$ with complex roots: a growing oscillation.
+8. $\zeta\le-1$: both real roots have $-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}>0$: a growing exponential.
+:::
+
 {{fig:cd_step2|Underdamped step response with its peak, rise time and settling band marked.}}
 
 :::derive Step response of the underdamped system
@@ -451,6 +471,18 @@ A pole at $s=a+jb$ contributes a mode $e^{at}\cos(bt+\phi)$ to the response. If 
 | Any in the right half-plane, or a repeated pole on the $j\omega$ axis | Unstable |
 | Simple (non-repeated) poles on the $j\omega$ axis, the rest in the left half-plane | Marginally stable |
 
+{{fig:cd_stabpoles|Pole positions and the mode each one gives.}}
+
+:::derive Why the stability table reads this way
+1. A simple pole at $a+jb$ gives, by partial fractions and inverse transform, a mode $e^{at}\cos(bt+\phi)$.
+2. $a<0$: $e^{at}\to0$, the mode dies out.
+3. $a>0$: $e^{at}\to\infty$, the mode grows.
+4. $a=0$ and simple: $\cos(bt+\phi)$ neither grows nor decays: bounded, marginal.
+5. A **repeated** pole at $s=-a$ gives terms $t^ke^{-at}$ (the transform of $t^ke^{-at}$ is $\dfrac{k!}{(s+a)^{k+1}}$).
+6. On the axis, $a=0$ and a double pole at $\pm jb$ gives $\dfrac{2bs}{(s^2+b^2)^2}\leftrightarrow t\sin bt$ (using $\mathcal L[t\sin bt]=\dfrac{2bs}{(s^2+b^2)^2}$): the amplitude grows linearly, so the system is unstable.
+7. So: all poles in the open left half plane is stable; a simple pole pair on the axis gives marginal stability; any right-half-plane pole or a repeated axis pole is unstable. ✓
+:::
+
 ### 4.1 The necessary condition, and the cubic
 
 :::derive Why a cubic needs $a_2a_1>a_0$
@@ -535,6 +567,20 @@ The **root locus** is the path of the closed-loop poles as one gain $K$ varies f
 | Break-away / break-in | Solutions of $\dfrac{dK}{ds}=0$ that lie on the locus |
 | Imaginary-axis crossing | From Routh (zero row) or $s=j\omega$ in $1+KGH=0$ |
 | Angle of departure / arrival | $\phi_d=180^\circ-\sum\angle(\text{from other poles})+\sum\angle(\text{from zeros})$ |
+
+Every row of this table is proved on the [main Control page](cs-control.html) (see the proofs under *Stability* and *Routh and root locus: the remaining rules*). The one row not proved there is the crossing of the imaginary axis:
+
+{{fig:rootlocus|A root locus crossing the imaginary axis at the stability limit.}}
+
+:::derive Imaginary-axis crossing by $s=j\omega$
+1. At the stability limit two closed-loop poles are on the imaginary axis: put $s=j\omega$ in $1+KG(s)H(s)=0$.
+2. Take $G=\dfrac K{s(s+1)(s+5)}$: $s^3+6s^2+5s+K=0$.
+3. $(j\omega)^3=-j\omega^3$ and $(j\omega)^2=-\omega^2$: $-j\omega^3-6\omega^2+5j\omega+K=0$.
+4. Real part: $K-6\omega^2=0$, so $K=6\omega^2$.
+5. Imaginary part: $\omega(5-\omega^2)=0$, so $\omega^2=5$ (the root $\omega=0$ is the trivial one).
+6. $\omega=2.236$ rad/s and $K=6\times5=30$.
+7. Same result from Routh: the $s^1$ row $\dfrac{6\times5-K}6=0$ gives $K=30$, and the $s^2$ row's auxiliary equation $6s^2+30=0$ gives $s=\pm j\sqrt5$ ✓.
+:::
 
 :::derive Centroid and asymptote angles
 1. Write $1+KG(s)H(s)=0$ as $s^P+a_{P-1}s^{P-1}+\cdots+K(s^Z+b_{Z-1}s^{Z-1}+\cdots)=0$, where $a_{P-1}=-\sum p_i$ and $b_{Z-1}=-\sum z_i$ (sums of poles and zeros).
@@ -637,6 +683,19 @@ For $G=\dfrac1{1+j\omega/\omega_c}$: $20\log|G|=-10\log\left(1+\dfrac{\omega^2}{
 | $\dfrac1{1+sT}$ | $-20$ at $\omega=1/T$ | $0\to-90^\circ$ |
 | $1+sT$ | $+20$ at $\omega=1/T$ | $0\to+90^\circ$ |
 | Second-order $\dfrac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$ | $-40$ at $\omega_n$ | $0\to-180^\circ$ |
+
+{{fig:cd_bode1|A single pole as an example of the corner construction.}}
+
+:::derive Slopes and phases in the Bode factor table
+1. **$K$:** $20\log\lvert K\rvert$ is a constant; the phase is 0, or $-180^\circ$ if $K<0$ (angle of a negative number).
+2. **$\dfrac1{s^N}$:** $\left\lvert\dfrac1{(j\omega)^N}\right\rvert=\omega^{-N}$, so $20\log=-20N\log\omega$: slope $-20N$ dB/dec, and it equals $0$ dB at $\omega=1$. Phase $=-90^\circ N$ (each $\dfrac1j$ has angle $-90^\circ$).
+3. **$\dfrac1{1+sT}$:** $\omega\ll\dfrac1T$ gives $0$ dB; $\omega\gg\dfrac1T$ gives $-20\log\omega T$: slope $-20$ after the corner. Phase $-\tan^{-1}\omega T$: $0\to-90^\circ$.
+4. **$1+sT$:** the reciprocal of step 3, so the slope is $+20$ and the phase $0\to+90^\circ$.
+5. **Second order:** $G(j\omega)=\dfrac1{1-u^2+j2\zeta u}$ with $u=\dfrac\omega{\omega_n}$.
+6. For $u\ll1$: $G\to1$, $0$ dB, phase $0$.
+7. For $u\gg1$: $G\to\dfrac1{-u^2}$, $\lvert G\rvert=u^{-2}$, $20\log=-40\log u$: slope $-40$ dB/dec, phase $-180^\circ$.
+8. At $u=1$: $G=\dfrac1{j2\zeta}$, phase $-90^\circ$, magnitude $\dfrac1{2\zeta}$ (the resonant bump for small $\zeta$).
+:::
 
 **Construction steps.** (i) Write $G$ in time-constant form. (ii) Mark the corner frequencies. (iii) Start at low frequency with slope $-20N$ passing through $20\log K$ at $\omega=1$ rad/s (extended if needed). (iv) Add the slope change at each corner. (v) Add phases.
 
@@ -838,6 +897,17 @@ $u(t)=K_pe+K_i\displaystyle\int e\,dt+K_d\dfrac{de}{dt}$, so $G_c(s)=K_p+\dfrac{
 | D | Anticipates the error: adds damping and phase lead ($+90^\circ$) | Amplifies noise; no effect on the steady error |
 | PI | Zero steady error for a step; PI is a lag compensator | Slows the response |
 | PD | Increases $\zeta$, reduces overshoot; a lead compensator | Noise |
+
+{{fig:cd_pid|The three PID terms.}}
+
+:::derive Why each PID row holds
+Full proofs are on the [main Control page](cs-control.html) (box *PID: the three terms*). The phase entries follow from $G_I=\dfrac{K_i}s$, with angle $-90^\circ$, and $G_D=K_ds$, with angle $+90^\circ$ at every frequency.
+
+1. PI: $K_p\left(1+\dfrac1{T_is}\right)=K_p\dfrac{1+T_is}{T_is}$, a pole at the origin and a zero at $-\dfrac1{T_i}$. Its phase is $-\tan^{-1}\dfrac1{\omega T_i}$, a lag at all frequencies: this is why PI is called a lag compensator.
+2. PD: $K_p(1+T_ds)$ has phase $+\tan^{-1}\omega T_d$, a lead: the same form as a lead network at frequencies below its pole.
+3. Steady error: PI gives type $+1$, so the step error of a type-0 plant is $\dfrac1{1+K_p}\to0$ (derived with the error constants).
+4. D does not change the steady error because at $s\to0$ the term $K_ds\to0$, so $K_p$, $K_v$, $K_a$ are unchanged (example above: $K_v=8$ with and without D).
+:::
 
 :::answer
 **Reference equations:** characteristic equation $1+G_cG=0$; $2\zeta\omega_n$ is the coefficient of $s$. Plant $G=\dfrac1{s(s+2)}$, unity feedback. (a) $G_c=K_p$; (b) PD: $G_c=K_p(1+T_ds)$ with $K_p=16$ and $T_d=0.25$ s.

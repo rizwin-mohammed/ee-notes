@@ -51,7 +51,7 @@ $$\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad s=-\zeta\omega_n\pm j
 
 **Proof of the four time-response formulas.** Everything follows from the step response of the standard second-order system, so that is derived first. Each box has its own figure above it.
 
-{{fig:cd_splane|The two poles $-\zeta\omega_n\pm j\omega_d$ lie on a circle of radius $\omega_n$; the angle from the negative real axis is $\theta=\cos^{-1}\zeta$.}}
+{{fig:cd_splane|The two poles lie on a circle of radius ωn; the angle from the negative real axis is θ = cos⁻¹ζ.}}
 
 :::derive Step response of $\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$ for $0<\zeta<1$
 Symbols: $\omega_n$ natural frequency (rad/s); $\zeta$ damping ratio (no unit); $\omega_d=\omega_n\sqrt{1-\zeta^2}$ damped frequency (rad/s).
@@ -81,7 +81,7 @@ Symbols: $\omega_n$ natural frequency (rad/s); $\zeta$ damping ratio (no unit); 
 23. Result: $c(t)=1-\dfrac{e^{-\zeta\omega_nt}}{\sqrt{1-\zeta^2}}\sin(\omega_dt+\theta)$, $\theta=\cos^{-1}\zeta$.
 :::
 
-{{fig:cd_step2|Rise time, peak time, overshoot and the 2 % band for $\zeta=0.4$, $\omega_n=1$.}}
+{{fig:cd_step2|Rise time, peak time, overshoot and the 2 % band for ζ = 0.4, ωn = 1.}}
 
 :::derive Rise time, peak time, overshoot and settling time
 1. **Rise time $t_r$** (0 to 100 %): the first time $c(t)=1$.
@@ -115,7 +115,7 @@ Symbols: $\omega_n$ natural frequency (rad/s); $\zeta$ damping ratio (no unit); 
 
 $K_p=\lim G$, $K_v=\lim sG$, $K_a=\lim s^2G$ as $s\to0$.
 
-{{fig:pf_ramp|A type-1 system following a ramp: the error settles at the constant $1/K_v$.}}
+{{fig:pf_ramp|A type-1 system following a ramp: the error settles at the constant 1/Kv.}}
 
 :::derive Why the error table has these entries
 Symbols: $G(s)$ open-loop transfer function; $R(s)$ input; $E(s)$ error; $e_{ss}$ steady-state error; type $N$ = number of poles of $G$ at $s=0$.
@@ -154,7 +154,7 @@ Symbols: $G(s)$ open-loop transfer function; $R(s)$ input; $E(s)$ error; $e_{ss}
 
 **Proofs of the stability rules above.** Each proof has its own figure above it.
 
-{{fig:cd_stabpoles|Pole locations in the $s$-plane and the behaviour each gives.}}
+{{fig:cd_stabpoles|Pole locations in the s-plane and the behaviour each gives.}}
 
 :::derive Necessary condition: all coefficients present and of one sign
 Symbols: $P(s)=a_ns^n+\dots+a_0$ the characteristic polynomial; $r_i$ its roots.
@@ -166,6 +166,8 @@ Symbols: $P(s)=a_ns^n+\dots+a_0$ the characteristic polynomial; $r_i$ its roots.
 5. So a stable system has all coefficients positive (taking $a_n>0$).
 6. The converse is false. Example: $s^3+s^2+2s+8=(s+2)(s^2-s+4)$ has all coefficients positive but roots $-2$ and $0.5\pm j1.94$.
 :::
+
+{{fig:pf_cubic|The stable region of the cubic s3+3s2+a1s+a0.}}
 
 :::derive Second and third order: the exact conditions
 1. **Second order** $a_2s^2+a_1s+a_0$, $a_2>0$. Roots $s=\dfrac{-a_1\pm\sqrt{a_1^2-4a_2a_0}}{2a_2}$.
@@ -182,6 +184,8 @@ Symbols: $P(s)=a_ns^n+\dots+a_0$ the characteristic polynomial; $r_i$ its roots.
 12. The quadratic factor $s^2+bs+c$ is stable iff $b>0$ (step 4 above, with $c>0$).
 13. Hence the cubic is stable iff $a_2,a_1,a_0>0$ and $a_2a_1>a_0$.
 :::
+
+{{fig:pf_routh|The Routh array: each row is built from the two rows above.}}
 
 :::derive Where the Routh array comes from
 1. Write $P(s)=a_0s^n+a_1s^{n-1}+a_2s^{n-2}+\dots$. Row 1 holds $a_0,a_2,a_4,\dots$ and row 2 holds $a_1,a_3,a_5,\dots$.
@@ -216,7 +220,7 @@ Symbols: $G(s)H(s)=\dfrac{N(s)}{D(s)}$, $D$ of degree $P$ (poles), $N$ of degree
 15. Centroid $\sigma_A=\dfrac{\sum p_i-\sum z_i}{P-Z}$. ✓
 :::
 
-{{fig:pf_realaxis|A test point on the real axis: the angles of complex pairs cancel; each real pole or zero to its right contributes $180^\circ$.}}
+{{fig:pf_realaxis|A test point on the real axis: the angles of complex pairs cancel; each real pole or zero to its right contributes 180.}}
 
 :::derive The real-axis rule
 1. Take a test point $s_0$ on the real axis. The angle condition needs $\sum\angle(s_0-z_i)-\sum\angle(s_0-p_i)=(2q+1)180^\circ$.
@@ -291,11 +295,141 @@ Lead $G_c=\dfrac{1+aTs}{1+Ts}$, $a>1$: $\sin\phi_m=\dfrac{a-1}{a+1}$ at $\omega_
 
 **PID:** P speeds up, I removes offset, D adds damping. Ziegler–Nichols from ultimate gain $K_u$, period $T_u$: $K_p=0.6K_u$, $T_i=T_u/2$, $T_d=T_u/8$.
 
+**Proofs for the compensator table and the PID line.**
+
+{{fig:cd_leadnet|A passive lead network: R1 in parallel with C1, in series with R2 across the output.}}
+
+:::derive Lead network and its transfer function
+Symbols: $R_1,R_2$ resistances ($\Omega$); $C_1$ capacitance (F); $T=R_1C_1$ (s); $\alpha=\dfrac{R_2}{R_1+R_2}<1$.
+
+1. The series arm is $Z_1=\dfrac{R_1}{1+sR_1C_1}$ ($R_1$ in parallel with $1/sC_1$).
+2. Voltage divider: $\dfrac{V_o}{V_i}=\dfrac{R_2}{R_2+Z_1}$.
+3. Substitute $Z_1$: $\dfrac{R_2}{R_2+\dfrac{R_1}{1+sR_1C_1}}$.
+4. Multiply numerator and denominator by $(1+sR_1C_1)$: $\dfrac{R_2(1+sR_1C_1)}{R_2(1+sR_1C_1)+R_1}$.
+5. Denominator: $R_2+sR_1R_2C_1+R_1=(R_1+R_2)+sR_1R_2C_1$.
+6. Divide through by $(R_1+R_2)$: $\dfrac{V_o}{V_i}=\dfrac{R_2}{R_1+R_2}\cdot\dfrac{1+sR_1C_1}{1+s\dfrac{R_1R_2}{R_1+R_2}C_1}$.
+7. With $T=R_1C_1$ and $\alpha T=\dfrac{R_2}{R_1+R_2}R_1C_1=\dfrac{R_1R_2C_1}{R_1+R_2}$ ✓: $\dfrac{V_o}{V_i}=\alpha\,\dfrac{1+sT}{1+\alpha sT}$.
+8. The factor $\alpha$ is a loss that an amplifier of gain $1/\alpha$ restores; the compensator is $\dfrac{1+sT}{1+\alpha sT}$.
+:::
+
+{{fig:cd_lead|Phase and magnitude of the lead network: the phase peaks at the geometric mean of the corners.}}
+
+:::derive Maximum phase lead $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$ at $\omega_m=\dfrac1{T\sqrt\alpha}$
+1. $G_c(j\omega)=\dfrac{1+j\omega T}{1+j\alpha\omega T}$.
+2. Phase: $\phi=\tan^{-1}(\omega T)-\tan^{-1}(\alpha\omega T)$.
+3. Use $\tan(A-B)=\dfrac{\tan A-\tan B}{1+\tan A\tan B}$: $\tan\phi=\dfrac{\omega T-\alpha\omega T}{1+\alpha\omega^2T^2}=\dfrac{(1-\alpha)x}{1+\alpha x^2}$, with $x=\omega T$.
+4. Maximise $f(x)=\dfrac{(1-\alpha)x}{1+\alpha x^2}$: $f'(x)=(1-\alpha)\dfrac{(1+\alpha x^2)-x(2\alpha x)}{(1+\alpha x^2)^2}$.
+5. The numerator: $1+\alpha x^2-2\alpha x^2=1-\alpha x^2$. Set to zero: $x_m=\dfrac1{\sqrt\alpha}$.
+6. So $\omega_m=\dfrac1{T\sqrt\alpha}$: the geometric mean of the corner frequencies $\dfrac1T$ and $\dfrac1{\alpha T}$, since $\sqrt{\dfrac1T\cdot\dfrac1{\alpha T}}=\dfrac1{T\sqrt\alpha}$.
+7. Value: $\tan\phi_m=\dfrac{(1-\alpha)/\sqrt\alpha}{1+1}=\dfrac{1-\alpha}{2\sqrt\alpha}$.
+8. $\sin\phi_m=\dfrac{\tan\phi_m}{\sqrt{1+\tan^2\phi_m}}$, and $1+\dfrac{(1-\alpha)^2}{4\alpha}=\dfrac{4\alpha+1-2\alpha+\alpha^2}{4\alpha}=\dfrac{(1+\alpha)^2}{4\alpha}$.
+9. So $\sin\phi_m=\dfrac{(1-\alpha)/(2\sqrt\alpha)}{(1+\alpha)/(2\sqrt\alpha)}=\dfrac{1-\alpha}{1+\alpha}$. ✓
+10. In the page's other form $\dfrac{1+aTs}{1+Ts}$, $a>1$, put $\alpha=\dfrac1a$: $\sin\phi_m=\dfrac{a-1}{a+1}$ and $\omega_m=\dfrac1{T\sqrt a}$.
+11. Magnitude at $\omega_m$: $\sqrt{\dfrac{1+x_m^2}{1+\alpha^2x_m^2}}=\sqrt{\dfrac{1+1/\alpha}{1+\alpha}}=\dfrac1{\sqrt\alpha}$ (a gain of $\dfrac1{\sqrt\alpha}$ is added at the crossover).
+:::
+
+:::answer
+**Reference equations:** $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$, $\omega_m=\dfrac1{T\sqrt\alpha}$.
+
+**Problem.** A lead network must add $45^\circ$ at $\omega_m=10$ rad/s. Find $\alpha$ and $T$.
+
+1. $\sin45^\circ=0.7071=\dfrac{1-\alpha}{1+\alpha}$.
+2. $0.7071(1+\alpha)=1-\alpha$.
+3. $0.7071+0.7071\alpha=1-\alpha$.
+4. $1.7071\alpha=0.2929$.
+5. $\alpha=$ **0.1716**.
+6. $T=\dfrac1{\omega_m\sqrt\alpha}=\dfrac1{10\times0.4142}=$ **0.2414 s**.
+7. Check: corners $\dfrac1T=4.14$ and $\dfrac1{\alpha T}=24.1$ rad/s; $\sqrt{4.14\times24.1}=10.0$ ✓.
+:::
+
+{{fig:cd_lagphase|Phase and magnitude of the lag network.}}
+
+:::derive Lag network: why it cuts steady-state error
+Symbols: $R_1,R_2,C$; $T=R_2C$; $\beta=\dfrac{R_1+R_2}{R_2}>1$.
+
+1. The network: $R_1$ in series, then $R_2$ in series with $C$ across the output.
+2. Divider: $\dfrac{V_o}{V_i}=\dfrac{R_2+\frac1{sC}}{R_1+R_2+\frac1{sC}}$.
+3. Multiply numerator and denominator by $sC$: $\dfrac{1+sR_2C}{1+s(R_1+R_2)C}$.
+4. With $T=R_2C$ and $\beta T=(R_1+R_2)C$: $G_c=\dfrac{1+sT}{1+\beta sT}$.
+5. DC gain: $G_c(0)=1$. High-frequency gain: $\dfrac{T}{\beta T}=\dfrac1\beta$.
+6. Phase: $\tan^{-1}\omega T-\tan^{-1}\beta\omega T<0$; the same steps as the lead give $\sin\phi=\dfrac{1-\beta}{1+\beta}$ at $\omega=\dfrac1{T\sqrt\beta}$ (lag).
+7. **Accuracy.** Put the lag in a type-1 loop with an amplifier $K_c=\beta$ (so the high-frequency gain stays 1 and the crossover is unchanged).
+8. At low frequency the loop gain is multiplied by $K_cG_c(0)=\beta$, so $K_v^{new}=\beta K_v$.
+9. $e_{ss}=\dfrac1{K_v}$ is divided by $\beta$.
+10. Placing the corners well below $\omega_{gc}$ keeps the phase lag at the crossover small, so the transient is little changed.
+:::
+
+{{fig:cd_pid|The three terms of a PID controller acting on the error.}}
+
+:::derive PID: the three terms and what each does
+Symbols: $e$ error; $K_p$ proportional gain; $T_i$ integral time (s); $T_d$ derivative time (s).
+
+1. $u(t)=K_pe+\dfrac{K_p}{T_i}\int e\,dt+K_pT_d\dfrac{de}{dt}$.
+2. Laplace transform with zero initial conditions: $G_c(s)=K_p\left(1+\dfrac1{T_is}+T_ds\right)$.
+3. **P:** raising $K_p$ raises the loop gain, so $\omega_{gc}$ increases: a faster response, but less margin.
+4. **I:** in steady state with constant $u$, $\dfrac{du}{dt}=0$, so $\dfrac{K_p}{T_i}e=0$ (the proportional and derivative terms give no change): $e=0$. The integral term removes the offset.
+5. The integrator adds a pole at the origin: the loop type rises by one.
+6. **D:** for a plant $\dfrac1{Js^2}$ with $G_c=K_p+K_ds$: $Js^2+K_ds+K_p=0$.
+7. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$: $\omega_n^2=\dfrac{K_p}J$ and $2\zeta\omega_n=\dfrac{K_d}{J}$. The derivative gain alone sets the damping.
+8. At high frequency $|1+jT_d\omega|$ grows with $\omega$, so D amplifies measurement noise.
+:::
+
+{{fig:pf_zn|The Ziegler–Nichols experiment: raise K until the loop oscillates steadily.}}
+
+:::derive Ziegler–Nichols: what is and is not derivable
+1. These settings are **empirical**: Ziegler and Nichols (1942) fitted them to many process loops so that the response decays by about one quarter per cycle. They cannot be derived from the loop equations alone.
+2. What can be derived is the experiment itself: at the ultimate gain $K_u$ the loop has a pair of poles on the imaginary axis at $\pm j\omega_u$, with period $T_u=\dfrac{2\pi}{\omega_u}$.
+3. Then the table is applied: $K_p=0.6K_u$, $T_i=\dfrac{T_u}2$, $T_d=\dfrac{T_u}8$.
+:::
+
+:::answer
+**Reference equations:** Routh cubic condition (derived above), $\omega_u$ from the auxiliary equation, $T_u=\dfrac{2\pi}{\omega_u}$, $K_p=0.6K_u$, $T_i=\dfrac{T_u}{2}$, $T_d=\dfrac{T_u}{8}$.
+
+**Problem.** Tune a PID for the plant $G=\dfrac{K}{s(s+1)(s+5)}$.
+
+1. Characteristic equation: $s(s+1)(s+5)+K=s^3+6s^2+5s+K=0$.
+2. Stability limit: $a_2a_1=a_0$, so $6\times5=K_u$, $K_u=30$.
+3. Auxiliary equation from the $s^2$ row: $6s^2+30=0$, so $s^2=-5$ and $\omega_u=\sqrt5=2.236$ rad/s.
+4. $T_u=\dfrac{2\pi}{2.236}=2.810$ s.
+5. $K_p=0.6\times30=$ **18**.
+6. $T_i=\dfrac{2.810}{2}=$ **1.405 s**.
+7. $T_d=\dfrac{2.810}{8}=$ **0.351 s**.
+8. Check: at $K=30$ the polynomial $s^3+6s^2+5s+30=(s+6)(s^2+5)$, roots $-6,\pm j\sqrt5$ ✓.
+:::
+
 ## State space
 
 $$\dot x=Ax+Bu,\ y=Cx+Du,\qquad G(s)=C(sI-A)^{-1}B+D,\qquad\phi(t)=e^{At}=\mathcal L^{-1}(sI-A)^{-1}$$
 
 **Kalman tests.** Controllable if rank $[B\ AB\ \dots\ A^{n-1}B]=n$. Observable if rank of $[C;CA;\dots;CA^{n-1}]=n$. Poles are eigenvalues of $A$.
+
+{{fig:cd_ss|The block diagram of ẋ = Ax + Bu, y = Cx + Du.}}
+
+:::derive Transfer function, state transition matrix and poles from the state equations
+1. $\dot x=Ax+Bu$, $y=Cx+Du$. Laplace transform with $x(0)=0$: $sX=AX+BU$.
+2. Collect $X$: $(sI-A)X=BU$.
+3. $X=(sI-A)^{-1}BU$.
+4. $Y=CX+DU=\left[C(sI-A)^{-1}B+D\right]U$.
+5. So $G(s)=C(sI-A)^{-1}B+D$. ✓
+6. Use $(sI-A)^{-1}=\dfrac{\mathrm{adj}(sI-A)}{\lvert sI-A\rvert}$: the denominator of $G$ is $\lvert sI-A\rvert$, so the poles are the eigenvalues of $A$ (unless cancelled by zeros).
+7. **State transition matrix.** With $U=0$ and $x(0)\ne0$: $sX-x(0)=AX$, so $X=(sI-A)^{-1}x(0)$.
+8. Hence $x(t)=\mathcal L^{-1}\left[(sI-A)^{-1}\right]x(0)=e^{At}x(0)$ and $\Phi(t)=e^{At}$. ✓
+:::
+
+{{fig:pf_kalman|Reachable directions: with independent B and AB every state can be reached.}}
+
+:::derive The Kalman rank tests
+1. Solution: $x(t)=e^{At}x_0+\int_0^te^{A(t-\tau)}Bu(\tau)\,d\tau$.
+2. Cayley–Hamilton: $A$ satisfies its own characteristic equation, so $A^n$ is a combination of $I,A,\dots,A^{n-1}$; so is every higher power.
+3. Therefore $e^{A\tau}=\sum_{k=0}^{n-1}\alpha_k(\tau)A^k$ with scalar functions $\alpha_k$.
+4. The input part: $\int_0^te^{A(t-\tau)}Bu\,d\tau=\sum_{k=0}^{n-1}A^kB\,\beta_k$, with $\beta_k=\int_0^t\alpha_k(t-\tau)u(\tau)d\tau$.
+5. So every reachable state is a combination of the columns of $[B\ AB\ \dots\ A^{n-1}B]$.
+6. All states are reachable iff these columns span $n$-dimensional space: rank $n$. ✓ (controllability)
+7. **Observability.** With $u=0$: $y(t)=Ce^{At}x_0=\sum_k\alpha_k(t)\,CA^k\,x_0$.
+8. The initial state is determined by $y(t)$ iff the only $x_0$ with $CA^kx_0=0$ for all $k<n$ is $x_0=0$.
+9. That says the stacked matrix $[C;CA;\dots;CA^{n-1}]$ has zero null space: rank $n$. ✓
+10. The transposed form $[C^T\ A^TC^T\ \dots]$ has the same rank, since a matrix and its transpose have equal rank.
+:::
 
 ## Frequency-response plots
 
@@ -307,7 +441,7 @@ $$\dot x=Ax+Bu,\ y=Cx+Du,\qquad G(s)=C(sI-A)^{-1}B+D,\qquad\phi(t)=e^{At}=\mathc
 
 **Polar plot start and end** (minimum phase, type $k$, $n$ poles, $m$ zeros): starts at angle $-90k^\circ$, ends at $-90(n-m)^\circ$ going to the origin. **Nyquist:** $N=P-Z_{cl}$ counts anticlockwise encirclements of $-1$, with $P$ open-loop right-half-plane poles; stability needs $Z_{cl}=0$, so $N=P$.
 
-{{fig:cd_polar1|Polar plot of $1/(1+j\omega T)$: a semicircle from $1\angle0^\circ$ to the origin at $-90^\circ$.}}
+{{fig:cd_polar1|Polar plot of 1/(1+j T): a semicircle from 10 to the origin at -90.}}
 
 :::derive Polar plot start and end angles
 Symbols: type $k$ = number of poles at the origin; $n$ poles, $m$ zeros ($n>m$).
@@ -332,6 +466,35 @@ $$T_{max}=\frac{PM\ \text{(rad)}}{\omega_{gc}}$$
 
 Padé approximation: $e^{-sT}\approx\dfrac{1-sT/2}{1+sT/2}$, itself non-minimum phase.
 
+{{fig:pf_delay|Phase of a pure delay and of its first-order Padé form.}}
+
+:::derive Transport lag: magnitude, phase, delay margin and Padé form
+Symbols: $T$ delay (s); $\omega_{gc}$ gain-crossover frequency (rad/s); $PM$ in radians.
+
+1. $e^{-j\omega T}=\cos\omega T-j\sin\omega T$.
+2. Magnitude: $\sqrt{\cos^2\omega T+\sin^2\omega T}=1$. Phase: $-\omega T$ radians.
+3. The magnitude is 1, so the gain curve and $\omega_{gc}$ do not change.
+4. At $\omega_{gc}$ the phase falls by $\omega_{gc}T$: $PM_{new}=PM-\omega_{gc}T$.
+5. The loop is on the edge of instability when $PM_{new}=0$: $T_{max}=\dfrac{PM}{\omega_{gc}}$. ✓
+6. **Padé.** Write $e^{-sT}=\dfrac{e^{-sT/2}}{e^{sT/2}}$.
+7. Keep two terms of each series: $e^{-sT/2}\approx1-\dfrac{sT}2$ and $e^{sT/2}\approx1+\dfrac{sT}2$.
+8. So $e^{-sT}\approx\dfrac{1-sT/2}{1+sT/2}$. ✓
+9. On the imaginary axis the numerator and denominator have equal magnitude: $\lvert\cdot\rvert=1$, and the phase is $-2\tan^{-1}\dfrac{\omega T}2=-\omega T+\dfrac{(\omega T)^3}{12}-\dots$, close to $-\omega T$ for small $\omega T$.
+10. The zero at $s=+\dfrac2T$ is in the right half plane: the approximation is non-minimum phase, like the delay itself.
+:::
+
+:::answer
+**Reference equations:** $PM=180^\circ+\angle G(j\omega_{gc})$; $T_{max}=\dfrac{PM\ (\text{rad})}{\omega_{gc}}$.
+
+**Problem.** $G=\dfrac{2}{s(s+1)}$ in a unity loop. Find the largest delay that keeps the loop stable.
+
+1. Gain crossover: $\lvert G\rvert^2=\dfrac4{\omega^2(\omega^2+1)}=1$, so $\omega^4+\omega^2-4=0$.
+2. $\omega^2=\dfrac{-1+\sqrt{17}}2=1.5616$, $\omega_{gc}=1.2496$ rad/s.
+3. $\angle G=-90^\circ-\tan^{-1}1.2496=-90^\circ-51.33^\circ=-141.33^\circ$.
+4. $PM=180^\circ-141.33^\circ=38.67^\circ=0.6749$ rad.
+5. $T_{max}=\dfrac{0.6749}{1.2496}=$ **0.540 s**.
+:::
+
 ## Canonical state-space forms
 
 For $G=\dfrac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$:
@@ -345,7 +508,53 @@ For $G=\dfrac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$:
 
 Controllable iff $\mathrm{rank}[B\;AB\;\dots\;A^{n-1}B]=n$; observable iff $\mathrm{rank}[C;CA;\dots;CA^{n-1}]=n$. $G(s)=C(sI-A)^{-1}B+D$.
 
+**Proof of each row of the table.**
+
+{{fig:pf_canon|Controllable canonical form: a chain of integrators with -ai fed back and bi taken off.}}
+
+:::derive Controllable canonical form
+1. $G=\dfrac{Y}{U}=\dfrac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$.
+2. Introduce an intermediate variable $X$ with $U=(s^3+a_2s^2+a_1s+a_0)X$, so $Y=(b_2s^2+b_1s+b_0)X$.
+3. Back in the time domain: $\dddot x+a_2\ddot x+a_1\dot x+a_0x=u$ and $y=b_2\ddot x+b_1\dot x+b_0x$.
+4. Choose states $x_1=x$, $x_2=\dot x$, $x_3=\ddot x$.
+5. Then $\dot x_1=x_2$ and $\dot x_2=x_3$.
+6. $\dot x_3=-a_0x_1-a_1x_2-a_2x_3+u$.
+7. In matrices: $A=\begin{bmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{bmatrix}$, $B=\begin{bmatrix}0\\0\\1\end{bmatrix}$.
+8. $y=b_0x_1+b_1x_2+b_2x_3$: $C=[b_0\ b_1\ b_2]$. ✓
+9. **Check** with $G=\dfrac{s+3}{s^2+3s+2}$: $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[3\ 1]$.
+10. $sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}$, $\lvert sI-A\rvert=s(s+3)+2=s^2+3s+2$.
+11. $(sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}$.
+12. $(sI-A)^{-1}B=\dfrac1{s^2+3s+2}\begin{bmatrix}1\\s\end{bmatrix}$.
+13. $C(sI-A)^{-1}B=\dfrac{3\cdot1+1\cdot s}{s^2+3s+2}=\dfrac{s+3}{s^2+3s+2}$ ✓.
+:::
+
+{{fig:pf_obs|Observable canonical form: the transpose structure.}}
+
+:::derive Observable canonical form
+1. $G$ is a scalar, so it equals its own transpose: $G=G^T=\left[C(sI-A)^{-1}B\right]^T=B^T(sI-A^T)^{-1}C^T$.
+2. So a second realisation is $A_o=A^T$, $B_o=C^T$, $C_o=B^T$.
+3. Transpose the controllable $A$: $A_o=\begin{bmatrix}0&0&-a_0\\1&0&-a_1\\0&1&-a_2\end{bmatrix}$.
+4. $B_o=\begin{bmatrix}b_0\\b_1\\b_2\end{bmatrix}$, $C_o=[0\ 0\ 1]$. ✓
+5. Equations: $\dot x_1=-a_0x_3+b_0u$, $\dot x_2=x_1-a_1x_3+b_1u$, $\dot x_3=x_2-a_2x_3+b_2u$, $y=x_3$.
+6. Each state is observable from $y$ because $y=x_3$ and $\dot x_3$ contains $x_2$, and $\ddot x_3$ contains $x_1$.
+:::
+
+{{fig:pf_diag|Diagonal form: n independent first-order branches.}}
+
+:::derive Diagonal and Jordan forms
+1. Distinct poles: partial fractions $G(s)=\sum_{i=1}^n\dfrac{k_i}{s-p_i}$ (the $k_i$ are the residues).
+2. Each term is a first-order system: $x_i=\dfrac{U}{s-p_i}$ means $\dot x_i=p_ix_i+u$.
+3. The output adds the branches: $y=\sum k_ix_i$.
+4. So $A=\mathrm{diag}(p_1,\dots,p_n)$, $B=[1\dots1]^T$, $C=[k_1\dots k_n]$. The residue can also be split between $B$ and $C$: any $\beta_i\gamma_i=k_i$.
+5. **Jordan block.** A repeated pole gives a term $\dfrac1{(s-p)^2}$.
+6. Realise it as two cascaded first-order sections: $x_2=\dfrac U{s-p}$, $x_1=\dfrac{x_2}{s-p}=\dfrac U{(s-p)^2}$.
+7. So $\dot x_2=px_2+u$ and $\dot x_1=px_1+x_2$.
+8. $A=\begin{bmatrix}p&1\\0&p\end{bmatrix}$: the 1 above the diagonal is the coupling between the two sections. ✓
+:::
+
 ## Pole placement
+
+{{fig:pf_pplace|State feedback u=r-Kx around the plant.}}
 
 :::derive State feedback $u=r-Kx$
 1. Closed loop: $\dot x=(A-BK)x+Br$
@@ -357,6 +566,44 @@ Controllable iff $\mathrm{rank}[B\;AB\;\dots\;A^{n-1}B]=n$; observable iff $\mat
 
 In controllable form $k_i=\alpha_i-a_i$, where $\alpha_i$ are the desired coefficients. **Ackermann:** $K=[0\dots0\,1]\,M_c^{-1}\,\phi_d(A)$. An **observer** estimates unmeasured states; its poles are placed by the dual design, usually faster than the controller's.
 
+{{fig:pf_canon|The companion (controllable) form to which Ackermann's proof reduces the plant.}}
+
+:::derive Pole placement, Ackermann's formula, and why controllability is needed
+Symbols: $K$ feedback gain row; $\alpha_i$ coefficients of the desired polynomial $\phi_d(s)=s^n+\alpha_{n-1}s^{n-1}+\dots+\alpha_0$; $M_c=[B\ AB\ \dots\ A^{n-1}B]$.
+
+1. $u=r-Kx$: $\dot x=Ax+B(r-Kx)=(A-BK)x+Br$.
+2. The closed-loop poles are the roots of $\lvert sI-A+BK\rvert=0$.
+3. **Controllable form, $n=3$:** $BK=\begin{bmatrix}0\\0\\1\end{bmatrix}[k_1\ k_2\ k_3]$ has only a last row.
+4. So $A-BK$ keeps the two upper rows and its last row becomes $[-(a_0+k_1)\ \ -(a_1+k_2)\ \ -(a_2+k_3)]$.
+5. It is again a companion matrix, so its characteristic polynomial is $s^3+(a_2+k_3)s^2+(a_1+k_2)s+(a_0+k_1)$.
+6. Match $\phi_d$: $k_1=\alpha_0-a_0$, $k_2=\alpha_1-a_1$, $k_3=\alpha_2-a_2$. ✓
+7. **Ackermann (any controllable $A,B$).** Let $q=[0\dots0\ 1]M_c^{-1}$. Then $qA^kB=0$ for $k<n-1$ and $qA^{n-1}B=1$ (because $qM_c=[0\dots0\ 1]$).
+8. Form $T=[q;\ qA;\ \dots;\ qA^{n-1}]$. Then $TB=[0\dots0\ 1]^T$.
+9. Rows of $TA$: row $k$ is $qA^{k+1}$, which is row $k+1$ of $T$; the last row is $qA^n=-\sum a_kqA^k$ by Cayley–Hamilton. So $TAT^{-1}$ is the companion matrix: $T$ converts the system to controllable form.
+10. There $\tilde K=[\alpha_0-a_0\ \dots\ \alpha_{n-1}-a_{n-1}]$, and in the original states $K=\tilde KT=\sum_k(\alpha_k-a_k)\,qA^k$.
+11. Cayley–Hamilton: $\chi_A(A)=A^n+\sum a_kA^k=0$. And $\phi_d(A)=A^n+\sum\alpha_kA^k$.
+12. Subtract: $\phi_d(A)=\sum(\alpha_k-a_k)A^k$. So $K=q\,\phi_d(A)=[0\dots0\ 1]\,M_c^{-1}\,\phi_d(A)$. ✓
+13. **Why controllability is needed.** If $(A,B)$ is not controllable there is a left eigenvector $w^T$ with $w^TA=\lambda w^T$ and $w^TB=0$.
+14. Then $w^T(A-BK)=\lambda w^T-0=\lambda w^T$: the eigenvalue $\lambda$ stays whatever $K$ is. It cannot be moved.
+15. **Observer.** $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$. The error $e=x-\hat x$ obeys $\dot e=(A-LC)e$.
+16. Its poles are those of $A-LC$, whose transpose is $A^T-C^TL^T$: the same problem as state feedback for $(A^T,C^T)$, solvable iff the system is observable.
+:::
+
+:::answer
+**Reference equations:** $\lvert sI-A+BK\rvert=\phi_d(s)$; Ackermann $K=[0\ 1]M_c^{-1}\phi_d(A)$.
+
+**Problem.** Plant $\dfrac1{s(s+2)}$: $A=\begin{bmatrix}0&1\\0&-2\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$. Place the poles at $-3\pm j4$.
+
+1. Desired polynomial: $(s+3)^2+16=s^2+6s+25$.
+2. $A-BK=\begin{bmatrix}0&1\\-k_1&-2-k_2\end{bmatrix}$.
+3. $\lvert sI-A+BK\rvert=s(s+2+k_2)+k_1=s^2+(2+k_2)s+k_1$.
+4. Match: $2+k_2=6\Rightarrow k_2=4$; $k_1=25$. **$K=[25\ 4]$**.
+5. **Check by Ackermann.** $M_c=[B\ AB]=\begin{bmatrix}0&1\\1&-2\end{bmatrix}$, $M_c^{-1}=\begin{bmatrix}2&1\\1&0\end{bmatrix}$.
+6. $[0\ 1]M_c^{-1}=[1\ 0]$.
+7. $A^2=\begin{bmatrix}0&-2\\0&4\end{bmatrix}$; $\phi_d(A)=A^2+6A+25I=\begin{bmatrix}25&4\\0&17\end{bmatrix}$.
+8. $[1\ 0]\phi_d(A)=[25\ 4]$ ✓.
+:::
+
 ## Compensators at a glance
 
 | | Zero and pole | Gives | Costs |
@@ -366,6 +613,8 @@ In controllable form $k_i=\alpha_i-a_i$, where $\alpha_i$ are the desired coeffi
 | lag–lead | both | both | two sections |
 
 Maximum lead $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$ at $\omega_m=\dfrac1{T\sqrt\alpha}$.
+
+**Lag–lead.** Cascading a lag section with a lead section multiplies the transfer functions, so decibels and degrees add. The lag part ($\beta>1$) raises the low-frequency gain (accuracy); the lead part ($\alpha<1$) adds phase near the crossover. This is the two-section cost in the last row of the table. The lead and lag rows are proved in the *Compensators and PID* proofs above.
 
 ## Key points
 
@@ -389,7 +638,7 @@ $$S^T_G=\frac{\partial T/T}{\partial G/G}=\frac1{1+GH},\qquad S^T_H=-\frac{GH}{1
 
 Feedback cuts sensitivity to the forward path, but errors in the **sensor** $H$ pass almost directly to the output.
 
-{{fig:cd_dist|The loop used to find how sensitive $T$ is to $G$ and $H$.}}
+{{fig:cd_dist|The loop used to find how sensitive T is to G and H.}}
 
 :::derive Sensitivity of the closed-loop gain
 Symbols: $T=\dfrac G{1+GH}$ closed-loop gain; $S^T_x=\dfrac{\partial T/T}{\partial x/x}$ the sensitivity to a parameter $x$.
@@ -415,7 +664,7 @@ Damped frequency $\omega_d=\omega_n\sqrt{1-\zeta^2}$, pole angle $\theta=\cos^{-
 - Breakaway or break-in: roots of $dK/ds=0$ that lie on the locus.
 - **Angle of departure** from a complex pole $p$: $180^\circ-\sum\angle(p-\text{other poles})+\sum\angle(p-\text{zeros})$. For the **angle of arrival** at a complex zero $z$: $180^\circ-\sum\angle(z-\text{other zeros})+\sum\angle(z-\text{poles})$.
 
-{{fig:cd_departure|The angle of departure from a complex pole $p$, found from a test point very near $p$.}}
+{{fig:cd_departure|The angle of departure from a complex pole p, found from a test point very near p.}}
 
 :::derive Angle of departure and arrival; the zero-row rule
 1. Take a test point $s$ very close to a complex pole $p_k$, at angle $\varphi$ from it. The angle condition: $\sum\angle(s-z_i)-\sum\angle(s-p_i)=(2q+1)180^\circ$.
@@ -437,7 +686,7 @@ Damped frequency $\omega_d=\omega_n\sqrt{1-\zeta^2}$, pole angle $\theta=\cos^{-
 - Stable minimum-phase system: GM $>0$ dB, PM $>0$, $\omega_{gc}<\omega_{pc}$.
 - Nyquist, counter-clockwise count: $N_{ccw}=P-Z$, so stability needs $N_{ccw}=P$.
 
-{{fig:cd_bode1|A simple pole bends the magnitude slope by $-20$ dB/dec at its corner.}}
+{{fig:cd_bode1|A simple pole bends the magnitude slope by -20 dB/dec at its corner.}}
 
 :::derive Bode slopes of poles, zeros and the origin
 1. **Pole at the origin:** $G=\dfrac1{j\omega}$, $|G|=\dfrac1\omega$, $20\log|G|=-20\log\omega$ dB.
@@ -459,19 +708,72 @@ Damped frequency $\omega_d=\omega_n\sqrt{1-\zeta^2}$, pole angle $\theta=\cos^{-
 
 PI adds a pole at the origin (removes steady error, less margin). PD adds damping but amplifies high-frequency noise.
 
+{{fig:pf_pipd|Phase of PI and PD controllers against frequency.}}
+
+:::derive PI and PD effects
+1. $PI=K_p\left(1+\dfrac1{T_is}\right)=K_p\dfrac{1+T_is}{T_is}$: a pole at $s=0$ and a zero at $-\dfrac1{T_i}$.
+2. The pole at the origin raises the type by one, so the error constant of the next kind of input becomes infinite and the steady error for that input is zero (see the error-table proof).
+3. Phase: $\angle PI=-90^\circ+\tan^{-1}\omega T_i=-\tan^{-1}\dfrac1{\omega T_i}\le0$: a lag at every frequency, so the phase margin falls.
+4. $PD=K_p(1+T_ds)$: phase $+\tan^{-1}\omega T_d>0$: adds phase lead and damping.
+5. Magnitude $K_p\sqrt{1+\omega^2T_d^2}$ rises without limit with $\omega$: noise at high frequency is amplified.
+:::
+
 ## State transition matrix properties
 
 $\Phi(t)=e^{At}$: $\;\Phi(0)=I$, $\;\Phi^{-1}(t)=\Phi(-t)$, $\;\Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2)$. Characteristic equation $\lvert sI-A\rvert=0$.
 
 Observability matrix in the other usual form: $Q_o=[C^T\ A^TC^T\ \dots\ (A^T)^{n-1}C^T]$, rank $n$.
 
+{{fig:pf_stm|The state moves from 0 to t1, then to t1+t2.}}
+
+:::derive Properties of $\Phi(t)=e^{At}$
+1. Definition: $\Phi(t)=I+At+\dfrac{A^2t^2}{2!}+\dfrac{A^3t^3}{3!}+\dots$
+2. $\Phi(0)=I$: put $t=0$: every term after $I$ vanishes.
+3. Differentiate the series: $\dot\Phi=A+A^2t+\dfrac{A^3t^2}{2!}+\dots=A\Phi$.
+4. **Composition.** $x(t_1)=\Phi(t_1)x(0)$ and starting again from $x(t_1)$, $x(t_1+t_2)=\Phi(t_2)x(t_1)=\Phi(t_2)\Phi(t_1)x(0)$.
+5. Also $x(t_1+t_2)=\Phi(t_1+t_2)x(0)$ for every $x(0)$, so $\Phi(t_1+t_2)=\Phi(t_2)\Phi(t_1)$. ($\Phi$ and $A$ commute, so the order is immaterial.)
+6. **Inverse.** Put $t_1=t$, $t_2=-t$: $\Phi(t)\Phi(-t)=\Phi(0)=I$, so $\Phi^{-1}(t)=\Phi(-t)$.
+7. **Characteristic equation.** For an eigenpair $Av=\lambda v$: $\Phi(t)v=\sum\dfrac{(\lambda t)^k}{k!}v=e^{\lambda t}v$. Each mode behaves as $e^{\lambda t}$ with $\lambda$ a root of $\lvert\lambda I-A\rvert=0$.
+8. The other form of the observability matrix has the same rank as $[C;CA;\dots]$, because a matrix and its transpose have the same rank.
+:::
+
 ## Sample-and-hold transfer functions <span class="tag">PSC / KSEB</span>
 
 A sampled signal is rebuilt by a hold circuit, sampling period $T$.
 
-:::derive Zero-order hold
-1. An impulse gives a pulse of height 1 and width $T$: $h(t)=u(t)-u(t-T)$
-2. $G_{h0}(s)=\dfrac{1-e^{-Ts}}s$
+{{fig:pf_zoh|A zero-order hold turns samples into a staircase.}}
+
+:::derive Zero-order hold and first-order hold
+Symbols: $T$ sampling period (s); $x(kT)$ the samples; $h(t)$ the hold's impulse response.
+
+1. The sampler gives an impulse train $x^*(t)=\sum_kx(kT)\,\delta(t-kT)$.
+2. The zero-order hold keeps each sample until the next: $x_h(t)=x(kT)$ for $kT\le t<(k+1)T$.
+3. This equals passing every impulse through a filter whose output is a rectangle of height 1 and width $T$: $h(t)=u(t)-u(t-T)$.
+4. $\mathcal L[u(t)]=\dfrac1s$ and $\mathcal L[u(t-T)]=\dfrac{e^{-Ts}}s$.
+5. So $G_{h0}(s)=\dfrac{1-e^{-Ts}}{s}$. ✓
+6. **Frequency response.** Put $s=j\omega$: $\dfrac{1-e^{-j\omega T}}{j\omega}$.
+7. Factor out $e^{-j\omega T/2}$: $1-e^{-j\omega T}=e^{-j\omega T/2}\left(e^{j\omega T/2}-e^{-j\omega T/2}\right)$.
+8. Euler: $e^{jx}-e^{-jx}=2j\sin x$, so the bracket is $2j\sin\dfrac{\omega T}2$.
+9. $G_{h0}(j\omega)=e^{-j\omega T/2}\dfrac{2j\sin(\omega T/2)}{j\omega}=e^{-j\omega T/2}\,T\,\dfrac{\sin(\omega T/2)}{\omega T/2}$.
+10. So $\lvert G_{h0}\rvert=T\left\lvert\dfrac{\sin(\omega T/2)}{\omega T/2}\right\rvert$ and the phase is $-\dfrac{\omega T}2$ (a delay of half a sample).
+11. **First-order hold** (extends the last slope). For a unit impulse at $t=0$ (sample 1, all others 0): on $0\le t<T$ the output is $1+\dfrac tT$; on $T\le t<2T$ it is $0+\dfrac{(0-1)(t-T)}{T}=-\dfrac{t-T}T$; then 0.
+12. Express it with steps and ramps: slope $+\dfrac1T$ from $t=0$ (value jumps to 1); at $t=T$ the value jumps by $-2$ and the slope changes by $-\dfrac2T$; at $t=2T$ the value jumps by $+1$ and the slope changes by $+\dfrac1T$.
+13. $h(t)=u(t)+\dfrac tTu(t)-2u(t-T)-\dfrac{2(t-T)}Tu(t-T)+u(t-2T)+\dfrac{t-2T}Tu(t-2T)$.
+14. Transform: $\dfrac1s+\dfrac1{Ts^2}-\dfrac{2e^{-Ts}}s-\dfrac{2e^{-Ts}}{Ts^2}+\dfrac{e^{-2Ts}}s+\dfrac{e^{-2Ts}}{Ts^2}$.
+15. Group: $\dfrac{1-2e^{-Ts}+e^{-2Ts}}{s}+\dfrac{1-2e^{-Ts}+e^{-2Ts}}{Ts^2}=(1-e^{-Ts})^2\left[\dfrac1s+\dfrac1{Ts^2}\right]$.
+16. $G_{h1}=\left(\dfrac{1-e^{-Ts}}s\right)^2\dfrac{1+Ts}{T}$. ✓
+:::
+
+:::answer
+**Reference equations:** $\lvert G_{h0}\rvert=T\left\lvert\dfrac{\sin(\omega T/2)}{\omega T/2}\right\rvert$, $\angle G_{h0}=-\dfrac{\omega T}{2}$.
+
+**Problem.** $T=0.1$ s. Find the gain and phase of the ZOH at half the sampling frequency.
+
+1. $\omega_s=\dfrac{2\pi}T=62.83$ rad/s; half is $\omega=31.42$ rad/s.
+2. $\dfrac{\omega T}2=\dfrac{31.42\times0.1}{2}=1.5708=\dfrac\pi2$.
+3. $\dfrac{\sin(\pi/2)}{\pi/2}=\dfrac{1}{1.5708}=0.6366$.
+4. $\lvert G_{h0}\rvert=0.1\times0.6366=$ **0.0637**, i.e. $0.6366$ of the DC gain $T$ ($-3.92$ dB).
+5. Phase $=-1.5708$ rad $=$ **$-90^\circ$**.
 :::
 
 :::result
@@ -494,11 +796,64 @@ The zero-order hold keeps the last value (staircase); the first-order hold exten
 
 Adjacent summing points may be swapped; a summing point and a take-off point may not be swapped without correction.
 
+{{fig:pf_moves|(a) a summing point moved past G; (b) a take-off point moved past G.}}
+
+:::derive Why each block-diagram move needs the block it needs
+Symbols: $R$ main input; $X$ second input; $C$ output; $G,G_1,G_2,H$ blocks.
+
+1. **Summing point, before $G$ to after $G$.** Original: $C=G(R\pm X)=GR\pm GX$.
+2. After the move the main path gives $GR$; to add $\pm GX$ the $X$ branch must pass through a block $G$. ✓
+3. **Summing point, after $G$ to before $G$.** Original: $C=GR\pm X=G\left(R\pm\dfrac XG\right)$.
+4. So the $X$ branch must pass through $\dfrac1G$ before it joins the signal that goes into $G$. ✓
+5. **Take-off point, before $G$ to after $G$.** Original tap carries $R$. The moved tap is after $G$, where the signal is $C=GR$.
+6. To recover $R$: $\dfrac CG=R$, so the tapped branch needs a block $\dfrac1G$. ✓
+7. **Take-off point, after $G$ to before $G$.** Original tap carries $C=GR$. The moved tap sees $R$; to recover $GR$ the branch needs a block $G$. ✓
+8. **Cascade.** $C=G_2(G_1R)=G_1G_2R$: blocks in series multiply.
+9. **Parallel.** $C=G_1R+G_2R=(G_1+G_2)R$: blocks in parallel (joined at a summing point) add.
+10. **Negative feedback loop.** $E=R-HC$ and $C=GE$, so $C=G(R-HC)$ and $C(1+GH)=GR$: $\dfrac CR=\dfrac G{1+GH}$.
+11. **Positive feedback.** $E=R+HC$, so $C=G(R+HC)$, $C(1-GH)=GR$: $\dfrac CR=\dfrac G{1-GH}$. Hence $\dfrac G{1\pm GH}$ with $+$ for negative feedback. ✓
+12. **Two summing points swap.** $R_1+R_2-R_3$ is the same sum in any order, so adjacent summing points may be exchanged.
+13. **Summing point and take-off point do not swap freely.** A take-off just after a sum carries $R-X$. Moved before the sum it would carry only $R$, so a correction ($-X$) would have to be added to the tapped branch.
+:::
+
 **Gears** (the mechanical transformer), $N$ = number of teeth:
 
 $$\frac{N_1}{N_2}=\frac{r_1}{r_2}=\frac{T_1}{T_2}=\frac{\theta_2}{\theta_1}=\frac{\omega_2}{\omega_1}$$
 
 Inertia and friction move across with the square of the ratio: $J_{eq}=J_1+J_2(N_1/N_2)^2$, $B_{eq}=B_1+B_2(N_1/N_2)^2$. Gear ratio for maximum load acceleration: $n=\sqrt{J_L/J_m}$.
+
+{{fig:pf_gear|Two meshing gears: rim speeds equal, power conserved.}}
+
+:::derive Gear ratios, equivalent inertia and friction, optimum ratio
+Symbols: $N_1,N_2$ teeth; $r_1,r_2$ pitch radii (m); $\theta,\omega$ shaft angle (rad) and speed (rad/s); $T$ torque (N m); $J$ inertia (kg m$^2$); $B$ friction (N m s/rad).
+
+1. Teeth have the same pitch (spacing) on both gears, so the number of teeth is proportional to the circumference: $\dfrac{N_1}{N_2}=\dfrac{r_1}{r_2}$.
+2. Meshing without slip: the arc lengths moved at the rim are equal, $r_1\theta_1=r_2\theta_2$.
+3. So $\dfrac{\theta_2}{\theta_1}=\dfrac{r_1}{r_2}=\dfrac{N_1}{N_2}$, and differentiating, $\dfrac{\omega_2}{\omega_1}=\dfrac{N_1}{N_2}$.
+4. Ideal (lossless) gears conserve power: $T_1\omega_1=T_2\omega_2$.
+5. So $\dfrac{T_1}{T_2}=\dfrac{\omega_2}{\omega_1}=\dfrac{N_1}{N_2}$. ✓ (the whole chain in the page)
+6. **Referring the load to shaft 1.** Load torque: $T_2=J_2\ddot\theta_2+B_2\dot\theta_2$.
+7. Torque seen on shaft 1: $T_1=\dfrac{N_1}{N_2}T_2$. Put $\theta_2=\dfrac{N_1}{N_2}\theta_1$ in step 6: $T_1=\dfrac{N_1}{N_2}\left(\dfrac{N_1}{N_2}\right)\left(J_2\ddot\theta_1+B_2\dot\theta_1\right)$.
+8. $T_1=\left(\dfrac{N_1}{N_2}\right)^2\left(J_2\ddot\theta_1+B_2\dot\theta_1\right)$.
+9. Add shaft 1's own terms: $T=\left[J_1+J_2\left(\dfrac{N_1}{N_2}\right)^2\right]\ddot\theta_1+\left[B_1+B_2\left(\dfrac{N_1}{N_2}\right)^2\right]\dot\theta_1$. ✓
+10. **Optimum ratio.** Motor $J_m$ on the shaft with $N_1$, load $J_L$ on the shaft with $N_2$; let $n=\dfrac{N_2}{N_1}$ so $\theta_L=\dfrac{\theta_m}{n}$.
+11. Motor torque: $T_m=\left(J_m+\dfrac{J_L}{n^2}\right)\ddot\theta_m$ (step 9 with $\dfrac{N_1}{N_2}=\dfrac1n$).
+12. Load acceleration: $\ddot\theta_L=\dfrac{\ddot\theta_m}n=\dfrac{T_m}{nJ_m+J_L/n}$.
+13. For the largest $\ddot\theta_L$ (fixed $T_m$) minimise $f(n)=nJ_m+\dfrac{J_L}n$.
+14. $f'(n)=J_m-\dfrac{J_L}{n^2}=0\Rightarrow n=\sqrt{\dfrac{J_L}{J_m}}$. ✓ At this ratio the motor inertia equals the load inertia seen at the motor ($J_m=J_L/n^2$): impedance matching.
+:::
+
+:::answer
+**Reference equations:** $f(n)=nJ_m+\dfrac{J_L}{n}$; $n_{opt}=\sqrt{J_L/J_m}$; $\ddot\theta_L=\dfrac{T_m}{f(n)}$.
+
+**Problem.** $J_m=0.01$ kg m$^2$, $J_L=1$ kg m$^2$. Find the best ratio and compare with $n=5$ and $n=20$.
+
+1. $n_{opt}=\sqrt{\dfrac{1}{0.01}}=$ **10**.
+2. $f(10)=10\times0.01+\dfrac1{10}=0.1+0.1=0.2$.
+3. $f(5)=0.05+0.2=0.25$.
+4. $f(20)=0.2+0.05=0.25$.
+5. The load acceleration per unit torque is $\dfrac1f$: $5.0$ at $n=10$, against $4.0$ at $n=5$ and $n=20$ ✓ (10 is the best).
+:::
 
 ## Closed-loop frequency response of the second-order system <span class="tag">GATE</span> <span class="tag">IES</span>
 
@@ -511,7 +866,7 @@ The last two are for unity feedback with $G=\omega_n^2/s(s+2\zeta\omega_n)$; $PM
 
 For $\zeta\ge0.707$ there is no resonant peak: the magnitude only falls.
 
-{{fig:pf_mr|$|T(j\omega)|$ of the standard second-order system for three damping ratios.}}
+{{fig:pf_mr|Closed-loop magnitude of the standard second-order system for three damping ratios.}}
 
 :::derive $M_r$, $\omega_r$, bandwidth, gain crossover and phase margin
 Symbols: $u=\omega/\omega_n$ (no unit); $M_r$ resonant peak; $\omega_r$ resonant frequency; $\omega_b$ bandwidth (where $|T|=1/\sqrt2$); $\omega_{gc}$ gain-crossover frequency; PM phase margin.
@@ -539,7 +894,7 @@ Symbols: $u=\omega/\omega_n$ (no unit); $M_r$ resonant peak; $\omega_r$ resonant
 21. So $PM=\tan^{-1}\dfrac{2\zeta}{\sqrt{\sqrt{4\zeta^4+1}-2\zeta^2}}$.
 :::
 
-{{fig:pf_pmz|Exact phase margin against $\zeta$, with the line $PM=100\zeta$.}}
+{{fig:pf_pmz|Exact phase margin against ζ, with the line PM = 100ζ.}}
 
 :::derive Why $PM\approx100\zeta$ degrees
 1. Take $\zeta=0.1$: $4\zeta^4=0.0004$, $\sqrt{1.0004}=1.0002$, $u_{gc}^2=1.0002-0.02=0.9802$, $u_{gc}=0.990$.
@@ -555,10 +910,40 @@ Symbols: $u=\omega/\omega_n$ (no unit); $M_r$ resonant peak; $\omega_r$ resonant
 
 For unity feedback put $G(j\omega)=x+jy$.
 
-:::derive Constant-magnitude loci
-1. $M=\dfrac{\lvert x+jy\rvert}{\lvert1+x+jy\rvert}$
-2. $M^2[(1+x)^2+y^2]=x^2+y^2$
-3. Complete the square
+{{fig:pf_mn|M circles (green) and N circles (red) in the G(jω) plane.}}
+
+:::derive M circles and N circles
+Symbols: $G(j\omega)=x+jy$; $M=\lvert T\rvert$ closed-loop magnitude; $N=\tan\alpha$ with $\alpha=\angle T$ the closed-loop phase.
+
+1. Unity feedback: $T=\dfrac G{1+G}$, so $M=\dfrac{\lvert x+jy\rvert}{\lvert1+x+jy\rvert}$.
+2. Square: $M^2=\dfrac{x^2+y^2}{(1+x)^2+y^2}$.
+3. Cross-multiply: $M^2\left[(1+x)^2+y^2\right]=x^2+y^2$.
+4. Expand: $M^2(1+2x+x^2+y^2)=x^2+y^2$.
+5. Collect terms: $(M^2-1)(x^2+y^2)+2M^2x+M^2=0$.
+6. For $M\ne1$ divide by $(M^2-1)$: $x^2+y^2+\dfrac{2M^2}{M^2-1}x+\dfrac{M^2}{M^2-1}=0$.
+7. Complete the square in $x$: $\left(x+\dfrac{M^2}{M^2-1}\right)^2+y^2=\dfrac{M^4}{(M^2-1)^2}-\dfrac{M^2}{M^2-1}$.
+8. Right side: $\dfrac{M^4-M^2(M^2-1)}{(M^2-1)^2}=\dfrac{M^2}{(M^2-1)^2}$.
+9. A circle with centre $\left(\dfrac{M^2}{1-M^2},0\right)$ and radius $\left\lvert\dfrac M{1-M^2}\right\rvert$. ✓
+10. For $M=1$ step 5 becomes $2x+1=0$: the line $x=-\tfrac12$.
+11. **N circles.** $\alpha=\angle(x+jy)-\angle(1+x+jy)$, with $\tan\angle(x+jy)=\dfrac yx$ and $\tan\angle(1+x+jy)=\dfrac y{1+x}$.
+12. $\tan(A-B)=\dfrac{\tan A-\tan B}{1+\tan A\tan B}$ gives $N=\dfrac{\dfrac yx-\dfrac y{1+x}}{1+\dfrac{y^2}{x(1+x)}}$.
+13. Numerator: $\dfrac{y(1+x)-yx}{x(1+x)}=\dfrac y{x(1+x)}$. Denominator: $\dfrac{x(1+x)+y^2}{x(1+x)}$.
+14. $N=\dfrac y{x^2+x+y^2}$.
+15. Rearrange: $x^2+x+y^2-\dfrac yN=0$.
+16. Complete both squares: $\left(x+\dfrac12\right)^2+\left(y-\dfrac1{2N}\right)^2=\dfrac14+\dfrac1{4N^2}$. ✓ Centre $\left(-\tfrac12,\dfrac1{2N}\right)$.
+17. Putting $x=0,y=0$ and $x=-1,y=0$ in step 15 gives $0=0$: every N circle passes through $0$ and $-1$.
+18. **Nichols chart.** Plot $20\log\lvert G\rvert$ against $\angle G$. Multiplying $G$ by $K$ adds $20\log K$ to every point: the curve slides up or down without changing shape, which is why gain adjustment is easy to read there.
+:::
+
+:::answer
+**Reference equations:** M-circle centre $\dfrac{M^2}{1-M^2}$, radius $\left\lvert\dfrac{M}{1-M^2}\right\rvert$.
+
+**Problem.** Draw the $M=2$ circle.
+
+1. Centre: $\dfrac{4}{1-4}=-1.3333$.
+2. Radius: $\left\lvert\dfrac{2}{1-4}\right\rvert=0.6667$.
+3. Real-axis crossings: $-1.3333\pm0.6667=-2.0$ and $-0.6667$.
+4. Check by the definition $M=\left\lvert\dfrac x{1+x}\right\rvert$: $x=-2$: $\dfrac{2}{1}=2$ ✓; $x=-0.6667$: $\dfrac{0.6667}{0.3333}=2$ ✓.
 :::
 
 :::result
@@ -573,7 +958,7 @@ The circle tangent to the polar plot gives $M_r$. The **Nichols chart** is the s
 Static constants give the error only for step, ramp or parabola. For a general input, expand $\dfrac{E(s)}{R(s)}=\dfrac1{1+G(s)}=k_0+k_1s+\dfrac{k_2}{2!}s^2+\dots$, so
 $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 
-{{fig:pf_dyn|The error transfer function $E/R=1/(1+G)$ expanded as a power series in $s$.}}
+{{fig:pf_dyn|The error transfer function E/R=1/(1+G) expanded as a power series in s.}}
 
 :::derive Dynamic error coefficients
 1. $E(s)=\dfrac{R(s)}{1+G(s)}$ (derived under the error-constant table above).
@@ -612,7 +997,7 @@ $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 
 **Proof of each row.**
 
-{{fig:pf_scale|Same $\zeta$, $\omega_n=1$ and $\omega_n=2$.}}
+{{fig:pf_scale|Same ζ, with ωn = 1 and ωn = 2.}}
 
 :::derive The scaling rules
 1. **$\omega_n$ doubled at fixed $\zeta$.** The step response is $c(t)=f(\omega_nt)$: from the derivation above, every $t$ appears only as $\omega_nt$ (in $e^{-\zeta\omega_nt}$ and $\sin(\omega_nt\sqrt{1-\zeta^2}+\theta)$).
@@ -676,13 +1061,38 @@ $$\text{closed loop: }s^2+2\zeta\omega_ns+\omega_n^2=0,\qquad M_p=e^{-\pi\zeta/\
 ## Derivative (rate) feedback
 
 For $G=\dfrac{K}{s(s+a)}$ with inner feedback $sd$:
-:::derive
-1. Inner loop: $\dfrac{K/s(s+a)}{1+sdK/s(s+a)}$
-2. Simplify: $\dfrac{K}{s(s+a+Kd)}$
-3. Close unity loop: $T=\dfrac{K}{s^2+(a+Kd)s+K}$
-4. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$
-5. So $\omega_n=\sqrt K$ and $2\zeta\omega_n=a+Kd$
-6. Ramp constant: $K_v=\lim sG=K/(a+Kd)$
+
+{{fig:pf_rate|Position loop with an inner rate (derivative) feedback sd.}}
+
+:::derive Rate feedback: new damping and ramp error
+Symbols: $K$ forward gain; $a$ plant pole (1/s); $d$ rate-feedback gain (s); $T$ closed-loop transfer function.
+
+1. Inner loop: forward path $G=\dfrac K{s(s+a)}$, feedback $sd$ (negative). Using the closed-loop formula $\dfrac G{1+GH}$: $G_i=\dfrac G{1+sdG}$.
+2. Substitute $G$: $G_i=\dfrac{\dfrac K{s(s+a)}}{1+\dfrac{sdK}{s(s+a)}}$.
+3. Multiply numerator and denominator by $s(s+a)$: $G_i=\dfrac K{s(s+a)+sdK}$.
+4. Factor $s$ from the denominator: $G_i=\dfrac K{s\,(s+a+Kd)}$.
+5. Outer unity-feedback loop: $T=\dfrac{G_i}{1+G_i}$.
+6. Substitute: $T=\dfrac{K}{s(s+a+Kd)+K}$.
+7. Expand the denominator: $T=\dfrac K{s^2+(a+Kd)s+K}$.
+8. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$: $\omega_n^2=K$, so $\omega_n=\sqrt K$.
+9. And $2\zeta\omega_n=a+Kd$, so $\zeta=\dfrac{a+Kd}{2\sqrt K}$: rate feedback raises the damping without changing $\omega_n$.
+10. The loop is type 1, so $K_v=\lim_{s\to0}sG_i=\dfrac K{a+Kd}$.
+11. $e_{ss,ramp}=\dfrac1{K_v}=\dfrac{a+Kd}K$.
+12. The numerator of $T$ is the constant $K$: unlike a PD controller in the forward path, rate feedback adds no zero, so no extra overshoot comes from one.
+:::
+
+:::answer
+**Reference equations:** $\zeta=\dfrac{a+Kd}{2\sqrt K}$, $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, $e_{ramp}=\dfrac{a+Kd}K$.
+
+**Problem.** $K=16$, $a=2$. Compare $d=0$ and $d=0.25$.
+
+1. $\omega_n=\sqrt{16}=4$ rad/s.
+2. $d=0$: $\zeta=\dfrac{2}{2\times4}=0.25$. $M_p=e^{-\pi\times0.25/\sqrt{1-0.0625}}=e^{-0.811}=$ **44.4 %**.
+3. $e_{ramp}=\dfrac{2}{16}=$ **0.125**.
+4. $d=0.25$: $a+Kd=2+16\times0.25=6$.
+5. $\zeta=\dfrac{6}{2\times4}=0.75$. $M_p=e^{-\pi\times0.75/\sqrt{1-0.5625}}=e^{-3.562}=$ **2.8 %**.
+6. $e_{ramp}=\dfrac{6}{16}=$ **0.375**: the ramp error is three times larger.
+7. Check: $K_v=\dfrac{16}6=2.667$, $\dfrac1{K_v}=0.375$ ✓.
 :::
 
 :::result
@@ -706,6 +1116,21 @@ $$T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad\Delta=1-\sum L_i+\sum L_iL_j-\dots$$
 | damper B | R | 1/R |
 | spring K | 1/C | 1/L |
 | velocity | current | voltage |
+
+{{fig:cd_analogy|Mass–spring–damper and its electrical analogues.}}
+
+:::derive Where the analogy table comes from
+Symbols: $M$ mass, $B$ damper, $K$ spring; $x$ displacement; $f$ force; $L,R,C$ inductance, resistance, capacitance; $q$ charge; $\psi$ flux linkage.
+
+1. **Mechanical system:** $M\ddot x+B\dot x+Kx=f(t)$ (forces on the mass add to zero).
+2. **Series RLC driven by a voltage $v$:** $L\dfrac{di}{dt}+Ri+\dfrac1C\int i\,dt=v$.
+3. Put $i=\dfrac{dq}{dt}$: $L\ddot q+R\dot q+\dfrac1Cq=v$.
+4. Compare with step 1 term by term: $x\leftrightarrow q$, $f\leftrightarrow v$, $M\leftrightarrow L$, $B\leftrightarrow R$, $K\leftrightarrow\dfrac1C$, velocity $\dot x\leftrightarrow i$. This is the **force–voltage** analogy. ✓
+5. **Parallel RLC driven by a current source $i_s$** (node equation): $C\dfrac{dv}{dt}+\dfrac vR+\dfrac1L\int v\,dt=i_s$.
+6. Put $v=\dfrac{d\psi}{dt}$: $C\ddot\psi+\dfrac1R\dot\psi+\dfrac1L\psi=i_s$.
+7. Compare with step 1: $x\leftrightarrow\psi$, $f\leftrightarrow i_s$, $M\leftrightarrow C$, $B\leftrightarrow\dfrac1R$, $K\leftrightarrow\dfrac1L$, velocity $\dot x\leftrightarrow v$. This is the **force–current** analogy. ✓
+8. The two are duals: voltage and current, series and parallel, $L$ and $C$ exchange roles.
+:::
 
 ## Past exam questions (worked)
 

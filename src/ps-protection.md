@@ -173,11 +173,16 @@ Very inverse $13.5/(\text{PSM}-1)$; extremely inverse $80/(\text{PSM}^2-1)$.
 
 The relay **farthest** from the source is set fastest. Ring mains and parallel feeders also need **directional** overcurrent relays.
 
-:::derive Example: setting two IDMT relays
-1. Downstream relay B: PSM 10, TMS 0.1: $t_B=0.1\times\dfrac{0.14}{10^{0.02}-1}=0.1\times2.97=0.30$ s
-2. With a margin of 0.4 s, relay A must take $0.70$ s for the same fault
-3. If A sees PSM 8: time at TMS 1 is $0.14/(8^{0.02}-1)=3.29$ s
-4. TMS of A $=0.70/3.29=0.21$
+:::answer
+**Reference equations** (IEC standard inverse relay): $t=\text{TMS}\times\dfrac{0.14}{\text{PSM}^{0.02}-1}$ s, where TMS is the time multiplier setting and $\text{PSM}=\dfrac{I_{fault}/K_n}{I_{pickup}}$ the plug setting multiplier. Grading: the upstream relay must be slower than the downstream relay by the discrimination margin.
+
+Data: relay B downstream, PSM 10, TMS 0.1; margin 0.4 s; relay A upstream sees PSM 8.
+
+1. $t_B=0.1\times\dfrac{0.14}{10^{0.02}-1}=0.1\times\dfrac{0.14}{0.0471}=0.1\times2.97=\mathbf{0.30}$ s.
+2. Relay A must operate at $t_A=0.30+0.4=\mathbf{0.70}$ s for the same fault.
+3. At TMS 1 and PSM 8: $t=\dfrac{0.14}{8^{0.02}-1}=\dfrac{0.14}{0.04246}=\mathbf{3.30}$ s.
+4. $\text{TMS}_A=\dfrac{0.70}{3.30}=\mathbf{0.21}$ (use the nearest available setting, 0.2 or 0.25).
+5. Check: with TMS 0.21 relay A takes $0.21\times3.30=0.69\approx0.70$ s, which is $0.39$ s slower than B ✓.
 :::
 
 ## Distance protection
@@ -217,7 +222,17 @@ Data: 100 km, $0.4$ Ω/km, CT $1000/5$, PT $132$ kV$/110$ V.
 1. Source A is at the relay; line $A$–$J$ has impedance $Z_1$ and line $J$–$F$ to the fault has $Z_2$. A second source at junction $J$ feeds a current $I_2$ into the fault in addition to $I_1$ from A
 2. Voltage at the relay: $V_A=I_1Z_1+(I_1+I_2)Z_2$
 3. Apparent impedance: $Z_{app}=\dfrac{V_A}{I_1}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$
-4. This is larger than the true $Z_1+Z_2$, so the fault appears farther away: the relay **under-reaches**. Example $Z_1=10$, $Z_2=20$, $I_2/I_1=0.5$: true 30 Ω, apparent 40 Ω
+4. This is larger than the true $Z_1+Z_2$, so the fault appears farther away: the relay **under-reaches**.
+:::
+
+:::answer
+**Reference equation:** $Z_{app}=Z_1+Z_2+\dfrac{I_2}{I_1}Z_2$ (derived above).
+
+Data: $Z_1=10$ Ω, $Z_2=20$ Ω, $\dfrac{I_2}{I_1}=0.5$.
+
+1. True impedance to the fault $=10+20=\mathbf{30}$ Ω.
+2. $Z_{app}=10+20+0.5\times20=\mathbf{40}$ Ω.
+3. Check: apparent is $\dfrac{40}{30}=1.33$ times the true, so a zone set at 80 % of 30 Ω ($24$ Ω) would see this fault at $40$ Ω, and its reach in km shrinks by the same factor ✓.
 :::
 
 **Arc resistance** adds to $R$ and pushes the apparent impedance sideways; a reactance relay (a horizontal line) ignores it. **Power swings** make $Z$ move slowly across the R–X plane; blinders and out-of-step blocking prevent tripping. **Load encroachment:** under heavy load at low voltage $Z_{load}=V^2/S^*$ can fall inside a mho zone 3 and trip a healthy line (for 132 kV and 100 MVA, $Z_{load}\approx174\ \Omega$). Remedies: load blinders, lens or quadrilateral characteristics.

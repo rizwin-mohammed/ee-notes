@@ -284,7 +284,16 @@ Diode types: general purpose (slow, line frequency), fast recovery (choppers, in
 
 The **circuit** turn-off time $t_c$ (time the device is reverse biased) must exceed $t_q$. Converter-grade SCRs: $t_q$ about 50–100 µs; inverter-grade: a few to 50 µs.
 
-**Minimum gate pulse width:** the gate must stay until the anode current reaches the latching current $I_L$. Pure L load: $t=LI_L/V$. RL load: $t=-\tau\ln(1-I_LR/V)$. Example: 100 V, $L=0.1$ H, $I_L=100$ mA gives 100 µs.
+**Minimum gate pulse width:** the gate must stay until the anode current reaches the latching current $I_L$. Pure L load: $t=LI_L/V$. RL load: $t=-\tau\ln(1-I_LR/V)$.
+
+:::answer
+**Reference equation** (pure inductive load): $i=\dfrac VLt$ (constant voltage across $L$), so the current reaches $I_L$ at $t=\dfrac{LI_L}{V}$.
+
+Data: $V=100$ V, $L=0.1$ H, $I_L=100$ mA.
+
+1. $t=\dfrac{0.1\times0.1}{100}=10^{-4}$ s $=\mathbf{100}\ \mu$s.
+2. Check: $i=\dfrac{100}{0.1}\times10^{-4}=0.1$ A $=I_L$ ✓.
+:::
 
 **Surge and $I^2t$ ratings.** For the same heating, $I_{1/n}^2\dfrac{T}{2n}=I_1^2\dfrac T2$, so a surge lasting $1/n$ of a half cycle may be $\sqrt n$ times the one-half-cycle value $I_1$. The fuse $I^2t$ must be below the device $I^2t=I_1^2T/4$ (peak half-sine $I_1$).
 

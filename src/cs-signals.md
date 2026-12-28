@@ -128,7 +128,18 @@ $$E=\int_{-\infty}^{\infty}\lvert x\rvert^2dt,\qquad P=\lim_{T\to\infty}\frac1{2
 
 $x_e=\tfrac12[x(t)+x(-t)]$, $x_o=\tfrac12[x(t)-x(-t)]$.
 
-**Sum of periodic signals:** periodic if every ratio $T_1/T_2$, $T_1/T_3$… is rational. Then $T=\text{LCM of the denominators}\times T_1$. Equivalently $\omega_0=$ HCF of the angular frequencies. Example: $\omega=18\pi$ and $12\pi$ give $\omega_0=6\pi$ and $T=\tfrac13$ s.
+**Sum of periodic signals:** periodic if every ratio $T_1/T_2$, $T_1/T_3$… is rational. Then $T=\text{LCM of the denominators}\times T_1$. Equivalently $\omega_0=$ HCF of the angular frequencies.
+
+:::answer
+**Reference equations:** a sum $x_1+x_2$ with periods $T_1=\dfrac{2\pi}{\omega_1}$, $T_2=\dfrac{2\pi}{\omega_2}$ is periodic iff $\dfrac{T_1}{T_2}=\dfrac{\omega_2}{\omega_1}$ is rational; the fundamental frequency is $\omega_0=\mathrm{HCF}(\omega_1,\omega_2)$ and $T=\dfrac{2\pi}{\omega_0}$. Why: $T$ must be a whole number of periods of each signal, $T=mT_1=nT_2$, and the smallest such $T$ corresponds to the highest common factor of the frequencies.
+
+Data: $\omega_1=18\pi$ and $\omega_2=12\pi$ rad/s.
+
+1. $\dfrac{\omega_2}{\omega_1}=\dfrac{12}{18}=\dfrac23$: rational, so the sum is periodic.
+2. HCF of $18\pi$ and $12\pi$ $=6\pi$, so $\omega_0=\mathbf{6\pi}$ rad/s.
+3. $T=\dfrac{2\pi}{6\pi}=\mathbf{\tfrac13}$ s.
+4. Check: $T_1=\dfrac{2\pi}{18\pi}=\dfrac19$ s and $T_2=\dfrac{2\pi}{12\pi}=\dfrac16$ s; $T=3T_1=2T_2=\dfrac13$ s ✓.
+:::
 
 **Discrete:** $\cos\Omega n$ is periodic only if $\Omega/2\pi=m/N$ is rational; $N$ is the period (lowest terms).
 

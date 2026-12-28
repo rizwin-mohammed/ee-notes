@@ -294,13 +294,21 @@ Every phasor comes from one rule, the synthesis equations, applied to the three 
 
 with $Z_0'=Z_0+3Z_f$ and $V=E\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
 
-:::result Worked example (per unit, all checked numerically)
-$E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$, solid faults.
+:::answer
+**Reference equations** (sequence networks, solid faults, pre-fault $E=1$ pu): 3-phase $I_a=\dfrac{E}{Z_1}$; LG on a $I_1=I_2=I_0=\dfrac{E}{Z_1+Z_2+Z_0}$, $I_a=3I_1$; LL on b–c $I_1=-I_2=\dfrac{E}{Z_1+Z_2}$, $|I_b|=\sqrt3|I_1|$; LLG $I_1=\dfrac{E}{Z_1+Z_2\parallel Z_0}$, with $V_1=V_2=V_0=E-I_1Z_1$ and $I_2=-\dfrac{V_2}{Z_2}$, $I_0=-\dfrac{V_0}{Z_0}$. Phase quantities from $x_b=x_0+a^2x_1+ax_2$, $x_c=x_0+ax_1+a^2x_2$, $a=1\angle120^\circ$.
 
-- **3-phase:** $I_a=1/0.2=5.00$ pu.
-- **LG on a:** $I_1=\dfrac1{j0.43}=-j2.326$; $I_a=3I_1=6.98$ pu. $V_0=-I_1Z_0=-0.186$, $V_2=-I_1Z_2=-0.349$, $V_1=0.535$ (all real, check: sum $=0$ ✓). $V_b=0.815\angle-110^\circ$, $V_c=0.815\angle+110^\circ$.
-- **LL on b–c:** $I_1=\dfrac1{j0.35}=-j2.857$; $\lvert I_b\rvert=\sqrt3\times2.857=4.95$ pu $=\dfrac{\sqrt3}2\times5.00$ ✓ (here $Z_1\ne Z_2$, so $I_{LL}/I_{3\phi}=0.99$; the ratio $\frac{\sqrt3}2=0.866$ holds only when $Z_1=Z_2$, e.g. $Z_1=Z_2=j0.2$ gives $I_{LL}=4.33$ pu). $V_0=0$, $V_1=V_2=0.4286$; $V_a=0.857$, $V_b=V_c=-0.4286$.
-- **LLG:** $Z_2\parallel Z_0=j0.0522$. $I_1=\dfrac1{j0.2522}=-j3.966$; $V=0.2069$; $I_2=j1.380$ (magnitude $0.2069/0.15$); $I_0=j2.586$. $\lvert I_b\rvert=\lvert I_c\rvert=6.04$ pu; earth current $3I_0=7.76$ pu. $V_a=3V=0.621$, $V_b=V_c=0$.
+Data: $E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$ pu.
+
+1. **3-phase:** $I_a=\dfrac1{0.2}=\mathbf{5.00}$ pu.
+2. **LG on a:** $Z_1+Z_2+Z_0=j0.43$, $I_1=\dfrac1{j0.43}=-j2.326$ pu, so $I_a=3I_1=\mathbf{6.98}$ pu.
+3. Sequence voltages: $V_0=-I_1Z_0=-0.186$, $V_2=-I_1Z_2=-0.349$, $V_1=E-I_1Z_1=0.535$ (all real). Check: $V_0+V_1+V_2=0$, so $V_a=0$ ✓ (the faulted phase is at earth).
+4. $V_b=V_0+a^2V_1+aV_2=\mathbf{0.815\angle-110^\circ}$ and $V_c=\mathbf{0.815\angle+110^\circ}$.
+5. **LL on b–c:** $Z_1+Z_2=j0.35$, $I_1=\dfrac1{j0.35}=-j2.857$, $|I_b|=\sqrt3\times2.857=\mathbf{4.95}$ pu. Here $Z_1\ne Z_2$, so $\dfrac{I_{LL}}{I_{3\phi}}=\dfrac{4.95}{5.00}=0.99$. The textbook ratio $\dfrac{\sqrt3}{2}=0.866$ holds only if $Z_1=Z_2$: for $Z_1=Z_2=j0.2$, $I_{LL}=\sqrt3/0.4=4.33$ pu.
+6. Voltages: $V_0=0$, $V_1=E-I_1Z_1=1-2.857\times0.2=1-0.571=\mathbf{0.4286}$ and $V_2=-I_2Z_2=I_1Z_2=0.4286$ (equal, as a check); $V_a=V_1+V_2=\mathbf{0.857}$; $V_b=V_c=-\dfrac{V_a}{2}=\mathbf{-0.4286}$.
+7. **LLG:** $Z_2\parallel Z_0=\dfrac{0.15\times0.08}{0.23}=j0.0522$, $I_1=\dfrac1{j(0.2+0.0522)}=\dfrac1{j0.2522}=-j3.966$.
+8. $V=E-I_1Z_1=1-3.966\times0.2=\mathbf{0.2069}$; $I_2=-\dfrac{V}{Z_2}=j1.380$ (magnitude $\dfrac{0.2069}{0.15}$); $I_0=-\dfrac{V}{Z_0}=j2.586$.
+9. $|I_b|=|I_c|=\mathbf{6.04}$ pu; earth current $3I_0=\mathbf{7.76}$ pu; $V_a=3V=\mathbf{0.621}$, $V_b=V_c=0$.
+10. Check: for LLG, $I_a=I_0+I_1+I_2=2.586-3.966+1.380=0$ ✓ (healthy phase carries no fault current).
 :::
 
 :::derive Comparison of fault currents (solid faults)

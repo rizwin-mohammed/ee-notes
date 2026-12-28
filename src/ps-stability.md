@@ -192,13 +192,18 @@ The angle is not time. If $P_e=0$ during the fault the acceleration is constant,
 If $P_e\ne0$ during the fault, no closed form exists and the swing equation has to be integrated numerically (section 5).
 
 ### Worked example, step by step
-Generator $X'_d=0.3$, transformer $0.1$, two identical parallel lines of $0.4$ each, $E'=1.1$, $V=1$, $P_m=1$ pu. A three-phase fault occurs at the sending-end bus and is cleared by tripping one line.
+**Data.** Generator $X'_d=0.3$, transformer $0.1$, two identical parallel lines of $0.4$ each, $E'=1.1$, $V=1$, $P_m=1$ pu. A three-phase fault occurs at the sending-end bus and is cleared by tripping one line.
 
-1. Before the fault $X=0.3+0.1+0.2=0.6$, so $P_1=\dfrac{1.1\times1}{0.6}=1.833$. $\delta_0=\sin^{-1}(1/1.833)=33.06^\circ$.
+:::answer
+**Reference equations:** $P=\dfrac{E'V}{X}\sin\delta$; $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$; $\delta_{max}=\pi-\sin^{-1}\dfrac{P_m}{P_3^{max}}$; for a fault with $P_2=0$ the equal-area criterion gives $\cos\delta_{cr}=\dfrac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}}{P_3^{max}}$; and the critical clearing time from constant acceleration $P_m$: $\delta_{cr}-\delta_0=\dfrac{\pi f}{2H}P_mt_{cr}^2$, so $t_{cr}=\sqrt{\dfrac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}$ ($\omega_s=2\pi f$, angles in rad, $H$ in MJ/MVA).
+
+1. Before the fault $X=0.3+0.1+\dfrac{0.4}{2}=0.6$, so $P_1^{max}=\dfrac{1.1\times1}{0.6}=\mathbf{1.833}$ and $\delta_0=\sin^{-1}\dfrac1{1.833}=\mathbf{33.06^\circ}=0.577$ rad.
 2. During the fault the sending bus is shorted: $P_2=0$.
-3. After tripping one line $X=0.3+0.1+0.4=0.8$, so $P_3=\dfrac{1.1}{0.8}=1.375$. $\delta_{max}=180^\circ-\sin^{-1}(1/1.375)=133.34^\circ=2.327$ rad.
-4. $\cos\delta_{cr}=\dfrac{1(2.327-0.577)+1.375\cos133.34^\circ-0}{1.375}=\dfrac{1.750-0.944}{1.375}=0.587$, so $\delta_{cr}=54.08^\circ$.
-5. With $H=5$, $\omega_s=314.16$: $t_{cr}=\sqrt{\dfrac{4\times5\times(0.944-0.577)}{314.16\times1}}=0.153$ s (about 7.6 cycles).
+3. After tripping one line $X=0.3+0.1+0.4=0.8$, so $P_3^{max}=\dfrac{1.1}{0.8}=\mathbf{1.375}$. $\delta_{max}=180^\circ-\sin^{-1}\dfrac{1}{1.375}=180^\circ-46.66^\circ=\mathbf{133.34^\circ}=2.327$ rad.
+4. $\cos\delta_{cr}=\dfrac{1(2.327-0.577)+1.375\cos133.34^\circ-0}{1.375}=\dfrac{1.750-0.944}{1.375}=0.587$, so $\delta_{cr}=\mathbf{54.08^\circ}=0.944$ rad.
+5. With $H=5$, $\omega_s=314.16$: $t_{cr}=\sqrt{\dfrac{4\times5\times(0.944-0.577)}{314.16\times1}}=\sqrt{0.02336}=\mathbf{0.153}$ s (about 7.6 cycles).
+6. Check: the decelerating area $\int_{\delta_{cr}}^{\delta_{max}}(1.375\sin\delta-1)d\delta=1.375(\cos54.08^\circ-\cos133.34^\circ)-(2.327-0.944)=1.375\times1.2735-1.383=0.368$ equals the accelerating area $1\times(0.944-0.577)=0.367$ ✓.
+:::
 
 {{fig:swingtime|The same fault cleared at three different times. Clearing at 0.10 s is stable, 0.20 s is not. The critical time (0.153 s) sits between.}}
 
@@ -274,7 +279,16 @@ $$\Delta\delta_n=\Delta\delta_{n-1}+k\,P_{a,n-1},\qquad\delta_n=\delta_{n-1}+\De
 At a switching instant (fault applied or cleared) use the **average** of $P_a$ just before and just after.
 :::
 
-Worked on the same example: $M=\dfrac{5}{180\times50}=5.556\times10^{-4}$, $\Delta t=0.05$ s, so $k=\dfrac{0.0025}{5.556\times10^{-4}}=4.5^\circ$/pu.
+:::answer
+**Reference equations** (point-by-point method, derived above): $M=\dfrac{H}{180f}$ (pu·s²/deg) and $k=\dfrac{(\Delta t)^2}{M}$ (degrees per pu), $\Delta\delta_n=\Delta\delta_{n-1}+kP_{a,n-1}$.
+
+Data: $H=5$ MJ/MVA, $f=50$ Hz, $\Delta t=0.05$ s.
+
+1. $M=\dfrac{5}{180\times50}=\dfrac{5}{9000}=\mathbf{5.556\times10^{-4}}$.
+2. $(\Delta t)^2=0.05^2=0.0025$.
+3. $k=\dfrac{0.0025}{5.556\times10^{-4}}=\mathbf{4.5^\circ}$ per pu.
+4. Check: with an accelerating power of $1$ pu the angle increment grows by $4.5^\circ$ each interval, consistent with $\dfrac{d^2\delta}{dt^2}=\dfrac{180f}{H}P_a=1800^\circ/\text{s}^2$ and $\tfrac{}{}1800\times0.0025=4.5^\circ$ ✓.
+:::
 
 | $t$ (s) | $P_a$ (pu) | $\Delta\delta$ | $\delta$ |
 |---|---|---|---|

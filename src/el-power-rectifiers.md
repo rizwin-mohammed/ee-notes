@@ -22,7 +22,20 @@ A controlled rectifier turns AC into variable DC by firing thyristors late by a 
 3. Divide by $V_{dc}$: $\text{RF}=\dfrac{V_{ac}}{V_{dc}}=\sqrt{\left(\dfrac{V_{rms}}{V_{dc}}\right)^2-1}=\sqrt{\text{FF}^2-1}$.
 :::
 
-**Example.** Half-wave rectifier, $\alpha=0$: $V_{dc}=V_m/\pi$, $V_{rms}=V_m/2$, so FF $=\pi/2=1.57$ and RF $=\sqrt{1.57^2-1}=1.21$. A full-wave circuit has FF $=\pi/(2\sqrt2)=1.11$, RF $=0.48$.
+:::answer
+**Reference equations:** form factor $FF=\dfrac{V_{rms}}{V_{dc}}$; ripple factor $RF=\sqrt{FF^2-1}$ (the ratio of the rms of the AC component to the dc value). Why: $V_{rms}^2=V_{dc}^2+V_{ac,rms}^2$, so $\dfrac{V_{ac,rms}}{V_{dc}}=\sqrt{FF^2-1}$.
+
+**Half-wave ($\alpha=0$).** $V_{dc}=\dfrac{V_m}{\pi}$, $V_{rms}=\dfrac{V_m}{2}$.
+
+1. $FF=\dfrac{V_m/2}{V_m/\pi}=\dfrac\pi2=\mathbf{1.57}$.
+2. $RF=\sqrt{1.57^2-1}=\sqrt{1.467}=\mathbf{1.21}$.
+
+**Full-wave.** $V_{dc}=\dfrac{2V_m}{\pi}$, $V_{rms}=\dfrac{V_m}{\sqrt2}$.
+
+3. $FF=\dfrac{V_m/\sqrt2}{2V_m/\pi}=\dfrac{\pi}{2\sqrt2}=\mathbf{1.11}$.
+4. $RF=\sqrt{1.11^2-1}=\mathbf{0.48}$.
+5. Check: the full-wave circuit has the lower ripple, because the lowest ripple frequency doubles ✓.
+:::
 
 ## 2. Single-phase half-wave controlled rectifier
 
@@ -45,7 +58,17 @@ A controlled rectifier turns AC into variable DC by firing thyristors late by a 
 7. The conduction angle is $\gamma=\beta-\alpha$. The load-current average is $I_{dc}=V_{dc}/R$ (no DC drop in $L$).
 :::
 
-**Example.** $V=230$ V, $\phi=60^\circ$, $\alpha=30^\circ$. Solving step 5 numerically gives $\beta=243.3^\circ$, so $V_{dc}=\dfrac{325.3}{2\pi}(\cos30^\circ-\cos243.3^\circ)=68.1$ V. Without inductance it would be $325.3\times1.866/2\pi=96.6$ V: the negative part lowers the average.
+:::answer
+**Reference equations** (steps 1–7 above): extinction angle $\beta$ from $\sin(\beta-\phi)=\sin(\alpha-\phi)\,e^{-(\beta-\alpha)/\tan\phi}$; $V_{dc}=\dfrac{V_m}{2\pi}(\cos\alpha-\cos\beta)$ for a half-wave controlled rectifier with R–L load. Symbols: $\alpha$ firing angle, $\beta$ extinction angle, $\phi=\tan^{-1}(\omega L/R)$ load angle, $V_m=\sqrt2V$.
+
+Data: $V=230$ V ($V_m=325.3$ V), $\phi=60^\circ$ (so $\tan\phi=1.732$), $\alpha=30^\circ$.
+
+1. $\sin(\alpha-\phi)=\sin(-30^\circ)=-0.5$, so the equation is $\sin(\beta-60^\circ)=-0.5\,e^{-(\beta-30^\circ)/1.732}$ (angles in radians in the exponent).
+2. Solving numerically: try $\beta=243.3^\circ$: left side $\sin183.3^\circ=-0.0576$; right side $-0.5\,e^{-(213.3^\circ\times0.01745)/1.732}=-0.5\times e^{-2.149}=-0.0583$, equal to within rounding, so $\beta=\mathbf{243.3^\circ}$.
+3. $V_{dc}=\dfrac{325.3}{2\pi}(\cos30^\circ-\cos243.3^\circ)=51.78\times(0.8660+0.4493)=\mathbf{68.1}$ V.
+4. Without inductance the output would stop at $\beta=\pi$: $\dfrac{325.3\times(0.866+1)}{2\pi}=\mathbf{96.6}$ V.
+5. Check: the negative part of the voltage between $180^\circ$ and $243.3^\circ$ lowers the average by $28.5$ V ✓.
+:::
 
 :::why Why add a freewheeling diode?
 The negative part of $v_o$ between $\pi$ and $\beta$ wastes output. A diode across the load turns on as soon as $v_o$ tries to go negative, clamping it to zero (panel c). The load current then circulates through the diode and the inductor, so the SCR turns off at $\pi$, and $V_{dc}=\dfrac{V_m}{2\pi}(1+\cos\alpha)$, the same as for the R load. The current ripple is smaller, and the supply current is only a short pulse.
@@ -78,7 +101,16 @@ In the bridge, SCRs 1–2 conduct in the positive half cycle and 3–4 in the ne
 
 **Mid-point (centre-tap) converter.** Two SCRs with a centre-tapped transformer. Each half-secondary has peak $V_m$ (with respect to the tap), SCR 1 fires at $\alpha$ and SCR 2 at $\pi+\alpha$, so $V_{dc}=\dfrac{2V_m}\pi\cos\alpha$, the same expression with $V_m$ being the peak of **half** the secondary. Each SCR must block $2V_m$ (twice as much as in the bridge) but only one SCR is in the current path, so the conduction drop is halved.
 
-**Example.** $V_s=230$ V rms, bridge converter, large $L$: $V_m=325.3$ V. At $\alpha=45^\circ$: $V_{dc}=\dfrac{2\times325.3}{\pi}\cos45^\circ=146.4$ V. At $\alpha=120^\circ$: $-103.5$ V (inverter).
+:::answer
+**Reference equation** (1-φ bridge full converter, large $L$, continuous current): $V_{dc}=\dfrac{2V_m}{\pi}\cos\alpha$, positive for $\alpha<90^\circ$ (rectifier) and negative for $\alpha>90^\circ$ (inverter, if the load supplies energy). Why: the output is $|v|$ over the conduction period $\alpha$ to $\pi+\alpha$, giving $\dfrac{1}{\pi}\int_\alpha^{\pi+\alpha}V_m\sin\omega t\,d(\omega t)=\dfrac{2V_m}\pi\cos\alpha$.
+
+Data: $V_s=230$ V rms, so $V_m=230\sqrt2=325.3$ V.
+
+1. $\dfrac{2V_m}{\pi}=\dfrac{650.6}{\pi}=207.1$ V.
+2. $\alpha=45^\circ$: $V_{dc}=207.1\times0.7071=\mathbf{146.4}$ V.
+3. $\alpha=120^\circ$: $V_{dc}=207.1\times(-0.5)=\mathbf{-103.5}$ V (inverter operation).
+4. Check: at $\alpha=90^\circ$ the average is zero ✓.
+:::
 
 ## 4. Semi-converter (half-controlled)
 
@@ -99,7 +131,15 @@ Two SCRs (for example 1 and 2) and two diodes (3 and 4), or a freewheeling diode
 | Symmetrical semi | each leg has one SCR and one diode; the load current freewheels through a diode in one leg and an SCR of the other, so the supply current is also zero | same | one |
 | Asymmetrical semi | both SCRs in the upper (or lower) arm; freewheeling through the two diodes (or an extra diode) | same | one |
 
-**Example.** $V_m=325.3$ V, $\alpha=60^\circ$: $V_{dc}=\dfrac{325.3}\pi\times1.5=155.3$ V; the full converter would give $103.6$ V. The semi-converter has the better supply power factor at large $\alpha$ because there is no negative-voltage interval, but it cannot invert.
+:::answer
+**Reference equations:** semi-converter $V_{dc}=\dfrac{V_m}{\pi}(1+\cos\alpha)$; full converter (large $L$) $V_{dc}=\dfrac{2V_m}\pi\cos\alpha$. Why: in the semi-converter the freewheeling path clamps the output at zero between $\pi$ and $\pi+\alpha$, so the output never goes negative.
+
+Data: $V_m=325.3$ V, $\alpha=60^\circ$.
+
+1. Semi: $V_{dc}=\dfrac{325.3}{\pi}(1+0.5)=103.5\times1.5=\mathbf{155.3}$ V.
+2. Full: $V_{dc}=\dfrac{2\times325.3}{\pi}\times0.5=\mathbf{103.6}$ V.
+3. Check: the semi-converter's output is higher at the same $\alpha$ and it has a better supply power factor at large $\alpha$ because there is no negative-voltage interval, but it cannot invert ($V_{dc}\ge0$ for every $\alpha$) ✓.
+:::
 
 ## 5. Three-phase converters
 
@@ -133,7 +173,16 @@ Its output ripple frequency is $3f$ and it never inverts (one quadrant).
 | 3-φ full converter | 6 | $6f$ | $\frac{3\sqrt3V_m}\pi\cos\alpha$ |
 | 3-φ semi-converter | 3 | $3f$ | $\frac{3\sqrt3V_m}{2\pi}(1+\cos\alpha)$ |
 
-**Example.** 415 V line, 3-φ full converter: $V_{ml}=586.9$ V. $V_{dc}(\alpha=0)=\dfrac{3\times586.9}\pi=560.4$ V; at $\alpha=60^\circ$: $280.2$ V.
+:::answer
+**Reference equations** (3-φ full converter, continuous current): $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha$, with $V_{ml}=\sqrt2V_L$ the peak line-to-line voltage. Why: each thyristor conducts $120^\circ$ and the output is the line voltage, whose peak $V_{ml}$ gives a mean $\dfrac{3V_{ml}}{\pi}\cos\alpha$ over a $60^\circ$ pulse.
+
+Data: $V_L=415$ V.
+
+1. $V_{ml}=\sqrt2\times415=\mathbf{586.9}$ V.
+2. $\alpha=0$: $V_{dc}=\dfrac{3\times586.9}{\pi}=\mathbf{560.4}$ V.
+3. $\alpha=60^\circ$: $V_{dc}=560.4\times\cos60^\circ=\mathbf{280.2}$ V.
+4. Check: $\dfrac{3\sqrt2}{\pi}=1.35$, so $V_{dc}(0)=1.35\times415=560.4$ V ✓.
+:::
 
 {{fig:pe_vo_alpha|Normalised average output against firing angle.}}
 
@@ -156,9 +205,23 @@ The supply has an inductance $L_s$ (transformer leakage plus line). The current 
 $\dfrac{2\omega L_s}{\pi}=\dfrac{2X_s}\pi$ appears as an equivalent resistance in series with the converter, but it dissipates no power. The output falls with load current, which is why the regulation of a converter depends on the source reactance. For the 3-φ full converter: $V_{dc}=\dfrac{3V_{ml}}\pi\cos\alpha-\dfrac{3\omega L_s}\pi I_o$ and $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\omega L_sI_o}{\sqrt2V_L}$.
 :::
 
-**Example 1-φ.** $230$ V, $L_s=2$ mH, $I_o=20$ A, $\alpha=30^\circ$: $X_s=0.628\ \Omega$. $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\times0.628\times20}{325.3}=0.0772$, so $\cos(\alpha+\mu)=0.7888$, $\mu=7.9^\circ$. $V_{dc}=\dfrac{2\times325.3\times0.866}{\pi}-\dfrac{2\times0.628\times20}\pi=179.3-8.0=171.3$ V.
+:::answer
+**Reference equations** (commutation overlap; source reactance $X_s=2\pi fL_s$, load current $I_o$ constant). 1-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_m}$ and $V_{dc}=\dfrac{2V_m}\pi\cos\alpha-\dfrac{2X_sI_o}{\pi}$. 3-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_{ml}}$ and $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha-\dfrac{3X_sI_o}{\pi}$. Why: during overlap two devices conduct and the source reactance absorbs voltage; the lost volt-seconds per period give the subtracted term (the **regulation** of the converter, a drop equivalent to a resistance $\dfrac{2X_s}\pi$ or $\dfrac{3X_s}\pi$).
 
-**Example 3-φ.** $415$ V, $L_s=1$ mH, $I_o=30$ A, $\alpha=30^\circ$: $\mu=3.5^\circ$, $V_{dc}=\dfrac{3\times586.9}\pi\cos30^\circ-\dfrac{3\times0.314\times30}\pi=485.4-9.0=476.4$ V.
+**1-φ.** Data: $230$ V ($V_m=325.3$ V), $L_s=2$ mH, $I_o=20$ A, $\alpha=30^\circ$.
+
+1. $X_s=2\pi\times50\times2\times10^{-3}=\mathbf{0.628}$ Ω.
+2. $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\times0.628\times20}{325.3}=0.0772$.
+3. $\cos(\alpha+\mu)=0.8660-0.0772=0.7888$, so $\alpha+\mu=37.9^\circ$ and $\mu=\mathbf{7.9^\circ}$.
+4. $V_{dc}=\dfrac{2\times325.3\times0.866}{\pi}-\dfrac{2\times0.628\times20}\pi=179.3-8.0=\mathbf{171.3}$ V.
+
+**3-φ.** Data: $415$ V ($V_{ml}=586.9$ V), $L_s=1$ mH, $I_o=30$ A, $\alpha=30^\circ$.
+
+1. $X_s=2\pi\times50\times10^{-3}=0.314$ Ω.
+2. $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\times0.314\times30}{586.9}=0.0321$, so $\cos(\alpha+\mu)=0.8339$, $\alpha+\mu=33.5^\circ$, $\mu=\mathbf{3.5^\circ}$.
+3. $V_{dc}=\dfrac{3\times586.9}{\pi}\cos30^\circ-\dfrac{3\times0.314\times30}\pi=485.4-9.0=\mathbf{476.4}$ V.
+4. Check: without overlap $V_{dc}=485.4$ V; the overlap lowers it by $9.0$ V (1.9 %) ✓.
+:::
 
 **Commutation failure in the inverter.** In inverter operation the voltage going forward after the overlap decides the SCR's turn-off time. The extinction angle (**margin angle**) $\gamma=\pi-\alpha-\mu$ must correspond to a time of at least $t_q$: $\gamma\ge\omega t_q$. If $\gamma$ is too small the outgoing SCR does not recover and takes over again: commutation failure.
 

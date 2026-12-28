@@ -71,9 +71,24 @@ Used for a **three-phase four-wire** system, or any unbalanced load where the ne
 | 3-phase, 3-wire | 2 |
 | 3-phase, balanced, neutral available | 1, then × 3 |
 
-**Example, balanced:** 400 V line, 10 A, pf 0.8. Each meter: $230.9\times10\times0.8=1847$ W. Total 5543 W.
+:::answer
+**Reference equations:** per-phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}$ (balanced star); a wattmeter in a phase reads $W=V_{ph}I\cos\phi$; total power is the sum of the readings, equal to $\sqrt3V_LI\cos\phi$ for a balanced load.
 
-**Example, unbalanced 4-wire:** 230 V per phase; 5 A at pf 1, 8 A at 0.8, 10 A at 0.6. Readings 1150, 1472, 1380 W. Total 4002 W.
+**Balanced.** Data: $V_L=400$ V, $I=10$ A, pf $0.8$.
+
+1. $V_{ph}=\dfrac{400}{\sqrt3}=230.9$ V.
+2. Each meter reads $230.9\times10\times0.8=\mathbf{1847}$ W.
+3. Total $=3\times1847=\mathbf{5543}$ W.
+4. Check: $\sqrt3\times400\times10\times0.8=5543$ W ✓.
+
+**Unbalanced 4-wire.** Data: $230$ V per phase; $5$ A at pf $1$, $8$ A at $0.8$, $10$ A at $0.6$.
+
+1. Phase R: $230\times5\times1=\mathbf{1150}$ W.
+2. Phase Y: $230\times8\times0.8=\mathbf{1472}$ W.
+3. Phase B: $230\times10\times0.6=\mathbf{1380}$ W.
+4. Total $=1150+1472+1380=\mathbf{4002}$ W.
+5. Check: with a neutral wire each phase is independent, so the three readings are simply added; no formula with $\sqrt3$ applies to an unbalanced load ✓.
+:::
 
 ### From three meters to two
 
@@ -253,7 +268,17 @@ A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in
 3. Error $=-\dfrac{R_{th}}{R_v+R_{th}}$
 :::
 
-Example: 100 V, 10 kΩ/V and 100 V, 20 kΩ/V in series: resistances 1 MΩ and 2 MΩ, current limit 50 µA, so at most 150 V.
+:::answer
+**Reference equations:** a voltmeter's resistance $R_V=S\times V_{range}$, where $S$ is the sensitivity in Ω/V; full-scale current $I_{fs}=\dfrac1S$. Meters in series carry the same current, so the string may carry at most the **smallest** full-scale current; the maximum total voltage is $I_{min}\sum R_V$.
+
+Data: meter A: 100 V range, $S=10$ kΩ/V; meter B: 100 V range, $S=20$ kΩ/V.
+
+1. $R_A=10\,000\times100=\mathbf{1}$ MΩ, $I_A=\dfrac1{10\,000}=100\ \mu$A.
+2. $R_B=20\,000\times100=\mathbf2$ MΩ, $I_B=\dfrac1{20\,000}=50\ \mu$A.
+3. The series current limit is the smaller one: $\mathbf{50}\ \mu$A.
+4. Maximum voltage $=50\times10^{-6}\times(1+2)\times10^6=\mathbf{150}$ V.
+5. Check: meter A then reads $50\times10^{-6}\times10^6=50$ V (half scale) and meter B reads $100$ V (full scale): $50+100=150$ V ✓.
+:::
 
 ## Wattmeter and energy meter theory <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">PSC / KSEB</span>
 

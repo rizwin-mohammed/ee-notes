@@ -106,7 +106,10 @@ This is the same as taking moments about A for a loaded beam.
 
 Data: $L=400$ m, both ends $250$ V; 40 A at 100 m and 60 A at 300 m; $r=0.5$ mΩ/m.
 
-1. $I_B=\dfrac{40\times100+60\times300}{400}=\dfrac{22000}{400}=\mathbf{55}$ A, so $I_A=100-55=\mathbf{45}$ A.
+1. **Current from B, by moments about A.**
+   - Moment of the loads about A: $40\times100+60\times300=4000+18\,000=22\,000$ A·m.
+   - $I_B=\dfrac{22\,000}{400}=\mathbf{55}$ A.
+   - $I_A=100-55=\mathbf{45}$ A.
 2. Section A–1: 45 A over 100 m ($0.05$ Ω): drop $2.25$ V. Section 1–2: $45-40=5$ A over 200 m ($0.1$ Ω): drop $0.5$ V.
 3. The current in section 1–2 comes from A, but bus 2 also receives 55 A from B. Bus 2 is the **minimum point**.
 4. $V_2=250-2.25-0.5=\mathbf{247.25}$ V.
@@ -210,7 +213,14 @@ Data: loop impedance $0.2+j0.1$ mΩ/m, so $0.04+j0.02$ Ω per 200 m; load 1: 100
 *Do not double the impedance.* The figure given is the **loop** impedance, which already counts both the outgoing and the return conductor. If the data gave the impedance of **one** conductor ($0.1+j0.05$ mΩ/m), you would double it to get the loop value used here. For a three-phase balanced load there is no return current, so you use the per-phase (single-conductor) impedance and no doubling.
 
 1. $I_1=100(0.8-j0.6)=80-j60$ A, $I_2=50$ A.
-2. Section 1 (0–200 m) carries $I_1+I_2=130-j60$ A. Drop $=(130-j60)(0.04+j0.02)=5.2+j2.6-j2.4+1.2=\mathbf{6.4+j0.2}$ V.
+2. **Section 1 (0–200 m)** carries $I_1+I_2=130-j60$ A.
+   - Multiply by the loop impedance $0.04+j0.02$ Ω, term by term:
+     - $130\times0.04=5.2$
+     - $130\times j0.02=j2.6$
+     - $-j60\times0.04=-j2.4$
+     - $-j60\times j0.02=+1.2$
+   - Real: $5.2+1.2=6.4$. Imaginary: $2.6-2.4=0.2$.
+   - Drop $=\mathbf{6.4+j0.2}$ V.
 3. Section 2 (200–400 m) carries 50 A. Drop $=50(0.04+j0.02)=\mathbf{2+j1}$ V.
 4. Total $=8.4+j1.2$ V, magnitude $\sqrt{8.4^2+1.2^2}=\mathbf{8.49}$ V.
 5. Check section 1 with the approximation: $|I|=143.2$ A, $\varphi=24.8^\circ$: $143.2\,(0.04\times0.908+0.02\times0.420)=6.40$ V ✓.
@@ -289,7 +299,11 @@ An **isolator** is operated only off load; it has no means to quench an arc. The
 
 Data: $V=11$ kV, $R=1$ Ω, $X=2$ Ω, $P=3$ MW at 0.8 lagging, so $Q=P\tan\phi=3\times0.75=2.25$ MVAr.
 
-1. Without a capacitor: $\Delta V=\dfrac{1\times3\times10^6+2\times2.25\times10^6}{11000}=\dfrac{7.5\times10^6}{11000}=\mathbf{682}$ V, or $\dfrac{682}{11000}=6.2\%$.
+1. **Without a capacitor.**
+   - $RP=1\times3\times10^6=3\times10^6$.
+   - $XQ=2\times2.25\times10^6=4.5\times10^6$.
+   - $\Delta V=\dfrac{3\times10^6+4.5\times10^6}{11\,000}=\dfrac{7.5\times10^6}{11\,000}=\mathbf{682}$ V.
+   - As a percentage: $\dfrac{682}{11\,000}=6.2\%$.
 2. With a 1.5 MVAr shunt capacitor: $Q=2.25-1.5=0.75$ MVAr.
 3. $\Delta V=\dfrac{3\times10^6+2\times0.75\times10^6}{11000}=\dfrac{4.5\times10^6}{11000}=\mathbf{409}$ V, or $3.7\%$.
 4. Check: the drop falls by $\dfrac{X\,Q_c}{V}=\dfrac{2\times1.5\times10^6}{11000}=273$ V, and $682-273=409$ V ✓.
@@ -435,7 +449,13 @@ $$V_A-\tfrac12ri\,x_0^2=V_B-\tfrac12ri\,(l-x_0)^2\ \Rightarrow\ x_0=\frac l2+\fr
 $$\sum I_kR_k=0$$
 1. Section currents: AB $=I$; BC $=I-20$; CD $=I-50$ (after C's 30 A); DA $=I-100$ (after D's 50 A).
 2. $0.1I+0.1(I-20)+0.05(I-50)+0.05(I-100)=0$.
-3. $0.3I-2-2.5-5=0\Rightarrow0.3I=9.5\Rightarrow I=31.67$ A.
+3. **Solve for $I$.**
+   - Expand each product: $0.1I+(0.1I-2)+(0.05I-2.5)+(0.05I-5)=0$.
+   - Collect the terms in $I$: $0.1+0.1+0.05+0.05=0.3$, so $0.3I$.
+   - Collect the constants: $-2-2.5-5=-9.5$.
+   - So $0.3I-9.5=0$.
+   - $0.3I=9.5$.
+   - $I=\dfrac{9.5}{0.3}=31.67$ A.
 4. AB $=$ **31.67 A**; BC $=11.67$ A (B to C); CD $=-18.33$ A (that is, **18.33 A flows from D to C**); DA $=-68.33$ A (**68.33 A flows from A to D**).
 5. Both directions feed point C (11.67 A from B, 18.33 A from D, total 30 A), so C is the **lowest-voltage** point.
 6. Drop to C via B: $31.67\times0.1+11.67\times0.1=3.17+1.17=$ **4.33 V**. (Via D: $68.33\times0.05+18.33\times0.05=3.42+0.92=4.33$ V ✓.)
@@ -496,7 +516,11 @@ $$I=\frac PV,\qquad\%\text{loss}=\frac{I^2R}{P}=\frac{P\rho l}{aV^2}\ \Rightarro
 **Derivation.**
 
 1. The loss is $\int i^2\,dR$, the *average of the square* of the current along the line, not the square of the average.
-2. Current at distance $x$ from the far end: $i=Ix/l$. Loss $=\int_0^l\left(\dfrac{Ix}{l}\right)^2r\,dx=\dfrac{I^2r}{l^2}\dfrac{l^3}{3}=\dfrac{I^2R}{3}$.
+2. **Loss with the load spread uniformly.**
+   - Current at distance $x$ from the far end: $i=\dfrac{Ix}{l}$.
+   - Loss in a small element $dx$: $i^2r\,dx=\left(\dfrac{Ix}{l}\right)^2r\,dx$.
+   - Integrate: $\displaystyle\int_0^l\dfrac{I^2x^2r}{l^2}dx=\dfrac{I^2r}{l^2}\cdot\dfrac{l^3}{3}$.
+   - Simplify: $\dfrac{I^2rl}{3}=\dfrac{I^2R}{3}$, with $R=rl$ the total resistance.
 3. If you used the average current $I/2$ over the whole resistance you would get $\dfrac{(I/2)^2R}{1}=\dfrac{I^2R}{4}$. That is smaller, because $\overline{i^2}>(\bar i)^2$ (the larger currents near the source count more). The exact value is $\dfrac13$.
 :::
 

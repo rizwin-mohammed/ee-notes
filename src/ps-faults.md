@@ -300,13 +300,34 @@ with $Z_0'=Z_0+3Z_f$ and $V=E\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
 Data: $E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$ pu.
 
 1. **3-phase:** $I_a=\dfrac1{0.2}=\mathbf{5.00}$ pu.
-2. **LG on a:** $Z_1+Z_2+Z_0=j0.43$, $I_1=\dfrac1{j0.43}=-j2.326$ pu, so $I_a=3I_1=\mathbf{6.98}$ pu.
+2. **LG on a.**
+   - Add the three sequence reactances (series connection): $Z_1+Z_2+Z_0=j0.20+j0.15+j0.08=j0.43$.
+   - $I_1=\dfrac{E}{Z_1+Z_2+Z_0}=\dfrac{1}{j0.43}$.
+   - Multiply top and bottom by $-j$: $\dfrac1{j0.43}=-j\dfrac{1}{0.43}=-j2.326$ pu.
+   - $I_a=3I_1=3\times2.326=\mathbf{6.98}$ pu.
 3. Sequence voltages: $V_0=-I_1Z_0=-0.186$, $V_2=-I_1Z_2=-0.349$, $V_1=E-I_1Z_1=0.535$ (all real). Check: $V_0+V_1+V_2=0$, so $V_a=0$ ✓ (the faulted phase is at earth).
 4. $V_b=V_0+a^2V_1+aV_2=\mathbf{0.815\angle-110^\circ}$ and $V_c=\mathbf{0.815\angle+110^\circ}$.
-5. **LL on b–c:** $Z_1+Z_2=j0.35$, $I_1=\dfrac1{j0.35}=-j2.857$, $|I_b|=\sqrt3\times2.857=\mathbf{4.95}$ pu. Here $Z_1\ne Z_2$, so $\dfrac{I_{LL}}{I_{3\phi}}=\dfrac{4.95}{5.00}=0.99$. The textbook ratio $\dfrac{\sqrt3}{2}=0.866$ holds only if $Z_1=Z_2$: for $Z_1=Z_2=j0.2$, $I_{LL}=\sqrt3/0.4=4.33$ pu.
-6. Voltages: $V_0=0$, $V_1=E-I_1Z_1=1-2.857\times0.2=1-0.571=\mathbf{0.4286}$ and $V_2=-I_2Z_2=I_1Z_2=0.4286$ (equal, as a check); $V_a=V_1+V_2=\mathbf{0.857}$; $V_b=V_c=-\dfrac{V_a}{2}=\mathbf{-0.4286}$.
-7. **LLG:** $Z_2\parallel Z_0=\dfrac{0.15\times0.08}{0.23}=j0.0522$, $I_1=\dfrac1{j(0.2+0.0522)}=\dfrac1{j0.2522}=-j3.966$.
-8. $V=E-I_1Z_1=1-3.966\times0.2=\mathbf{0.2069}$; $I_2=-\dfrac{V}{Z_2}=j1.380$ (magnitude $\dfrac{0.2069}{0.15}$); $I_0=-\dfrac{V}{Z_0}=j2.586$.
+5. **LL on b–c.**
+   - $Z_1+Z_2=j0.20+j0.15=j0.35$.
+   - $I_1=\dfrac{1}{j0.35}=-j2.857$ pu.
+   - $|I_b|=\sqrt3\,|I_1|=1.732\times2.857=\mathbf{4.95}$ pu.
+   - Compare with three-phase: $\dfrac{I_{LL}}{I_{3\phi}}=\dfrac{4.95}{5.00}=0.99$.
+   - Here $Z_1\ne Z_2$, so the ratio is not $\dfrac{\sqrt3}{2}=0.866$. That value holds only if $Z_1=Z_2$.
+   - Example with $Z_1=Z_2=j0.2$: $I_{LL}=\dfrac{\sqrt3}{0.2+0.2}=\dfrac{1.732}{0.4}=4.33$ pu.
+6. **Voltages for the LL fault.**
+   - $V_0=0$ (no zero-sequence network is connected).
+   - $V_1=E-I_1Z_1=1-2.857\times0.2=1-0.571=\mathbf{0.4286}$.
+   - $V_2=-I_2Z_2$ with $I_2=-I_1$, so $V_2=I_1Z_2=2.857\times0.15=0.4286$: equal to $V_1$, as it must be ✓.
+   - $V_a=V_0+V_1+V_2=0+0.4286+0.4286=\mathbf{0.857}$.
+   - $V_b=V_c=-\dfrac{V_a}{2}=\mathbf{-0.4286}$.
+7. **LLG.**
+   - Parallel of $Z_2$ and $Z_0$: $\dfrac{0.15\times0.08}{0.15+0.08}=\dfrac{0.012}{0.23}=j0.0522$.
+   - Total: $Z_1+Z_2\parallel Z_0=j0.2+j0.0522=j0.2522$.
+   - $I_1=\dfrac{1}{j0.2522}=-j3.966$ pu.
+8. **Sequence voltage and the other currents.**
+   - $V=E-I_1Z_1=1-3.966\times0.2=1-0.793=\mathbf{0.2069}$ (common to all three networks).
+   - $I_2=-\dfrac{V}{Z_2}=-\dfrac{0.2069}{j0.15}=+j1.380$.
+   - $I_0=-\dfrac{V}{Z_0}=-\dfrac{0.2069}{j0.08}=+j2.586$.
 9. $|I_b|=|I_c|=\mathbf{6.04}$ pu; earth current $3I_0=\mathbf{7.76}$ pu; $V_a=3V=\mathbf{0.621}$, $V_b=V_c=0$.
 10. Check: for LLG, $I_a=I_0+I_1+I_2=2.586-3.966+1.380=0$ ✓ (healthy phase carries no fault current).
 :::
@@ -582,7 +603,9 @@ where $V^{(0)}=1$ pu is the prefault voltage, $Z_{kk}$ is the driving-point impe
 
 1. Fault at bus 2, so $k=2$: $I_f=\dfrac{1}{j0.093+j0.007}=\dfrac{1}{j0.1}=-j10$ pu.
 2. $V_1=1-Z_{12}I_f=1-(j0.061)(-j10)$.
-3. $(j0.061)(-j10)=-j^2\times0.61=+0.61$, so $V_1=1-0.61=$ **0.39 pu**.
+3. **Voltage at bus 1.**
+   - $(j0.061)(-j10)=-j^2\times0.61=+0.61$ (since $j^2=-1$).
+   - $V_1=1-0.61=$ **0.39 pu**.
 :::
 
 **4.** Phase currents are $10\angle0^\circ$ A, $10\angle180^\circ$ A, 0. Find sequence components of phase a.
@@ -592,8 +615,15 @@ where $V^{(0)}=1$ pu is the prefault voltage, $Z_{kk}$ is the driving-point impe
 $$I_0=\tfrac13(I_a+I_b+I_c),\quad I_1=\tfrac13(I_a+aI_b+a^2I_c),\quad I_2=\tfrac13(I_a+a^2I_b+aI_c)$$
 1. Data: $I_a=10$, $I_b=-10$, $I_c=0$ (A).
 2. $I_0=\tfrac13(10-10+0)=$ **0**.
-3. $I_1=\tfrac13(10+a(-10))=\dfrac{10}{3}(1-a)$. Now $1-a=1+0.5-j0.866=1.5-j0.866=\sqrt3\angle-30^\circ$. So $I_1=\dfrac{10\sqrt3}{3}\angle-30^\circ=$ **5.77∠−30° A**.
-4. $I_2=\tfrac13(10+a^2(-10))=\dfrac{10}{3}(1-a^2)$, and $1-a^2=1.5+j0.866=\sqrt3\angle30^\circ$. So $I_2=$ **5.77∠+30° A**.
+3. **Positive sequence.**
+   - $I_1=\tfrac13\,(I_a+aI_b+a^2I_c)=\tfrac13\,(10+a(-10)+0)=\dfrac{10}{3}(1-a)$.
+   - $a=-0.5+j0.866$, so $1-a=1+0.5-j0.866=1.5-j0.866$.
+   - Magnitude $\sqrt{1.5^2+0.866^2}=\sqrt3$; angle $-\tan^{-1}\dfrac{0.866}{1.5}=-30^\circ$. So $1-a=\sqrt3\angle-30^\circ$.
+   - $I_1=\dfrac{10\sqrt3}{3}\angle-30^\circ=$ **5.77∠−30° A**.
+4. **Negative sequence.**
+   - $I_2=\tfrac13\,(I_a+a^2I_b+aI_c)=\dfrac{10}{3}(1-a^2)$.
+   - $a^2=-0.5-j0.866$, so $1-a^2=1.5+j0.866=\sqrt3\angle30^\circ$.
+   - $I_2=\dfrac{10\sqrt3}{3}\angle30^\circ=$ **5.77∠+30° A**.
 5. Check: $I_1+I_2+I_0=5.77(\cos30^\circ-j\sin30^\circ+\cos30^\circ+j\sin30^\circ)=5.77\times1.732=10=I_a$ ✓.
 :::
 
@@ -619,7 +649,9 @@ Choose base $=10$ MVA and convert every reactance to it using $X_{new}=X_{old}\t
 3. The three alternators in parallel: $\dfrac1{X_g}=\dfrac1{15}+\dfrac1{15}+\dfrac1{20}=0.1833$, so $X_g=5.45\%$.
 4. The 3 MVA transformer: $5\%\times\dfrac{10}{3}=16.67\%$ (in series with the alternators).
 5. Total at the HV terminals: $5.45+16.67=22.12\%$, so fault MVA $=\dfrac{100}{22.12}\times10=$ **45.2 MVA**.
-6. Line: base impedance $=\dfrac{33^2}{10}=108.9$ Ω, so $Z=\dfrac{6+j21}{108.9}=0.055+j0.193$ pu.
+6. **Line impedance in per unit.**
+   - $Z_{base}=\dfrac{V_{base}^2}{S_{base}}=\dfrac{33^2}{10}=\dfrac{1089}{10}=108.9$ Ω.
+   - $Z_{pu}=\dfrac{6+j21}{108.9}=\dfrac{6}{108.9}+j\dfrac{21}{108.9}=0.055+j0.193$ pu.
 7. Total at the line end: $0.055+j(0.2212+0.193)=0.055+j0.414$, magnitude $0.418$ pu, so fault MVA $=\dfrac{10}{0.418}=$ **23.9 MVA**.
 
 (The $20\%$ in the parallel step is the 5 MVA machine's $10\%$ already converted to the 10 MVA base.)

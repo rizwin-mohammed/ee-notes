@@ -121,7 +121,9 @@ The worst disc takes $V_n$. If the voltage were shared equally, every disc would
 Data: $n=3$ discs, $K=0.2$, $V=33$ kV.
 
 1. $V_2=1.2V_1$ and $V_3=(1+0.6+0.04)V_1=1.64V_1$.
-2. $V=V_1(1+1.2+1.64)=3.84V_1\Rightarrow V_1=\dfrac{33}{3.84}=\mathbf{8.59}$ kV.
+2. **Voltage on the disc nearest the tower.**
+   - Add the three disc voltages: $V=V_1+V_2+V_3=V_1+1.2V_1+1.64V_1=3.84V_1$.
+   - Solve: $V_1=\dfrac{V}{3.84}=\dfrac{33}{3.84}=\mathbf{8.59}$ kV.
 3. $V_2=1.2\times8.59=\mathbf{10.31}$ kV.
 4. $V_3=1.64\times8.59=\mathbf{14.09}$ kV.
 5. Check: $8.59+10.31+14.09=32.99\approx33$ kV ✓.
@@ -656,11 +658,33 @@ $$V_{send}=V_{recv}+I\,Z,\qquad\text{section impedance}=\text{(loop impedance pe
 The total loop impedance is $0.3+j0.4$ Ω for the whole length, so each half (source to M, and M to the far end) has $z=0.15+j0.2$ Ω. The current in the section nearer the source is the sum of both loads.
 
 1. **Far-end load** (reference voltage $220\angle0^\circ$ V, 0.8 lag): $I_1=80(0.8-j0.6)=64-j48$ A.
-2. **Voltage at M:** $V_M=220+I_1z=220+(64-j48)(0.15+j0.2)$. Multiplying: $(64)(0.15)+(64)(j0.2)+(-j48)(0.15)+(-j48)(j0.2)=9.6+j12.8-j7.2+9.6=19.2+j5.6$. So $V_M=239.2+j5.6=239.27\angle1.34^\circ$ V.
+2. **Voltage at M.**
+   - $V_M=220+I_1z=220+(64-j48)(0.15+j0.2)$.
+   - Multiply term by term:
+     - $64\times0.15=9.6$
+     - $64\times j0.2=j12.8$
+     - $-j48\times0.15=-j7.2$
+     - $-j48\times j0.2=-j^2\times9.6=+9.6$
+   - Add real parts: $9.6+9.6=19.2$. Add imaginary parts: $12.8-7.2=5.6$. So $I_1z=19.2+j5.6$ V.
+   - $V_M=220+19.2+j5.6=239.2+j5.6$ V.
+   - Magnitude $\sqrt{239.2^2+5.6^2}=239.27$ V; angle $\tan^{-1}\dfrac{5.6}{239.2}=1.34^\circ$.
 3. **Load at M** takes 50 A at 0.707 lagging with respect to $V_M$, so its current is at $1.34^\circ-45^\circ=-43.66^\circ$: $I_2=50\angle-43.66^\circ=36.17-j34.52$ A.
 4. **Current in the first half:** $I=I_1+I_2=100.17-j82.52$ A.
-5. **Sending-end voltage:** $V_s=V_M+Iz$. $(100.17-j82.52)(0.15+j0.2)=15.03+j20.03-j12.38+16.50=31.53+j7.65$. So $V_s=239.2+31.53+j(5.6+7.65)=270.73+j13.26=$ **271.1∠2.8° V**.
-6. **Power factor:** the angle of $I$ is $\tan^{-1}(-82.52/100.17)=-39.5^\circ$, the angle of $V_s$ is $+2.8^\circ$, so $\phi=42.3^\circ$ and pf $=\cos42.3^\circ=$ **0.74 lagging**.
+5. **Sending-end voltage.**
+   - $V_s=V_M+Iz=V_M+(100.17-j82.52)(0.15+j0.2)$.
+   - Multiply term by term:
+     - $100.17\times0.15=15.03$
+     - $100.17\times j0.2=j20.03$
+     - $-j82.52\times0.15=-j12.38$
+     - $-j82.52\times j0.2=+16.50$
+   - Real: $15.03+16.50=31.53$. Imaginary: $20.03-12.38=7.65$. So $Iz=31.53+j7.65$.
+   - $V_s=(239.2+31.53)+j(5.6+7.65)=270.73+j13.26$ V.
+   - Magnitude $\sqrt{270.73^2+13.26^2}=271.1$ V; angle $\tan^{-1}\dfrac{13.26}{270.73}=2.8^\circ$.
+6. **Power factor at the source.**
+   - Angle of $I$: $\tan^{-1}\dfrac{-82.52}{100.17}=-39.5^\circ$.
+   - Angle of $V_s$: $+2.8^\circ$.
+   - $\phi=2.8^\circ-(-39.5^\circ)=42.3^\circ$ (current lags the voltage).
+   - $\text{pf}=\cos42.3^\circ=$ **0.74 lagging**.
 :::
 
 ## Neutral earthing
@@ -794,8 +818,15 @@ The disc next to the line is disc 3.
 
 **With the guard ring.**
 
-1. From A: $u_2=1.3u_1-0.1$. Into the B equation: $1.5u_1+2.5(1.3u_1-0.1)=1.3$, so $4.75u_1=1.55$ and $u_1=0.3263$.
-2. $u_2=1.3(0.3263)-0.1=0.3242$, and $u_3=1-0.3263-0.3242=0.3495$.
+1. **Solve the two junction equations.**
+   - From A: $u_2=1.3u_1-0.1$.
+   - Put into the B equation: $1.5u_1+2.5u_2=1.3$ becomes $1.5u_1+2.5(1.3u_1-0.1)=1.3$.
+   - Expand: $1.5u_1+3.25u_1-0.25=1.3$.
+   - Collect: $4.75u_1=1.3+0.25=1.55$.
+   - $u_1=\dfrac{1.55}{4.75}=0.3263$.
+2. **The other two.**
+   - $u_2=1.3\times0.3263-0.1=0.4242-0.1=0.3242$.
+   - $u_3=1-u_1-u_2=1-0.3263-0.3242=0.3495$.
 3. $\eta=\dfrac{1}{3u_{max}}=\dfrac{1}{3\times0.3495}=$ **95.4 %**.
 
 **Without the ring.**
@@ -814,7 +845,10 @@ $$V_2=V_1(1+K),\qquad V_1+V_2=V_{ph}$$
 
 1. $V_{ph}=\dfrac{11}{\sqrt3}=6.351$ kV.
 2. Self capacitance is 5 times the earth capacitance, so $K=\dfrac15=0.2$.
-3. $V_2=1.2V_1$, so $V_1+1.2V_1=6.351$ and $V_1=\dfrac{6.351}{2.2}=$ **2.89 kV** (the disc next to the tower).
+3. **Voltage on the top disc.**
+   - $V_1+V_2=6.351$ kV, with $V_2=1.2V_1$.
+   - $V_1+1.2V_1=2.2V_1=6.351$.
+   - $V_1=\dfrac{6.351}{2.2}=$ **2.89 kV** (the disc next to the tower).
 4. $V_2=1.2\times2.887=$ **3.46 kV** (the disc next to the line).
 :::
 

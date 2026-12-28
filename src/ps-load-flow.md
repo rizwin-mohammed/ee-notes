@@ -199,9 +199,20 @@ Data: load bus injection $P_2-jQ_2=-0.5+j0.2$ (a $0.5+j0.2$ pu load); start $V_2
 
 Data: $f(x)=x^2-2$, so $f'(x)=2x$; start $x_0=3$.
 
-1. $f(3)=9-2=7$, $f'(3)=6$, so $x_1=3-\dfrac76=\mathbf{1.8333}$.
-2. $f(1.8333)=3.3611-2=1.3611$, $f'=3.6667$, so $x_2=1.8333-\dfrac{1.3611}{3.6667}=\mathbf{1.4621}$.
-3. $f(1.4621)=2.1378-2=0.1378$, $f'=2.9242$, so $x_3=1.4621-0.0471=\mathbf{1.4150}$.
+1. **First iteration, $x_0=3$.**
+   - $f(3)=3^2-2=9-2=7$.
+   - $f'(3)=2\times3=6$.
+   - $x_1=3-\dfrac{7}{6}=3-1.1667=\mathbf{1.8333}$.
+2. **Second iteration, $x_1=1.8333$.**
+   - $f(1.8333)=1.8333^2-2=3.3611-2=1.3611$.
+   - $f'(1.8333)=2\times1.8333=3.6667$.
+   - $\dfrac{f}{f'}=\dfrac{1.3611}{3.6667}=0.3712$.
+   - $x_2=1.8333-0.3712=\mathbf{1.4621}$.
+3. **Third iteration, $x_2=1.4621$.**
+   - $f(1.4621)=1.4621^2-2=2.1378-2=0.1378$.
+   - $f'(1.4621)=2\times1.4621=2.9242$.
+   - $\dfrac{f}{f'}=\dfrac{0.1378}{2.9242}=0.0471$.
+   - $x_3=1.4621-0.0471=\mathbf{1.4150}$.
 4. Check: $\sqrt2=1.4142$, and the error falls $0.419\to0.048\to0.0008$: it roughly squares each time (quadratic convergence) ✓.
 :::
 
@@ -348,8 +359,13 @@ Data: $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X=10,\ 5,\ 4$. Bus 1 is t
 
 1. Reduced matrix (buses 2 and 3): $B'=\begin{bmatrix}10+4&-4\\-4&5+4\end{bmatrix}=\begin{bmatrix}14&-4\\-4&9\end{bmatrix}$.
 2. Determinant $=14\times9-16=110$, so $B'^{-1}=\dfrac1{110}\begin{bmatrix}9&4\\4&14\end{bmatrix}$.
-3. $\delta_2=\dfrac{9(-0.8)+4(-0.5)}{110}=\dfrac{-9.2}{110}=\mathbf{-0.0836}$ rad, $\delta_3=\dfrac{4(-0.8)+14(-0.5)}{110}=\dfrac{-10.2}{110}=\mathbf{-0.0927}$ rad.
-4. Flows: $P_{12}=\dfrac{0-(-0.0836)}{0.1}=0.836$, $P_{13}=\dfrac{0.0927}{0.2}=0.464$, $P_{23}=\dfrac{-0.0836+0.0927}{0.25}=0.036$ pu.
+3. **Angles** $\boldsymbol\delta=B'^{-1}\mathbf P$.
+   - $\delta_2=\dfrac{1}{110}\,[9\times(-0.8)+4\times(-0.5)]=\dfrac{-7.2-2.0}{110}=\dfrac{-9.2}{110}=\mathbf{-0.0836}$ rad.
+   - $\delta_3=\dfrac{1}{110}\,[4\times(-0.8)+14\times(-0.5)]=\dfrac{-3.2-7.0}{110}=\dfrac{-10.2}{110}=\mathbf{-0.0927}$ rad.
+4. **Flows** $P_{ik}=\dfrac{\delta_i-\delta_k}{X_{ik}}$.
+   - $P_{12}=\dfrac{0-(-0.0836)}{0.1}=\dfrac{0.0836}{0.1}=0.836$ pu.
+   - $P_{13}=\dfrac{0-(-0.0927)}{0.2}=\dfrac{0.0927}{0.2}=0.464$ pu.
+   - $P_{23}=\dfrac{-0.0836-(-0.0927)}{0.25}=\dfrac{0.0091}{0.25}=0.036$ pu.
 5. Check: bus 2 receives $0.836$ and sends $0.036$, so delivers $0.800$ ✓. Bus 3 receives $0.464+0.036=0.500$ ✓. The slack supplies $0.836+0.464=1.300$, the total load, since DC load flow has no losses.
 :::
 
@@ -379,8 +395,16 @@ Distribution feeders have high $R/X$ and a tree shape, so the decoupling assumpt
 
 Data: $V_0=1\angle0^\circ$; $Z_{01}=0.02+j0.06$, $Z_{12}=0.03+j0.08$; loads $S_1=0.5+j0.3$, $S_2=0.4+j0.2$ pu.
 
-1. Iteration 1: all $V=1$, so $I_1=(0.5+j0.3)^*=0.5-j0.3$ and $I_2=0.4-j0.2$. Backward: $I_{12}=0.400-j0.200$, $I_{01}=0.900-j0.500$.
-2. Forward: $V_1=1-(0.02+j0.06)(0.9-j0.5)=1-(0.048+j0.044)=0.952-j0.044$, magnitude $0.9530$; $V_2=V_1-(0.03+j0.08)(0.4-j0.2)$, magnitude $0.9266$.
+1. **Iteration 1** (start with every $V=1$).
+   - $I_1=\left(\dfrac{S_1}{V_1}\right)^*=(0.5+j0.3)^*=0.5-j0.3$.
+   - $I_2=(0.4+j0.2)^*=0.4-j0.2$.
+   - Backward sweep: $I_{12}=I_2=0.400-j0.200$.
+   - $I_{01}=I_1+I_{12}=(0.5+0.4)+j(-0.3-0.2)=0.900-j0.500$.
+2. **Forward sweep.**
+   - $Z_{01}I_{01}=(0.02+j0.06)(0.9-j0.5)=0.018-j0.010+j0.054+0.030=0.048+j0.044$.
+   - $V_1=1-(0.048+j0.044)=0.952-j0.044$, magnitude $\sqrt{0.952^2+0.044^2}=0.9530$.
+   - $Z_{12}I_{12}=(0.03+j0.08)(0.4-j0.2)=0.012-j0.006+j0.032+0.016=0.028+j0.026$.
+   - $V_2=V_1-(0.028+j0.026)=0.924-j0.070$, magnitude $0.9266$.
 3. Recompute the load currents with the new voltages and repeat:
 
 | Iteration | $I_{12}$ | $I_{01}$ | $\lvert V_1\rvert$ | $\lvert V_2\rvert$ |
@@ -438,7 +462,11 @@ Data (reactances in pu): bus 1 to the reference $j0.25$; bus 2 from bus 1 throug
 
 1. Start: $Z=[\,j0.25\,]$.
 2. Add bus 2 from bus 1 (type 2): $Z_{22}=0.25+0.15=0.40$, so $Z=j\begin{bmatrix}0.25&0.25\\0.25&0.40\end{bmatrix}$.
-3. Add the link from bus 2 to the reference through $j0.4$ (type 3, $k=2$): $Z_{22}+z_b=0.40+0.40=0.80$. Column 2 is $[0.25,\ 0.40]^T$, so the correction matrix is $\dfrac1{0.8}\begin{bmatrix}0.25^2&0.25\times0.4\\0.4\times0.25&0.4^2\end{bmatrix}=\dfrac1{0.8}\begin{bmatrix}0.0625&0.1\\0.1&0.16\end{bmatrix}=\begin{bmatrix}0.0781&0.125\\0.125&0.2\end{bmatrix}$.
+3. **Add the link from bus 2 to the reference through $j0.4$** (type 3, $k=2$).
+   - $Z_{22}+z_b=0.40+0.40=0.80$.
+   - Column 2 of $Z$ is $[0.25,\ 0.40]^T$.
+   - Outer product of the column with itself: $\begin{bmatrix}0.25^2&0.25\times0.4\\0.4\times0.25&0.4^2\end{bmatrix}=\begin{bmatrix}0.0625&0.1\\0.1&0.16\end{bmatrix}$.
+   - Divide by $0.8$: $\begin{bmatrix}0.0781&0.125\\0.125&0.2\end{bmatrix}$ (this is the correction matrix).
 4. Subtract: $Z_{bus}=j\begin{bmatrix}0.25-0.0781&0.25-0.125\\0.25-0.125&0.40-0.20\end{bmatrix}=j\begin{bmatrix}\mathbf{0.1719}&\mathbf{0.1250}\\\mathbf{0.1250}&\mathbf{0.2000}\end{bmatrix}$.
 5. Check: $Z_{22}$ is $0.4$ in parallel with $(0.15+0.25)=0.4$, which is $0.2$ ✓; and $Z_{11}$ is $0.25$ in parallel with $(0.15+0.4)=0.55$: $\dfrac{0.25\times0.55}{0.8}=0.1719$ ✓.
 :::
@@ -583,7 +611,9 @@ $$Y_{ii}=\sum_k y_{ik}\ (\text{all branch admittances at bus }i),\qquad Y_{ik}=-
 
 1. $P=1$ pu delivered to bus 2, so $1=\dfrac{1\times1}{0.2}\sin\delta$ and $\sin\delta=0.2$.
 2. **Exact:** $\delta=\sin^{-1}0.2=$ **11.54°** (bus 2 lags bus 1).
-3. **DC:** $\delta=PX=1\times0.2=0.2$ rad $=0.2\times\dfrac{180}{\pi}=$ **11.46°**.
+3. **DC:**
+   - $\delta=PX=1\times0.2=0.2$ rad.
+   - In degrees: $0.2\times\dfrac{180}{\pi}=$ **11.46°**.
 4. The error is only 0.08° because the angle is small, so $\sin\delta\approx\delta$.
 :::
 
@@ -598,7 +628,10 @@ $$V_i^{new}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{*}}-\sum_{k\ne i}Y_{ik}V_k\
 2. The bus is a load: $P_2=-0.5$, $Q_2=-0.2$. So $\dfrac{P_2-jQ_2}{V_2^*}=\dfrac{-0.5+j0.2}{1}=-0.5+j0.2$.
 3. $Y_{21}V_1=j5\times1=j5$.
 4. Bracket: $-0.5+j0.2-j5=-0.5-j4.8$.
-5. $V_2=\dfrac{-0.5-j4.8}{-j5}=(-0.5-j4.8)\times\dfrac{j}{5}=\dfrac{-j0.5+4.8}{5}=$ **0.96 − j0.10 pu**.
+5. **Result of iteration 1.**
+   - $V_2=\dfrac{-0.5-j4.8}{-j5}$.
+   - Multiply top and bottom by $j$: denominator $-j5\times j=5$; numerator $(-0.5-j4.8)\times j=-j0.5+4.8$.
+   - $V_2=\dfrac{4.8-j0.5}{5}=$ **0.96 − j0.10 pu**.
 :::
 
 **5.** For the three-bus figure find $Y_{22}$ and $Y_{33}$.

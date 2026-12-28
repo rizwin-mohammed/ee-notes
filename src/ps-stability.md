@@ -197,12 +197,43 @@ If $P_e\ne0$ during the fault, no closed form exists and the swing equation has 
 :::answer
 **Reference equations:** $P=\dfrac{E'V}{X}\sin\delta$; $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$; $\delta_{max}=\pi-\sin^{-1}\dfrac{P_m}{P_3^{max}}$; for a fault with $P_2=0$ the equal-area criterion gives $\cos\delta_{cr}=\dfrac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}}{P_3^{max}}$; and the critical clearing time from constant acceleration $P_m$: $\delta_{cr}-\delta_0=\dfrac{\pi f}{2H}P_mt_{cr}^2$, so $t_{cr}=\sqrt{\dfrac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}$ ($\omega_s=2\pi f$, angles in rad, $H$ in MJ/MVA).
 
-1. Before the fault $X=0.3+0.1+\dfrac{0.4}{2}=0.6$, so $P_1^{max}=\dfrac{1.1\times1}{0.6}=\mathbf{1.833}$ and $\delta_0=\sin^{-1}\dfrac1{1.833}=\mathbf{33.06^\circ}=0.577$ rad.
+1. **Before the fault.**
+   - Total reactance: the two lines are in parallel, so $X=X'_d+X_T+\dfrac{X_{line}}{2}=0.3+0.1+\dfrac{0.4}{2}$.
+   - $\dfrac{0.4}{2}=0.2$, so $X=0.3+0.1+0.2=0.6$ pu.
+   - Maximum power: $P_1^{max}=\dfrac{E'V}{X}=\dfrac{1.1\times1}{0.6}=\mathbf{1.833}$ pu.
+   - Initial angle from $P_m=P_1^{max}\sin\delta_0$: $\sin\delta_0=\dfrac{1}{1.833}=0.5455$.
+   - $\delta_0=\sin^{-1}0.5455=\mathbf{33.06^\circ}$.
+   - In radians: $33.06\times\dfrac{\pi}{180}=0.577$ rad.
 2. During the fault the sending bus is shorted: $P_2=0$.
-3. After tripping one line $X=0.3+0.1+0.4=0.8$, so $P_3^{max}=\dfrac{1.1}{0.8}=\mathbf{1.375}$. $\delta_{max}=180^\circ-\sin^{-1}\dfrac{1}{1.375}=180^\circ-46.66^\circ=\mathbf{133.34^\circ}=2.327$ rad.
-4. $\cos\delta_{cr}=\dfrac{1(2.327-0.577)+1.375\cos133.34^\circ-0}{1.375}=\dfrac{1.750-0.944}{1.375}=0.587$, so $\delta_{cr}=\mathbf{54.08^\circ}=0.944$ rad.
-5. With $H=5$, $\omega_s=314.16$: $t_{cr}=\sqrt{\dfrac{4\times5\times(0.944-0.577)}{314.16\times1}}=\sqrt{0.02336}=\mathbf{0.153}$ s (about 7.6 cycles).
-6. Check: the decelerating area $\int_{\delta_{cr}}^{\delta_{max}}(1.375\sin\delta-1)d\delta=1.375(\cos54.08^\circ-\cos133.34^\circ)-(2.327-0.944)=1.375\times1.2735-1.383=0.368$ equals the accelerating area $1\times(0.944-0.577)=0.367$ ✓.
+3. **After tripping one line.**
+   - Only one line remains: $X=0.3+0.1+0.4=0.8$ pu.
+   - $P_3^{max}=\dfrac{1.1}{0.8}=\mathbf{1.375}$ pu.
+   - The swing stops where $P_3^{max}\sin\delta=P_m$ on the falling side of the curve: $\sin\delta_{max}=\dfrac{1}{1.375}=0.7273$.
+   - $\sin^{-1}0.7273=46.66^\circ$.
+   - $\delta_{max}=180^\circ-46.66^\circ=\mathbf{133.34^\circ}$.
+   - In radians: $133.34\times\dfrac{\pi}{180}=2.327$ rad.
+4. **Critical clearing angle.** From equal areas with $P_2=0$:
+   - $\cos\delta_{cr}=\dfrac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}}{P_3^{max}}$.
+   - $\delta_{max}-\delta_0=2.327-0.577=1.750$ rad.
+   - $\cos\delta_{max}=\cos133.34^\circ=-0.6863$, so $P_3^{max}\cos\delta_{max}=1.375\times(-0.6863)=-0.944$.
+   - Numerator: $1\times1.750+(-0.944)=0.806$.
+   - $\cos\delta_{cr}=\dfrac{0.806}{1.375}=0.586$.
+   - $\delta_{cr}=\cos^{-1}0.586=\mathbf{54.08^\circ}$.
+   - In radians: $54.08\times\dfrac{\pi}{180}=0.944$ rad.
+5. **Critical clearing time.** During the fault $P_e=0$, so the rotor accelerates at a constant rate and $\delta_{cr}-\delta_0=\dfrac{\omega_sP_m}{4H}t_{cr}^2$.
+   - Solve for $t_{cr}^2=\dfrac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}$.
+   - $\delta_{cr}-\delta_0=0.944-0.577=0.367$ rad.
+   - Numerator: $4\times5\times0.367=7.34$. Denominator: $314.16\times1=314.16$.
+   - $t_{cr}^2=\dfrac{7.34}{314.16}=0.02336$ s².
+   - $t_{cr}=\sqrt{0.02336}=\mathbf{0.153}$ s.
+   - In cycles: $0.153\times50=7.6$ cycles.
+6. **Check with the areas.**
+   - Accelerating area: $P_m(\delta_{cr}-\delta_0)=1\times0.367=0.367$.
+   - Decelerating area: $\int_{\delta_{cr}}^{\delta_{max}}(P_3^{max}\sin\delta-P_m)\,d\delta=P_3^{max}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$.
+   - $\cos54.08^\circ-\cos133.34^\circ=0.5862+0.6863=1.2725$, so $1.375\times1.2725=1.750$.
+   - $\delta_{max}-\delta_{cr}=2.327-0.944=1.383$.
+   - Decelerating area $=1.750-1.383=0.367$.
+   - The two areas are equal ($0.367=0.367$) ✓.
 :::
 
 {{fig:swingtime|The same fault cleared at three different times. Clearing at 0.10 s is stable, 0.20 s is not. The critical time (0.153 s) sits between.}}
@@ -251,11 +282,26 @@ Symbols: $E$ generator EMF, $V$ infinite-bus voltage (pu), $X_g$ generator react
 
 Data: $X_g=0.3$, $X=0.4$ (each of two lines), $E=1.2$, $V=1$, $P_m=1$ pu; the fault is at mid-line and its reactance puts $X_2=1.3$.
 
-1. Before: $X_1=X_g+\dfrac X2=0.3+0.2=0.5$, $P_1^{max}=\dfrac{1.2\times1}{0.5}=2.4$, $\delta_0=\sin^{-1}\dfrac1{2.4}=\mathbf{24.62^\circ}$.
+1. **Before the fault.**
+   - $X_1=X_g+\dfrac{X}{2}=0.3+\dfrac{0.4}{2}=0.3+0.2=0.5$ pu.
+   - $P_1^{max}=\dfrac{EV}{X_1}=\dfrac{1.2\times1}{0.5}=2.4$ pu.
+   - $\sin\delta_0=\dfrac{P_m}{P_1^{max}}=\dfrac{1}{2.4}=0.4167$.
+   - $\delta_0=\sin^{-1}0.4167=\mathbf{24.62^\circ}$.
 2. During: $X_2=3(0.3)+0.4=1.3$ (from the star–delta transformation of the fault network), $P_2^{max}=\dfrac{1.2}{1.3}=\mathbf{0.923}$.
-3. After line 1 opens: $X_3=0.3+0.4=0.7$, $P_3^{max}=\dfrac{1.2}{0.7}=\mathbf{1.714}$, $\delta_{max}=180^\circ-\sin^{-1}\dfrac1{1.714}=180^\circ-35.69^\circ=\mathbf{144.31^\circ}$.
+3. **After line 1 opens.**
+   - $X_3=X_g+X=0.3+0.4=0.7$ pu.
+   - $P_3^{max}=\dfrac{1.2}{0.7}=\mathbf{1.714}$ pu.
+   - $\sin^{-1}\dfrac{1}{1.714}=\sin^{-1}0.5834=35.69^\circ$.
+   - $\delta_{max}=180^\circ-35.69^\circ=\mathbf{144.31^\circ}$.
 4. $\delta_{max}-\delta_0=144.31^\circ-24.62^\circ=119.69^\circ=2.089$ rad.
-5. $\cos\delta_{cr}=\dfrac{1\,(2.089)+1.714\cos144.31^\circ-0.923\cos24.62^\circ}{1.714-0.923}=\dfrac{2.089-1.392-0.839}{0.791}=-0.180$, so $\delta_{cr}=\mathbf{100.4^\circ}$.
+5. **Critical clearing angle** (equal areas with $P_2\neq0$):
+   - $\delta_{max}-\delta_0=144.31^\circ-24.62^\circ=119.69^\circ=2.089$ rad.
+   - $P_3^{max}\cos\delta_{max}=1.714\times\cos144.31^\circ=1.714\times(-0.8120)=-1.392$.
+   - $P_2^{max}\cos\delta_0=0.923\times\cos24.62^\circ=0.923\times0.9090=0.839$.
+   - Numerator: $1\times2.089+(-1.392)-0.839=-0.142$.
+   - Denominator: $P_3^{max}-P_2^{max}=1.714-0.923=0.791$.
+   - $\cos\delta_{cr}=\dfrac{-0.142}{0.791}=-0.180$.
+   - $\delta_{cr}=\cos^{-1}(-0.180)=\mathbf{100.4^\circ}$.
 6. Since $P_2\ne0$ there is no closed form for $t_{cr}$; stepping the swing equation (section 5) with $H=5$ gives $t_{cr}\approx0.44$ s.
 7. Check: the accelerating area $\int_{\delta_0}^{\delta_{cr}}(P_m-P_2)d\delta$ equals the decelerating area $\int_{\delta_{cr}}^{\delta_{max}}(P_3-P_m)d\delta$ (the formula above is the solution of that equality).
 :::
@@ -442,12 +488,20 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
 **1.** 50 Hz, $H=5$ s, $P_{max}=2$ pu, $P_m=1$ pu. Find natural frequency of small oscillations.
 
 :::answer
-1. **Operating angle.** In steady state the electrical power equals the mechanical input: $P_{max}\sin\delta_0=P_m$, so $2\sin\delta_0=1$, $\sin\delta_0=0.5$, $\delta_0=30^\circ$.
+1. **Operating angle.** In steady state the electrical power equals the mechanical input.
+   - $P_{max}\sin\delta_0=P_m$.
+   - $2\sin\delta_0=1$.
+   - $\sin\delta_0=\dfrac{1}{2}=0.5$.
+   - $\delta_0=\sin^{-1}0.5=30^\circ$.
 2. **Where the cosine comes from.** A small swing $\Delta\delta$ about $\delta_0$ changes the electrical power by $\Delta P_e\approx\left.\dfrac{dP_e}{d\delta}\right|_{\delta_0}\Delta\delta$. This slope is the synchronising power coefficient:
    $$P_s=\frac{d}{d\delta}\left(P_{max}\sin\delta\right)\Big|_{\delta_0}=P_{max}\cos\delta_0=2\cos30^\circ=1.732\ \text{pu/rad}.$$
    The derivative of $\sin$ is $\cos$, so the cosine is just the slope of the power–angle curve at the operating point. It is the restoring-power-per-radian that pulls the rotor back.
 3. **Swing equation for small swings** (derived in section 3): $\dfrac{2H}{\omega_s}\dfrac{d^2\Delta\delta}{dt^2}+P_s\Delta\delta=0$, which is simple harmonic motion with $\omega_n^2=\dfrac{\omega_sP_s}{2H}$.
-4. **Numbers.** $\omega_s=2\pi\times50=314.16$ rad/s, so $\omega_n=\sqrt{\dfrac{314.16\times1.732}{2\times5}}=\sqrt{54.41}=7.38$ rad/s, and $f_n=\dfrac{7.38}{2\pi}=1.17$ Hz.
+4. **Numbers.**
+   - $\omega_s=2\pi\times50=314.16$ rad/s.
+   - $\omega_n^2=\dfrac{\omega_sP_{max}\cos\delta_0}{2H}=\dfrac{314.16\times2\cos30^\circ}{2\times5}=\dfrac{314.16\times1.732}{10}=\dfrac{544.1}{10}=54.41$.
+   - $\omega_n=\sqrt{54.41}=7.38$ rad/s.
+   - $f_n=\dfrac{\omega_n}{2\pi}=\dfrac{7.38}{6.283}=1.17$ Hz.
 
 The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delta_0=0$, $P_s=0$ and $\omega_n=0$. Beyond $90^\circ$, $P_s<0$ and the system is unstable.
 :::
@@ -462,10 +516,19 @@ $$t_{cr}=\sqrt{\frac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}\quad(\delta\text{ i
 
 **Numbers** ($P_m=1$, $P_{max}=2$, $H=5$ s, $f=50$ Hz):
 
-1. $\delta_0=\sin^{-1}(0.5)=30^\circ=0.5236$ rad, and $\delta_{max}=180^\circ-30^\circ=150^\circ=2.618$ rad.
+1. **Angles.**
+   - $\delta_0=\sin^{-1}(0.5)=30^\circ$. In radians $30\times\dfrac{\pi}{180}=0.5236$ rad.
+   - $\delta_{max}=180^\circ-\delta_0=180^\circ-30^\circ=150^\circ$.
+   - In radians $150\times\dfrac{\pi}{180}=2.618$ rad.
 2. $\cos\delta_{max}=\cos150^\circ=-0.866$, and $\delta_{max}-\delta_0=2.0944$ rad.
-3. $\cos\delta_{cr}=0.5\times2.0944-0.866=0.1812$, so $\delta_{cr}=79.6^\circ=1.389$ rad.
-4. $\omega_s=2\pi\times50=314.16$ rad/s, and $\delta_{cr}-\delta_0=1.389-0.5236=0.8654$ rad.
+3. **Critical angle.**
+   - $P_m(\delta_{max}-\delta_0)=0.5\times(2.618-0.5236)=0.5\times2.0944=1.0472$.
+   - The decelerating-area term is $P_{max}\cos\delta_{max}=1\times\cos150^\circ=-0.866$.
+   - $\cos\delta_{cr}=1.0472+(-0.866)=0.1812$ (with $P_{max}=1$ pu).
+   - $\delta_{cr}=\cos^{-1}0.1812=79.6^\circ=1.389$ rad.
+4. **Time.**
+   - $\omega_s=2\pi\times50=314.16$ rad/s.
+   - $\delta_{cr}-\delta_0=1.389-0.5236=0.8654$ rad.
 5. $t_{cr}=\sqrt{\dfrac{4\times5\times0.8654}{314.16\times1}}=\sqrt{0.0551}=$ **0.235 s** (about 12 cycles).
 :::
 
@@ -508,12 +571,21 @@ Everything in the swing equation comes out in electrical units. The rpm you are 
 
 **Numbers** ($f=60$ Hz, $P=4$, $H=6$ s, $P_m=1.0$ pu):
 
-1. $\omega_s=2\pi\times60=376.99$ elec rad/s, and $N_s=\dfrac{120\times60}{4}=1800$ rpm.
+1. **Speed and frequency.**
+   - $\omega_s=2\pi f=2\pi\times60=376.99$ electrical rad/s.
+   - $N_s=\dfrac{120f}{P}=\dfrac{120\times60}{4}=\dfrac{7200}{4}=1800$ rpm.
 2. $\alpha=\dfrac{376.99}{2\times6}\times1.0=31.42$ elec rad/s². In degrees: $31.42\times\dfrac{180}{\pi}=1800$ elec °/s².
 3. Time: 15 cycles at 60 Hz, $t=\dfrac{15}{60}=0.25$ s.
 4. $\Delta\delta=\tfrac12\times1800\times0.25^2=56.25^\circ$ (electrical).
-5. $\Delta\omega=1800\times0.25=450$ elec °/s $=\dfrac{450\pi}{180}=7.854$ elec rad/s.
-6. Convert to mechanical: divide by $P/2=2$, giving $225$ mech °/s, which is $\dfrac{225}{360}=0.625$ rev/s $=37.5$ rpm. Using equation 4: $\dfrac{60}{2\pi}\times\dfrac{7.854}{2}=37.5$ rpm.
+5. **Speed change.**
+   - $\Delta\omega=1800\times0.25=450$ electrical °/s (the ×0.25 is the rate given).
+   - Convert to radians: $\dfrac{450\pi}{180}=7.854$ electrical rad/s.
+6. **Convert to mechanical.**
+   - Electrical to mechanical: divide by the number of pole pairs, $P/2=2$.
+   - $\dfrac{450}{2}=225$ mechanical °/s.
+   - Revolutions per second: $\dfrac{225}{360}=0.625$ rev/s.
+   - In rpm: $0.625\times60=37.5$ rpm.
+   - Check with equation 4: $\dfrac{60}{2\pi}\times\dfrac{7.854}{2}=9.549\times3.927=37.5$ rpm ✓.
 7. $N=1800+37.5=$ **1837.5 rpm**.
 
 Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle that appears in $P_{max}\sin\delta$. Only the speed is converted to mechanical rpm. A 4-pole machine's rotor turns physically through half of $56.25^\circ$, which is $28.1^\circ$ mechanical.
@@ -530,7 +602,11 @@ $$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_{max3}\cos\delta_{max}-P_{m
 **Numbers** ($P_m=2.5$, $P_{max1}=5$, $P_{max2}=2$, $P_{max3}=4$):
 
 1. $\delta_0=\sin^{-1}(2.5/5)=30^\circ=0.5236$ rad.
-2. $\delta_{max}=180^\circ-\sin^{-1}(2.5/4)=180^\circ-38.68^\circ=141.3^\circ=2.4669$ rad.
+2. **Maximum angle.**
+   - $\dfrac{P_m}{P_{max}}=\dfrac{2.5}{4}=0.625$.
+   - $\sin^{-1}0.625=38.68^\circ$.
+   - $\delta_{max}=180^\circ-38.68^\circ=141.3^\circ$.
+   - In radians: $141.3\times\dfrac{\pi}{180}=2.4669$ rad.
 3. $\delta_{max}-\delta_0=1.9433$ rad. $\cos\delta_{max}=-0.7806$. $\cos\delta_0=0.8660$.
 4. Numerator: $2.5\times1.9433+4\times(-0.7806)-2\times0.8660=4.858-3.122-1.732=0.004$.
 5. Denominator: $4-2=2$. So $\cos\delta_{cr}\approx0.002$, giving $\delta_{cr}\approx$ **90°**.
@@ -570,7 +646,10 @@ $M$ is the angular momentum, and $P_a$ the accelerating power in MW.
 1. Stored energy $=5\times100=$ **500 MJ**.
 2. $M=\dfrac{100\times5}{180\times50}=0.05556$ MJ·s/elec.°.
 3. $\alpha=\dfrac{20}{0.05556}=$ **360 elec.°/s²**.
-4. Check in per unit: $P_a=20/100=0.2$ pu, $\alpha=\dfrac{\omega_sP_a}{2H}=\dfrac{314.16\times0.2}{10}=6.283$ rad/s², and $6.283\times\dfrac{180}{\pi}=360$°/s² ✓.
+4. **Check in per unit.**
+   - $P_a=\dfrac{20}{100}=0.2$ pu.
+   - $\alpha=\dfrac{\omega_sP_a}{2H}=\dfrac{314.16\times0.2}{2\times5}=\dfrac{62.83}{10}=6.283$ rad/s².
+   - In degrees: $6.283\times\dfrac{180}{\pi}=360$°/s² ✓.
 :::
 
 **Q.** <span class="tag">IES</span> Practice. $E=1.2$, $V=1$, $X=0.6$ pu, $P_m=1$ pu. Initial angle?

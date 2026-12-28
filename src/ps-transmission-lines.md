@@ -154,8 +154,17 @@ $$D_m=\sqrt[mn]{\prod_{i=1}^{m}\prod_{j=1}^{n}D_{ij}},\qquad D_s=\sqrt[m^2]{\pro
 
 Data: each side has 2 wires, $r=5$ mm, spacing $0.2$ m; sides $5$ m apart.
 
-1. $D_m=(5\times5\times\sqrt{25.04}\times\sqrt{25.04})^{1/4}=(5\times5.004)^{1/2}=\mathbf{5.002}$ m, since the cross distances are $\sqrt{5^2+0.2^2}=5.004$ m.
-2. $D_s=\sqrt{r'\times d}=\sqrt{0.7788\times0.005\times0.2}=\mathbf{0.0279}$ m (two wires: $n^2=4$ terms, $r'\cdot d\cdot d\cdot r'$ under the fourth root, giving the square root).
+1. **Geometric mean distance between the two sides, $D_m$.**
+   - The four distances between a wire of side 1 and a wire of side 2 are $5$, $5$, $\sqrt{5^2+0.2^2}$, $\sqrt{5^2+0.2^2}$.
+   - $\sqrt{25+0.04}=\sqrt{25.04}=5.004$ m.
+   - $D_m=(5\times5\times5.004\times5.004)^{1/4}$.
+   - Take the square root of the product of each pair: $D_m=(5\times5.004)^{1/2}=(25.02)^{1/2}$.
+   - $D_m=\mathbf{5.002}$ m.
+2. **Geometric mean radius of one side, $D_s$.**
+   - For two wires there are $n^2=4$ distances: $r'$, $r'$ (each wire to itself) and $d$, $d$ (between the wires). Here $r'=0.7788\times0.005=0.003894$ m and $d=0.2$ m.
+   - $D_s=(r'\cdot d\cdot d\cdot r')^{1/4}=\sqrt{r'\,d}$.
+   - $r'd=0.003894\times0.2=0.0007788$.
+   - $D_s=\sqrt{0.0007788}=\mathbf{0.0279}$ m.
 3. $L_X=2\times10^{-7}\ln\dfrac{5.002}{0.0279}=2\times10^{-7}\times5.189=\mathbf{1.038\ \mu H/m}$.
 4. Loop inductance $=2L_X=2.08\ \mu$H/m $=\mathbf{2.08}$ mH/km.
 5. Check: $\ln\dfrac{5.002}{0.0279}=\ln179.3=5.189$ ✓; for a single-wire-per-side line of radius $5$ mm at $5$ m the same formula gives a loop $L=4\times10^{-7}\ln\dfrac{5}{0.00389}=2.86\ \mu$H/m, larger, because two wires per side raise $D_s$ and so lower the inductance ✓.
@@ -601,7 +610,11 @@ Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\thet
 
 Data: $A=0.95\angle0.8^\circ$, $B=100\angle75^\circ$ Ω, $V_s=V_r=220$ kV.
 
-1. Radius: $\dfrac{220\times220}{100}=484$ MVA. Centre magnitude $\dfrac{0.95\times220^2}{100}=459.8$ MVA at $74.2^\circ$ (that is $\theta_B-\theta_A=75^\circ-0.8^\circ$), so $P_0=-459.8\cos74.2^\circ=-125.2$ and $Q_0=-459.8\sin74.2^\circ=-442.4$.
+1. **Radius and centre.**
+   - Radius $=\dfrac{V_sV_r}{|B|}=\dfrac{220\times220}{100}=\dfrac{48\,400}{100}=484$ MVA.
+   - Centre distance from the origin $=\dfrac{|A|V_r^2}{|B|}=\dfrac{0.95\times48\,400}{100}=459.8$ MVA, at angle $\theta_B-\theta_A=75^\circ-0.8^\circ=74.2^\circ$.
+   - $P_0=-459.8\cos74.2^\circ=-459.8\times0.2740=-125.2$ MW.
+   - $Q_0=-459.8\sin74.2^\circ=-459.8\times0.9617=-442.4$ MVAr.
 :::
 
 **How to draw it:**
@@ -734,9 +747,17 @@ $$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})
 
 Data: $k=0.5$ in each case.
 
-1. **Series capacitor:** $\sqrt{0.5}=0.707$: $Z_c'=\mathbf{0.707}Z_c$, $\beta'l=\mathbf{0.707}\beta l$, SIL $\times\dfrac1{0.707}=\mathbf{1.41}$.
+1. **Series capacitor** ($k=0.5$, so $X'=0.5X$).
+   - $\sqrt{1-k}=\sqrt{0.5}=0.707$.
+   - $Z_c'=0.707\,Z_c$ (reduced).
+   - $\beta'l=0.707\,\beta l$.
+   - SIL multiplies by $\dfrac{1}{0.707}=\mathbf{1.41}$.
 2. **Shunt reactor:** $Z_c'=\dfrac{Z_c}{0.707}=\mathbf{1.41}Z_c$, $\beta'l=\mathbf{0.707}\beta l$, SIL $\times0.707$.
-3. **Shunt capacitor:** $\sqrt{1.5}=1.2247$: $Z_c'=\dfrac{Z_c}{1.2247}=\mathbf{0.816}Z_c$, $\beta'l=\mathbf{1.22}\beta l$, SIL $\times1.22$.
+3. **Shunt capacitor** ($k=0.5$, so $Y'=1.5Y$).
+   - $\sqrt{1.5}=1.2247$.
+   - $Z_c'=\dfrac{Z_c}{1.2247}=\mathbf{0.816}\,Z_c$.
+   - $\beta'l=1.2247\,\beta l=\mathbf{1.22}\,\beta l$.
+   - SIL multiplies by $\dfrac{1}{0.816}=1.22$.
 4. Check: $Z_c'\,\times\,$SIL factor $=1$ in each case ($0.707\times1.41=1$, $1.41\times0.707=1$, $0.816\times1.22=1$) ✓.
 :::
 
@@ -958,7 +979,10 @@ $$P_r=\frac{V_sV_r}{\lvert B\rvert}\cos(\theta_B-\delta)-\frac{\lvert A\rvert V_
 Only the first term changes with $\delta$. It is largest when $\cos(\theta_B-\delta)=1$, i.e. $\delta=\theta_B$.
 
 1. For the nominal π model, $B=Z$ (the series impedance).
-2. $R=0.035\times400=14$ Ω. $X=2\pi f L=2\pi\times50\times(1\times10^{-3}\times400)=125.66$ Ω.
+2. **Line parameters for 400 km.**
+   - $R=0.035\ \Omega/\text{km}\times400\ \text{km}=14$ Ω.
+   - $L=1\times10^{-3}\ \text{H/km}\times400\ \text{km}=0.4$ H.
+   - $X=2\pi fL=2\pi\times50\times0.4=125.66$ Ω.
 3. $B=14+j125.66$ Ω, so $\theta_B=\tan^{-1}\dfrac{125.66}{14}=$ **83.64°**.
 4. This is the load angle at maximum power. It exceeds 45° because the line is mainly reactive, but it is still below 90°: the resistance (14 Ω) pulls it down from the lossless value of 90°.
 :::
@@ -1111,12 +1135,26 @@ Note: some printed solutions show $10^{-19}$ F/km in the last line; that is a ty
 :::answer
 **Reference equations** (short line, per phase):
 $$V_s=V_r+I(R+jX),\quad\text{Regulation}=\frac{\lvert V_s\rvert-\lvert V_r\rvert}{\lvert V_r\rvert},\quad\eta=\frac{P_r}{P_s}=\frac{P_r}{P_r+3I^2R}$$
-1. $R=0.15\times40=6$ Ω. $X=2\pi\times50\times1.5923\times10^{-3}\times40=20.0$ Ω.
-2. $I=\dfrac{381\times10^6}{\sqrt3\times220\times10^3}=1000$ A $=1$ kA, at $0.8$ lagging: $I=1\angle-36.87^\circ=(0.8-j0.6)$ kA.
+1. **Line parameters for 40 km.**
+   - $R=0.15\ \Omega/\text{km}\times40\ \text{km}=6$ Ω.
+   - Reactance per km: $\omega L'=2\pi\times50\times1.5923\times10^{-3}=0.5002$ Ω/km.
+   - $X=0.5002\times40=20.0$ Ω.
+2. **Current.**
+   - Magnitude: $I=\dfrac{S}{\sqrt3V_L}=\dfrac{381\times10^6}{\sqrt3\times220\times10^3}=\dfrac{381\times10^6}{381\,051}=1000$ A $=1$ kA.
+   - At $0.8$ lagging the angle is $-\cos^{-1}0.8=-36.87^\circ$.
+   - $I=1\angle-36.87^\circ=1\times(0.8-j0.6)=0.8-j0.6$ kA.
 3. $V_r=\dfrac{220}{\sqrt3}=127.02$ kV per phase (taken as the reference).
 4. $I(R+jX)=(0.8-j0.6)(6+j20)=4.8+j16-j3.6+12=16.8+j12.4$ kV.
-5. $V_s=127.02+16.8+j12.4=143.82+j12.4=144.35\angle4.9^\circ$ kV per phase, so the line voltage is $\sqrt3\times144.35=$ **250 kV**.
-6. Receiving power $P_r=381\times0.8=304.8$ MW. Loss $=3\times1^2\times6=18$ MW (kA² × Ω = MW). So $P_s=$ **322.8 MW**.
+5. **Sending-end voltage and line value.**
+   - $V_s=V_r+I(R+jX)=127.02+(16.8+j12.4)$.
+   - Real part: $127.02+16.8=143.82$. Imaginary part: $12.4$. So $V_s=143.82+j12.4$ kV.
+   - Magnitude: $\sqrt{143.82^2+12.4^2}=\sqrt{20\,684+153.8}=144.35$ kV per phase.
+   - Angle: $\tan^{-1}\dfrac{12.4}{143.82}=4.9^\circ$.
+   - Line voltage: $\sqrt3\times144.35=\mathbf{250}$ kV.
+6. **Powers.**
+   - Receiving power: $P_r=S\cos\phi=381\times0.8=304.8$ MW.
+   - Loss in the three phases: $3I^2R=3\times(1\ \text{kA})^2\times6\ \Omega=18$ MW (kA² × Ω = MW).
+   - $P_s=P_r+\text{loss}=304.8+18=\mathbf{322.8}$ MW.
 7. Regulation $=\dfrac{144.35-127.02}{127.02}=$ **13.6 %**.
 8. Efficiency $=\dfrac{304.8}{322.8}=$ **94.4 %**.
 :::

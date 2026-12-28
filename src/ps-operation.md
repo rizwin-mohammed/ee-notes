@@ -70,49 +70,38 @@ Suppose unit 1 has $IC=40$ and unit 2 has $IC=30$ ₹/MWh. Move 1 MW from unit 1
 
 {{fig:edisp|Equal-incremental-cost dispatch. $P_1$ is read from the left and $P_2$ from the right, so the total width is $P_D=300$ MW. The lines cross at the optimum.}}
 
-Example: $IC_1=20+0.1P_1$, $IC_2=25+0.08P_2$, $P_D=300$ MW. Equal $IC$ gives $20+0.1P_1=25+0.08(300-P_1)$, so $0.18P_1=29$, $P_1=161.1$ MW, $P_2=138.9$ MW and $\lambda=36.11$ ₹/MWh.
+**Worked example.** Incremental costs $IC_1=20+0.1P_1$ and $IC_2=30+0.12P_2$ (₹/MWh), loss coefficients $B_{11}=10^{-4}$, $B_{22}=2\times10^{-4}$ MW⁻¹, $B_{12}=0$, demand $P_D=200$ MW. Find $P_1$, $P_2$, $P_L$, the penalty factors and $\lambda$.
 
-Three units (check): $IC=0.008P+8$, $0.012P+7$, $0.018P+6$, $P_D=800$ MW. From step 5: the terms $b_i/(2c_i)$ are $1000,\ 583.3,\ 333.3$ (sum 1916.7) and $1/(2c_i)$ are $125,\ 83.3,\ 55.6$ (sum 263.9), so $\lambda=\dfrac{800+1916.7}{263.9}=10.29$ and $P=[286.8,\ 274.6,\ 238.6]$ MW, which sum to 800.
+**Equations used.**
+$$P_L=B_{11}P_1^2+B_{22}P_2^2\quad(B_{12}=0),\qquad\frac{\partial P_L}{\partial P_i}=2B_{ii}P_i,\qquad L_i=\frac1{1-2B_{ii}P_i}$$
+$$L_1IC_1=L_2IC_2=\lambda,\qquad P_1+P_2=P_D+P_L$$
 
-### Generator limits
+**Step 1: write each unit's output in terms of $\lambda$.** From $IC_i=\lambda(1-2B_{ii}P_i)$:
 
-:::derive Units at their limits
-1. Each unit has $P_i^{min}\le P_i\le P_i^{max}$ (boiler minimum, rating)
-2. Solve first with all units free. If a unit's result is outside its limit, **fix it at that limit** and remove it from the optimisation
-3. Re-solve for the rest with demand $P_D-P_{fixed}$
-4. For a unit held at its upper limit, $IC_i<\lambda$ (it would like to give more); at its lower limit, $IC_i>\lambda$ (it would like to give less)
-:::
+- Unit 1: $20+0.1P_1=\lambda(1-2\times10^{-4}P_1)\Rightarrow P_1(0.1+2\times10^{-4}\lambda)=\lambda-20$, so $P_1=\dfrac{\lambda-20}{0.1+2\times10^{-4}\lambda}$.
+- Unit 2: $30+0.12P_2=\lambda(1-4\times10^{-4}P_2)\Rightarrow P_2=\dfrac{\lambda-30}{0.12+4\times10^{-4}\lambda}$.
 
-{{fig:elimit|A cheaper unit held at its maximum. Unit 1's IC is below λ, but it cannot generate more; unit 2 sets the system λ.}}
+**Step 2: find $\lambda$ so that generation equals demand plus loss** (trial and interpolation):
 
-### Dispatch with transmission losses
+| $\lambda$ | $P_1$ | $P_2$ | $P_L$ | $P_1+P_2-P_L$ |
+|---|---|---|---|---|
+| 36 | 149.25 | 44.64 | 2.63 | 191.27 |
+| 37 | 158.29 | 51.93 | 3.05 | 207.17 |
 
-Power sent from a distant plant partly vanishes in line resistance. Delivering the next MW from that plant costs more than its fuel cost alone.
+The target is 200 MW, so $\lambda\approx36+\dfrac{200-191.27}{207.17-191.27}=36.55$ ₹/MWh.
 
-{{fig:eloss|Two plants feeding one load. Plant 2's long line wastes more of each extra MW.}}
+**Step 3: substitute $\lambda=36.55$.**
 
-:::derive Loss coefficients for the radial two-plant system
-1. Each plant supplies its own line. Loss in line $k$: $P_{Lk}=3I_k^2R_k$ ($R_k$ = resistance per phase)
-2. With load power factor $\cos\phi$ and voltage $V$ (line), $P_k=\sqrt3VI_k\cos\phi$, so $I_k=\dfrac{P_k}{\sqrt3V\cos\phi}$
-3. $P_{Lk}=3R_k\dfrac{P_k^2}{3V^2\cos^2\phi}=\dfrac{R_k}{V^2\cos^2\phi}P_k^2$
-4. Compare with $P_L=\sum\sum P_iB_{ij}P_j$: $B_{kk}=\dfrac{R_k}{V^2\cos^2\phi}$ and $B_{12}=0$ (the lines are independent). For a meshed network the $B_{ij}$ are found from the load-flow solution
-:::
+1. $P_1=\dfrac{36.55-20}{0.1+2\times10^{-4}\times36.55}=\dfrac{16.55}{0.10731}=$ **154.2 MW**.
+2. $P_2=\dfrac{36.55-30}{0.12+4\times10^{-4}\times36.55}=\dfrac{6.55}{0.13462}=$ **48.6 MW**.
+3. $P_L=10^{-4}(154.2)^2+2\times10^{-4}(48.6)^2=2.378+0.472=$ **2.85 MW**.
+4. Check the balance: $154.2+48.6=202.8=200+2.85$ ✓.
+5. $L_1=\dfrac1{1-2\times10^{-4}\times154.2}=\dfrac1{0.96916}=$ **1.032**; $L_2=\dfrac1{1-4\times10^{-4}\times48.6}=\dfrac1{0.98056}=$ **1.020**.
+6. Check the coordination equation: $IC_1=20+0.1\times154.2=35.42$ and $L_1IC_1=1.032\times35.42=36.55$ ✓. $IC_2=30+0.12\times48.6=35.84$ and $L_2IC_2=1.020\times35.84=36.55$ ✓.
 
-:::derive Dispatch with losses
-1. Minimise $\sum C_i$ with $\sum P_i=P_D+P_L(P_1,\dots,P_n)$
-2. $\mathcal L=\sum C_i+\lambda\big(P_D+P_L-\sum P_i\big)$
-3. $\dfrac{\partial\mathcal L}{\partial P_i}=\dfrac{dC_i}{dP_i}+\lambda\dfrac{\partial P_L}{\partial P_i}-\lambda=0$
-4. Collect: $\dfrac{dC_i}{dP_i}=\lambda\Big(1-\dfrac{\partial P_L}{\partial P_i}\Big)$
-5. Divide: $\;\dfrac{dC_i}{dP_i}\cdot\dfrac{1}{1-\partial P_L/\partial P_i}=\lambda$
-6. From $P_L=\sum\sum P_mB_{mn}P_n$ (with $B$ symmetric): $\dfrac{\partial P_L}{\partial P_i}=2\sum_nB_{in}P_n$
-:::
+**Without losses** ($L_i=1$, $IC_1=IC_2$, $P_1+P_2=200$): $20+0.1P_1=30+0.12(200-P_1)\Rightarrow P_1=154.5$, $P_2=45.5$ MW, $\lambda=35.45$.
 
-:::result Coordination equation
-$$L_i\,\frac{dC_i}{dP_i}=\lambda,\qquad L_i=\frac1{1-\partial P_L/\partial P_i}$$
-$L_i$ is the **penalty factor**. A unit whose extra output increases loss ($\partial P_L/\partial P_i>0$) has $L_i>1$, so it must have a lower $IC$ to be worth running.
-:::
-
-Example: $IC_1=20+0.1P_1$, $IC_2=30+0.12P_2$, $B_{11}=10^{-4}$, $B_{22}=2\times10^{-4}$ MW⁻¹, $B_{12}=0$, $P_D=200$ MW. Solving $L_iIC_i=\lambda$ with $\sum P_i=P_D+P_L$ gives $P_1=154.2$, $P_2=48.6$ MW, $P_L=2.85$ MW, $L_1=1.032$, $L_2=1.020$, $\lambda=36.55$ ₹/MWh. (Check: $IC_1L_1=35.42\times1.032=36.55$. Neglecting losses would give $P_1=154.5$, $P_2=45.5$.) With the penalty, the plant farther away takes more of the load only because its fuel is cheaper at the margin.
+**What the numbers say.** Because $L_i$ is $1/(1-2B_{ii}P_i)$, the penalty depends on the loss coefficient **and the power the unit carries**. Unit 1 has the smaller $B$ but carries three times the power, so its penalty ($L_1=1.032$) is larger than unit 2's ($L_2=1.020$). The scheduler therefore moves a little load from unit 1 to unit 2 compared with a pure equal-$IC$ split: the $IC$s are no longer equal (35.42 against 35.84), and $IC_1$ is lower because unit 1 is penalised more. Total generation is 202.85 MW because the system must also supply the 2.85 MW loss.
 
 ### Unit commitment and hydrothermal scheduling
 

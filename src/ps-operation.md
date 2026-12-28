@@ -546,16 +546,35 @@ $$f=\frac{PN}{120}\ (\text{Hz, with }N\text{ in rpm}),\qquad f_{beat}=\lvert f-f
 :::answer
 **Reference equations** (droop lines). Output $P_i=s_i\,(f_{0i}-f)$, where $s_i$ is the slope in MW/Hz and $f_{0i}$ the no-load frequency. Sharing: both machines run at the same frequency and the outputs add to the load.
 
-1. $P_1=1.0\,(51.5-f)$ and $P_2=0.8\,(51-f)$.
-2. $P_1+P_2=2.5$: $51.5-f+40.8-0.8f=2.5\Rightarrow92.3-1.8f=2.5$.
-3. $f=\dfrac{89.8}{1.8}=$ **49.89 Hz**.
-4. $P_1=51.5-49.89=$ **1.61 MW**, $P_2=0.8(51-49.89)=$ **0.89 MW**.
+**Machine 1 and machine 2 on their own droop lines:**
 
-**Raise the set point of machine 2 by 0.5 Hz** (no-load 51.5 Hz).
+1. Write each output from its droop line, $P=s\,(f_0-f)$:
+   - $P_1=1.0\,(51.5-f)=51.5-f$
+   - $P_2=0.8\,(51-f)=0.8\times51-0.8f=40.8-0.8f$
+2. Both machines run at the same frequency $f$ and together supply the load:
+   $$P_1+P_2=2.5$$
+3. Substitute the two expressions:
+   $$(51.5-f)+(40.8-0.8f)=2.5$$
+4. Collect the constants: $51.5+40.8=92.3$.
+5. Collect the terms in $f$: $-f-0.8f=-1.8f$.
+6. So the equation is $92.3-1.8f=2.5$.
+7. Move $1.8f$ to the right and $2.5$ to the left: $92.3-2.5=1.8f$, that is $89.8=1.8f$.
+8. Divide by $1.8$: $f=\dfrac{89.8}{1.8}=$ **49.89 Hz**.
+9. Put $f$ back into each line:
+   - $P_1=51.5-49.89=$ **1.61 MW**
+   - $P_2=0.8\,(51-49.89)=0.8\times1.11=$ **0.89 MW**
+10. Check: $1.61+0.89=2.50$ MW $=$ the load ✓.
 
-5. $P_2=0.8(51.5-f)$. $51.5-f+41.2-0.8f=2.5\Rightarrow92.7-1.8f=2.5\Rightarrow f=$ **50.11 Hz**.
-6. $P_1=51.5-50.11=$ **1.39 MW**, $P_2=0.8\times1.39=$ **1.11 MW**.
-7. The frequency rises and the load moves towards machine 2. To move load without changing the frequency, raise set point 2 and lower set point 1 together.
+**Raise the set point of machine 2 by 0.5 Hz** (its no-load frequency becomes $51+0.5=51.5$ Hz; machine 1 is unchanged).
+
+11. New line for machine 2: $P_2=0.8\,(51.5-f)=0.8\times51.5-0.8f=41.2-0.8f$.
+12. Load balance: $(51.5-f)+(41.2-0.8f)=2.5$.
+13. Constants: $51.5+41.2=92.7$. Terms in $f$: $-1.8f$. So $92.7-1.8f=2.5$.
+14. Move terms: $92.7-2.5=1.8f$, that is $90.2=1.8f$.
+15. Divide: $f=\dfrac{90.2}{1.8}=$ **50.11 Hz**.
+16. Put back: $P_1=51.5-50.11=$ **1.39 MW** and $P_2=0.8\,(51.5-50.11)=0.8\times1.39=$ **1.11 MW**.
+17. Check: $1.39+1.11=2.50$ MW ✓.
+18. The frequency rises and the load moves towards machine 2. To move load without changing the frequency, raise set point 2 and lower set point 1 together.
 :::
 
 ## Interview questions

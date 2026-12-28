@@ -116,7 +116,16 @@ Head ranges overlap and differ between books. Specific speed: $N_s=N\sqrt P/H^{5
 3. Coal mass $=\text{heat}/\text{calorific value}$
 :::
 
-Example: 100 MW maximum demand, load factor 0.5, $\eta=30\%$, 5000 kcal/kg: $E=4.38\times10^8$ kWh, heat $=1.256\times10^{12}$ kcal, coal $=2.51\times10^8$ kg $\approx251\,000$ t.
+:::answer
+**Reference equations:** annual energy $E=P_{max}\times LF\times8760$ (kWh), where $P_{max}$ is the maximum demand (kW) and $LF$ the load factor (average/maximum). Heat required $=\dfrac{E\times860}{\eta}$ kcal, because $1$ kWh $=860$ kcal and $\eta$ is the overall efficiency. Coal $=\dfrac{\text{heat}}{\text{calorific value}}$.
+
+Data: $P_{max}=100$ MW, $LF=0.5$, $\eta=0.30$, CV $=5000$ kcal/kg.
+
+1. $E=100\times10^3\times0.5\times8760=4.38\times10^8$ kWh.
+2. Heat $=\dfrac{4.38\times10^8\times860}{0.3}=1.256\times10^{12}$ kcal.
+3. Coal $=\dfrac{1.256\times10^{12}}{5000}=2.51\times10^8$ kg $=\mathbf{251\,000}$ tonnes per year.
+4. Check: about $0.57$ kg of coal per kWh: $\dfrac{2.51\times10^8}{4.38\times10^8}=0.573$ kg/kWh, typical for a $30\%$ plant with 5000 kcal/kg coal ✓.
+:::
 
 ## Nuclear plants
 

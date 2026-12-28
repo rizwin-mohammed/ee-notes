@@ -239,13 +239,21 @@ The same three-curve formula covers every textbook case; only the three peak pow
 4. $X_2=X_g+X+2X_g=3X_g+X$.
 :::
 
-**Example.** $X_g=0.3$, $X=0.4$ (each line), $E=1.2$, $V=1$, $P_m=1$ pu.
+:::answer
+**Reference equations** (equal-area criterion, fault applied then cleared by opening one line): power-angle curves $P=\dfrac{EV}{X}\sin\delta$ for each network state; initial angle $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$; after-fault maximum angle $\delta_{max}=180^\circ-\sin^{-1}\dfrac{P_m}{P_3^{max}}$; critical clearing angle from equal areas, $A_{acc}=A_{dec}$:
+$$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}-P_2^{max}\cos\delta_0}{P_3^{max}-P_2^{max}}\quad(\delta\text{ in rad in the first term}).$$
+Symbols: $E$ generator EMF, $V$ infinite-bus voltage (pu), $X_g$ generator reactance, $X$ each line's reactance, $P_m$ mechanical input (pu). The subscripts 1, 2, 3 mean before, during and after the fault.
 
-1. Before: $X_1=X_g+X/2=0.5$, $P_1=2.4$, $\delta_0=\sin^{-1}(1/2.4)=24.62^\circ$.
-2. During: $X_2=3(0.3)+0.4=1.3$, $P_2=1.2/1.3=0.923$.
-3. After line 1 opens: $X_3=0.7$, $P_3=1.714$, $\delta_{max}=180^\circ-\sin^{-1}(1/1.714)=144.31^\circ$.
-4. $\cos\delta_{cr}=\dfrac{1\,(2.089)+1.714\cos144.31^\circ-0.923\cos24.62^\circ}{1.714-0.923}=\dfrac{2.089-1.392-0.839}{0.791}=-0.180$, so $\delta_{cr}=100.4^\circ$.
-5. Since $P_2\ne0$ there is no closed form for $t_{cr}$; stepping the swing equation (section 5) with $H=5$ gives $t_{cr}\approx0.44$ s.
+Data: $X_g=0.3$, $X=0.4$ (each of two lines), $E=1.2$, $V=1$, $P_m=1$ pu; the fault is at mid-line and its reactance puts $X_2=1.3$.
+
+1. Before: $X_1=X_g+\dfrac X2=0.3+0.2=0.5$, $P_1^{max}=\dfrac{1.2\times1}{0.5}=2.4$, $\delta_0=\sin^{-1}\dfrac1{2.4}=\mathbf{24.62^\circ}$.
+2. During: $X_2=3(0.3)+0.4=1.3$ (from the star–delta transformation of the fault network), $P_2^{max}=\dfrac{1.2}{1.3}=\mathbf{0.923}$.
+3. After line 1 opens: $X_3=0.3+0.4=0.7$, $P_3^{max}=\dfrac{1.2}{0.7}=\mathbf{1.714}$, $\delta_{max}=180^\circ-\sin^{-1}\dfrac1{1.714}=180^\circ-35.69^\circ=\mathbf{144.31^\circ}$.
+4. $\delta_{max}-\delta_0=144.31^\circ-24.62^\circ=119.69^\circ=2.089$ rad.
+5. $\cos\delta_{cr}=\dfrac{1\,(2.089)+1.714\cos144.31^\circ-0.923\cos24.62^\circ}{1.714-0.923}=\dfrac{2.089-1.392-0.839}{0.791}=-0.180$, so $\delta_{cr}=\mathbf{100.4^\circ}$.
+6. Since $P_2\ne0$ there is no closed form for $t_{cr}$; stepping the swing equation (section 5) with $H=5$ gives $t_{cr}\approx0.44$ s.
+7. Check: the accelerating area $\int_{\delta_0}^{\delta_{cr}}(P_m-P_2)d\delta$ equals the decelerating area $\int_{\delta_{cr}}^{\delta_{max}}(P_3-P_m)d\delta$ (the formula above is the solution of that equality).
+:::
 
 {{fig:mid3curve|Equal areas for the mid-line fault example: the critical clearing angle is 100.4°.}}
 

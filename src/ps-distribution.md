@@ -42,15 +42,19 @@ Distribution carries power from the substation to the consumer. This page covers
 7. The far end has the lowest voltage.
 :::
 
-**Example.** Fed at A: 30 A at 100 m, 40 A at 250 m, 20 A at 400 m; loop 0.4 mΩ/m.
+:::answer
+**Reference equations:** section current = sum of the loads beyond it; section resistance $R=r\,l$ ($r$ loop resistance per metre, $l$ length); drop $=IR$; total drop to the end $=\sum I_{section}R_{section}$, which equals $r\sum I_kx_k$ (moment of the loads about the feeding point; why: each load $I_k$ at distance $x_k$ flows through all the length $x_k$).
+
+Data: fed at A; loads 30 A at 100 m, 40 A at 250 m, 20 A at 400 m; $r=0.4$ mΩ/m.
 
 | Section | Current | Resistance | Drop |
 |---|---|---|---|
-| A to 1 (100 m) | 90 A | 0.04 Ω | 3.6 V |
-| 1 to 2 (150 m) | 60 A | 0.06 Ω | 3.6 V |
-| 2 to 3 (150 m) | 20 A | 0.06 Ω | 1.2 V |
+| A to 1 (100 m) | $30+40+20=90$ A | $0.0004\times100=0.04$ Ω | $90\times0.04=3.6$ V |
+| 1 to 2 (150 m) | $40+20=60$ A | $0.0004\times150=0.06$ Ω | $60\times0.06=3.6$ V |
+| 2 to 3 (150 m) | $20$ A | $0.0004\times150=0.06$ Ω | $20\times0.06=1.2$ V |
 
-Total $=8.4$ V. Check by moments: $0.0004\times(30\times100+40\times250+20\times400)=0.0004\times21000=8.4$ V ✓.
+Total $=3.6+3.6+1.2=\mathbf{8.4}$ V. Check by moments: $0.0004\times(30\times100+40\times250+20\times400)=0.0004\times21000=8.4$ V ✓.
+:::
 
 ## 4. Uniformly loaded, fed at one end
 
@@ -97,12 +101,17 @@ $$I_B=\frac{\sum I_kl_k}{L},\qquad I_A=\sum I_k-I_B$$
 This is the same as taking moments about A for a loaded beam.
 :::
 
-**Example.** 400 m fed at both ends at 250 V; 40 A at 100 m and 60 A at 300 m; loop 0.5 mΩ/m.
+:::answer
+**Reference equations** (distributor fed at both ends at equal voltage): take moments about A. $I_B=\dfrac{\sum I_kx_k}{L}$ (B must supply the moment of all loads about A), then $I_A=\sum I_k-I_B$; section drop $=I_{section}\times r\,l_{section}$ with $r$ the loop resistance per metre. The minimum voltage is at the load where the section currents change sign.
 
-1. $I_B=(40\times100+60\times300)/400=22000/400=55$ A, so $I_A=100-55=45$ A.
-2. Section A–1: 45 A over 100 m ($0.05$ Ω): drop 2.25 V. Section 1–2: 5 A over 200 m ($0.1$ Ω): drop 0.5 V.
+Data: $L=400$ m, both ends $250$ V; 40 A at 100 m and 60 A at 300 m; $r=0.5$ mΩ/m.
+
+1. $I_B=\dfrac{40\times100+60\times300}{400}=\dfrac{22000}{400}=\mathbf{55}$ A, so $I_A=100-55=\mathbf{45}$ A.
+2. Section A–1: 45 A over 100 m ($0.05$ Ω): drop $2.25$ V. Section 1–2: $45-40=5$ A over 200 m ($0.1$ Ω): drop $0.5$ V.
 3. The current in section 1–2 comes from A, but bus 2 also receives 55 A from B. Bus 2 is the **minimum point**.
-4. $V_2=250-2.25-0.5=247.25$ V. Check from B: $250-55\times0.05=247.25$ V ✓
+4. $V_2=250-2.25-0.5=\mathbf{247.25}$ V.
+5. Check from B: $250-55\times0.05=247.25$ V ✓ (B to bus 2 is 100 m, $0.05$ Ω).
+:::
 
 ### 5.2 Unequal end voltages
 
@@ -113,7 +122,17 @@ This is the same as taking moments about A for a loaded beam.
 4. $I_A=I_{A0}+I_c$ and $I_B=I_{B0}-I_c$
 :::
 
-**Example.** Same as above but $V_A=255$ V, $V_B=250$ V. $R=0.2$ Ω, so $I_c=5/0.2=25$ A. Then $I_A=70$ A and $I_B=30$ A. Bus 2 still receives from both sides (30 A from A after the first load, 30 A from B). $V_2=250-30\times0.05=248.5$ V.
+:::answer
+**Reference equations:** circulating current $I_c=\dfrac{V_A-V_B}{R}$, where $R$ is the total resistance of the whole distributor (A to B); it is added to $I_A$ and subtracted from $I_B$. (Why: superposition. The extra voltage alone drives $I_c$ round the path A–B through the resistance $R$.)
+
+Data: same distributor as above ($I_{A0}=45$ A, $I_{B0}=55$ A, loop $0.5$ mΩ/m, 400 m, so $R=0.5\times10^{-3}\times400=0.2$ Ω), now $V_A=255$ V, $V_B=250$ V.
+
+1. $I_c=\dfrac{255-250}{0.2}=\mathbf{25}$ A.
+2. $I_A=45+25=\mathbf{70}$ A and $I_B=55-25=\mathbf{30}$ A.
+3. Bus 2 still receives from both sides: from A, $70-40=30$ A after the first load, and 30 A from B.
+4. $V_2=250-30\times0.05=\mathbf{248.5}$ V (from B, through $0.05$ Ω).
+5. Check from A: $255-70\times0.05-30\times0.1=255-3.5-3=248.5$ V ✓.
+:::
 
 ### 5.3 Uniform load
 
@@ -133,7 +152,15 @@ $$x=\frac L2+\frac{V_A-V_B}{irL},\qquad V_{drop,max}=\frac{IR}8\ \text{(equal en
 This is one quarter of the single-fed drop $IR/2$.
 :::
 
-**Example.** 500 m, 1 A/m, loop 0.2 mΩ/m, $V_A=245$ V, $V_B=240$ V. $x=250+\dfrac5{1\times0.0002\times500}=250+50=300$ m from A. $V_{min}=245-\dfrac{1\times0.0002\times300^2}2=245-9=236$ V.
+:::answer
+**Reference equations** (uniform load $i$ A/m, loop resistance $r$ Ω/m, length $L$, ends at $V_A\ne V_B$): the minimum point is at $x=\dfrac L2+\dfrac{V_A-V_B}{i\,r\,L}$ from A; the voltage there $V_{min}=V_A-\dfrac{i\,r\,x^2}{2}$. Why: at the minimum no current crosses, so A's drop $\dfrac{irx^2}2$ and B's drop $\dfrac{ir(L-x)^2}2$ differ by $V_A-V_B$; solving for $x$ gives the first formula.
+
+Data: $L=500$ m, $i=1$ A/m, $r=0.2$ mΩ/m $=0.0002$ Ω/m, $V_A=245$ V, $V_B=240$ V.
+
+1. $x=250+\dfrac{245-240}{1\times0.0002\times500}=250+\dfrac5{0.1}=\mathbf{300}$ m from A.
+2. $V_{min}=245-\dfrac{1\times0.0002\times300^2}2=245-9=\mathbf{236}$ V.
+3. Check from B: $240-\dfrac{1\times0.0002\times200^2}{2}=240-4=236$ V ✓.
+:::
 
 ## 6. Ring main
 
@@ -147,12 +174,16 @@ This is one quarter of the single-fed drop $IR/2$.
 5. The point where the currents from the two sides meet is the lowest voltage point.
 :::
 
-**Example.** Loads B 20 A, C 30 A, D 50 A. $R_{AB}=R_{BC}=0.1$ Ω, $R_{CD}=R_{DA}=0.05$ Ω.
+:::answer
+**Reference equations** (ring main fed at A, assumed current $I$ in AB): currents in the other sections follow from KCL: $I_{BC}=I-I_B$, $I_{CD}=I-I_B-I_C$, $I_{DA}=I-I_B-I_C-I_D$. Kirchhoff's voltage law round the whole ring (the ends are the same point A, so the total drop is zero): $\sum I_kR_k=0$.
 
-1. $0.1I+0.1(I-20)+0.05(I-50)+0.05(I-100)=0$
-2. $0.3I-2-2.5-5=0$, so $0.3I=9.5$ and $I=31.67$ A
-3. BC $=11.67$ A. CD $=-18.33$ A (18.33 A flows from D to C). DA $=-68.33$ A (68.33 A flows from A to D).
-4. Check at C: $11.67+18.33=30$ A ✓. Lowest voltage at C: drop $=0.1\times31.67+0.1\times11.67=4.33$ V.
+Data: loads B 20 A, C 30 A, D 50 A (total 100 A); $R_{AB}=R_{BC}=0.1$ Ω, $R_{CD}=R_{DA}=0.05$ Ω.
+
+1. $0.1I+0.1(I-20)+0.05(I-50)+0.05(I-100)=0$.
+2. $0.3I-2-2.5-5=0$, so $0.3I=9.5$ and $I=\mathbf{31.67}$ A.
+3. $I_{BC}=11.67$ A. $I_{CD}=31.67-50=-18.33$ A (18.33 A flows from D to C). $I_{DA}=31.67-100=-68.33$ A (68.33 A flows from A to D).
+4. Check at C: $11.67+18.33=30$ A $=I_C$ ✓. Lowest voltage at C (current arrives from both sides): drop $=0.1\times31.67+0.1\times11.67=\mathbf{4.33}$ V.
+:::
 
 An **interconnector** across the ring is solved with Thevenin: open-circuit voltage between its ends divided by (Thevenin resistance + link resistance).
 
@@ -171,15 +202,19 @@ An **interconnector** across the ring is solved with Thevenin: open-circuit volt
 
 Add the currents as **phasors**. State whether each load's power factor is referred to the **sending-end voltage** or to the **voltage at its own point**. In the second case rotate that current by the angle of that point's voltage.
 
-**Example.** Single-phase, loop impedance $0.2+j0.1$ mΩ/m (so $0.04+j0.02$ Ω per 200 m). At 200 m a load of 100 A at 0.8 lagging; at 400 m a load of 50 A at unity pf (both referred to the source voltage).
+:::answer
+**Reference equations:** drop in a section $\Delta V=I\,Z_{loop}\,l$ (complex), with section current found by adding the load currents beyond it (KCL); $I=|I|(\cos\phi-j\sin\phi)$ for a lagging load. Approximate scalar drop $|I|(R\cos\phi+X\sin\phi)$.
+
+Data: loop impedance $0.2+j0.1$ mΩ/m, so $0.04+j0.02$ Ω per 200 m; load 1: 100 A at 0.8 lagging at 200 m; load 2: 50 A at unity pf at 400 m.
 
 *Do not double the impedance.* The figure given is the **loop** impedance, which already counts both the outgoing and the return conductor. If the data gave the impedance of **one** conductor ($0.1+j0.05$ mΩ/m), you would double it to get the loop value used here. For a three-phase balanced load there is no return current, so you use the per-phase (single-conductor) impedance and no doubling.
 
-1. $I_1=100(0.8-j0.6)=80-j60$ A, $I_2=50$ A
-2. Section 1 (0–200 m) carries $I_1+I_2=130-j60$ A. Drop $=(130-j60)(0.04+j0.02)=5.2+j2.6-j2.4+1.2=6.4+j0.2$ V.
-3. Section 2 (200–400 m) carries 50 A. Drop $=50(0.04+j0.02)=2+j1$ V.
-4. Total $=8.4+j1.2$ V, magnitude 8.49 V.
-5. Check section 1 with the approximation: $\lvert I\rvert=143.2$ A, $\varphi=24.8^\circ$: $143.2\,(0.04\times0.908+0.02\times0.420)=6.40$ V ✓
+1. $I_1=100(0.8-j0.6)=80-j60$ A, $I_2=50$ A.
+2. Section 1 (0–200 m) carries $I_1+I_2=130-j60$ A. Drop $=(130-j60)(0.04+j0.02)=5.2+j2.6-j2.4+1.2=\mathbf{6.4+j0.2}$ V.
+3. Section 2 (200–400 m) carries 50 A. Drop $=50(0.04+j0.02)=\mathbf{2+j1}$ V.
+4. Total $=8.4+j1.2$ V, magnitude $\sqrt{8.4^2+1.2^2}=\mathbf{8.49}$ V.
+5. Check section 1 with the approximation: $|I|=143.2$ A, $\varphi=24.8^\circ$: $143.2\,(0.04\times0.908+0.02\times0.420)=6.40$ V ✓.
+:::
 
 ## 8. DC three-wire system
 
@@ -211,7 +246,15 @@ Loads of voltage $V$ (lamps) connect between an outer and the neutral. Motors of
 | current density (heating limit) | $1/n$ | $1/n$ |
 | percentage loss (or percentage drop) | $1/n$ | $1/n^2$ |
 
-**Example:** 11 kV to 33 kV ($n=3$) at the same percentage loss: conductor volume becomes $1/9$.
+:::answer
+**Reference equations:** for the same power $P$ and the same percentage loss, line current $I=\dfrac{P}{\sqrt3V\cos\phi}\propto\dfrac1V$. The percentage loss $=\dfrac{3I^2R}{P}\propto\dfrac{I^2\rho l}{A}$, so for a fixed percentage $A\propto I^2\propto\dfrac1{V^2}$, and the conductor volume $\propto A\propto\dfrac1{V^2}$.
+
+Data: $11$ kV to $33$ kV, $n=\dfrac{33}{11}=3$.
+
+1. Current falls to $\dfrac1n=\dfrac13$ of its value.
+2. The area needed for the same percentage loss is $\dfrac1{n^2}=\dfrac19$.
+3. Conductor volume becomes $\mathbf{1/9}$ (about 11 %) of the 11 kV value.
+:::
 
 ## 10. Substations and busbar arrangements
 
@@ -241,10 +284,16 @@ An **isolator** is operated only off load; it has no means to quench an arc. The
 5. So the drop has a real-power part and a reactive-power part. A shunt capacitor cuts $Q$, which cuts the $XQ$ part.
 :::
 
-**Example.** 11 kV feeder, $R=1$ Ω, $X=2$ Ω, load 3 MW at 0.8 lagging ($Q=2.25$ MVAr).
+:::answer
+**Reference equation** (short feeder, approximate drop): $\Delta V\approx\dfrac{RP+XQ}{V}$ (V), with $R,X$ the feeder resistance and reactance (Ω), $P,Q$ the load real (W) and reactive (var) power, $V$ the receiving voltage (V). Why: the part of the drop in phase with $V$ is $RI\cos\phi+XI\sin\phi$, and $P=VI\cos\phi$, $Q=VI\sin\phi$, so it equals $\dfrac{RP+XQ}{V}$. A shunt capacitor of $Q_c$ reduces the line $Q$ to $Q-Q_c$.
 
-- Without a capacitor: $\Delta V=\dfrac{1\times3\times10^6+2\times2.25\times10^6}{11000}=682$ V, or 6.2%.
-- With a 1.5 MVAr shunt capacitor: $Q=0.75$ MVAr, $\Delta V=\dfrac{3\times10^6+2\times0.75\times10^6}{11000}=409$ V, or 3.7%.
+Data: $V=11$ kV, $R=1$ Ω, $X=2$ Ω, $P=3$ MW at 0.8 lagging, so $Q=P\tan\phi=3\times0.75=2.25$ MVAr.
+
+1. Without a capacitor: $\Delta V=\dfrac{1\times3\times10^6+2\times2.25\times10^6}{11000}=\dfrac{7.5\times10^6}{11000}=\mathbf{682}$ V, or $\dfrac{682}{11000}=6.2\%$.
+2. With a 1.5 MVAr shunt capacitor: $Q=2.25-1.5=0.75$ MVAr.
+3. $\Delta V=\dfrac{3\times10^6+2\times0.75\times10^6}{11000}=\dfrac{4.5\times10^6}{11000}=\mathbf{409}$ V, or $3.7\%$.
+4. Check: the drop falls by $\dfrac{X\,Q_c}{V}=\dfrac{2\times1.5\times10^6}{11000}=273$ V, and $682-273=409$ V ✓.
+:::
 
 | Method | How it works |
 |---|---|

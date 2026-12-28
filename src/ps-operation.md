@@ -38,7 +38,15 @@ Demand changes every second. Two separate jobs keep the system running. **Econom
 | Base load | nuclear, large thermal, run-of-river |
 | Peak load | gas, pumped storage, reservoir hydro |
 
-Example: $Q=100$ m³/s, $H=50$ m, $\eta=0.9$: $P=1000\times9.81\times100\times50\times0.9=44.1$ MW.
+:::answer
+**Reference equation:** $P=\rho\,g\,Q\,H\,\eta$, where $\rho$ is the density of water (kg/m³), $g$ the acceleration due to gravity (m/s²), $Q$ the discharge (m³/s), $H$ the net head (m) and $\eta$ the overall efficiency. Why: $\rho Q$ is the mass of water per second, $gH$ is the energy per kg, so $\rho QgH$ is the water power in W; $\eta$ converts it to electrical power.
+
+Data: $Q=100$ m³/s, $H=50$ m, $\eta=0.9$.
+
+1. Water power $=1000\times9.81\times100\times50=49.05\times10^6$ W $=49.05$ MW.
+2. $P=49.05\times0.9=\mathbf{44.1}$ MW.
+3. Check: $44.1/49.05=0.9$ ✓.
+:::
 
 ## Economic load dispatch
 
@@ -171,7 +179,19 @@ For several units with the same $\Delta f$, $\Delta P_i=-\Delta f/R_i$ (own base
 The valve is held open only by a steady frequency error. If frequency returned to 50 Hz, the input $-\Delta f/R$ would be zero and the valve would close again. To bring the frequency back, another action is needed: the set point must move. That is secondary control (below).
 :::
 
-Example: $R=2.4$ Hz/pu, $D=0.00833$ pu/Hz, $\Delta P_L=0.01$ pu: $\beta=0.4167+0.0083=0.425$, $\Delta f=-0.0235$ Hz.
+:::answer
+**Reference equations** (isolated area after a load step $\Delta P_L$):
+
+- $\beta=\dfrac1R+D$ (pu/Hz): $R$ droop in Hz/pu, $D$ load damping in pu/Hz.
+- $\Delta f=-\dfrac{\Delta P_L}{\beta}$ (the governor and the load together supply $\Delta P_L$: $\beta\,|\Delta f|=\Delta P_L$).
+
+Data: $R=2.4$ Hz/pu, $D=0.00833$ pu/Hz, $\Delta P_L=0.01$ pu.
+
+1. $\dfrac1R=\dfrac1{2.4}=0.4167$ pu/Hz.
+2. $\beta=0.4167+0.00833=\mathbf{0.425}$ pu/Hz.
+3. $\Delta f=-\dfrac{0.01}{0.425}=\mathbf{-0.0235}$ Hz.
+4. Check: governor share $0.4167\times0.0235=0.0098$ pu, load relief $0.00833\times0.0235=0.0002$ pu; total $0.0100$ pu $=\Delta P_L$ ✓.
+:::
 
 ### Two generators sharing load
 
@@ -243,7 +263,22 @@ The droop $R$ is thus a **lever-arm ratio**: moving the pivot changes it.
 $$\Delta f(t)=-\frac{RK_p}{R+K_p}\Delta P_D\left(1-e^{-t/\tau}\right),\qquad\tau=\frac{RT_p}{R+K_p}$$
 :::
 
-Example: $K_p=100$ Hz/pu, $T_p=20$ s, $R=2.5$ Hz/pu, $\Delta P_D=0.02$ pu: with $K_p/R=40$ the final change is $-\dfrac{100\times0.02}{1+40}=-0.049$ Hz and $\tau=\dfrac{20}{41}=0.49$ s. Without a governor, $\Delta f=-K_p\Delta P_D=-2$ Hz with $\tau=T_p=20$ s. The droop loop makes the final error about 40 times smaller and the response about 40 times faster.
+:::answer
+**Reference equations** (single-area model, step $\Delta P_D$):
+
+- With the governor: $\Delta f_{ss}=-\dfrac{K_p\,\Delta P_D}{1+K_p/R}$ and time constant $\tau=\dfrac{T_p}{1+K_p/R}$.
+- Without the governor ($R\to\infty$): $\Delta f_{ss}=-K_p\Delta P_D$, $\tau=T_p$.
+
+Symbols: $K_p$ power-system gain (Hz/pu), $T_p$ power-system time constant (s), $R$ droop (Hz/pu), $\Delta P_D$ load step (pu). The factor $1+K_p/R$ is the loop gain plus one: feedback divides both the error and the time constant by it.
+
+Data: $K_p=100$, $T_p=20$, $R=2.5$, $\Delta P_D=0.02$.
+
+1. $K_p/R=\dfrac{100}{2.5}=40$, so $1+K_p/R=41$.
+2. $\Delta f_{ss}=-\dfrac{100\times0.02}{41}=-\dfrac{2}{41}=\mathbf{-0.049}$ Hz.
+3. $\tau=\dfrac{20}{41}=\mathbf{0.49}$ s.
+4. Without governor: $\Delta f_{ss}=-100\times0.02=\mathbf{-2}$ Hz and $\tau=20$ s.
+5. Check: the ratio $\dfrac{2}{0.049}=41$, so droop control cuts the error and the time constant about 41 times ✓.
+:::
 
 ### Secondary control by an integrator
 
@@ -277,7 +312,22 @@ The integrator keeps moving the set point until $\Delta f=0$. Too large a $K_i$ 
 5. From step 3: $\Delta P_{12}=\Delta f\,(D_2+1/R_2)=\beta_2\Delta f=-\dfrac{\beta_2\Delta P_{L1}}{\beta_1+\beta_2}$. The minus sign: area 2 sends power to area 1
 :::
 
-Example: two equal areas of 1000 MW, 4% droop ($1/R=\dfrac{1000}{0.04\times50}=500$ MW/Hz), $D=20$ MW/Hz, so $\beta=520$ MW/Hz each. $\Delta P_{L1}=100$ MW: $\Delta f=-\dfrac{100}{1040}=-0.096$ Hz; area 2 sends $50$ MW through the tie.
+:::answer
+**Reference equations** (two-area system, steady state after a step load change):
+
+- Governor droop: $\dfrac1R=\dfrac{P_{rated}}{R_{pu}\,f_0}$ [MW/Hz], with $R_{pu}$ the per-unit droop and $f_0$ the nominal frequency, because a $R_{pu}$ fractional frequency change moves the output by one rated power.
+- Frequency-bias (area frequency response) constant: $\beta=D+\dfrac1R$ [MW/Hz], where $D$ is the load damping (MW/Hz): the area's total MW response per Hz.
+- Both areas end at the same $\Delta f$. Area power balance: $\Delta P_{L}=\beta\,(-\Delta f)+\Delta P_{tie}$ for the area with the load change. Hence $\Delta f=-\dfrac{\Delta P_{L1}}{\beta_1+\beta_2}$.
+- Tie flow into the loaded area $=\beta_2\,(-\Delta f)$.
+
+Data: $P_{rated}=1000$ MW, $R_{pu}=0.04$, $f_0=50$ Hz, $D=20$ MW/Hz, $\Delta P_{L1}=100$ MW.
+
+1. $\dfrac1R=\dfrac{1000}{0.04\times50}=\dfrac{1000}{2}=500$ MW/Hz.
+2. $\beta_1=\beta_2=D+\dfrac1R=20+500=520$ MW/Hz.
+3. $\Delta f=-\dfrac{100}{520+520}=-\dfrac{100}{1040}=\mathbf{-0.096}$ Hz.
+4. Extra generation in area 2: $\beta_2\times0.096=520\times0.0962=50$ MW. It reaches area 1 through the tie, so $\Delta P_{tie}=\mathbf{50}$ MW from area 2 to area 1.
+5. Check: area 1 supplies $520\times0.0962=50$ MW itself and receives $50$ MW over the tie: $50+50=100$ MW $=\Delta P_{L1}$ ✓.
+:::
 
 :::result Area control error and tie-line bias control
 $$ACE_i=\Delta P_{tie,i}+B_i\Delta f_i,\qquad B_i\approx\beta_i=D_i+\frac1{R_i}$$

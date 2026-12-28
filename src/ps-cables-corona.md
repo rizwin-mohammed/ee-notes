@@ -47,7 +47,17 @@ $b$ is pressure in cm Hg, $t$ in °C; $m_0=1$ for smooth polished wire and about
 :::why Why is V_v higher than V_d?
 Ionisation needs some distance to build up. It is not enough for the air just touching the conductor to reach $g_0$: the gradient must reach $g_0$ a little way out, at about $0.3\sqrt{r/\delta}$ cm from the surface. So the surface gradient, and the voltage, must be higher by the factor $1+0.3/\sqrt{\delta r}$.
 
-**Example:** $r=1$ cm, $D=400$ cm, $\delta=1$, $m_0=0.85$, $m_v=0.72$. Then $V_d=108$ kV and $V_v=119$ kV per phase. The corona loss formula uses $V_d$, not $V_v$.
+:::answer
+**Reference equations:** $V_d=21.1\,m_0\,\delta\,r\ln\dfrac Dr$ kV (rms, phase to neutral) and $V_v=21.1\,m_v\,\delta\,r\left(1+\dfrac{0.3}{\sqrt{\delta r}}\right)\ln\dfrac Dr$ kV; symbols as in the table above ($r$, $D$ in cm). The constant $21.1$ kV/cm is the rms breakdown gradient of air ($30$ kV/cm peak, divided by $\sqrt2$).
+
+Data: $r=1$ cm, $D=400$ cm, $\delta=1$, $m_0=0.85$, $m_v=0.72$.
+
+1. $\ln\dfrac Dr=\ln400=5.991$.
+2. $V_d=21.1\times0.85\times1\times1\times5.991=\mathbf{107.5}$ kV $\approx108$ kV per phase.
+3. $1+\dfrac{0.3}{\sqrt{1\times1}}=1.3$.
+4. $V_v=21.1\times0.72\times1\times1\times1.3\times5.991=\mathbf{118.3}$ kV per phase.
+5. Check: $V_v>V_d$ ✓. The corona loss formula uses $V_d$, not $V_v$.
+:::
 :::
 
 | To reduce corona | Why it works |
@@ -105,12 +115,18 @@ For 3 discs: $\eta=\dfrac{3+4K+K^2}{3\,(1+3K+K^2)}$. For 2 discs: $\eta=\dfrac{2
 The worst disc takes $V_n$. If the voltage were shared equally, every disc would take $V/n$, and the string would be rated by its weakest disc. The disc rating is set by $V_n$ but the string total is only $V$, so the string uses only $V/(nV_n)$ of what $n$ discs could withstand. A higher efficiency means fewer wasted discs. $\eta=100\%$ only when $K=0$.
 :::
 
-**Example:** 3 discs, $K=0.2$, 33 kV across the whole string.
+:::answer
+**Reference equations** (3-disc string; $K=\dfrac{C_{shunt}}{C_{disc}}$, shunt capacitance from each junction to the tower): KCL at each junction. Junction 1: current in disc 2 = current in disc 1 + shunt current, so $V_2=V_1+KV_1=V_1(1+K)$. Junction 2: $V_3=V_2+K(V_1+V_2)=V_1(1+3K+K^2)$. String efficiency $\eta=\dfrac{V_{string}}{n\times V_{max}}$, where $V_{max}$ is the voltage on the disc nearest the line.
 
-- $V_1=33/(3+0.8+0.04)=8.59$ kV
-- $V_2=1.2\times8.59=10.31$ kV
-- $V_3=1.64\times8.59=14.09$ kV (check: $8.59+10.31+14.09=33$ kV)
-- $\eta=33/(3\times14.09)=78.0\%$
+Data: $n=3$ discs, $K=0.2$, $V=33$ kV.
+
+1. $V_2=1.2V_1$ and $V_3=(1+0.6+0.04)V_1=1.64V_1$.
+2. $V=V_1(1+1.2+1.64)=3.84V_1\Rightarrow V_1=\dfrac{33}{3.84}=\mathbf{8.59}$ kV.
+3. $V_2=1.2\times8.59=\mathbf{10.31}$ kV.
+4. $V_3=1.64\times8.59=\mathbf{14.09}$ kV.
+5. Check: $8.59+10.31+14.09=32.99\approx33$ kV ✓.
+6. $\eta=\dfrac{33}{3\times14.09}=\mathbf{78.0\%}$.
+:::
 
 It falls as the number of discs rises. Improve it by: longer cross-arms (smaller $K$), capacitance grading (larger $C$ near the line), or a guard ring (supplies the tower-leakage current from the line; ideal cancellation would give 100% string efficiency).
 
@@ -232,14 +248,18 @@ Both supports lie on the same parabola, with its lowest point O somewhere betwee
 The sag grows as the square of the distance from O ($S\propto x^2$). The higher support is farther above O, so it must be farther from O sideways. The lower support is closer to O. For level supports $h=0$, and both distances equal $L/2$.
 :::
 
-**Example:** $L=250$ m, $h=6$ m, $w=15$ N/m, $T=20\,000$ N.
+:::answer
+**Reference equations** (supports at different levels, difference $h$): the lowest point is at distances $x_{1,2}=\dfrac L2\mp\dfrac{Th}{wL}$ from the lower and higher supports, and the sag below each support is $S=\dfrac{wx^2}{2T}$; $T$ horizontal tension (N), $w$ weight per metre (N/m), $L$ span (m). Why: for a parabola $y=\dfrac{wx^2}{2T}$ measured from the lowest point, each support sits at $y=S_1$, $S_2$ with $S_2-S_1=h$ and $x_1+x_2=L$; eliminating gives $x_2-x_1=\dfrac{2Th}{wL}$.
 
-- Level-span sag would be $wL^2/8T=5.86$ m.
-- $Th/(wL)=20000\times6/(15\times250)=32$ m
-- $x_1=125-32=93$ m and $x_2=125+32=157$ m
-- $S_1=15\times93^2/(2\times20000)=3.24$ m
-- $S_2=15\times157^2/(2\times20000)=9.24$ m
-- Check: $S_2-S_1=6.00$ m $=h$ ✓
+Data: $L=250$ m, $h=6$ m, $w=15$ N/m, $T=20\,000$ N.
+
+1. Level-span sag would be $\dfrac{wL^2}{8T}=\dfrac{15\times250^2}{8\times20000}=5.86$ m.
+2. $\dfrac{Th}{wL}=\dfrac{20000\times6}{15\times250}=32$ m.
+3. $x_1=125-32=\mathbf{93}$ m and $x_2=125+32=\mathbf{157}$ m.
+4. $S_1=\dfrac{15\times93^2}{2\times20000}=\mathbf{3.24}$ m.
+5. $S_2=\dfrac{15\times157^2}{2\times20000}=\mathbf{9.24}$ m.
+6. Check: $S_2-S_1=6.00$ m $=h$ ✓.
+:::
 
 For ground clearance, the lowest point of the conductor is at (height of lower support) $-\,S_1$.
 
@@ -260,7 +280,15 @@ In this case the conductor rises all the way from A to B, so A is the lowest act
 
 $$l=L+\frac{w^2L^3}{24T^2}=L+\frac{8S^2}{3L}$$
 
-Example: $L=300$ m, $S=6$ m: the conductor is only 0.32 m longer than the span, which is why a small temperature change alters the sag so much.
+:::answer
+**Reference equation:** conductor length in a span (parabolic approximation) $\ell=L+\dfrac{8S^2}{3L}$, where $L$ is the span (m) and $S$ the sag (m).
+
+Data: $L=300$ m, $S=6$ m.
+
+1. $\dfrac{8S^2}{3L}=\dfrac{8\times36}{3\times300}=\dfrac{288}{900}=0.32$ m.
+2. $\ell=300.32$ m: the conductor is only $0.32$ m longer than the span.
+3. Why this matters: a small change of length $\Delta\ell$ changes the sag by $\Delta S=\dfrac{3L}{16S}\Delta\ell$ (differentiating step 1's formula: $\Delta\ell=\dfrac{16S}{3L}\Delta S$). A thermal expansion of $0.01$ m gives $\Delta S=\dfrac{900}{96}\times0.01=0.09$ m, nine times the length change.
+:::
 
 ### Ice and wind
 
@@ -546,13 +574,18 @@ Making $r$ larger lowers the stress at the surface, but it also leaves less insu
 $$g(x)=\frac{V}{x\ln(R/r)},\quad g_{max}=\frac{V}{r\ln(R/r)},\quad\frac Rr=e\ \text{(optimum)},\quad C=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}\ \text{F/m},\quad R_{ins}=\frac{\rho}{2\pi l}\ln\frac Rr$$
 :::
 
-**Example:** $V=33$ kV peak, $r=1$ cm, $R=3$ cm, $\varepsilon_r=3.5$.
+:::answer
+**Reference equations:** $g_{max}=\dfrac V{r\ln(R/r)}$ at the conductor; $g_{min}=\dfrac V{R\ln(R/r)}$ at the sheath; capacitance per metre $C=\dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}$ with $\varepsilon_0=8.854\times10^{-12}$ F/m. Why: the field at radius $x$ is $g=\dfrac{V}{x\ln(R/r)}$, from $g=\dfrac{q}{2\pi\varepsilon x}$ integrated from $r$ to $R$ to give $V$.
 
-- $\ln(R/r)=\ln3=1.0986$
-- $g_{max}=33/(1\times1.0986)=30.0$ kV/cm
-- $g_{min}=33/(3\times1.0986)=10.0$ kV/cm, one third, since $R/r=3$
-- $C=\dfrac{2\pi\times8.854\times10^{-12}\times3.5}{1.0986}=1.77\times10^{-10}$ F/m $=0.177$ µF/km
-- With the sheath fixed at 3 cm, the best $r=3/e=1.104$ cm gives $g_{max}=33/1.104=29.9$ kV/cm. That is only slightly better than 30.0, because the curve is flat near its minimum.
+Data: $V=33$ kV peak, $r=1$ cm, $R=3$ cm, $\varepsilon_r=3.5$.
+
+1. $\ln\dfrac Rr=\ln3=1.0986$.
+2. $g_{max}=\dfrac{33}{1\times1.0986}=\mathbf{30.0}$ kV/cm.
+3. $g_{min}=\dfrac{33}{3\times1.0986}=\mathbf{10.0}$ kV/cm, one third of $g_{max}$ since $\dfrac Rr=3$.
+4. $C=\dfrac{2\pi\times8.854\times10^{-12}\times3.5}{1.0986}=\dfrac{1.947\times10^{-10}}{1.0986}=1.77\times10^{-10}$ F/m $=\mathbf{0.177}\ \mu$F/km.
+5. With the sheath fixed at 3 cm, the best $r=\dfrac3e=1.104$ cm gives $g_{max}=\dfrac{33}{1.104}=29.9$ kV/cm, only slightly below 30.0 because the curve is flat near its minimum.
+6. Length doubles: capacitance doubles, insulation resistance **halves**.
+:::
 
 Length doubles: capacitance doubles, insulation resistance **halves**.
 
@@ -575,7 +608,16 @@ $$r=\frac{V}{g_{max}},\qquad R=e\,r$$
 ($V$ and $g_{max}$ both peak, or both rms.)
 :::
 
-Example: 60 kV peak, $g_{max}=4$ kV/mm: $r=15$ mm, $R=40.8$ mm. A larger conductor than the current needs can be got with a hollow core or a lead intersheath over a smaller one.
+:::answer
+**Reference equations:** maximum gradient in a single-core cable $g_{max}=\dfrac{V}{r\ln(R/r)}$ ($V$ peak voltage, $r$ conductor radius, $R$ sheath radius). For fixed $V$ and $R$, $g_{max}$ is least when $r\ln(R/r)$ is greatest: $\dfrac{d}{dr}\big[r\ln(R/r)\big]=\ln\dfrac Rr-1=0$, so $\dfrac Rr=e$ and $g_{max}=\dfrac Vr$.
+
+Data: $V=60$ kV peak, $g_{max}=4$ kV/mm (the dielectric's limit).
+
+1. $r=\dfrac{V}{g_{max}}=\dfrac{60}{4}=\mathbf{15}$ mm.
+2. $R=e\,r=2.718\times15=\mathbf{40.8}$ mm.
+3. Check: $g_{max}=\dfrac{60}{15\times\ln2.718}=\dfrac{60}{15}=4$ kV/mm ✓.
+4. If the current needs a smaller conductor than 15 mm, the radius can be built up with a hollow core or a lead intersheath over a smaller one.
+:::
 
 ## Distribution
 

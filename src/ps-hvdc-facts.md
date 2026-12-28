@@ -45,7 +45,17 @@ For a lossless line the sending-end power is $P=\dfrac{V_1V_2}{Z_c\sin\beta l}\s
 5. $l_{crit}=\dfrac{I_{rated}}{\omega CV_{ph}}$
 :::
 
-Example: a 400 kV cable with $C=0.2\ \mu$F/km: $I_c=2\pi\times50\times0.2\times10^{-6}\times\frac{400\,000}{\sqrt3}=14.5$ A/km. With a rated current of 1500 A the limit is $1500/14.5\approx103$ km, long before any practical submarine route is finished. In steady state DC has $dv/dt=0$, so **no charging current** flows.
+:::answer
+**Reference equations:** AC cable charging current per km $I_c=\omega C V_{ph}=2\pi f\,C\,\dfrac{V_L}{\sqrt3}$ (A/km), with $C$ in F/km, $V_L$ the line voltage. Why: a capacitor carries $C\,dv/dt$, which for a sinusoid is $\omega CV$. Limit in length $=\dfrac{I_{rated}}{I_c}$, because the cable's current capacity is used up by charging current at that length.
+
+Data: 400 kV, $C=0.2\ \mu$F/km, $f=50$ Hz, $I_{rated}=1500$ A.
+
+1. $V_{ph}=\dfrac{400\,000}{\sqrt3}=230\,940$ V.
+2. $\omega C=2\pi\times50\times0.2\times10^{-6}=6.283\times10^{-5}$ S/km.
+3. $I_c=6.283\times10^{-5}\times230\,940=\mathbf{14.5}$ A/km.
+4. Length at which charging uses the whole rating: $\dfrac{1500}{14.5}=\mathbf{103}$ km.
+5. For DC in steady state $dv/dt=0$, so $I_c=0$ and there is **no limit** from charging ✓.
+:::
 
 ### Reason 3: asynchronous interconnection and fast control
 
@@ -298,7 +308,15 @@ Phase $b$ lags $a$ by $120^\circ$, so for harmonic $h$ its phase lag is $120^\ci
 4. $h_r=\sqrt{\dfrac{X_C}{X_{sc}}}=\sqrt{\dfrac{S_{sc}}{Q_C}}$
 :::
 
-Example: $S_{sc}=500$ MVA and a 20 MVAr capacitor: $h_r=\sqrt{25}=5$. The bank resonates with the fifth harmonic, which a six-pulse drive injects: classic trouble.
+:::answer
+**Reference equation:** parallel-resonance harmonic order $h_r=\sqrt{\dfrac{S_{sc}}{Q_c}}$, where $S_{sc}$ is the short-circuit level at the bus (MVA) and $Q_c$ the capacitor rating (MVAr). Why: the source reactance is $X_s=\dfrac{V^2}{S_{sc}}$ and the capacitor reactance $X_c=\dfrac{V^2}{Q_c}$. At harmonic $h$ the reactor term grows as $hX_s$ and the capacitor term falls as $X_c/h$. They are equal when $hX_s=X_c/h$, so $h^2=\dfrac{X_c}{X_s}=\dfrac{S_{sc}}{Q_c}$.
+
+Data: $S_{sc}=500$ MVA, $Q_c=20$ MVAr.
+
+1. $\dfrac{S_{sc}}{Q_c}=\dfrac{500}{20}=25$.
+2. $h_r=\sqrt{25}=\mathbf5$.
+3. Check: a six-pulse converter injects harmonics $6k\pm1=5,7,11,13,\dots$, so the fifth is injected and the bank resonates with it: amplification, which is the classic trouble ✓.
+:::
 
 ### Tuned filter (derived)
 
@@ -345,7 +363,17 @@ The wind power rises as the **cube** of speed: doubling $v$ gives 8 times the po
 
 Real turbines reach $C_p\approx0.40$–$0.48$. The **tip-speed ratio** $\lambda=\omega_rR/v$ sets the operating $C_p$, so variable-speed turbines vary $\omega_r$ with $v$ to hold the best $\lambda$.
 
-Example: rotor diameter 100 m ($A=7854$ m²), $v=12$ m/s, $\rho=1.225$: $P_0=8.31$ MW; with $C_p=0.45$ the shaft power is $3.74$ MW.
+:::answer
+**Reference equations:** wind power through the rotor disc $P_0=\tfrac12\rho A v^3$ and shaft power $P=C_pP_0$, with $\rho$ the air density (kg/m³), $A=\pi D^2/4$ the swept area (m²), $v$ the wind speed (m/s) and $C_p$ the power coefficient ($\le0.593$, the Betz limit). Why: the kinetic energy per second of a column of air of area $A$ moving at $v$ is $\tfrac12(\rho Av)v^2$.
+
+Data: $D=100$ m, $v=12$ m/s, $\rho=1.225$ kg/m³, $C_p=0.45$.
+
+1. $A=\pi\times\dfrac{100^2}{4}=7854$ m².
+2. $v^3=12^3=1728$.
+3. $P_0=0.5\times1.225\times7854\times1728=8.31\times10^6$ W $=\mathbf{8.31}$ MW.
+4. $P=0.45\times8.31=\mathbf{3.74}$ MW.
+5. Check: $0.45<0.593$ (Betz limit) ✓. Doubling $v$ would give $\times8$ power.
+:::
 
 ### Wind generator types
 
@@ -367,7 +395,16 @@ Example: rotor diameter 100 m ($A=7854$ m²), $v=12$ m/s, $\rho=1.225$: $P_0=8.3
 6. For a slip range of $\pm0.3$ the converter handles at most $0.3P_s$, so it is about 30% of the machine rating: this is the economic reason for choosing a DFIG
 :::
 
-Example: $s=-0.2$, $P_s=1.0$ pu: $P_r=+0.2$ pu, total to grid $1.2$ pu, mechanical input $1.2$ pu.
+:::answer
+**Reference equations** (doubly-fed induction generator): rotor power $P_r=-s\,P_s$ and total power to the grid $P_{grid}=P_s+P_r=(1-s)P_s$, where $P_s$ is the stator power (pu), $s=\dfrac{N_s-N_r}{N_s}$ the slip. Why: the air-gap power is $P_s$; a fraction $s$ of it appears at slip frequency in the rotor, and it flows **out** of the rotor when $s<0$ (above synchronous speed). The mechanical input is the sum of both (losses neglected).
+
+Data: $s=-0.2$, $P_s=1.0$ pu.
+
+1. $P_r=-(-0.2)(1.0)=\mathbf{+0.2}$ pu (flows from the rotor to the grid).
+2. $P_{grid}=1.0+0.2=\mathbf{1.2}$ pu $=(1-s)P_s=1.2\times1.0$.
+3. Mechanical input $=P_{grid}=\mathbf{1.2}$ pu (no losses).
+4. Check: the converter rating is only $|s|P_s=0.2$ pu, which is why a DFIG needs a converter of about 20–30 % of the machine rating ✓.
+:::
 
 ## Solar PV
 
@@ -385,7 +422,17 @@ $$I=I_{ph}-I_0\Big(e^{\frac{V+IR_s}{nV_T}}-1\Big)-\frac{V+IR_s}{R_{sh}}$$
 6. **Maximum power**: $P=VI$, so $\dfrac{dP}{dV}=I+V\dfrac{dI}{dV}=0$, i.e. $\dfrac{dI}{dV}=-\dfrac IV$ at the peak. This is the condition used by the incremental-conductance MPPT
 :::
 
-Example: $I_{ph}=5$ A, $I_0=10^{-9}$ A, $n=1$, 36 cells in series: $V_{oc}=36\times0.0257\ln(5\times10^9)=20.7$ V. Fill factor $\text{FF}=\dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ (typically 0.7–0.8; the curve drawn gives 0.73).
+:::answer
+**Reference equations:** open-circuit voltage of a PV cell $V_{oc}=\dfrac{nkT}{q}\ln\!\left(\dfrac{I_{ph}}{I_0}+1\right)\approx V_T\ln\dfrac{I_{ph}}{I_0}$, where $V_T=\dfrac{kT}{q}=0.0257$ V at 25 °C is the thermal voltage, $n$ the ideality factor, $I_{ph}$ the photocurrent and $I_0$ the diode saturation current. Why: at open circuit the diode current equals the photocurrent, $I_0(e^{V/nV_T}-1)=I_{ph}$, and solving for $V$ gives the log. Series cells add voltage: $V_{oc,module}=N_s V_{oc}$. Fill factor $\text{FF}=\dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ (typically 0.7–0.8; the curve drawn gives 0.73).
+
+Data: $I_{ph}=5$ A, $I_0=10^{-9}$ A, $n=1$, $N_s=36$.
+
+1. $\dfrac{I_{ph}}{I_0}=\dfrac{5}{10^{-9}}=5\times10^9$.
+2. $\ln(5\times10^9)=\ln5+9\ln10=1.609+20.723=22.33$.
+3. One cell: $V_{oc}=0.0257\times22.33=0.574$ V.
+4. Module: $V_{oc}=36\times0.574=\mathbf{20.7}$ V.
+5. Check: a silicon cell gives about 0.5–0.6 V, and 36 in series about 18–21 V ✓.
+:::
 
 **MPPT** (maximum power point tracking): the converter changes the operating voltage until $P$ is maximum. *Perturb and observe*: step the voltage; if $P$ rose, go on in the same direction, otherwise reverse. *Incremental conductance*: compare $dI/dV$ with $-I/V$ and move toward equality (more precise under changing irradiance, but needs more computation). Higher temperature lowers $V_{oc}$ (about $-0.3$ to $-0.4\%$ per kelvin) and so lowers power; irradiance changes $I_{sc}$ almost linearly.
 

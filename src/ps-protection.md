@@ -190,7 +190,16 @@ A distance relay measures $Z=V/I$ at its location. For a fault on a uniform line
 3. $Z_s=\dfrac{V_s}{I_s}=Z_p\cdot\dfrac{K_n}{K_{PT}}$
 :::
 
-Example: a 100 km line, $0.4\ \Omega$/km, $Z_p=40\ \Omega$. Zone 1 at 80%: $32\ \Omega$. With CT 1000/5 ($K_n=200$) and PT 132 kV/110 V ($K_{PT}=1200$): $Z_s=32\times200/1200=5.33\ \Omega$.
+:::answer
+**Reference equations:** line impedance $Z_p=z\,l$ (Ω); zone-1 setting $=0.8Z_p$; relay (secondary) impedance $Z_s=Z_p\dfrac{K_n}{K_{PT}}$, with $K_n=\dfrac{I_p}{I_s}$ the CT ratio and $K_{PT}=\dfrac{V_p}{V_s}$ the PT ratio. Why: $Z=\dfrac VI$; the relay sees $V_s=\dfrac{V_p}{K_{PT}}$ and $I_s=\dfrac{I_p}{K_n}$, so $Z_s=\dfrac{V_p/K_{PT}}{I_p/K_n}=Z_p\dfrac{K_n}{K_{PT}}$.
+
+Data: 100 km, $0.4$ Ω/km, CT $1000/5$, PT $132$ kV$/110$ V.
+
+1. $Z_p=0.4\times100=40$ Ω; zone 1 $=0.8\times40=32$ Ω.
+2. $K_n=\dfrac{1000}5=200$; $K_{PT}=\dfrac{132\,000}{110}=1200$.
+3. $Z_s=32\times\dfrac{200}{1200}=\mathbf{5.33}$ Ω.
+4. Check: $\dfrac{200}{1200}=\dfrac16$, and $\dfrac{32}{6}=5.33$ ✓.
+:::
 
 {{fig:zones|Stepped distance zones of the relay at A.}}
 
@@ -285,7 +294,15 @@ $$|I_1-I_2|>K\frac{|I_1+I_2|}{2}+I_0$$
 4. The faults not seen are those with $p<p_{min}=\dfrac{I_{pk}R_n}{V_{ph}}$. This is the **unprotected fraction** near the neutral
 :::
 
-Example: 11 kV generator, $R_n=10\ \Omega$, primary pick-up 200 A: $p_{min}=\dfrac{200\times10}{6351}=31.5\%$.
+:::answer
+**Reference equation:** for a fault at a fraction $p$ of the winding from the neutral, the earth-fault current is $I=\dfrac{pV_{ph}}{R_n}$ (the fault sees $p$ of the phase EMF; $R_n$ is the neutral earthing resistor). The relay picks up when $I\ge I_{pick}$, so the **unprotected** portion near the neutral is $p_{min}=\dfrac{I_{pick}R_n}{V_{ph}}$.
+
+Data: 11 kV, $R_n=10$ Ω, $I_{pick}=200$ A primary.
+
+1. $V_{ph}=\dfrac{11\,000}{\sqrt3}=6351$ V.
+2. $p_{min}=\dfrac{200\times10}{6351}=0.315=\mathbf{31.5\%}$.
+3. Check: a fault at $p=0.315$ gives $\dfrac{0.315\times6351}{10}=200$ A ✓. The last 31.5 % of the winding from the neutral is unprotected.
+:::
 
 **Static and numerical relays** replace the electromagnetic torque by amplitude or phase comparators, or digitise the signals and compute phasors by DFT. Advantages: low burden, self-checking, many functions in one device, event records, communication.
 
@@ -371,7 +388,16 @@ Two models explain it. **Slepian**: a race between dielectric recovery and recov
 4. Short-time current rating: the rms current the breaker can carry closed for 1 or 3 s without damage
 :::
 
-Example: a 33 kV, 1500 MVA breaker: $I_{sym}=\dfrac{1500}{\sqrt3\times33}=26.2$ kA; making current $=2.55\times26.2=66.9$ kA (peak); short-time rating 26.2 kA for 1 or 3 s.
+:::answer
+**Reference equations:** symmetrical breaking current $I_{sym}=\dfrac{S_{rated}}{\sqrt3\,V_L}$ (A), from $S=\sqrt3V_LI$; making current (first-cycle peak) $\approx2.55\,I_{sym}$ (because the fully offset asymmetrical peak is $\sqrt2\times1.8=2.55$ times the rms value).
+
+Data: 33 kV, 1500 MVA breaker.
+
+1. $I_{sym}=\dfrac{1500\times10^6}{\sqrt3\times33\times10^3}=\dfrac{1500}{57.16}=\mathbf{26.2}$ kA (rms).
+2. Making current $=2.55\times26.2=\mathbf{66.9}$ kA peak.
+3. Short-time rating equals the breaking current, 26.2 kA, for 1 or 3 s.
+4. Check: $\sqrt3\times33\times26.2=1497.6\approx1500$ MVA ✓.
+:::
 
 **Fuse:** acts on its $I^2t$. High-rupturing-capacity (HRC) fuses melt in less than a quarter cycle on heavy faults and limit the current before its first peak (**cut-off current**).
 

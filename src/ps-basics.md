@@ -74,7 +74,18 @@ For the same useful power, current rises as pf falls, and everything that depend
 $$Q_c=P(\tan\phi_1-\tan\phi_2),\qquad C_{ph}=\frac{Q_{c,ph}}{\omega V_{ph}^2}$$
 :::
 
-**Example.** 500 kW from 0.6 to 0.9 lagging: $Q_c=424.5$ kvar. Current falls to $0.6/0.9=67\%$, line loss to $44\%$, and demand from 833 to 556 kVA.
+:::answer
+**Reference equations:** capacitor needed $Q_c=P(\tan\phi_1-\tan\phi_2)$ with $\phi=\cos^{-1}(\text{pf})$; apparent power $S=\dfrac P{\cos\phi}$; line current $I\propto\dfrac1{\cos\phi}$ at fixed $P$ and $V$; line loss $\propto I^2$.
+
+Data: $P=500$ kW, pf from $0.6$ to $0.9$ lagging.
+
+1. $\tan\phi_1=\dfrac{\sqrt{1-0.36}}{0.6}=\dfrac{0.8}{0.6}=1.3333$; $\tan\phi_2=\dfrac{\sqrt{1-0.81}}{0.9}=\dfrac{0.4359}{0.9}=0.4843$.
+2. $Q_c=500(1.3333-0.4843)=\mathbf{424.5}$ kvar.
+3. Current ratio $=\dfrac{0.6}{0.9}=0.667$ (falls to **67 %**).
+4. Loss ratio $=0.667^2=0.444$ (falls to **44 %**).
+5. Demand: $\dfrac{500}{0.6}=833$ kVA falls to $\dfrac{500}{0.9}=556$ kVA.
+6. Check: $S_1\sin\phi_1-S_2\sin\phi_2=833\times0.8-556\times0.4359=666.7-242.3=424.4$ kvar ✓.
+:::
 
 A delta bank needs one third of the capacitance of a star bank, because each capacitor sees line voltage and $Q\propto V^2C$. Its insulation must then withstand line voltage.
 
@@ -153,7 +164,16 @@ $$Z_p=\tfrac12(Z_{ps}+Z_{pt}-Z_{st}),\quad Z_s=\tfrac12(Z_{ps}+Z_{st}-Z_{pt}),\q
 
 **Memory rule:** add the two tests that contain the winding, subtract the one that does not, halve.
 
-**Example.** $Z_{ps}=0.10$, $Z_{pt}=0.14$, $Z_{st}=0.06$ pu gives $Z_p=0.09$, $Z_s=0.01$, $Z_t=0.05$. Check: $Z_p+Z_s=0.10$.
+:::answer
+**Reference equations** (star equivalent of a three-winding transformer, impedances on one base): $Z_p=\dfrac{Z_{ps}+Z_{pt}-Z_{st}}2$, $Z_s=\dfrac{Z_{ps}+Z_{st}-Z_{pt}}2$, $Z_t=\dfrac{Z_{pt}+Z_{st}-Z_{ps}}2$. Why: $Z_{ps}=Z_p+Z_s$, $Z_{pt}=Z_p+Z_t$, $Z_{st}=Z_s+Z_t$ (short-circuit one pair of windings with the third open); solving the three equations gives the formulas.
+
+Data: $Z_{ps}=0.10$, $Z_{pt}=0.14$, $Z_{st}=0.06$ pu.
+
+1. $Z_p=\dfrac{0.10+0.14-0.06}2=\dfrac{0.18}{2}=\mathbf{0.09}$ pu.
+2. $Z_s=\dfrac{0.10+0.06-0.14}2=\dfrac{0.02}2=\mathbf{0.01}$ pu.
+3. $Z_t=\dfrac{0.14+0.06-0.10}2=\dfrac{0.10}2=\mathbf{0.05}$ pu.
+4. Check: $Z_p+Z_s=0.10=Z_{ps}$ ✓, $Z_p+Z_t=0.14=Z_{pt}$ ✓, $Z_s+Z_t=0.06=Z_{st}$ ✓.
+:::
 
 - One branch may come out slightly negative. It is a feature of the equivalent, not a real negative reactance.
 - Change of base first: ratings of the three windings usually differ.
@@ -186,7 +206,16 @@ $$Y_{pp}=\frac{y}{a^2},\quad Y_{qq}=y,\quad Y_{pq}=Y_{qp}=-\frac ya$$
 - In $Y_{bus}$ only the entries for buses p and q change.
 - Tap changing moves **reactive power** and voltage magnitude. A phase-shifting transformer moves real power and makes $Y_{bus}$ unsymmetrical.
 
-**Example.** $y=-j10$, $a=1.05$: series $-j9.52$, shunt at p $+j0.454$, shunt at q $-j0.476$.
+:::answer
+**Reference equations** (off-nominal tap $a$ on the p side, branch admittance $y$): series branch $\dfrac ya$; shunt at p $=y\dfrac{1-a}{a^2}$; shunt at q $=y\dfrac{a-1}{a}$ (derived above).
+
+Data: $y=-j10$, $a=1.05$.
+
+1. Series: $\dfrac{-j10}{1.05}=\mathbf{-j9.524}$.
+2. Shunt at p: $-j10\times\dfrac{1-1.05}{1.05^2}=-j10\times\dfrac{-0.05}{1.1025}=\mathbf{+j0.454}$.
+3. Shunt at q: $-j10\times\dfrac{1.05-1}{1.05}=-j10\times0.04762=\mathbf{-j0.476}$.
+4. Check: the two shunts have opposite signs (one capacitive, one inductive) ✓, and with $a=1$ both are zero ✓.
+:::
 
 ## Load curves and tariff factors
 
@@ -253,7 +282,15 @@ $$P=P_0\left[a_1\left(\frac{V}{V_0}\right)^2+a_2\left(\frac{V}{V_0}\right)+a_3\r
 6. A sum of 0.9 or 1.1 would predict the wrong power at rated voltage
 :::
 
-**Example.** 50% Z, 20% I, 30% P at $V=0.95$ pu: $P/P_0=0.5(0.9025)+0.2(0.95)+0.3=0.941$.
+:::answer
+**Reference equation** (ZIP load): $\dfrac{P}{P_0}=a_Z\left(\dfrac V{V_0}\right)^2+a_I\dfrac V{V_0}+a_P$, with $a_Z+a_I+a_P=1$. Why: constant-impedance power goes as $V^2/Z$, constant-current as $VI$, constant-power does not change.
+
+Data: $a_Z=0.5$, $a_I=0.2$, $a_P=0.3$, $V/V_0=0.95$.
+
+1. $0.95^2=0.9025$.
+2. $\dfrac{P}{P_0}=0.5(0.9025)+0.2(0.95)+0.3=0.4513+0.19+0.3=\mathbf{0.941}$.
+3. Check: the load falls by 5.9 % for a 5 % voltage dip; it lies between pure constant power (0 %) and pure constant impedance (9.75 %) ✓.
+:::
 
 Reactive power has the same form with its own three coefficients.
 

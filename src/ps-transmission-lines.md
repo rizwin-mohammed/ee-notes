@@ -149,12 +149,17 @@ Phase X has $m$ strands, phase Y has $n$ strands.
 $$D_m=\sqrt[mn]{\prod_{i=1}^{m}\prod_{j=1}^{n}D_{ij}},\qquad D_s=\sqrt[m^2]{\prod_{i=1}^{m}\prod_{k=1}^{m}D_{ik}}\ \ (D_{ii}=r'),\qquad L_X=2\times10^{-7}\ln\frac{D_m}{D_s}$$
 :::
 
-**Example.** Each side of a single-phase line has two wires of radius 5 mm, 0.2 m apart vertically; the sides are 5 m apart.
+:::answer
+**Reference equations** (composite conductors): inductance per conductor-side $L_X=2\times10^{-7}\ln\dfrac{D_m}{D_s}$ H/m, where $D_m$ is the geometric mean distance (GMD) between the two sides, $D_m=\left(\prod d_{ij}\right)^{1/(mn)}$ over all $mn$ pairs, and $D_s$ is the geometric mean radius (GMR) of one side: $D_s=\left(\prod d_{ii'}\right)^{1/n^2}$ including each wire's own $r'=0.7788r$. Loop inductance $=2L_X$ (two sides, same size). Why $0.7788$: the internal flux linkage of a solid round wire is equivalent to that of a hollow wire of radius $e^{-1/4}r=0.7788r$.
 
-1. $D_m=(5\times5\times\sqrt{25.04}\times\sqrt{25.04})^{1/4}=5.002$ m
-2. $D_s=\sqrt{0.7788\times0.005\times0.2}=0.0279$ m
-3. $L_X=2\times10^{-7}\ln(5.002/0.0279)=1.038\ \mu$H/m
-4. Loop inductance $=2L_X=2.08$ mH/km
+Data: each side has 2 wires, $r=5$ mm, spacing $0.2$ m; sides $5$ m apart.
+
+1. $D_m=(5\times5\times\sqrt{25.04}\times\sqrt{25.04})^{1/4}=(5\times5.004)^{1/2}=\mathbf{5.002}$ m, since the cross distances are $\sqrt{5^2+0.2^2}=5.004$ m.
+2. $D_s=\sqrt{r'\times d}=\sqrt{0.7788\times0.005\times0.2}=\mathbf{0.0279}$ m (two wires: $n^2=4$ terms, $r'\cdot d\cdot d\cdot r'$ under the fourth root, giving the square root).
+3. $L_X=2\times10^{-7}\ln\dfrac{5.002}{0.0279}=2\times10^{-7}\times5.189=\mathbf{1.038\ \mu H/m}$.
+4. Loop inductance $=2L_X=2.08\ \mu$H/m $=\mathbf{2.08}$ mH/km.
+5. Check: $\ln\dfrac{5.002}{0.0279}=\ln179.3=5.189$ ✓; for a single-wire-per-side line of radius $5$ mm at $5$ m the same formula gives a loop $L=4\times10^{-7}\ln\dfrac{5}{0.00389}=2.86\ \mu$H/m, larger, because two wires per side raise $D_s$ and so lower the inductance ✓.
+:::
 
 ### Double-circuit three-phase line
 
@@ -589,9 +594,15 @@ Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\thet
 6. $(P_r-P_0)^2+(Q_r-Q_0)^2=R^2$: a circle, centre $(P_0,Q_0)$, radius $R$
 :::
 
-**Worked figure:** $A=0.95\angle0.8^\circ$, $B=100\angle75^\circ$ Ω, both ends 220 kV.
-
 {{fig:circlebuild|Receiving-end circle drawn to scale for the example. Each value of δ is one point on it.}}
+
+:::answer
+**Reference equations** (receiving-end power circle): $P_r+jQ_r=\dfrac{|V_s||V_r|}{|B|}\angle(\theta_B-\delta)-\dfrac{|A||V_r|^2}{|B|}\angle(\theta_B-\theta_A)$. The circle centre is the second term's negative, i.e. $(P_0,Q_0)=\left(-\dfrac{|A|V_r^2}{|B|}\cos(\theta_B-\theta_A),\ -\dfrac{|A|V_r^2}{|B|}\sin(\theta_B-\theta_A)\right)$ and the radius is $\dfrac{|V_s||V_r|}{|B|}$. Symbols: $A,B$ are the ABCD constants of the line, $\delta$ the angle between $V_s$ and $V_r$, powers in MVA for voltages in kV and $B$ in Ω.
+
+Data: $A=0.95\angle0.8^\circ$, $B=100\angle75^\circ$ Ω, $V_s=V_r=220$ kV.
+
+1. Radius: $\dfrac{220\times220}{100}=484$ MVA. Centre magnitude $\dfrac{0.95\times220^2}{100}=459.8$ MVA at $74.2^\circ$ (that is $\theta_B-\theta_A=75^\circ-0.8^\circ$), so $P_0=-459.8\cos74.2^\circ=-125.2$ and $Q_0=-459.8\sin74.2^\circ=-442.4$.
+:::
 
 **How to draw it:**
 
@@ -718,7 +729,16 @@ $$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})
 | shunt reactor | rises | falls | falls |
 | shunt capacitor | falls | rises | rises |
 
-**Example, 50 % of each.** Series capacitor: $Z_c'=0.707Z_c$, $\beta'l=0.707\beta l$, SIL $\times1.41$. Shunt reactor: $Z_c'=1.41Z_c$, $\beta'l=0.707\beta l$, SIL $\times0.707$. Shunt capacitor: $Z_c'=0.816Z_c$, $\beta'l=1.22\beta l$, SIL $\times1.22$.
+:::answer
+**Reference equations** (compensation by a fraction $k$): series capacitor cancels a fraction $k$ of $X$: $Z_c'=Z_c\sqrt{1-k}$, $\beta'l=\beta l\sqrt{1-k}$. Shunt reactor compensating a fraction $k$ of $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1-k}}$, $\beta'l=\beta l\sqrt{1-k}$. Shunt capacitor adding $k$ to $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1+k}}$, $\beta'l=\beta l\sqrt{1+k}$. Why: $Z_c=\sqrt{z/y}$ and $\beta=\sqrt{zy}$ (per unit length, lossless), so scaling $z$ or $y$ scales them as shown. $\text{SIL}=\dfrac{V^2}{Z_c}$, so SIL $\propto\dfrac1{Z_c'}$.
+
+Data: $k=0.5$ in each case.
+
+1. **Series capacitor:** $\sqrt{0.5}=0.707$: $Z_c'=\mathbf{0.707}Z_c$, $\beta'l=\mathbf{0.707}\beta l$, SIL $\times\dfrac1{0.707}=\mathbf{1.41}$.
+2. **Shunt reactor:** $Z_c'=\dfrac{Z_c}{0.707}=\mathbf{1.41}Z_c$, $\beta'l=\mathbf{0.707}\beta l$, SIL $\times0.707$.
+3. **Shunt capacitor:** $\sqrt{1.5}=1.2247$: $Z_c'=\dfrac{Z_c}{1.2247}=\mathbf{0.816}Z_c$, $\beta'l=\mathbf{1.22}\beta l$, SIL $\times1.22$.
+4. Check: $Z_c'\,\times\,$SIL factor $=1$ in each case ($0.707\times1.41=1$, $1.41\times0.707=1$, $0.816\times1.22=1$) ✓.
+:::
 
 Series compensation, with $k$ usually 0.25 to 0.7, can resonate with turbine shaft modes (subsynchronous resonance).
 
@@ -753,7 +773,17 @@ The compensator holds the midpoint at the same voltage $V$ as both ends.
 2. Reactive power the line delivers: $Q_r=\dfrac{V_sV_r}{X}\cos\delta-\dfrac{V_r^2}{X}$
 3. Capacitor: $Q_C=Q_{load}-Q_r$
 
-**Example.** $V_s=V_r=1$, $X=0.5$, load 1 pu at 0.8 lag: $\delta=30^\circ$, $Q_r=-0.268$, $Q_{load}=0.75$, so $Q_C=1.02$ pu.
+:::answer
+**Reference equations** (lossless line, $A=\cos\beta l\approx1$, $B=jX$): $P_r=\dfrac{V_sV_r}{X}\sin\delta$ and $Q_r=\dfrac{V_sV_r\cos\delta-V_r^2}{X}$ (reactive power delivered **by the line** at the receiving end). The compensator at the receiving end must supply the difference between the load's $Q$ and what the line delivers: $Q_C=Q_{load}-Q_r$.
+
+Data: $V_s=V_r=1$ pu, $X=0.5$ pu, load $1$ pu at $0.8$ lagging.
+
+1. $\sin\delta=\dfrac{P_rX}{V_sV_r}=\dfrac{1\times0.5}{1}=0.5$, so $\delta=\mathbf{30^\circ}$.
+2. $Q_r=\dfrac{1\times\cos30^\circ-1}{0.5}=\dfrac{0.866-1}{0.5}=\mathbf{-0.268}$ pu (the line delivers negative $Q$, i.e. absorbs it).
+3. Load: $\tan\phi=\dfrac{0.6}{0.8}=0.75$, so $Q_{load}=1\times0.75=\mathbf{0.75}$ pu.
+4. $Q_C=0.75-(-0.268)=\mathbf{1.018}\approx1.02$ pu capacitive.
+5. Check: the vector sum of the line's $-0.268$ and the compensator's $1.018$ is the load's $0.75$ ✓.
+:::
 
 ### Reactor needed to hold voltage on no load
 

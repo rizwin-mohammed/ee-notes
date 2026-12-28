@@ -449,7 +449,15 @@ $$X_0=X_s+2X_m,\quad X_1=X_2=X_s-X_m,\qquad X_s=\frac{X_0+2X_1}3,\quad X_m=\frac
 The sequence matrix is diagonal, so the three networks do not couple.
 :::
 
-Example: $X_s=0.6$, $X_m=0.1$ Ω/km gives $X_1=0.5$, $X_0=0.8$ Ω/km.
+:::answer
+**Reference equations:** $X_1=X_2=X_s-X_m$ and $X_0=X_s+2X_m$ (derived above), where $X_s$ is the self reactance and $X_m$ the mutual reactance between phases (Ω/km).
+
+Data: $X_s=0.6$ Ω/km, $X_m=0.1$ Ω/km.
+
+1. $X_1=0.6-0.1=\mathbf{0.5}$ Ω/km.
+2. $X_0=0.6+2\times0.1=\mathbf{0.8}$ Ω/km.
+3. Check by the inverse relations: $X_s=\dfrac{X_0+2X_1}{3}=\dfrac{0.8+1.0}{3}=0.6$ ✓ and $X_m=\dfrac{X_0-X_1}{3}=\dfrac{0.3}{3}=0.1$ ✓.
+:::
 
 ## Neutral reactor to limit the earth fault <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
 
@@ -465,7 +473,15 @@ A solidly earthed alternator with small $X_0$ gives a **larger** current for a l
 $$X_n=\frac{2X_1-X_2-X_0}{3}\ \ \xrightarrow{X_1=X_2}\ \ X_n=\frac{X_1-X_0}{3}$$
 :::
 
-Example: $X_1=X_2=0.1$, $X_0=0.05$ pu: $X_n=0.0167$ pu.
+:::answer
+**Reference equations:** three-phase fault current $I_{3\phi}=\dfrac{E}{X_1}$; line-to-ground fault current with a neutral reactor $I_{LG}=\dfrac{3E}{X_1+X_2+X_0+3X_n}$ ($E$ the pre-fault phase voltage, $X_1,X_2,X_0$ sequence reactances, $X_n$ the neutral reactance, which appears as $3X_n$ in the zero-sequence network because $3I_0$ flows through it). Setting them equal gives $X_n=\dfrac{2X_1-X_2-X_0}{3}$.
+
+Data: $X_1=X_2=0.1$ pu, $X_0=0.05$ pu.
+
+1. $X_n=\dfrac{2(0.1)-0.1-0.05}{3}=\dfrac{0.05}{3}=\mathbf{0.0167}$ pu.
+2. Check, LG with the reactor: $X_1+X_2+X_0+3X_n=0.1+0.1+0.05+0.05=0.30$, $I_{LG}=\dfrac{3E}{0.30}=\dfrac E{0.1}=I_{3\phi}$ ✓.
+3. Without the reactor: $I_{LG}=\dfrac{3E}{0.25}=12E$ against $I_{3\phi}=10E$: the LG fault would be 20 % larger.
+:::
 
 ## Fault on a loaded system <span class="tag">GATE</span>
 

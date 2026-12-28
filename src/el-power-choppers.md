@@ -94,9 +94,27 @@ All of these are analysed with one idea: in steady state the average voltage acr
 
 In discontinuous conduction the gain depends on the load as well as on $D$, so the output regulation is poor; controllers prefer continuous mode.
 
-**Example.** Buck, $V_s=100$ V, $D=0.4$, $f=10$ kHz, $L=1$ mH, $C=100\ \mu$F, $R=5\ \Omega$. $V_o=40$ V, $I_o=8$ A. $\Delta I=\dfrac{100\times0.4\times0.6}{10^4\times10^{-3}}=2.4$ A, so $I_{max}=9.2$ A and $I_{min}=6.8$ A. $\Delta V_c=\dfrac{2.4}{8\times10^4\times10^{-4}}=0.30$ V. $L_c=\dfrac{0.6\times5}{2\times10^4}=150\ \mu$H $<1$ mH: continuous.
+:::answer
+**Reference equations** (buck converter): $V_o=DV_s$; $I_o=\dfrac{V_o}R$; inductor ripple $\Delta I=\dfrac{V_sD(1-D)}{fL}$; $I_{max,min}=I_o\pm\dfrac{\Delta I}2$; capacitor ripple $\Delta V_c=\dfrac{\Delta I}{8fC}$; boundary inductance $L_c=\dfrac{(1-D)R}{2f}$ (continuous conduction if $L>L_c$). Symbols: $D$ duty ratio, $f$ switching frequency, $L$, $C$ filter elements, $R$ load.
 
-**Example.** Boost, $V_s=12$ V, $D=0.5$: $V_o=24$ V. Buck-boost, $V_s=24$ V, $D=0.4$: $V_o=-\dfrac{0.4}{0.6}\times24=-16$ V.
+Data: $V_s=100$ V, $D=0.4$, $f=10$ kHz, $L=1$ mH, $C=100$ µF, $R=5$ Ω.
+
+1. $V_o=0.4\times100=\mathbf{40}$ V; $I_o=\dfrac{40}5=\mathbf8$ A.
+2. $\Delta I=\dfrac{100\times0.4\times0.6}{10^4\times10^{-3}}=\dfrac{24}{10}=\mathbf{2.4}$ A.
+3. $I_{max}=8+1.2=\mathbf{9.2}$ A and $I_{min}=8-1.2=\mathbf{6.8}$ A.
+4. $\Delta V_c=\dfrac{2.4}{8\times10^4\times10^{-4}}=\dfrac{2.4}{8}=\mathbf{0.30}$ V.
+5. $L_c=\dfrac{0.6\times5}{2\times10^4}=150\ \mu$H, which is below $1$ mH: **continuous conduction** ✓ (also $I_{min}=6.8>0$).
+:::
+
+:::answer
+**Reference equations:** boost $V_o=\dfrac{V_s}{1-D}$; buck-boost $V_o=-\dfrac{D}{1-D}V_s$ (inverting). Why: the average inductor voltage is zero over a period. Boost: $V_sDT+(V_s-V_o)(1-D)T=0$. Buck-boost: $V_sDT+V_o(1-D)T=0$ ($V_o$ negative). Solving gives the formulas.
+
+Data: boost $V_s=12$ V, $D=0.5$; buck-boost $V_s=24$ V, $D=0.4$.
+
+1. Boost: $V_o=\dfrac{12}{1-0.5}=\mathbf{24}$ V.
+2. Buck-boost: $V_o=-\dfrac{0.4}{0.6}\times24=\mathbf{-16}$ V.
+3. Check (boost, volt-seconds): on $12\times0.5=6$ V·T; off $(24-12)\times0.5=6$ V·T, equal and opposite ✓. Buck-boost: on $24\times0.4=9.6$; off $(-16)\times0.6=-9.6$ ✓.
+:::
 
 ## 4. Source inductance and the other classes
 

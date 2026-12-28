@@ -241,7 +241,17 @@ Turn-on as $\alpha_1+\alpha_2\to1$; gate current raises $\alpha_2$.
 4. $R_s\ge V_s/(I_{pk}-V_s/R)$
 :::
 
-Example: 400 V, $R=10$ Ω, $dv/dt=200$ V/µs, $I_{pk}=100$ A: $C_s=0.2$ µF and $R_s=400/60=6.7$ Ω. Loss in $R_s=\tfrac12C_sV_s^2f$.
+:::answer
+**Reference equations:** $C_s=\dfrac{V_s}{R\,(dv/dt)}$, $R_s\ge\dfrac{V_s}{I_{pk}-V_s/R}$ (derived above); energy lost in $R_s$ per switching $=\tfrac12C_sV_s^2$, so power $=\tfrac12C_sV_s^2f$. Symbols: $V_s$ step voltage, $R$ load resistance, $dv/dt$ allowed rate (V/s), $I_{pk}$ allowed SCR turn-on current, $f$ switching frequency.
+
+Data: $V_s=400$ V, $R=10$ Ω, $dv/dt=200$ V/µs $=2\times10^8$ V/s, $I_{pk}=100$ A.
+
+1. $C_s=\dfrac{400}{10\times2\times10^8}=2\times10^{-7}$ F $=\mathbf{0.2}\ \mu$F.
+2. Load current $=\dfrac{400}{10}=40$ A, so the snubber may add $100-40=60$ A.
+3. $R_s\ge\dfrac{400}{60}=\mathbf{6.7}$ Ω.
+4. Loss per switching $=\tfrac12\times0.2\times10^{-6}\times400^2=\mathbf{16}$ mJ, so $P=0.016f$ W (for example 0.8 W at 50 Hz).
+5. Check: peak discharge $\dfrac{400}{6.7}=60$ A plus the load $40$ A $=100$ A $=I_{pk}$ ✓.
+:::
 
 With series inductance $L$: $di/dt_{max}=V_s/L$.
 

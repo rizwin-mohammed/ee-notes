@@ -17,7 +17,16 @@ An inverter produces AC from a DC source. The output amplitude comes from the DC
 6. For the half-bridge replace $V_s$ by $V_s/2$ everywhere.
 :::
 
-**Example.** $V_s=230$ V, $f=50$ Hz: $V_1=207$ V, third harmonic $=\dfrac{207}3=69$ V (150 Hz), fifth $41$ V.
+:::answer
+**Reference equations** (single-phase full-bridge, square wave $\pm V_s$): rms fundamental $V_1=\dfrac{4V_s}{\pi\sqrt2}=0.9V_s$; harmonic $n$ (odd only) $V_n=\dfrac{V_1}{n}$. Why: the Fourier series of a square wave of amplitude $V_s$ is $\dfrac{4V_s}{\pi}\sum\dfrac{\sin n\omega t}{n}$ ($n$ odd).
+
+Data: $V_s=230$ V, $f=50$ Hz.
+
+1. $V_1=\dfrac{4\times230}{\pi\sqrt2}=\dfrac{920}{4.443}=\mathbf{207}$ V.
+2. Third harmonic $=\dfrac{207}{3}=\mathbf{69}$ V at $3\times50=150$ Hz.
+3. Fifth harmonic $=\dfrac{207}{5}=\mathbf{41}$ V at 250 Hz.
+4. Check: the total rms is $V_s=230$ V and $V_1/V_s=0.9$ (90 %) ✓.
+:::
 
 :::derive Load current with an R–L load
 1. The fundamental current is $I_1=\dfrac{V_1}{\sqrt{R^2+(\omega L)^2}}$ at lagging angle $\phi_1=\tan^{-1}(\omega L/R)$. The $n$th harmonic current is $I_n=\dfrac{V_n}{\sqrt{R^2+(n\omega L)^2}}$: the inductor reduces the harmonics by $n$.
@@ -65,7 +74,16 @@ Six switches $S_1\ldots S_6$ in three legs. Each leg's two switches are never on
 | utilisation | better | poorer |
 :::
 
-**Example.** $V_s=400$ V, 180° mode: $V_L=326.6$ V, $V_{ph}=188.6$ V, fundamental line $=0.78\times400=312$ V.
+:::answer
+**Reference equations** (3-φ bridge, 180° conduction, supply $V_s$): rms line voltage $V_L=\sqrt{\dfrac23}\,V_s=0.8165V_s$; phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}=\dfrac{\sqrt2}{3}V_s=0.4714V_s$; fundamental rms line voltage $V_{L1}=\dfrac{\sqrt6}{\pi}V_s=0.78V_s$. Why: each phase voltage is a six-step waveform whose rms is $V_s\sqrt{\dfrac29}$, and the Fourier fundamental has amplitude $\dfrac{2}{\pi}V_s$ (phase) $\to\dfrac{2\sqrt3}{\pi}V_s$ peak (line).
+
+Data: $V_s=400$ V.
+
+1. $V_L=0.8165\times400=\mathbf{326.6}$ V.
+2. $V_{ph}=\dfrac{326.6}{\sqrt3}=\mathbf{188.6}$ V.
+3. $V_{L1}=0.78\times400=\mathbf{312}$ V.
+4. Check: $\dfrac{312}{326.6}=0.955$, so the fundamental is $95.5\%$ of the total rms, the rest being the $6k\pm1$ harmonics ✓.
+:::
 
 ## 4. PWM inverters
 

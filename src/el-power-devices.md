@@ -67,7 +67,15 @@ Special cases: if $v=V$ is constant, $P_{av}=V\,I_{av}$; if $i=I$ is constant, $
 Switching loss $\propto f\,(t_{on}+t_{off})$. Doubling the switching frequency doubles it. A device with short transitions (MOSFET) can switch fast; a slow one (thyristor, GTO) must switch at low frequency.
 :::
 
-**Example.** $V=400$ V, $I=20$ A, $t_{on}=t_{off}=1\ \mu$s, $f=20$ kHz. $E_{on}=E_{off}=\dfrac{400\times20\times10^{-6}}{6}=1.33$ mJ. Peak power $=400\times20/4=2$ kW (for 0.5 µs only). $P_{sw}=20\,000\times(1.33+1.33)\text{ mJ}=53.3$ W.
+:::answer
+**Reference equations** (linear voltage and current overlap): energy per transition $E=\dfrac{V\,I\,t}{6}$; peak instantaneous power $\dfrac{VI}4$ at the mid-point of the transition; switching power $P_{sw}=f\,(E_{on}+E_{off})$. Why: with $v$ falling and $i$ rising linearly, $p=VI\,\tau(1-\tau)$ with $\tau=t/t_{on}$ whose peak is $VI/4$ and whose integral is $VIt_{on}/6$.
+
+Data: $V=400$ V, $I=20$ A, $t_{on}=t_{off}=1$ µs, $f=20$ kHz.
+
+1. $E_{on}=E_{off}=\dfrac{400\times20\times10^{-6}}{6}=1.33\times10^{-3}$ J $=\mathbf{1.33}$ mJ.
+2. Peak power $=\dfrac{400\times20}{4}=\mathbf{2}$ kW (for about 0.5 µs only).
+3. $P_{sw}=20\,000\times(1.33+1.33)\times10^{-3}=\mathbf{53.3}$ W.
+:::
 
 ## 3. Power diode
 
@@ -94,7 +102,15 @@ When the current is forced to fall through zero, the stored charge keeps the dio
 6. For a fast, snappy diode ($S\ll1$) this is the usual form $t_{rr}=\sqrt{2Q_{rr}/(di/dt)}$ and $I_{RM}=\sqrt{2Q_{rr}\,di/dt}$.
 :::
 
-**Example.** $Q_{rr}=12\ \mu$C, $di/dt=50$ A/µs, snappy: $t_{rr}=\sqrt{2\times12\times10^{-6}/(5\times10^{7})}=0.69\ \mu$s, $I_{RM}=0.69\times10^{-6}\times5\times10^7=34.6$ A.
+:::answer
+**Reference equations** (snappy recovery): $Q_{rr}=\tfrac12I_{RM}t_{rr}$ and $I_{RM}=\dfrac{di}{dt}\,t_{rr}$ (the current falls at the rate $di/dt$ for the whole $t_{rr}$), so $t_{rr}=\sqrt{\dfrac{2Q_{rr}}{di/dt}}$ and $I_{RM}=\sqrt{2Q_{rr}\dfrac{di}{dt}}$.
+
+Data: $Q_{rr}=12$ µC, $\dfrac{di}{dt}=50$ A/µs $=5\times10^7$ A/s.
+
+1. $t_{rr}=\sqrt{\dfrac{2\times12\times10^{-6}}{5\times10^7}}=\sqrt{4.8\times10^{-13}}=\mathbf{0.69}\ \mu$s.
+2. $I_{RM}=5\times10^7\times0.69\times10^{-6}=\mathbf{34.6}$ A.
+3. Check: $\tfrac12\times34.6\times0.69\times10^{-6}=11.9\ \mu$C $\approx12$ µC ✓.
+:::
 
 | Diode type | Recovery | Use |
 |---|---|---|
@@ -172,7 +188,16 @@ Forward voltage above $V_{BO}$ (destructive, not used), **gate current** (normal
 4. For a purely inductive load ($R\to0$): $t=\dfrac{LI_L}V$.
 :::
 
-**Example.** $V=100$ V, $R=50\ \Omega$, $L=0.5$ H, $I_L=40$ mA: $\tau=10$ ms, $t=-10\ \text{ms}\times\ln(1-0.02)=0.20$ ms. If the pulse is shorter than this, connect a resistor in parallel with the load (it carries the extra current to reach $I_L$ sooner).
+:::answer
+**Reference equations:** current in an $R$–$L$ load after a step: $i(t)=\dfrac VR\left(1-e^{-t/\tau}\right)$ with $\tau=\dfrac LR$; the SCR latches only if the anode current reaches the latching current $I_L$ before the gate pulse ends, so the minimum pulse width is $t=-\tau\ln\left(1-\dfrac{I_LR}V\right)$.
+
+Data: $V=100$ V, $R=50$ Ω, $L=0.5$ H, $I_L=40$ mA.
+
+1. $\tau=\dfrac{0.5}{50}=10$ ms; final current $\dfrac{100}{50}=2$ A.
+2. $\dfrac{I_L}{2}=\dfrac{0.04}{2}=0.02$, so $1-e^{-t/\tau}=0.02$.
+3. $t=-10\text{ ms}\times\ln(1-0.02)=10\times0.0202=\mathbf{0.20}$ ms.
+4. If the pulse is shorter than this, connect a resistor in parallel with the load (it carries the extra current to reach $I_L$ sooner).
+:::
 
 ### Switching times
 
@@ -205,7 +230,15 @@ Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve 
 3. Power in the gate during the pulse: $V_gI_g$. For pulses shorter than about 100 µs, $V_gI_g\le P_{g(max)}$ (peak). For longer pulses, the average power must stay within $P_{g(av)}$: $P_{g(max)}\,T_1\le P_{g(av)}\,T$, with $T_1$ the pulse width and $T$ the period. The ratio $T_1/(T-T_1)$ is the mark-to-space ratio.
 :::
 
-**Example.** $E_s=12$ V, operating point $V_g=0.8$ V, $I_g=40$ mA: $R_s=\dfrac{12-0.8}{0.04}=280\ \Omega$; gate power $=0.8\times0.04=32$ mW.
+:::answer
+**Reference equations:** gate source resistance $R_s=\dfrac{E_s-V_g}{I_g}$ (Ohm's law across the series resistor at the operating point $(V_g,I_g)$); gate power $P_g=V_gI_g$.
+
+Data: $E_s=12$ V, operating point $V_g=0.8$ V, $I_g=40$ mA.
+
+1. $R_s=\dfrac{12-0.8}{0.04}=\dfrac{11.2}{0.04}=\mathbf{280}$ Ω.
+2. $P_g=0.8\times0.04=\mathbf{32}$ mW.
+3. Check: the source supplies $12\times0.04=480$ mW, of which $448$ mW is lost in $R_s$ and $32$ mW goes to the gate ✓.
+:::
 
 ### Current ratings
 - **RMS rating:** given by the manufacturer. It limits heating and does not depend on the waveform shape.
@@ -220,7 +253,16 @@ Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve 
 4. $FF=\dfrac{I_{rms}}{I_{av}}$. For $\theta_c=\pi$ (half wave): $I_{rms}=I_m/2$, $I_{av}=I_m/\pi$, $FF=\pi/2=1.57$.
 :::
 
-**Example.** SCR rms rating 35 A. Half-wave (180°): $I_{av}=35/1.57=22.3$ A. Conduction angle 120°: $FF=1.88$, $I_{av}=35/1.88=18.6$ A. More conduction angle (or a more inductive load, which flattens the current) gives a larger average rating.
+:::answer
+**Reference equations:** the rms rating fixes the usable average current: $I_{av}=\dfrac{I_{rms}}{FF}$, with form factor $FF=\dfrac{I_{rms}}{I_{av}}$ of the actual current waveform. For a sinusoidal pulse of peak $I_m$ between $\theta_1$ and $\theta_2$: $I_{av}=\dfrac{I_m}{2\pi}(\cos\theta_1-\cos\theta_2)$ and $I_{rms}^2=\dfrac{I_m^2}{2\pi}\left[\dfrac{\theta_2-\theta_1}2-\dfrac{\sin2\theta_2-\sin2\theta_1}4\right]$.
+
+Data: SCR rating $I_{rms}=35$ A.
+
+1. **Half-wave, $180^\circ$ ($0$ to $\pi$):** $I_{av}=\dfrac{I_m}{\pi}$, $I_{rms}=\dfrac{I_m}2$, so $FF=\dfrac\pi2=1.57$ and $I_{av}=\dfrac{35}{1.57}=\mathbf{22.3}$ A.
+2. **Conduction angle $120^\circ$ (firing at $60^\circ$, so $60^\circ$ to $180^\circ$):** $I_{av}=\dfrac{I_m}{2\pi}(0.5+1)=0.2387I_m$; $I_{rms}^2=\dfrac{I_m^2}{2\pi}[1.0472+0.2165]=0.2011I_m^2$, so $I_{rms}=0.4485I_m$ and $FF=\dfrac{0.4485}{0.2387}=1.88$.
+3. $I_{av}=\dfrac{35}{1.88}=\mathbf{18.6}$ A.
+4. A larger conduction angle (or a more inductive load, which flattens the current) lowers $FF$ and gives a larger average rating.
+:::
 
 **Surge rating.** The one-cycle surge rating $I_{s1}$ applies to the fault ride-through. For $n$ cycles: $I_{sn}=I_{s1}/\sqrt n$ (equal $I^2t$). For a surge lasting $1/n$ of a cycle: $I_{s(1/n)}=\sqrt n\,I_{s1}$.
 
@@ -242,7 +284,17 @@ Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve 
 5. The loop $L$, $R_s$, $C_s$ is a series R–L–C circuit with characteristic equation $s^2+\dfrac{R_s}{L}s+\dfrac1{LC_s}=0$. Critical damping (no oscillation or overshoot) needs $\left(\dfrac{R_s}{L}\right)^2=\dfrac4{LC_s}$, i.e. $R_s=2\sqrt{\dfrac L{C_s}}$.
 :::
 
-**Example.** Supply 230 V rms ($V_m=325$ V), load 10 Ω, $(dv/dt)_{max}=50$ V/µs, $(di/dt)_{rated}=50$ A/µs. $C_s=\dfrac{325}{10\times5\times10^7}=0.65\ \mu$F. $L=\dfrac{325}{5\times10^7}=6.5\ \mu$H. $R_s=2\sqrt{6.5\times10^{-6}/0.65\times10^{-6}}=6.3\ \Omega$. Peak discharge current $=325/6.3=51$ A.
+:::answer
+**Reference equations** (SCR protection): $C_s=\dfrac{V_m}{R\,(dv/dt)}$; $L=\dfrac{V_m}{(di/dt)}$; damping $R_s=2\zeta\sqrt{\dfrac{L}{C_s}}$ with $\zeta=1$ (critical); peak discharge current $\dfrac{V_m}{R_s}$. Why: the snubber capacitor must charge no faster than $dv/dt$ through the load $R$; the series inductor limits $di/dt$ at turn-on; $R_s$ damps the $L$–$C_s$ resonance.
+
+Data: $230$ V rms so $V_m=\sqrt2\times230=325$ V; $R=10$ Ω; $(dv/dt)_{max}=50$ V/µs $=5\times10^7$ V/s; $(di/dt)_{rated}=50$ A/µs $=5\times10^7$ A/s.
+
+1. $C_s=\dfrac{325}{10\times5\times10^7}=6.5\times10^{-7}$ F $=\mathbf{0.65}\ \mu$F.
+2. $L=\dfrac{325}{5\times10^7}=6.5\times10^{-6}$ H $=\mathbf{6.5}\ \mu$H.
+3. $R_s=2\sqrt{\dfrac{6.5\times10^{-6}}{0.65\times10^{-6}}}=2\sqrt{10}=\mathbf{6.3}$ Ω.
+4. Peak discharge current $=\dfrac{325}{6.3}=\mathbf{51}$ A.
+5. Check: $\dfrac{V_m}{R}=32.5$ A is the load's own peak, so the snubber adds $51$ A for a very short time ✓.
+:::
 
 - **Over-voltage:** a **varistor** (voltage-dependent resistor) across the supply clamps surges: its resistance falls steeply as the voltage rises. R–C snubbers also absorb transients.
 - **Over-current:** fast-acting current-limiting fuses and circuit breakers; an electronic **crowbar** (a thyristor that shorts the supply and blows the fuse) for fast protection.
@@ -259,7 +311,17 @@ Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve 
 4. So $P=\dfrac{T_j-T_a}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$, and the rating is limited by $T_{j(max)}$.
 :::
 
-**Example.** $T_j=125$ °C, $T_a=40$ °C, $\theta_{jc}=0.5$, $\theta_{cs}=0.2$, $\theta_{sa}=1.3$ °C/W: $P=\dfrac{85}{2.0}=42.5$ W. Case: $125-42.5\times0.5=103.75$ °C; sink: $103.75-42.5\times0.2=95.25$ °C; and $95.25-42.5\times1.3=40$ °C ✓.
+:::answer
+**Reference equations** (thermal circuit, steady state): $P=\dfrac{T_j-T_a}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$, and each node temperature falls by $P\theta$ across each thermal resistance. Analogy: $P\leftrightarrow I$, $\Delta T\leftrightarrow V$, $\theta$ (°C/W) $\leftrightarrow R$.
+
+Data: $T_j=125$ °C, $T_a=40$ °C, $\theta_{jc}=0.5$, $\theta_{cs}=0.2$, $\theta_{sa}=1.3$ °C/W.
+
+1. $\theta_{total}=0.5+0.2+1.3=2.0$ °C/W.
+2. $P=\dfrac{125-40}{2.0}=\mathbf{42.5}$ W.
+3. Case: $T_c=125-42.5\times0.5=\mathbf{103.75}$ °C.
+4. Sink: $T_s=103.75-42.5\times0.2=\mathbf{95.25}$ °C.
+5. Ambient check: $95.25-42.5\times1.3=40.0$ °C ✓.
+:::
 
 The $di/dt$ rating is improved by a **centre-gate** structure or by **interdigitated** gate and cathode (the turn-on spreads faster); the $dv/dt$ rating by a **shorted-cathode** structure.
 
@@ -286,7 +348,17 @@ SCRs are put in **series** to block a higher voltage and in **parallel** to carr
 
 **String efficiency** $=\dfrac{V_s}{nV_{bm}}$ (or the same ratio for current in parallel strings); the **derating factor** is $DRF=1-\text{string efficiency}$. If the computed $n$ is fractional, round up (for example 6.25 → 7).
 
-**Example.** $V_s=3$ kV, $V_{bm}=1$ kV per device, $n=4$, $\Delta I_b=10$ mA, $\Delta Q=20\ \mu$C. $R=\dfrac{4000-3000}{3\times0.01}=33.3\ \text{k}\Omega$. $C=\dfrac{3\times20\times10^{-6}}{1000}=60$ nF. String efficiency $=3000/4000=75\,\%$, $DRF=0.25$.
+:::answer
+**Reference equations** (series-connected devices): equalising resistor $R=\dfrac{nV_{bm}-V_s}{(n-1)\Delta I_b}$; equalising capacitor $C=\dfrac{(n-1)\Delta Q}{nV_{bm}-V_s}$; string efficiency $\eta=\dfrac{V_s}{nV_{bm}}$; derating factor $DRF=1-\eta$. Symbols: $V_s$ string voltage, $V_{bm}$ rating of each device, $n$ number in series, $\Delta I_b$ spread in leakage currents, $\Delta Q$ spread in recovered charge.
+
+Data: $V_s=3$ kV, $V_{bm}=1$ kV, $n=4$, $\Delta I_b=10$ mA, $\Delta Q=20$ µC.
+
+1. $nV_{bm}-V_s=4000-3000=1000$ V.
+2. $R=\dfrac{1000}{3\times0.01}=\mathbf{33.3}$ kΩ.
+3. $C=\dfrac{3\times20\times10^{-6}}{1000}=\mathbf{60}$ nF.
+4. $\eta=\dfrac{3000}{4000}=\mathbf{75\,\%}$ and $DRF=1-0.75=\mathbf{0.25}$.
+5. Check: the voltage margin $1000$ V is shared by the 4 devices as $250$ V each ✓.
+:::
 
 ## 6. Other members of the thyristor family
 
@@ -327,7 +399,16 @@ GTO turn-off time: $t_{off}=t_s+t_f+t_t$. During $t_s$ the excess charge is remo
 5. For reliable operation $R$ must be small enough for the emitter to reach $V_P$ ($I_E=\dfrac{V_{BB}-V_P}{R}\ge I_P$, so $R\le\dfrac{V_{BB}-V_P}{I_P}$) and large enough for it to switch off again at the valley point ($R\ge\dfrac{V_{BB}-V_V}{I_V}$).
 :::
 
-**Example.** $\eta=0.6$, $R=10$ kΩ, $C=0.1\ \mu$F: $T=10^{-3}\ln2.5=0.92$ ms, $f=1.09$ kHz.
+:::answer
+**Reference equations** (UJT relaxation oscillator): period $T=RC\ln\dfrac1{1-\eta}$ and $f=\dfrac1T$, where $\eta$ is the intrinsic stand-off ratio. Why: the capacitor charges from $0$ towards $V_{BB}$ and the UJT fires when $v_C=\eta V_{BB}$: $\eta V_{BB}=V_{BB}(1-e^{-T/RC})$.
+
+Data: $\eta=0.6$, $R=10$ kΩ, $C=0.1$ µF.
+
+1. $RC=10^4\times10^{-7}=10^{-3}$ s.
+2. $\ln\dfrac1{1-0.6}=\ln2.5=0.916$.
+3. $T=10^{-3}\times0.916=\mathbf{0.92}$ ms.
+4. $f=\dfrac1{0.916\times10^{-3}}=\mathbf{1.09}$ kHz.
+:::
 
 ## 8. Practice
 

@@ -33,7 +33,16 @@ A machine with $P$ poles at $N$ rpm gives $\dfrac P2$ cycles per revolution and 
 3. With $T_{ph}$ turns per phase in series and the winding factors: $E_{ph}=4.44\,f\,\Phi\,T_{ph}\,K_cK_d$.
 :::
 
-**Example.** Coil span $150^\circ$: $\gamma=30^\circ$, $K_c=\cos15^\circ=0.966$. $m=3$ slots/pole/phase, slot angle $20^\circ$: $K_d=\dfrac{\sin30^\circ}{3\sin10^\circ}=0.960$. The winding factor is $0.966\times0.960=0.927$.
+:::answer
+**Reference equations:** pitch factor $K_c=\cos\dfrac\gamma2$ with $\gamma=180^\circ-$ coil span (electrical degrees), the short-pitch angle. Distribution factor $K_d=\dfrac{\sin(m\alpha/2)}{m\sin(\alpha/2)}$, with $m$ slots per pole per phase and slot angle $\alpha=\dfrac{180^\circ}{\text{slots per pole}}$. Winding factor $K_w=K_cK_d$ (the EMF is reduced by this factor compared with a full-pitch concentrated winding). Why: $K_c$ is the vector sum of two coil-side EMFs displaced by $\gamma$ divided by their arithmetic sum, $K_d$ the same for $m$ coils displaced by $\alpha$.
+
+Data: coil span $150^\circ$, $m=3$, $\alpha=20^\circ$ (so 9 slots per pole).
+
+1. $\gamma=180^\circ-150^\circ=30^\circ$, so $K_c=\cos15^\circ=\mathbf{0.966}$.
+2. $K_d=\dfrac{\sin(3\times20^\circ/2)}{3\sin(20^\circ/2)}=\dfrac{\sin30^\circ}{3\sin10^\circ}=\dfrac{0.5}{3\times0.17365}=\mathbf{0.960}$.
+3. $K_w=0.966\times0.960=\mathbf{0.927}$.
+4. Check: $K_w<1$ always; here the EMF is $92.7\%$ of the ideal full-pitch concentrated winding ✓.
+:::
 
 ## 3. Armature reaction
 
@@ -61,7 +70,17 @@ For a motor the effects at lagging and leading are reversed (lagging current is 
 5. Voltage regulation: $\%\text{VR}=\dfrac{E_f-V}{V}\times100$ (taking the rated terminal voltage $V$ at full load, $E_f$ is the no-load voltage when the excitation is not changed).
 :::
 
-**Example.** Per unit: $V=1$, $I_a=1$ at 0.8 lagging, $X_s=1.2$, $R_a=0$. $E_f=|1+j1.2(0.8-j0.6)|=|1.72+j0.96|=1.97$. VR $=97\,\%$; $\delta=\tan^{-1}\dfrac{0.96}{1.72}=29.2^\circ$. At 0.8 leading: $E_f=|0.28+j0.96|=1.00$: **zero regulation**; leading loads can give negative regulation (the Ferranti-type rise).
+:::answer
+**Reference equations** (cylindrical-rotor alternator, per unit): $\overline E_f=\overline V+(R_a+jX_s)\overline I_a$; voltage regulation $VR=\dfrac{E_f-V}{V}$ (the rise in terminal voltage when the load is thrown off with excitation unchanged); load angle $\delta=\arg\overline E_f$. For a lagging load $\overline I_a=I(\cos\phi-j\sin\phi)$, for a leading load $\overline I_a=I(\cos\phi+j\sin\phi)$.
+
+Data: $V=1$, $I_a=1$ at $0.8$ lagging, $X_s=1.2$, $R_a=0$.
+
+1. $\overline I_a=0.8-j0.6$; $jX_s\overline I_a=j1.2(0.8-j0.6)=j0.96+0.72$.
+2. $\overline E_f=1+0.72+j0.96=1.72+j0.96$; $|E_f|=\sqrt{2.958+0.922}=\mathbf{1.97}$.
+3. $VR=\dfrac{1.97-1}{1}=\mathbf{97\,\%}$; $\delta=\tan^{-1}\dfrac{0.96}{1.72}=\mathbf{29.2^\circ}$.
+4. At $0.8$ **leading**: $\overline I_a=0.8+j0.6$, $jX_s\overline I_a=j0.96-0.72$, $\overline E_f=0.28+j0.96$, $|E_f|=\sqrt{0.0784+0.9216}=\mathbf{1.00}$: **zero regulation**.
+5. Leading loads can give negative regulation (the Ferranti-type rise): for a leading pf below $0.8$, $E_f<V$.
+:::
 
 Regulation methods: EMF (synchronous impedance, pessimistic), MMF (Rothert, optimistic), ZPF (Potier, most accurate; separates $X_l$), ASA (a corrected EMF method). Order of the computed regulation: EMF $>$ ASA $>$ ZPF $>$ MMF. **Short-circuit ratio** $=\dfrac{I_f\text{ for rated }V\text{ (OC)}}{I_f\text{ for rated }I\text{ (SC)}}=\dfrac1{X_s(\text{pu, saturated})}$: a low SCR (high $X_s$) means a cheaper machine with poor regulation and poor stability; a high SCR means a larger air gap.
 
@@ -86,7 +105,17 @@ Regulation methods: EMF (synchronous impedance, pessimistic), MMF (Rothert, opti
 6. The second term is the **reluctance power**; it exists even with $E_f=0$ (a reluctance motor). $P_{max}$ occurs at $\delta<90^\circ$.
 :::
 
-**Example.** $X_d=1$, $X_q=0.6$, $V=1$, $I_a=1$ at 0.8 lagging (generator): $\overline E_q=\overline V+jX_q\overline I=1.36+j0.48$ (magnitude 1.442) gives $\delta=19.4^\circ$, $I_d=0.832$, $E_f=|E_q|+(X_d-X_q)I_d=1.442+0.333=1.775$.
+:::answer
+**Reference equations** (salient-pole generator, per unit): $\overline E_q=\overline V+jX_q\overline I_a$ gives the quadrature axis and the angle $\delta$ (the phase of $E_q$); $I_d=I_a\sin(\delta+\phi)$; $E_f=|E_q|+(X_d-X_q)I_d$. Symbols: $X_d$, $X_q$ direct- and quadrature-axis reactances, $\phi$ the pf angle (lagging), $E_f$ the excitation EMF. Why: only the direct-axis current component produces the extra reaction voltage $(X_d-X_q)I_d$ along $E_q$.
+
+Data: $X_d=1$, $X_q=0.6$, $V=1$, $I_a=1$ at 0.8 lagging ($\overline I_a=0.8-j0.6$).
+
+1. $\overline E_q=1+j0.6(0.8-j0.6)=1+0.36+j0.48=\mathbf{1.36+j0.48}$; $|E_q|=\sqrt{1.8496+0.2304}=\mathbf{1.442}$.
+2. $\delta=\tan^{-1}\dfrac{0.48}{1.36}=\mathbf{19.4^\circ}$.
+3. $\delta+\phi=19.4^\circ+36.87^\circ=56.3^\circ$, so $I_d=\sin56.3^\circ=\mathbf{0.832}$.
+4. $E_f=1.442+(1-0.6)(0.832)=1.442+0.333=\mathbf{1.775}$ pu.
+5. Check: a round-rotor machine with $X_s=X_d=1$ would need $|1+j1(0.8-j0.6)|=|1.6+j0.8|=1.79$, close to $1.775$: the two models give the same order of excitation, the salient-pole value being slightly lower because $X_q<X_d$ ✓.
+:::
 
 ## 6. Synchronising power and stability
 

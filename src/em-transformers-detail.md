@@ -69,7 +69,17 @@ Real windings have resistance ($R_1,R_2$), real flux leaks ($X_1,X_2$ represent 
 2. Zero: $R_{pu}\cos\phi=X_{pu}\sin\phi$ with the leading sign: $\tan\phi=\dfrac{R_{pu}}{X_{pu}}$, i.e. $\cos\phi=\dfrac{X_{pu}}{Z_{pu}}$ (leading).
 :::
 
-**Example.** $R_{pu}=0.012$, $X_{pu}=0.05$: $Z_{pu}=0.0514$. At 0.8 pf lagging: VR $=0.012(0.8)+0.05(0.6)=3.96\,\%$. Zero VR at $\cos\phi=0.0500/0.0514=0.972$ leading. Maximum VR $=5.14\,\%$ at $\cos\phi=0.233$ lagging.
+:::answer
+**Reference equations:** approximate voltage regulation $VR\approx R_{pu}\cos\phi\pm X_{pu}\sin\phi$ ($+$ lagging, $-$ leading), with $Z_{pu}=\sqrt{R_{pu}^2+X_{pu}^2}$. It is zero when $R\cos\phi=X\sin\phi$, i.e. $\tan\phi=\dfrac RX$ (leading), and maximum, $VR_{max}=Z_{pu}$, when $\tan\phi=\dfrac XR$ (lagging, $\cos\phi=\dfrac{R}{Z}$). Why: $\dfrac{d}{d\phi}(R\cos\phi+X\sin\phi)=0$ gives $\tan\phi=\dfrac XR$, and the maximum value is $\sqrt{R^2+X^2}$.
+
+Data: $R_{pu}=0.012$, $X_{pu}=0.05$.
+
+1. $Z_{pu}=\sqrt{0.012^2+0.05^2}=\sqrt{0.002644}=\mathbf{0.0514}$.
+2. At $0.8$ lagging ($\sin\phi=0.6$): $VR=0.012(0.8)+0.05(0.6)=0.0096+0.03=\mathbf{3.96\,\%}$.
+3. Zero VR (leading): $\cos\phi=\dfrac XZ=\dfrac{0.0500}{0.0514}=\mathbf{0.972}$ leading.
+4. Maximum VR $=Z_{pu}=\mathbf{5.14\,\%}$ at $\cos\phi=\dfrac RZ=\dfrac{0.012}{0.0514}=\mathbf{0.233}$ lagging.
+5. Check: at $\cos\phi=0.233$, $\sin\phi=0.972$: $0.012(0.233)+0.05(0.972)=0.0028+0.0486=0.0514$ ✓.
+:::
 
 ## 6. Efficiency
 
@@ -85,7 +95,16 @@ Real windings have resistance ($R_1,R_2$), real flux leaks ($X_1,X_2$ represent 
 
 **All-day efficiency** $=\dfrac{\text{energy out in 24 h}}{\text{energy in in 24 h}}$. Distribution transformers are on all day (iron loss for 24 h) but loaded only part of the day, so they are designed with a low $P_i$ (maximum efficiency at about half load) rather than for the best ordinary efficiency.
 
-**Example.** 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW: $x=\sqrt{1/1.5}=0.816$, i.e. 81.6 kVA. At unity pf: $\eta_{max}=\dfrac{81.65}{81.65+2}=97.6\,\%$.
+:::answer
+**Reference equations:** maximum efficiency when variable (copper) loss equals constant (iron) loss: $x^2P_{cu}=P_i$, so the load fraction is $x=\sqrt{\dfrac{P_i}{P_{cu}}}$ ($P_{cu}$ = full-load copper loss, $P_i$ = iron loss). Then $\eta_{max}=\dfrac{xS\cos\phi}{xS\cos\phi+2P_i}$, because at that point total loss $=2P_i$.
+
+Data: 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW (full load), unity pf.
+
+1. $x=\sqrt{\dfrac1{1.5}}=\mathbf{0.816}$, i.e. $0.816\times100=\mathbf{81.6}$ kVA.
+2. Output at unity pf $=81.65$ kW; losses $=P_i+x^2P_{cu}=1+0.667\times1.5=2$ kW.
+3. $\eta_{max}=\dfrac{81.65}{81.65+2}=\mathbf{97.6\,\%}$.
+4. Check: at full load, $\eta=\dfrac{100}{100+1+1.5}=97.56\%$, slightly lower ✓.
+:::
 
 ## 7. Autotransformer
 
@@ -101,7 +120,16 @@ Real windings have resistance ($R_1,R_2$), real flux leaks ($X_1,X_2$ represent 
 7. Per-unit impedance, losses and regulation as an autotransformer are $\left(1-\dfrac1a\right)$ times those of the two-winding transformer, so the **fault current is larger** by $\dfrac a{a-1}$ and the efficiency is better.
 :::
 
-**Example.** A 10 kVA, 220/110 V two-winding transformer connected as a 330/220 V step-down auto: $a=1.5$, $S_{auto}=\dfrac{1.5}{0.5}\times10=30$ kVA; conductive $20$ kVA, inductive $10$ kVA. The saving is greatest when $a$ is near 1 and none at all at $a=\infty$ (large ratios).
+:::answer
+**Reference equations:** autotransformer ratio $a=\dfrac{V_{high}}{V_{low}}$; apparent power transferred $S_{auto}=\dfrac{a}{a-1}S_{tw}$, where $S_{tw}$ is the rating of the two-winding unit; conductively transferred part $S_{cond}=S_{auto}-S_{tw}=\dfrac{S_{auto}}a$; inductively (transformer-action) transferred part $=S_{tw}$. Why: the series winding carries the rated current at $\dfrac{V_h-V_l}{}$ volts, $S_{tw}=(V_h-V_l)I_h$, while $S_{auto}=V_hI_h$, so $\dfrac{S_{auto}}{S_{tw}}=\dfrac{V_h}{V_h-V_l}=\dfrac a{a-1}$.
+
+Data: 10 kVA, 220/110 V two-winding unit connected as a 330/220 V step-down auto.
+
+1. $a=\dfrac{330}{220}=\mathbf{1.5}$ (series winding $=110$ V, common winding $=220$ V).
+2. $S_{auto}=\dfrac{1.5}{0.5}\times10=\mathbf{30}$ kVA.
+3. Inductive $=10$ kVA; conductive $=30-10=\mathbf{20}$ kVA.
+4. Check: $S_{cond}=\dfrac{S_{auto}}{a}=\dfrac{30}{1.5}=20$ ✓. The saving is greatest when $a$ is near 1 and falls as $a$ grows (conductive fraction $1/a$), so large ratios gain little.
+:::
 
 ## 8. Multi-winding transformer and the coupled circuit
 
@@ -172,7 +200,17 @@ Saturation makes the magnetising current non-sinusoidal for a sinusoidal flux. I
 4. The unit with the smaller $Z_{pu}$ reaches its rating first. So the maximum load without overloading any unit is $S_{max}=S_A+S_B\dfrac{Z_{pu,A}}{Z_{pu,B}}$ (with $Z_{pu,A}<Z_{pu,B}$).
 :::
 
-**Example.** A: 500 kVA, 4 %. B: 250 kVA, 5 %. Load 600 kVA: on a 500 kVA base $Z_A=4\,\%$, $Z_B=10\,\%$, so $S_A=600\times\dfrac{10}{14}=428.6$ kVA (85.7 % loaded), $S_B=171.4$ kVA (68.6 %). Maximum load without overload: $500+250\times\dfrac45=700$ kVA, not 750.
+:::answer
+**Reference equations** (parallel operation, same voltage ratio): the load divides in inverse proportion to the per-unit impedances on a common base, $S_A:S_B=\dfrac1{Z_A}:\dfrac1{Z_B}$, i.e. $S_A=S\dfrac{Z_B}{Z_A+Z_B}$. Convert percentage impedances to a common base: $Z_{new}=Z_{old}\dfrac{S_{base,new}}{S_{base,old}}$. Why: the two secondaries are connected in parallel, so they carry the same voltage drop $S\,Z$ (in pu on a common base), hence the current shares are inversely proportional to the impedances.
+
+Data: A 500 kVA, 4 %; B 250 kVA, 5 %; total load 600 kVA.
+
+1. On a 500 kVA base: $Z_A=4\,\%$, $Z_B=5\times\dfrac{500}{250}=10\,\%$.
+2. $S_A=600\times\dfrac{10}{4+10}=\mathbf{428.6}$ kVA, i.e. $\dfrac{428.6}{500}=85.7\,\%$ loaded.
+3. $S_B=600\times\dfrac{4}{14}=\mathbf{171.4}$ kVA, i.e. $\dfrac{171.4}{250}=68.6\,\%$ loaded.
+4. Maximum load without overload: the lower-impedance unit A reaches full load first. When A carries 500 kVA, B carries $500\times\dfrac{4}{10}=200$ kVA, so the total is $500+200=\mathbf{700}$ kVA (not 750, the sum of the ratings).
+5. Check: the products $S_AZ_A=428.6\times4=1714$ and $S_BZ_B=171.4\times10=1714$ are equal ✓ (same drop).
+:::
 
 ## 11. Magnetising inrush
 

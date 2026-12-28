@@ -34,7 +34,16 @@ Slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$. The rotor conductors see 
 The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the rotor, and the rotor itself turns at $(1-s)N_s$, so the rotor field turns at $N_s$ in space: the same as the stator field. Two fields that are stationary relative to each other produce a steady torque. If the rotor ran at $N_s$ (slip zero) there would be no relative motion, no rotor EMF, no current and no torque: the motor can never reach synchronous speed.
 :::
 
-**Example.** A 6-pole, 50 Hz motor: $N_s=1000$ rpm. At 4 % slip: $N=960$ rpm, $f_2=2$ Hz.
+:::answer
+**Reference equations:** synchronous speed $N_s=\dfrac{120f}{P}$ (rpm), slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$, rotor frequency $f_2=sf$. Why: the rotor conductors are cut by the field at the relative speed $sN_s$, so the induced frequency is $s$ times the supply frequency.
+
+Data: 6 poles, $f=50$ Hz, $s=0.04$.
+
+1. $N_s=\dfrac{120\times50}{6}=\mathbf{1000}$ rpm.
+2. $N=(1-0.04)\times1000=\mathbf{960}$ rpm.
+3. $f_2=0.04\times50=\mathbf2$ Hz.
+4. Check: relative speed $1000-960=40$ rpm $=\dfrac{6\times40}{120}=2$ Hz ✓.
+:::
 
 ## 3. Equivalent circuit and power flow
 
@@ -58,7 +67,15 @@ The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the r
 6. Shaft torque is lower than $T$ by the friction and windage: $P_{out}=P_d-P_{fw}$.
 :::
 
-**Example.** Rotor input 10 kW, $s=0.04$: rotor copper loss $0.4$ kW, mechanical power $9.6$ kW.
+:::answer
+**Reference equations:** air-gap (rotor input) power $P_g$ splits as $P_{cu2}=s\,P_g$ and $P_m=(1-s)P_g$, so $P_g:P_{cu2}:P_m=1:s:(1-s)$. Why: the rotor current at slip frequency carries the slip fraction of the air-gap power as heat, and the rest becomes mechanical power at rotor speed $(1-s)N_s$.
+
+Data: $P_g=10$ kW, $s=0.04$.
+
+1. $P_{cu2}=0.04\times10=\mathbf{0.4}$ kW.
+2. $P_m=(1-0.04)\times10=\mathbf{9.6}$ kW.
+3. Check: $0.4+9.6=10$ kW ✓.
+:::
 
 ## 4. Torque–slip characteristic
 
@@ -81,7 +98,15 @@ The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the r
 - Adding rotor resistance moves the peak to a larger slip without changing its height (wound-rotor only).
 :::
 
-**Example.** $s_m=0.2$: at $s=0.04$, $\dfrac{T}{T_{max}}=\dfrac2{0.2+5}=0.385$; $\dfrac{T_{st}}{T_{max}}=\dfrac{0.4}{1.04}=0.385$.
+:::answer
+**Reference equation:** $\dfrac{T}{T_{max}}=\dfrac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$, where $s_m$ is the slip at maximum torque (Kloss form). Why: from $T=\dfrac{k\,s\,R_2}{R_2^2+s^2X_2^2}$ with $s_m=\dfrac{R_2}{X_2}$ and $T_{max}=\dfrac{k}{2X_2}$ (neglecting the stator impedance), dividing gives the expression above.
+
+Data: $s_m=0.2$; evaluate at $s=0.04$ (running) and at $s=1$ (start).
+
+1. At $s=0.04$: $\dfrac{0.04}{0.2}=0.2$ and $\dfrac{0.2}{0.04}=5$, so $\dfrac T{T_{max}}=\dfrac2{0.2+5}=\mathbf{0.385}$.
+2. At start $s=1$: $\dfrac{1}{0.2}=5$ and $\dfrac{0.2}{1}=0.2$, so $\dfrac{T_{st}}{T_{max}}=\dfrac2{5+0.2}=\dfrac{0.4}{1.04}=\mathbf{0.385}$ (using the equivalent form $\dfrac{2s_m}{s_m^2+1}$).
+3. Check: the torque is the same at $s$ and at $s_m^2/s$ ($0.04$ and $0.2^2/0.04=1$), because the formula is symmetric under $s\to s_m^2/s$ ✓.
+:::
 
 **Stability.** An operating point is stable if a small drop in speed makes the motor torque exceed the load torque (so the motor speeds up again): $\dfrac{dT_m}{d\omega}<\dfrac{dT_L}{d\omega}$. On the falling part of the curve (between $s_m$ and 1) a constant-torque load is unstable.
 
@@ -94,7 +119,17 @@ The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the r
 4. **Rotor-resistance starting** (wound rotor): adds $R_{ext}$ in each phase; the starting current falls and the starting torque rises (up to $T_{max}$ when $R_2'+R_{ext}'=X_2'$).
 :::
 
-**Example.** $I_{sc}=6I_{fl}$, $s_{fl}=0.04$. DOL: $T_{st}/T_{fl}=36\times0.04=1.44$. Autotransformer $x=0.7$: supply current $0.49\times6=2.94I_{fl}$, $T_{st}/T_{fl}=0.49\times1.44=0.71$. Star–delta: $I_{st}=2I_{fl}$, $T_{st}/T_{fl}=0.48$.
+:::answer
+**Reference equations:** starting torque to full-load torque $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$ (because $T\propto I_2^2R_2/s$ and the rotor $I_2\propto I$ supply, at start $s=1$, at full load $s=s_{fl}$). With an autotransformer tap $x$ (voltage ratio): motor current $=xI_{sc}$, supply current $=x^2I_{sc}$, torque $\times x^2$. Star–delta start: phase voltage $\dfrac1{\sqrt3}$, line current $\dfrac13$, torque $\dfrac13$ of the direct-on-line values.
+
+Data: $I_{sc}=6I_{fl}$, $s_{fl}=0.04$.
+
+1. **DOL:** $\dfrac{T_{st}}{T_{fl}}=6^2\times0.04=36\times0.04=\mathbf{1.44}$, $I_{st}=6I_{fl}$.
+2. **Autotransformer $x=0.7$:** supply current $=0.7^2\times6=0.49\times6=\mathbf{2.94}I_{fl}$.
+3. Torque: $0.49\times1.44=\mathbf{0.71}$ of full-load torque.
+4. **Star–delta:** $I_{st}=\dfrac{6}{3}=\mathbf{2}I_{fl}$; $\dfrac{T_{st}}{T_{fl}}=\dfrac{1.44}{3}=\mathbf{0.48}$.
+5. Check: the ratio torque/current is the same for autotransformer and star-delta: $\dfrac{0.71}{2.94}=0.24$ and $\dfrac{0.48}{2}=0.24$ ✓ (each cuts the torque in step with the supply current).
+:::
 
 ## 6. Speed control
 

@@ -188,7 +188,15 @@ Keep the field excited during braking. Series motors need the field or armature 
 - Back pitch $y_b$ and front pitch $y_f$ are odd. Lap: $y_b-y_f=\pm2m$. Wave: average pitch $(y_b+y_f)/2=(Z\pm2)/P$.
 - $y_b>y_f$ progressive, $y_b<y_f$ retrogressive (lap).
 
-**Worked split.** 4 poles, $I_a=80$ A, 400 conductors. Lap: 4 paths, 100 conductors in series, 20 A each. Wave: 2 paths, 200 in series, 40 A each.
+:::answer
+**Reference equations:** number of parallel paths $A=P$ (lap) or $A=2$ (wave); conductors in series per path $=\dfrac ZA$; current per path $=\dfrac{I_a}{A}$.
+
+Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
+
+1. **Lap:** $A=4$; conductors per path $=\dfrac{400}{4}=\mathbf{100}$; current per path $=\dfrac{80}4=\mathbf{20}$ A.
+2. **Wave:** $A=2$; conductors per path $=\dfrac{400}2=\mathbf{200}$; current per path $=\dfrac{80}{2}=\mathbf{40}$ A.
+3. Check: the product (paths) $\times$ (current per path) is $4\times20=2\times40=80$ A in both ✓. The wave winding has twice the series conductors, so twice the EMF per path, which is why it suits high voltage and low current.
+:::
 
 ## Key points: armature reaction and commutation
 

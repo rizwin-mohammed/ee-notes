@@ -17,7 +17,15 @@ EMF and torque, the three connections and their characteristics, armature reacti
 3. Check from the force on a conductor: current per conductor $\dfrac{I_a}A$, force $B\ell\dfrac{I_a}A$, torque $\times r$, over $Z$ conductors; $B\ell\cdot2\pi r\cdot$ (poles) gives the flux $P\Phi$ per revolution: $T=\dfrac{Z}{2\pi}\cdot P\Phi\cdot\dfrac{I_a}{A}$ ✓.
 :::
 
-**Example.** 4-pole lap machine, $Z=400$, $\Phi=0.02$ Wb, 1500 rpm: $E_a=\dfrac{4\times400\times0.02\times1500}{60\times4}=200$ V. At $I_a=50$ A: $T=\dfrac{400\times4\times0.02\times50}{2\pi\times4}=63.7$ N·m $=\dfrac{200\times50}{157.1}$ ✓.
+:::answer
+**Reference equations:** generated EMF $E_a=\dfrac{P\,\Phi\,Z\,N}{60\,A}$ (V) and torque $T=\dfrac{P\,\Phi\,Z\,I_a}{2\pi A}$ (N·m), with $P$ poles, $\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $A$ parallel paths ($A=P$ for lap), $I_a$ armature current (A). Why: each conductor cuts $P\Phi$ weber per revolution, i.e. $P\Phi N/60$ volts, and $Z/A$ of them are in series; the torque follows from $E_aI_a=T\omega$.
+
+Data: 4-pole lap ($A=4$), $Z=400$, $\Phi=0.02$ Wb, $N=1500$ rpm, $I_a=50$ A.
+
+1. $E_a=\dfrac{4\times0.02\times400\times1500}{60\times4}=\dfrac{48\,000}{240}=\mathbf{200}$ V.
+2. $T=\dfrac{4\times0.02\times400\times50}{2\pi\times4}=\dfrac{1600}{25.13}=\mathbf{63.7}$ N·m.
+3. Check with power: $\omega=\dfrac{2\pi\times1500}{60}=157.1$ rad/s, so $T=\dfrac{E_aI_a}{\omega}=\dfrac{200\times50}{157.1}=63.7$ N·m ✓.
+:::
 
 **Generator and motor equations:** generator $E_a=V+I_aR_a$; motor $E_a=V-I_aR_a$ (the "back-EMF" $E_a$ opposes the applied $V$). Shunt: $I_{sh}=\dfrac V{R_{sh}}$ and $I_L=I_a\mp I_{sh}$. Series: $I_a=I_{se}=I_L$ and $E_a=V\mp I_a(R_a+R_{se})$. Long-shunt compound has the series field in the armature path; short-shunt has it in the line.
 
@@ -44,7 +52,16 @@ EMF and torque, the three connections and their characteristics, armature reacti
 
 **Procedure for speed problems:** first find $I_a$ from the torque condition (constant torque with constant flux means $I_a$ unchanged), then $E_a=V-I_aR_a$, then $N_2/N_1=E_{a2}/E_{a1}$.
 
-**Example.** 220 V shunt motor, $R_a=0.5\ \Omega$, $I_a=20$ A at 1000 rpm. Add 1 $\Omega$ in the armature at constant torque ($I_a$ unchanged): $E_{a1}=220-10=210$ V, $E_{a2}=220-20\times1.5=190$ V, $N_2=1000\times\dfrac{190}{210}=905$ rpm.
+:::answer
+**Reference equations:** motor armature loop $E_a=V-I_aR_{total}$; $E_a\propto\Phi N$; at constant flux $\dfrac{N_2}{N_1}=\dfrac{E_{a2}}{E_{a1}}$. At constant torque and constant flux ($T\propto\Phi I_a$) the armature current is unchanged. Symbols: $V$ supply, $R_a$ armature resistance, $R_{ext}$ added resistance.
+
+Data: 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm; add 1 Ω in the armature circuit, $I_a$ unchanged.
+
+1. $E_{a1}=220-20\times0.5=\mathbf{210}$ V.
+2. $E_{a2}=220-20\times(0.5+1)=220-30=\mathbf{190}$ V.
+3. $N_2=1000\times\dfrac{190}{210}=\mathbf{905}$ rpm.
+4. Check: the speed falls by $\dfrac{20\times1}{210}=9.5\,\%$, and $1000\times(1-0.095)=905$ ✓.
+:::
 
 ## 4. Armature reaction
 

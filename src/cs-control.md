@@ -1,5 +1,7 @@
 # Control systems
 
+> Step-by-step derivations with figures: [textbook detail page](cs-control-detail.html).
+
 ## Conventions and symbols
 
 | Symbol | Meaning |

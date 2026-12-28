@@ -60,12 +60,17 @@ So load flow works by **guessing and correcting**:
 
 {{fig:ybus|Worked example: line admittances in pu.}}
 
-**Example.** From the figure: lines 1–2 is $-j10$, 1–3 is $-j5$, 2–3 is $-j4$.
+:::answer
+**Reference equations** ($Y_{bus}$ by inspection): $Y_{ii}=\sum_ky_{ik}$ (sum of the admittances of all lines connected to bus $i$, including shunts) and $Y_{ik}=-y_{ik}$. Why: KCL at bus $i$ gives $I_i=\sum_ky_{ik}(V_i-V_k)=\left(\sum_ky_{ik}\right)V_i-\sum_ky_{ik}V_k$.
 
-- $Y_{11}=-j10-j5=-j15$
-- $Y_{22}=-j10-j4=-j14$
-- $Y_{33}=-j5-j4=-j9$
-- $Y_{12}=+j10$, $Y_{13}=+j5$, $Y_{23}=+j4$ (and $Y_{21}=Y_{12}$, and so on)
+Data: lines 1–2 is $-j10$, 1–3 is $-j5$, 2–3 is $-j4$ (from the figure).
+
+1. $Y_{11}=-j10-j5=\mathbf{-j15}$.
+2. $Y_{22}=-j10-j4=\mathbf{-j14}$.
+3. $Y_{33}=-j5-j4=\mathbf{-j9}$.
+4. $Y_{12}=+j10$, $Y_{13}=+j5$, $Y_{23}=+j4$ (and $Y_{21}=Y_{12}$, and so on).
+5. Check: every row sums to zero (no shunt elements): row 1 $=-j15+j10+j5=0$ ✓, row 2 $=j10-j14+j4=0$ ✓, row 3 $=j5+j4-j9=0$ ✓.
+:::
 
 {{fig:pstxfm|Circuit model of a tap-changing or phase-shifting transformer: an ideal transformer of ratio t : 1 in series with the line admittance y.}}
 
@@ -161,13 +166,18 @@ $$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_
 - **PV bus:** the formula needs $Q_i$, which is unknown. First compute $Q_i=-\text{Im}\{V_i^*\sum_kY_{ik}V_k\}$. If it is within the generator limits, calculate the new $V_i$ and keep only its **angle**, resetting the magnitude to the specified value. If $Q_i$ breaks a limit, fix $Q_i$ at the limit and treat the bus as PQ.
 - Convergence is **linear**: each iteration gains about the same number of digits. The number of iterations grows with the size of the system.
 
-**Worked iterations** for the example (start $V_2=1+j0$, $\alpha=1$):
+:::answer
+**Reference equation** (Gauss–Seidel for the load bus of the two-bus system, derived above): $V_2^{(m+1)}=\dfrac1{Y_{22}}\left[\dfrac{P_2-jQ_2}{V_2^{(m)*}}-Y_{21}V_1\right]$ with $Y_{22}=-j5$, $Y_{21}=+j5$, $V_1=1\angle0^\circ$ (slack).
 
-1. $(P_2-jQ_2)=-0.5+j0.2$
-2. Iteration 1: $V_2=\dfrac{(-0.5+j0.2)/1.0-(j5)(1)}{-j5}=\dfrac{-0.5-j4.8}{-j5}=0.9600-j0.1000$
-3. Iteration 2: $V_2=\dfrac{(-0.5+j0.2)/(0.96+j0.10)-j5}{-j5}=0.9480-j0.0988$
-4. Iteration 3: $V_2=0.9474-j0.1000$
-5. Iteration 4: $V_2=0.9472-j0.1000$, converged to four places.
+Data: load bus injection $P_2-jQ_2=-0.5+j0.2$ (a $0.5+j0.2$ pu load); start $V_2=1+j0$, acceleration $\alpha=1$.
+
+1. $\dfrac{P_2-jQ_2}{V_2^*}$ with $V_2=1$: $-0.5+j0.2$.
+2. Iteration 1: $V_2=\dfrac{(-0.5+j0.2)/1.0-(j5)(1)}{-j5}=\dfrac{-0.5-j4.8}{-j5}=\mathbf{0.9600-j0.1000}$.
+3. Iteration 2: $V_2=\dfrac{(-0.5+j0.2)/(0.96+j0.10)-j5}{-j5}=\mathbf{0.9480-j0.0988}$.
+4. Iteration 3: $V_2=\mathbf{0.9474-j0.1000}$.
+5. Iteration 4: $V_2=\mathbf{0.9472-j0.1000}$, converged to four places.
+6. Check: the error $|V^{(m+1)}-V^{(m)}|$ goes $0.054\to0.012\to0.0007\to0.0002$, a steady (linear) reduction as expected of Gauss–Seidel ✓.
+:::
 
 ## 8. Newton–Raphson
 
@@ -184,7 +194,16 @@ $$V_i^{(m+1)}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{(m)*}}-\sum_{k<i}Y_{ik}V_
 6. New guess $x_1=x_0+\Delta x$. Repeat.
 :::
 
-**Example:** $f(x)=x^2-2$, $x_0=3$. Then $f=7$, $f'=6$, $x_1=3-7/6=1.8333$. Next $f=1.361$, $f'=3.667$, $x_2=1.4621$, and so on towards $\sqrt2=1.4142$.
+:::answer
+**Reference equation** (Newton's iteration): $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$ (derived above).
+
+Data: $f(x)=x^2-2$, so $f'(x)=2x$; start $x_0=3$.
+
+1. $f(3)=9-2=7$, $f'(3)=6$, so $x_1=3-\dfrac76=\mathbf{1.8333}$.
+2. $f(1.8333)=3.3611-2=1.3611$, $f'=3.6667$, so $x_2=1.8333-\dfrac{1.3611}{3.6667}=\mathbf{1.4621}$.
+3. $f(1.4621)=2.1378-2=0.1378$, $f'=2.9242$, so $x_3=1.4621-0.0471=\mathbf{1.4150}$.
+4. Check: $\sqrt2=1.4142$, and the error falls $0.419\to0.048\to0.0008$: it roughly squares each time (quadratic convergence) ✓.
+:::
 
 ### 8.2 Applied to load flow
 
@@ -216,9 +235,18 @@ It is not the number of buses. It is the number of **numbers** that describe the
 5. Unknowns = equations = $2n-2-m$, so the Jacobian is square. (A PV bus has no $\Delta Q$ equation because its $Q$ is free to take whatever value is needed to hold $\lvert V\rvert$.)
 :::
 
-**Example: 5 buses.** Bus 1 slack, buses 2 and 3 PV ($m=2$), buses 4 and 5 PQ. Unknowns: $\delta_2,\delta_3,\delta_4,\delta_5$ (4 angles) and $\lvert V_4\rvert,\lvert V_5\rvert$ (2 magnitudes), so $6=2\times5-2-2$. Equations: $\Delta P_2,\Delta P_3,\Delta P_4,\Delta P_5$ and $\Delta Q_4,\Delta Q_5$. The matrix equation is
+:::answer
+**Reference equations:** number of Newton–Raphson unknowns $=2n-2-m$, where $n$ is the number of buses and $m$ the number of PV buses. Why: the slack bus has no unknown (its $|V|$ and $\delta$ are fixed), every PV bus fixes $|V|$ and so has only its angle unknown ($n-1$ angles), and only the PQ buses ($n-1-m$) have unknown magnitudes.
+
+Data: 5 buses, bus 1 slack, buses 2 and 3 PV ($m=2$), buses 4 and 5 PQ.
+
+1. Angles unknown at all non-slack buses: $\delta_2,\delta_3,\delta_4,\delta_5$ (4).
+2. Magnitudes unknown at the PQ buses only: $|V_4|,|V_5|$ (2).
+3. Total $=4+2=6=2\times5-2-2$ ✓.
+4. Equations: $\Delta P_2,\Delta P_3,\Delta P_4,\Delta P_5$ (real power at every non-slack bus) and $\Delta Q_4,\Delta Q_5$ (reactive power at PQ buses only): 6 equations for 6 unknowns. The matrix equation is
 
 $$\begin{bmatrix}\Delta P_2\\\Delta P_3\\\Delta P_4\\\Delta P_5\\\Delta Q_4\\\Delta Q_5\end{bmatrix}=\underbrace{\begin{bmatrix}J_1\ (4\times4)&J_2\ (4\times2)\\J_3\ (2\times4)&J_4\ (2\times2)\end{bmatrix}}_{6\times6}\begin{bmatrix}\Delta\delta_2\\\Delta\delta_3\\\Delta\delta_4\\\Delta\delta_5\\\Delta\lvert V_4\rvert\\\Delta\lvert V_5\rvert\end{bmatrix}$$
+:::
 
 - $J_1$ has a row and a column for every non-slack bus, so it is $(n-1)\times(n-1)=4\times4$.
 - $J_2$ has a row for every non-slack bus but a column only for PQ buses: $(n-1)\times(n-1-m)=4\times2$. The PV buses (2, 3) have **no column** because their $\lvert V\rvert$ is not a variable, though their $P$ rows still appear.
@@ -313,13 +341,17 @@ $B'$ and $B''$ are constant and are factorised **once**. $B'$ is built from the 
 
 {{fig:lfdc|DC load flow on the three-bus network. Slack at bus 1; loads 0.8 pu at bus 2 and 0.5 pu at bus 3.}}
 
-**Example (using the three-bus network of section 3):** reactances $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X$ are $10$, $5$, $4$. Bus 1 is the slack. Injections $P_2=-0.8$, $P_3=-0.5$.
+:::answer
+**Reference equations** (DC load flow): $\mathbf P=B'\boldsymbol\delta$ with $B'_{ii}=\sum_k\dfrac1{X_{ik}}$, $B'_{ik}=-\dfrac1{X_{ik}}$ for the non-slack buses; flows $P_{ik}=\dfrac{\delta_i-\delta_k}{X_{ik}}$. Why: assuming $|V|=1$, small angle differences and no resistance, $P_{ik}=\dfrac{\sin(\delta_i-\delta_k)}{X_{ik}}\approx\dfrac{\delta_i-\delta_k}{X_{ik}}$; summing the flows out of a bus gives $P_i$.
 
-1. Reduced matrix (buses 2 and 3): $B'=\begin{bmatrix}10+4&-4\\-4&5+4\end{bmatrix}=\begin{bmatrix}14&-4\\-4&9\end{bmatrix}$
-2. Inverse: determinant $=126-16=110$, so $B'^{-1}=\dfrac1{110}\begin{bmatrix}9&4\\4&14\end{bmatrix}$
-3. $\delta_2=\dfrac{9(-0.8)+4(-0.5)}{110}=-0.0836$ rad, $\delta_3=\dfrac{4(-0.8)+14(-0.5)}{110}=-0.0927$ rad
-4. Flows: $P_{12}=(0-(-0.0836))/0.1=0.836$, $P_{13}=0.0927/0.2=0.464$, $P_{23}=(-0.0836+0.0927)/0.25=0.036$
+Data: $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X=10,\ 5,\ 4$. Bus 1 is the slack ($\delta_1=0$). Injections $P_2=-0.8$, $P_3=-0.5$ pu.
+
+1. Reduced matrix (buses 2 and 3): $B'=\begin{bmatrix}10+4&-4\\-4&5+4\end{bmatrix}=\begin{bmatrix}14&-4\\-4&9\end{bmatrix}$.
+2. Determinant $=14\times9-16=110$, so $B'^{-1}=\dfrac1{110}\begin{bmatrix}9&4\\4&14\end{bmatrix}$.
+3. $\delta_2=\dfrac{9(-0.8)+4(-0.5)}{110}=\dfrac{-9.2}{110}=\mathbf{-0.0836}$ rad, $\delta_3=\dfrac{4(-0.8)+14(-0.5)}{110}=\dfrac{-10.2}{110}=\mathbf{-0.0927}$ rad.
+4. Flows: $P_{12}=\dfrac{0-(-0.0836)}{0.1}=0.836$, $P_{13}=\dfrac{0.0927}{0.2}=0.464$, $P_{23}=\dfrac{-0.0836+0.0927}{0.25}=0.036$ pu.
 5. Check: bus 2 receives $0.836$ and sends $0.036$, so delivers $0.800$ ✓. Bus 3 receives $0.464+0.036=0.500$ ✓. The slack supplies $0.836+0.464=1.300$, the total load, since DC load flow has no losses.
+:::
 
 | Method | Memory | Time per iteration | Convergence |
 |---|---|---|---|
@@ -342,7 +374,14 @@ Distribution feeders have high $R/X$ and a tree shape, so the decoupling assumpt
 5. Compare the new voltages with the old. Repeat until the change is below a tolerance.
 :::
 
-**Example:** source $V_0=1\angle0^\circ$; $Z_{01}=0.02+j0.06$, $Z_{12}=0.03+j0.08$; loads $S_1=0.5+j0.3$ and $S_2=0.4+j0.2$.
+:::answer
+**Reference equations** (backward/forward sweep, derived above): load current $I_i=\left(\dfrac{S_i}{V_i}\right)^*$; backward: $I_{12}=I_2$, $I_{01}=I_1+I_{12}$; forward: $V_1=V_0-Z_{01}I_{01}$, $V_2=V_1-Z_{12}I_{12}$. Repeat until the voltages change by less than the tolerance.
+
+Data: $V_0=1\angle0^\circ$; $Z_{01}=0.02+j0.06$, $Z_{12}=0.03+j0.08$; loads $S_1=0.5+j0.3$, $S_2=0.4+j0.2$ pu.
+
+1. Iteration 1: all $V=1$, so $I_1=(0.5+j0.3)^*=0.5-j0.3$ and $I_2=0.4-j0.2$. Backward: $I_{12}=0.400-j0.200$, $I_{01}=0.900-j0.500$.
+2. Forward: $V_1=1-(0.02+j0.06)(0.9-j0.5)=1-(0.048+j0.044)=0.952-j0.044$, magnitude $0.9530$; $V_2=V_1-(0.03+j0.08)(0.4-j0.2)$, magnitude $0.9266$.
+3. Recompute the load currents with the new voltages and repeat:
 
 | Iteration | $I_{12}$ | $I_{01}$ | $\lvert V_1\rvert$ | $\lvert V_2\rvert$ |
 |---|---|---|---|---|
@@ -351,7 +390,9 @@ Distribution feeders have high $R/X$ and a tree shape, so the decoupling assumpt
 | 3 | $0.419-j0.251$ | $0.931-j0.591$ | 0.9469 | 0.9160 |
 | converged | $0.419-j0.251$ | $0.932-j0.592$ | 0.9469 | 0.9159 |
 
-Source power $=0.932+j0.592$ pu. Loads total $0.9+j0.5$, so the feeder loss is $0.032+j0.092$ pu.
+4. Source power $=V_0I_{01}^*=0.932+j0.592$ pu. Loads total $0.9+j0.5$, so the feeder loss is $0.032+j0.092$ pu.
+5. Check: loss $=|I_{01}|^2Z_{01}+|I_{12}|^2Z_{12}$ with $|I_{01}|^2=0.932^2+0.592^2=1.219$ and $|I_{12}|^2=0.419^2+0.251^2=0.239$: real $=1.219\times0.02+0.239\times0.03=0.0315$, reactive $=1.219\times0.06+0.239\times0.08=0.0922$ ✓ (equals $0.032+j0.092$).
+:::
 
 ## 11. $Z_{bus}$ and its construction
 
@@ -390,13 +431,17 @@ $Z_{bus}=Y_{bus}^{-1}$ gives $\mathbf V=Z_{bus}\mathbf I$. **Meaning of the elem
 | old bus $k$ to reference through $z_b$ | $Z-\dfrac{Z_{\cdot k}Z_{k\cdot}}{Z_{kk}+z_b}$ |
 | between old buses $j,k$ through $z_b$ | $Z-\dfrac{(Z_{\cdot j}-Z_{\cdot k})(Z_{j\cdot}-Z_{k\cdot})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$ |
 
-**Example** (reactances in pu): bus 1 to the reference $j0.25$; bus 2 from bus 1 through $j0.15$; bus 2 to the reference $j0.4$.
+:::answer
+**Reference equations** ($Z_{bus}$ building): type 2 (new bus $p$ from existing bus $k$ through $z_b$): new row and column equal row/column $k$, with $Z_{pp}=Z_{kk}+z_b$. Type 3 (existing bus $k$ to the reference through $z_b$): $Z_{ij}^{new}=Z_{ij}-\dfrac{Z_{ik}Z_{kj}}{Z_{kk}+z_b}$ (derived above).
 
-1. Start: $Z=[\,j0.25\,]$
-2. Add bus 2 from bus 1 (type 2): $Z=j\begin{bmatrix}0.25&0.25\\0.25&0.40\end{bmatrix}$
-3. Add bus 2 to the reference through $j0.4$ (type 3). In units of $j$, subtract $\dfrac{1}{0.8}\begin{bmatrix}0.0625&0.1\\0.1&0.16\end{bmatrix}$, which is $\dfrac{Z_{\cdot2}Z_{2\cdot}}{Z_{22}+z_b}$ worked out.
-4. $Z_{bus}=j\begin{bmatrix}0.1719&0.1250\\0.1250&0.2000\end{bmatrix}$
-5. Check: $Z_{22}$ is $0.4$ in parallel with $(0.15+0.25)$, which is $0.2$ ✓.
+Data (reactances in pu): bus 1 to the reference $j0.25$; bus 2 from bus 1 through $j0.15$; bus 2 to the reference $j0.4$.
+
+1. Start: $Z=[\,j0.25\,]$.
+2. Add bus 2 from bus 1 (type 2): $Z_{22}=0.25+0.15=0.40$, so $Z=j\begin{bmatrix}0.25&0.25\\0.25&0.40\end{bmatrix}$.
+3. Add the link from bus 2 to the reference through $j0.4$ (type 3, $k=2$): $Z_{22}+z_b=0.40+0.40=0.80$. Column 2 is $[0.25,\ 0.40]^T$, so the correction matrix is $\dfrac1{0.8}\begin{bmatrix}0.25^2&0.25\times0.4\\0.4\times0.25&0.4^2\end{bmatrix}=\dfrac1{0.8}\begin{bmatrix}0.0625&0.1\\0.1&0.16\end{bmatrix}=\begin{bmatrix}0.0781&0.125\\0.125&0.2\end{bmatrix}$.
+4. Subtract: $Z_{bus}=j\begin{bmatrix}0.25-0.0781&0.25-0.125\\0.25-0.125&0.40-0.20\end{bmatrix}=j\begin{bmatrix}\mathbf{0.1719}&\mathbf{0.1250}\\\mathbf{0.1250}&\mathbf{0.2000}\end{bmatrix}$.
+5. Check: $Z_{22}$ is $0.4$ in parallel with $(0.15+0.25)=0.4$, which is $0.2$ ✓; and $Z_{11}$ is $0.25$ in parallel with $(0.15+0.4)=0.55$: $\dfrac{0.25\times0.55}{0.8}=0.1719$ ✓.
+:::
 
 ### Eliminating a node (Kron reduction) and star–mesh conversion
 
@@ -446,11 +491,17 @@ $$Y_{bus}=A^T[y]\,A$$
 With no mutual coupling $[y]$ is diagonal, and the result is the same as the inspection rule.
 :::
 
-**Example** for the graph in the figure, with edge $e$ having admittance $y_e=e$ (1 to 6). Edges: 1 is 0→1, 2 is 0→2, 3 is 1→3, 4 is 2→3, 5 is 1→2, 6 is 0→3.
+:::answer
+**Reference equations:** $Y_{bus}=A^T[y]A$, where $A$ is the branch–bus incidence matrix (one row per edge, columns for the non-reference buses; $-1$ at the sending bus, $+1$ at the receiving bus; the reference bus column is dropped) and $[y]$ the diagonal matrix of edge admittances. Why: the edge currents are $\mathbf i=[y]A\mathbf V$ and the bus injections are $A^T\mathbf i$ by KCL, so $\mathbf I=A^T[y]A\,\mathbf V$.
+
+Data: edge $e$ has $y_e=e$ ($e=1\ldots6$). Edges: 1 is 0→1, 2 is 0→2, 3 is 1→3, 4 is 2→3, 5 is 1→2, 6 is 0→3 (bus 0 is the reference).
 
 $$A=\begin{bmatrix}-1&0&0\\0&-1&0\\1&0&-1\\0&1&-1\\1&-1&0\\0&0&-1\end{bmatrix},\qquad Y_{bus}=A^T[y]A=\begin{bmatrix}9&-5&-3\\-5&11&-4\\-3&-4&13\end{bmatrix}$$
 
-Check by inspection: $Y_{11}=y_1+y_3+y_5=1+3+5=9$ ✓; $Y_{12}=-y_5=-5$ ✓.
+1. Diagonal $Y_{kk}$ is the sum of the admittances of the edges touching bus $k$: $Y_{11}=y_1+y_3+y_5=1+3+5=9$; $Y_{22}=y_2+y_4+y_5=2+4+5=11$; $Y_{33}=y_3+y_4+y_6=3+4+6=13$.
+2. Off-diagonals are minus the admittance joining the two buses: $Y_{12}=-y_5=-5$; $Y_{13}=-y_3=-3$; $Y_{23}=-y_4=-4$.
+3. Check: for the reference-bus form every row sum equals the admittance to the reference: row 1 sum $=9-5-3=1=y_1$ ✓, row 2 $=-5+11-4=2=y_2$ ✓, row 3 $=-3-4+13=6=y_6$ ✓.
+:::
 
 ## 13. State estimation
 
@@ -467,11 +518,17 @@ Measurements $\mathbf z=h(\mathbf x)+\mathbf e$ are noisy and more numerous than
 6. Update $\mathbf x$ and repeat.
 :::
 
-**Example:** two meters read the same bus voltage: $z_1=1.02$ ($\sigma=0.01$) and $z_2=0.98$ ($\sigma=0.02$). Here $h(x)=x$ and $H=[1,1]^T$, so the estimate is the weighted average with weights $1/\sigma^2$:
+:::answer
+**Reference equations** (weighted least squares, one state): $\hat x=\dfrac{\sum z_i/\sigma_i^2}{\sum1/\sigma_i^2}$ (the normal equation $H^TR^{-1}H\,\hat x=H^TR^{-1}z$ with $h(x)=x$, $H=[1,1]^T$, $R=\mathrm{diag}(\sigma_1^2,\sigma_2^2)$); objective $J=\sum\left(\dfrac{z_i-\hat x}{\sigma_i}\right)^2$. $\sigma_i$ is the standard deviation of meter $i$ (pu); a smaller $\sigma$ means a more trusted meter.
 
-$$\hat x=\frac{1.02/0.01^2+0.98/0.02^2}{1/0.01^2+1/0.02^2}=\frac{10200+2450}{12500}=1.012$$
+Data: $z_1=1.02$ ($\sigma_1=0.01$), $z_2=0.98$ ($\sigma_2=0.02$).
 
-It lies nearer the better meter. $J(\hat x)=\left(\dfrac{0.008}{0.01}\right)^2+\left(\dfrac{0.032}{0.02}\right)^2=0.64+2.56=3.2$.
+1. Weights: $\dfrac1{\sigma_1^2}=10\,000$, $\dfrac1{\sigma_2^2}=2500$; sum $=12\,500$.
+2. $\hat x=\dfrac{1.02\times10\,000+0.98\times2500}{12\,500}=\dfrac{10\,200+2450}{12\,500}=\mathbf{1.012}$ pu.
+3. It lies nearer the better meter ($1.012$ is $0.008$ from $z_1$ and $0.032$ from $z_2$).
+4. $J(\hat x)=\left(\dfrac{0.008}{0.01}\right)^2+\left(\dfrac{0.032}{0.02}\right)^2=0.64+2.56=\mathbf{3.2}$.
+5. Check: $J$ with $x=1.00$ (the plain mean) is $\left(\dfrac{0.02}{0.01}\right)^2+\left(\dfrac{0.02}{0.02}\right)^2=5.0>3.2$, so $1.012$ is the minimum ✓.
+:::
 
 Bad data is detected by a chi-square test on $J$ (degrees of freedom = number of measurements minus number of states) and located with the largest normalised residual.
 

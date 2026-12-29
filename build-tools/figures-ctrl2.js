@@ -225,3 +225,80 @@ exports.pf_pipd=(()=>{const p=P(70,25,520,200,-2,2,-90,90);let b=p.axes('log₁�
  b+=T(p.X(-1.8),p.Y(60),'PD: +tan⁻¹ωT_d','tacc','start')+T(p.X(0.2),p.Y(-60),'PI: −tan⁻¹(1/ωT_i)','tred','start');
  b+=T(330,262,'PI lags at every frequency (largest at low ω); PD leads at every frequency','tacc');
  return svg(660,278,b)})();
+
+// ---------- computed plots for the worked-example part (root locus, Nyquist, Bode) ----------
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const pval=(c,s)=>{let r=[0,0];for(const k of c)r=cmul(r,s),r=[r[0]+k,r[1]];return r};
+function proots(c){c=c.slice();while(c.length>1&&Math.abs(c[0])<1e-12)c.shift();const n=c.length-1;if(n<1)return[];const a=c.map(x=>x/c[0]);
+ const R=1+Math.max(...a.slice(1).map(Math.abs));let r=Array.from({length:n},(_,k)=>{const t=2*Math.PI*k/n+0.4;return[R*0.5*Math.cos(t),R*0.5*Math.sin(t)]});
+ for(let it=0;it<400;it++){for(let i=0;i<n;i++){let den=[1,0];for(let j=0;j<n;j++)if(j!==i)den=cmul(den,[r[i][0]-r[j][0],r[i][1]-r[j][1]]);const d=cdiv(pval(a,r[i]),den);r[i]=[r[i][0]-d[0],r[i][1]-d[1]]}}return r}
+const padl=(c,n)=>Array(n-c.length).fill(0).concat(c);
+const gfun=(num,den,K=1)=>w=>{const s=[0,w];return cdiv(pval(num,s).map(x=>x*K),pval(den,s))};
+const frame=(x0,y0,w,h,xr,yr,xl,yl)=>{const X=x=>x0+(x-xr[0])/(xr[1]-xr[0])*w,Y=y=>y0+h-(y-yr[0])/(yr[1]-yr[0])*h;
+ let b=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" stroke-width=".8" opacity=".5"/>`;
+ for(let x=Math.ceil(xr[0]);x<=xr[1];x++){b+=L(X(x),y0,X(x),y0+h,'stroke-width=".4" opacity=".25"')+T(X(x),y0+h+14,x,'','middle')}
+ for(let y=Math.ceil(yr[0]);y<=yr[1];y++){b+=L(x0,Y(y),x0+w,Y(y),'stroke-width=".4" opacity=".25"')+T(x0-6,Y(y)+4,y,'','end')}
+ if(xr[0]<0&&xr[1]>0)b+=L(X(0),y0,X(0),y0+h,'stroke-width="1"');if(yr[0]<0&&yr[1]>0)b+=L(x0,Y(0),x0+w,Y(0),'stroke-width="1"');
+ return{X,Y,b}};
+const clip=(pts,x0,y0,w,h)=>pts.filter(p=>p[0]>=x0&&p[0]<=x0+w&&p[1]>=y0&&p[1]<=y0+h);
+const xmark=(x,y,c='')=>`<path d="M${x-5} ${y-5}L${x+5} ${y+5}M${x-5} ${y+5}L${x+5} ${y-5}" class="${c}"/>`;
+
+// root locus: G = K num/den, K from 0 to Kmax; marks: [{K,label}]
+exports.rlcalc=(num,den,Kmax,xr,yr,marks=[],cap='')=>{const n=Math.max(num.length,den.length);const N=padl(num,n),D=padl(den,n);
+ {const hh=(xr[1]-xr[0])*230/540/2,cy=(yr[0]+yr[1])/2;yr=[cy-hh,cy+hh]}
+ const f=frame(60,18,540,230,xr,yr);let b=f.b+T(612,f.Y(0)+4,'σ','','start')+T(f.X(0)+6,14,'jω','','start');
+ let prev=proots(D);const tr=prev.map(()=>[]);const poles=prev.map(r=>r.slice());
+ const steps=1500;for(let i=1;i<=steps;i++){const K=Kmax*Math.pow(i/steps,3);const rr=proots(D.map((d,k)=>d+K*N[k]));
+  const used=new Set();const nxt=prev.map(p=>{let bi=-1,bd=1e18;rr.forEach((r,j)=>{if(used.has(j))return;const d=(r[0]-p[0])**2+(r[1]-p[1])**2;if(d<bd){bd=d;bi=j}});used.add(bi);return rr[bi]});
+  nxt.forEach((r,k)=>tr[k].push(r));prev=nxt}
+ tr.forEach((t,k)=>{const pts=[poles[k]].concat(t).map(r=>[f.X(r[0]),f.Y(r[1])]);
+  b+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" class="acc" stroke-width="1.8" fill="none" clip-path="url(#cl)"/>`});
+ b=`<defs><clipPath id="cl"><rect x="60" y="18" width="540" height="230"/></clipPath></defs>`+b;
+ poles.forEach(p=>b+=xmark(f.X(p[0]),f.Y(p[1])));
+ proots(N).forEach(z=>b+=circ(f.X(z[0]),f.Y(z[1]),5));
+ marks.forEach(m=>{proots(D.map((d,k)=>d+m.K*N[k])).forEach(r=>{b+=dot(f.X(r[0]),f.Y(r[1]),'red')});b+=T(f.X(m.x),f.Y(m.y),m.label,'tred','start')});
+ b+=T(330,274,cap,'tacc');return svg(660,290,b)};
+
+// Nyquist plot of K*num/den for each K in Ks (w from 0+ to inf, plus mirror image)
+exports.nyqcalc=(num,den,Ks,xr,yr,wmin,cap='')=>{const f=frame(60,18,540,230,xr,yr);let b=f.b+T(612,f.Y(0)+4,'Re','','start')+T(f.X(0)+6,14,'Im','','start');
+ b=`<defs><clipPath id="cn"><rect x="60" y="18" width="540" height="230"/></clipPath></defs>`+b;
+ b+=dot(f.X(-1),f.Y(0),'red')+T(f.X(-1),f.Y(0)+16,'−1','tred','middle');
+ const cols=['acc','red',''];
+ Ks.forEach((K,i)=>{const g=gfun(num,den,K);const A=[],B=[];for(let j=0;j<=1600;j++){const w=wmin*Math.pow(1e5/wmin*1,j/1600);const v=g(w);A.push([f.X(v[0]),f.Y(v[1])]);B.push([f.X(v[0]),f.Y(-v[1])])}
+  const pd=p=>`<path d="${p.map((q,k)=>(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}" class="${cols[i%3]}" stroke-width="1.8" fill="none" clip-path="url(#cn)"/>`;
+  b+=pd(A)+pd(B).replace('fill="none"','fill="none" stroke-dasharray="5 4"')});
+ b+=T(330,274,cap,'tacc');return svg(660,290,b)};
+
+// Bode of K*num/den: magnitude and phase panels
+exports.bodecalc=(num,den,K,wr,cap='')=>{const lw0=Math.log10(wr[0]),lw1=Math.log10(wr[1]);const g=gfun(num,den,K);
+ const zs=proots(num),ps=proots(den);const ang=(r,w)=>Math.atan2(w-r[1],-r[0])*180/Math.PI;
+ const ph=w=>(K<0?-180:0)+zs.reduce((a,z)=>a+ang(z,w),0)-ps.reduce((a,p)=>a+ang(p,w),0);
+ const N=500,ws=Array.from({length:N+1},(_,i)=>Math.pow(10,lw0+(lw1-lw0)*i/N));
+ const mdb=ws.map(w=>{const v=g(w);return 20*Math.log10(Math.hypot(v[0],v[1]))}),pp=ws.map(ph);
+ const mn=Math.floor(Math.min(...mdb)/20)*20,mx=Math.ceil(Math.max(...mdb)/20)*20;
+ const x0=60,w=540,X=l=>x0+(l-lw0)/(lw1-lw0)*w;
+ const yA=18,hA=150,yB=205,hB=150;const YA=v=>yA+hA-(v-mn)/(mx-mn)*hA;
+ const pmin=Math.floor(Math.min(...pp,-180)/45)*45,pmax=Math.ceil(Math.max(...pp,0)/45)*45;const YB=v=>yB+hB-(v-pmin)/(pmax-pmin)*hB;
+ let b=`<rect x="${x0}" y="${yA}" width="${w}" height="${hA}" stroke-width=".8" opacity=".5"/><rect x="${x0}" y="${yB}" width="${w}" height="${hB}" stroke-width=".8" opacity=".5"/>`;
+ for(let l=Math.ceil(lw0);l<=lw1;l++){b+=L(X(l),yA,X(l),yB+hB,'stroke-width=".4" opacity=".25"')+T(X(l),yB+hB+14,Math.pow(10,l),'','middle')}
+ for(let v=mn;v<=mx;v+=20){b+=L(x0,YA(v),x0+w,YA(v),'stroke-width=".4" opacity=".25"')+T(x0-6,YA(v)+4,v,'','end')}
+ for(let v=pmin;v<=pmax;v+=45){b+=L(x0,YB(v),x0+w,YB(v),'stroke-width=".4" opacity=".25"')+T(x0-6,YB(v)+4,v,'','end')}
+ b+=L(x0,YA(0),x0+w,YA(0),'stroke-width="1.2"')+L(x0,YB(-180),x0+w,YB(-180),'stroke-width="1.2"');
+ const pth=(arr,Y,c)=>`<path d="${arr.map((v,i)=>(i?'L':'M')+X(Math.log10(ws[i])).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" class="${c}" stroke-width="1.8" fill="none"/>`;
+ b+=pth(mdb,YA,'acc')+pth(pp,YB,'red')+T(x0-40,yA+hA/2,'dB','','middle')+T(x0-40,yB+hB/2,'deg','','middle')+T(x0+w+6,yB+hB+14,'ω (rad/s)','','start');
+ // crossovers
+ for(let i=1;i<=N;i++){if((mdb[i-1]>0)!==(mdb[i]>0)){const x=X(Math.log10(ws[i]));b+=L(x,yA,x,yB+hB,'stroke-dasharray="4 4" stroke-width=".9"')+dot(x,YA(0))+dot(x,YB(pp[i]),'red')+T(x+5,yA+14,'ω_gc='+ws[i].toFixed(2),'tacc','start')}
+  if((pp[i-1]>-180)!==(pp[i]>-180)){const x=X(Math.log10(ws[i]));b+=L(x,yA,x,yB+hB,'stroke-dasharray="4 4" stroke-width=".9"')+dot(x,YB(-180),'red')+dot(x,YA(mdb[i]))+T(x+5,yB+hB-6,'ω_pc='+ws[i].toFixed(2),'tred','start')}}
+ b+=T(330,yB+hB+36,cap,'tacc');return svg(660,yB+hB+48,b)};
+
+const ex=exports;
+ex.ex_rl1=ex.rlcalc([1],[1,6,8,0],80,[-10,6],[0,0],[{K:3.08,x:-0.8,y:0.5,label:'break-away'},{K:48,x:0.3,y:2.6,label:'K = 48'}],'K/(s(s+2)(s+4)): break-away at −0.845; crosses the imaginary axis at ±j2.83 when K = 48');
+ex.ex_rl2=ex.rlcalc([1],[1,4,13,0],100,[-11,7],[0,0],[{K:52,x:0.3,y:3.9,label:'K = 52'}],'K/(s(s²+4s+13)): leaves −2+j3 at −33.7°, crosses at ±j3.61 when K = 52');
+ex.ex_rl3=ex.rlcalc([1,3],[1,2,0],40,[-9,3],[0,0],[{K:0.536,x:-1.4,y:0.5,label:'break-away'},{K:7.46,x:-5.2,y:0.5,label:'break-in'}],'K(s+3)/(s(s+2)): a circle centred on the zero −3, radius √3');
+ex.ex_rl5=ex.rlcalc([1],[1,2,-3],20,[-6,4],[0,0],[{K:4,x:-0.8,y:1.4,label:'K = 4'}],'K/((s−1)(s+3)): one pole starts in the right half plane; stable for K > 3');
+ex.ex_nq1=ex.nyqcalc([1],[1,6,11,6],[20,60,100],[-2,1.5],[-1.5,1.5],0.01,'K/((s+1)(s+2)(s+3)): K = 20 (green), 60 (red, through −1), 100 (black)');
+ex.ex_nq2=ex.nyqcalc([1],[1,3,2,0],[3,6,9],[-5,1],[-4,4],0.12,'K/(s(s+1)(s+2)): K = 3, 6 (through −1), 9; dashed = mirror image');
+ex.ex_nq3=ex.nyqcalc([1],[1,-1],[0.5,2],[-3,1],[-1.5,1.5],0.001,'K/(s−1): a circle through −K (K = 0.5 and 2); P = 1, so one counter-clockwise turn round −1 is needed');
+ex.ex_bd1=ex.bodecalc([1],[0.001,0.11,1,0],10,[0.1,1000],'G = 10/(s(1+0.1s)(1+0.01s)): ω_gc = 7.84, PM = 47.4°, ω_pc = 31.6, GM = 20.8 dB');
+ex.ex_bd2=ex.bodecalc([1],[1,3,2,0],2,[0.1,10],'G = 2/(s(s+1)(s+2)): ω_gc = 0.749, PM = 32.6°, ω_pc = 1.414, GM = 9.54 dB');

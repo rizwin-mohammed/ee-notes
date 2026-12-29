@@ -2220,3 +2220,659 @@ Derivative (tachometer) feedback adds $ds$ to the feedback path, changing the ch
 2. In the transfer function from reference to output the factor cancels, but the internal state still has the growing mode. Any small mismatch of parameters, or any disturbance entering elsewhere, excites it, and the signal inside the loop diverges.
 3. Only cancellations of left-half-plane poles and zeros are safe. A right-half-plane zero (non-minimum phase) places a fundamental limit on bandwidth, and the response first moves in the wrong direction.
 :::
+
+## Part 10. Case-by-case worked examples
+
+Each example states the equations it uses, then numbers every step, then checks the answer. They are grouped by the kind of question, so you can find the case you need: Routh–Hurwitz (10.1), root locus (10.2), Bode, gain margin and phase margin (10.3), Nyquist (10.4), time response (10.5), steady-state error (10.6), state space (10.7), compensators (10.8). Every numerical value was checked by computer.
+
+### 10.1 Routh–Hurwitz: every case
+
+How to read an array: write the coefficients alternately in the first two rows, for example $[a_0\ a_2\ \dots]$ and $[a_1\ a_3\ \dots]$. Each later row comes from the two rows above it; the first new entry is $\dfrac{a_1a_2-a_0a_3}{a_1}$ and the next is $\dfrac{a_1a_4-a_0a_5}{a_1}$ (derived in Part 4). Then count the sign changes in the first column: that number is the number of roots in the right half plane.
+
+:::answer
+**Case 1: all positive, stable.** Equations: $b_1=\dfrac{a_1a_2-a_0a_3}{a_1}$, and so on row by row.
+
+**Problem.** $s^4+2s^3+8s^2+4s+3=0$. Is it stable?
+
+1. Row $s^4$: $1,\ 8,\ 3$. Row $s^3$: $2,\ 4$.
+2. Row $s^2$: $b_1=\dfrac{2\times8-1\times4}{2}=\dfrac{12}{2}=6$.
+3. $b_2=\dfrac{2\times3-1\times0}{2}=3$.
+4. Row $s^1$: $c_1=\dfrac{6\times4-2\times3}{6}=\dfrac{18}{6}=3$.
+5. Row $s^0$: $d_1=\dfrac{3\times3-6\times0}{3}=3$.
+6. First column: $1,\ 2,\ 6,\ 3,\ 3$: no sign change. **Stable.**
+7. Check: the roots are $-0.756\pm j2.500$ and $-0.245\pm j0.617$, all in the left half plane ✓.
+:::
+
+:::answer
+**Case 2: sign changes tell how many roots are unstable.**
+
+**Problem.** $s^4+2s^3+s^2+4s+2=0$.
+
+1. Row $s^4$: $1,\ 1,\ 2$. Row $s^3$: $2,\ 4$.
+2. Row $s^2$: $\dfrac{2\times1-1\times4}{2}=-1$ and $\dfrac{2\times2-1\times0}{2}=2$.
+3. Row $s^1$: $\dfrac{(-1)\times4-2\times2}{-1}=\dfrac{-8}{-1}=8$.
+4. Row $s^0$: $\dfrac{8\times2-(-1)\times0}{8}=2$.
+5. First column: $1,\ 2,\ -1,\ 8,\ 2$. Signs $+,+,-,+,+$: two changes ($+\to-$ and $-\to+$).
+6. **Two roots in the right half plane**: unstable.
+7. Check: roots $0.352\pm j1.284$ (right half plane) and $-2.188$, $-0.516$ ✓.
+:::
+
+:::answer
+**Case 3: a zero appears in the first column.** Replace the zero by a small positive $\varepsilon$ and let $\varepsilon\to0$.
+
+**Problem.** $s^4+s^3+2s^2+2s+3=0$.
+
+1. Row $s^4$: $1,\ 2,\ 3$. Row $s^3$: $1,\ 2$.
+2. Row $s^2$: $\dfrac{1\times2-1\times2}{1}=0$. Replace by $\varepsilon$. The second entry: $\dfrac{1\times3-1\times0}{1}=3$.
+3. Row $s^1$: $\dfrac{\varepsilon\times2-1\times3}{\varepsilon}=2-\dfrac3\varepsilon\to-\infty$ (negative).
+4. Row $s^0$: $3$.
+5. First column: $1,\ 1,\ +\varepsilon,\ -\text{large},\ 3$: signs $+,+,+,-,+$: two changes.
+6. **Two right-half-plane roots.**
+7. Check: roots $0.406\pm j1.293$ and $-0.906\pm j0.902$ ✓.
+:::
+
+:::answer
+**Case 4: a whole row of zeros (roots on the imaginary axis).** Use the auxiliary equation $A(s)$ from the row above the zeros; replace the zero row by the coefficients of $\dfrac{dA}{ds}$.
+
+**Problem.** $s^5+s^4+3s^3+3s^2+2s+2=0$.
+
+1. Row $s^5$: $1,\ 3,\ 2$. Row $s^4$: $1,\ 3,\ 2$.
+2. Row $s^3$: $\dfrac{1\times3-1\times3}{1}=0$ and $\dfrac{1\times2-1\times2}{1}=0$: a whole zero row.
+3. Auxiliary equation from the $s^4$ row: $A(s)=s^4+3s^2+2$.
+4. $\dfrac{dA}{ds}=4s^3+6s$: new row $s^3$: $4,\ 6$.
+5. Row $s^2$: $\dfrac{4\times3-1\times6}{4}=1.5$ and $\dfrac{4\times2-0}{4}=2$.
+6. Row $s^1$: $\dfrac{1.5\times6-4\times2}{1.5}=\dfrac{1}{1.5}=0.667$.
+7. Row $s^0$: $2$.
+8. First column: $1,\ 1,\ 4,\ 1.5,\ 0.667,\ 2$: no sign change, so no right-half-plane roots.
+9. Roots of $A(s)$: $s^4+3s^2+2=(s^2+1)(s^2+2)=0$, so $s=\pm j1,\ \pm j1.414$.
+10. The fifth root is $-1$. **Marginally stable** (simple roots on the imaginary axis).
+11. Check: the roots computed are $-1,\ \pm j,\ \pm j1.414$ ✓.
+:::
+
+:::answer
+**Case 5: a zero row and a right-half-plane root.**
+
+**Problem.** $s^5+2s^4+24s^3+48s^2-25s-50=0$.
+
+1. Row $s^5$: $1,\ 24,\ -25$. Row $s^4$: $2,\ 48,\ -50$.
+2. Row $s^3$: $\dfrac{2\times24-1\times48}{2}=0$ and $\dfrac{2\times(-25)-1\times(-50)}{2}=0$: a zero row.
+3. $A(s)=2s^4+48s^2-50$; $\dfrac{dA}{ds}=8s^3+96s$. Row $s^3$: $8,\ 96$.
+4. Row $s^2$: $\dfrac{8\times48-2\times96}{8}=24$ and $\dfrac{8\times(-50)-2\times0}{8}=-50$.
+5. Row $s^1$: $\dfrac{24\times96-8\times(-50)}{24}=\dfrac{2304+400}{24}=112.67$.
+6. Row $s^0$: $-50$.
+7. First column: $1,\ 2,\ 8,\ 24,\ 112.67,\ -50$: **one sign change**: one right-half-plane root.
+8. Factor $A(s)=2(s^4+24s^2-25)=2(s^2+25)(s^2-1)$: roots $\pm j5$ and $\pm1$.
+9. So the roots are $+1$ (unstable), $-1$, $\pm j5$, and the remaining one is $-2$. **Unstable.**
+10. Check: the roots computed are $1,\ -1,\ -2,\ \pm j5$ ✓.
+:::
+
+:::answer
+**Case 6: range of $K$ for stability.**
+
+**Problem.** Unity feedback, $G=\dfrac{K}{(s+1)(s+2)(s+3)}$.
+
+1. Characteristic equation $1+G=0$: $(s+1)(s+2)(s+3)+K=0$.
+2. Expand: $s^3+6s^2+11s+6+K=0$.
+3. Row $s^3$: $1,\ 11$. Row $s^2$: $6,\ 6+K$.
+4. Row $s^1$: $\dfrac{6\times11-1\times(6+K)}{6}=\dfrac{60-K}{6}$.
+5. Row $s^0$: $6+K$.
+6. Conditions for no sign change: $\dfrac{60-K}6>0\Rightarrow K<60$ and $6+K>0\Rightarrow K>-6$.
+7. With $K>0$: **$0<K<60$**.
+8. Check: at $K=60$ the polynomial is $s^3+6s^2+11s+66=(s+6)(s^2+11)$, roots $-6,\ \pm j3.317$ ✓. At $K=20$ the largest real part is $-0.58$ ✓.
+:::
+
+:::answer
+**Case 7: marginal gain and the frequency of oscillation.**
+
+**Problem.** $G=\dfrac{K}{s(s+3)(s+6)}$, unity feedback. Find $K$ for sustained oscillation and the frequency.
+
+1. $s(s+3)(s+6)+K=s^3+9s^2+18s+K=0$.
+2. Row $s^3$: $1,\ 18$. Row $s^2$: $9,\ K$. Row $s^1$: $\dfrac{9\times18-K}{9}=\dfrac{162-K}{9}$.
+3. Marginal when the $s^1$ row is zero: $K=162$.
+4. Auxiliary equation from the $s^2$ row: $9s^2+162=0$, so $s^2=-18$.
+5. $s=\pm j\sqrt{18}=\pm j4.243$: $\omega=4.243$ rad/s.
+6. Stable for $0<K<162$.
+7. Check: $s^3+9s^2+18s+162=(s+9)(s^2+18)$ ✓.
+:::
+
+:::answer
+**Case 8: relative stability (roots to the left of $-1$).** Shift the axis: put $s=z-1$.
+
+**Problem.** Are all roots of $s^3+9s^2+26s+24=0$ to the left of $s=-1$?
+
+1. Substitute $s=z-1$: $(z-1)^3+9(z-1)^2+26(z-1)+24$.
+2. Expand: $(z^3-3z^2+3z-1)+(9z^2-18z+9)+(26z-26)+24$.
+3. Collect: $z^3+6z^2+(3-18+26)z+(-1+9-26+24)=z^3+6z^2+11z+6$.
+4. Row $z^3$: $1,\ 11$. Row $z^2$: $6,\ 6$. Row $z^1$: $\dfrac{66-6}{6}=10$. Row $z^0$: $6$.
+5. No sign change: all roots have $\mathrm{Re}(z)<0$, that is $\mathrm{Re}(s)<-1$. **Yes.**
+6. Check: the roots are $-2,\ -3,\ -4$ ✓.
+:::
+
+:::answer
+**Case 9: unstable plant, finding the range of $K$.**
+
+**Problem.** $G=\dfrac{K(s+3)}{s(s-1)(s+5)}$, unity feedback. Find $K$ for stability.
+
+1. $s(s-1)(s+5)+K(s+3)=0$.
+2. $s(s^2+4s-5)=s^3+4s^2-5s$. Add $Ks+3K$: $s^3+4s^2+(K-5)s+3K=0$.
+3. Row $s^3$: $1,\ K-5$. Row $s^2$: $4,\ 3K$.
+4. Row $s^1$: $\dfrac{4(K-5)-3K}{4}=\dfrac{K-20}{4}$. Row $s^0$: $3K$.
+5. Conditions: $K>20$ and $K>0$: **$K>20$**.
+6. At $K=20$: $s^3+4s^2+15s+60=(s+4)(s^2+15)$, so oscillation at $\omega=\sqrt{15}=3.873$ rad/s.
+7. Check: $K=25$ has largest real part $-0.07$ (stable); $K=10$ has a right-half-plane root ✓.
+:::
+
+:::answer
+**Case 10: a negative coefficient means unstable for every $K$.**
+
+**Problem.** $G=\dfrac{K}{s(s-1)(s+4)}$, unity feedback.
+
+1. $s(s-1)(s+4)+K=s^3+3s^2-4s+K=0$.
+2. The coefficient of $s$ is $-4<0$: the necessary condition (all coefficients of one sign) fails for every $K$.
+3. **Never stable** with this feedback; a compensator is needed.
+4. Check by the array: row $s^1$ is $\dfrac{3\times(-4)-K}{3}=-4-\dfrac K3<0$ for $K>0$, and the first column has a sign change ✓.
+:::
+
+### 10.2 Root locus: every case
+
+{{fig:ex_rl1|Root locus of K/(s(s+2)(s+4)).}}
+
+:::answer
+**Case 1: a full locus sketch with three poles.** Equations: asymptote angles $\dfrac{(2q+1)180^\circ}{P-Z}$; centroid $\dfrac{\sum p-\sum z}{P-Z}$; break-away from $\dfrac{dK}{ds}=0$; crossing from Routh.
+
+**Problem.** $G(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$. Sketch the locus and find the break-away point and the $K$ for instability.
+
+1. Poles $0,\ -2,\ -4$; no zeros: $P=3$, $Z=0$, three branches, all going to infinity.
+2. Real-axis rule: odd count of poles to the right: the segments $[-2,0]$ (one pole to the right) and $(-\infty,-4]$ (three poles to the right) are on the locus.
+3. Asymptote angles: $\dfrac{(2q+1)180^\circ}{3}=60^\circ,\ 180^\circ,\ 300^\circ$.
+4. Centroid: $\sigma_A=\dfrac{0-2-4}{3}=-2$.
+5. Break-away: $K=-s(s+2)(s+4)=-(s^3+6s^2+8s)$.
+6. $\dfrac{dK}{ds}=-(3s^2+12s+8)=0\Rightarrow s=\dfrac{-12\pm\sqrt{144-96}}{6}=\dfrac{-12\pm6.928}{6}$.
+7. $s=-0.845$ or $s=-3.155$. Only $-0.845$ lies on the locus (it is in $[-2,0]$); $-3.155$ is not (between $-4$ and $-2$ there is an even number of poles to the right).
+8. $K$ at break-away: $K=0.845\times1.155\times3.155=3.08$.
+9. Imaginary-axis crossing: $s^3+6s^2+8s+K=0$; Routh row $s^1$: $\dfrac{6\times8-K}{6}=0\Rightarrow K=48$.
+10. Auxiliary: $6s^2+48=0\Rightarrow s=\pm j\sqrt8=\pm j2.83$.
+11. The closed loop is stable for $0<K<48$.
+12. Check: at $K=48$: $s^3+6s^2+8s+48=(s+6)(s^2+8)$ ✓.
+:::
+
+{{fig:ex_rl2|Root locus of K/(s(s²+4s+13)): the angle of departure from the complex pole.}}
+
+:::answer
+**Case 2: complex poles, angle of departure.** Equation: $\varphi_{dep}=180^\circ-\sum\angle(p_k-p_i)+\sum\angle(p_k-z_i)$.
+
+**Problem.** $G=\dfrac{K}{s(s^2+4s+13)}$. Find the angle of departure from $-2+j3$ and the imaginary-axis crossing.
+
+1. $s^2+4s+13=(s+2)^2+9$: poles $0,\ -2+j3,\ -2-j3$.
+2. Vector from the pole $0$ to $p=-2+j3$: $-2+j3$, angle $180^\circ-\tan^{-1}\dfrac32=180^\circ-56.31^\circ=123.69^\circ$.
+3. Vector from $-2-j3$ to $p$: $j6$, angle $90^\circ$.
+4. No zeros: $\varphi_{dep}=180^\circ-(123.69^\circ+90^\circ)=-33.69^\circ$.
+5. Asymptotes: $60^\circ,\ 180^\circ,\ 300^\circ$; centroid $\dfrac{0-2-2}{3}=-1.333$.
+6. Crossing: $s^3+4s^2+13s+K=0$; row $s^1$: $\dfrac{4\times13-K}{4}=0\Rightarrow K=52$.
+7. Auxiliary $4s^2+52=0\Rightarrow s=\pm j\sqrt{13}=\pm j3.606$.
+8. Stable for $0<K<52$.
+9. Check: $s^3+4s^2+13s+52=(s+4)(s^2+13)$ ✓.
+:::
+
+{{fig:ex_rl3|Root locus of K(s+3)/(s(s+2)): a circle round the zero.}}
+
+:::answer
+**Case 3: a zero gives a break-in point and a circular locus.**
+
+**Problem.** $G=\dfrac{K(s+3)}{s(s+2)}$. Find the break-away and break-in points.
+
+1. $P=2$, $Z=1$: two branches; one ends at the zero $-3$, one at infinity along $180^\circ$.
+2. Real axis: $[-2,0]$ (one pole to the right) and $(-\infty,-3]$ (two poles and one zero to the right, odd count three).
+3. $K=-\dfrac{s(s+2)}{s+3}$.
+4. $\dfrac{dK}{ds}=-\dfrac{(2s+2)(s+3)-s(s+2)}{(s+3)^2}=-\dfrac{s^2+6s+6}{(s+3)^2}=0$.
+5. $s^2+6s+6=0\Rightarrow s=-3\pm\sqrt3=-1.268,\ -4.732$.
+6. $-1.268$ is on $[-2,0]$: **break-away**. $-4.732$ is on $(-\infty,-3]$: **break-in**.
+7. $K=-\dfrac{s(s+2)}{s+3}$. At $s=-1.268$: $s(s+2)=(-1.268)(0.732)=-0.928$ and $s+3=1.732$, so $K=-\dfrac{-0.928}{1.732}=0.536$.
+8. At $s=-4.732$: $s(s+2)=(-4.732)(-2.732)=12.93$ and $s+3=-1.732$, so $K=-\dfrac{12.93}{-1.732}=7.464$.
+9. Closed-loop equation: $s^2+(2+K)s+3K=0$. At $K=0.536$: discriminant $2.536^2-4\times1.608=6.431-6.431=0$ ✓ (double root $-1.268$).
+10. At $K=7.464$: $9.464^2-4\times22.39=89.57-89.57=0$ ✓ (double root $-4.732$).
+11. The complex part of the locus is a circle with centre at the zero $-3$ and radius $\sqrt3=1.732$.
+12. Stable for every $K>0$.
+:::
+
+{{fig:ex_rl5|Root locus of K/((s-1)(s+3)): an unstable pole pulled into the left half plane.}}
+
+:::answer
+**Case 4: unstable open-loop pole, minimum gain needed.**
+
+**Problem.** $G=\dfrac{K}{(s-1)(s+3)}$, unity feedback. Find the range of $K$ for stability and the break-away point.
+
+1. Characteristic equation: $(s-1)(s+3)+K=s^2+2s-3+K=0$.
+2. Routh for a quadratic: all coefficients positive: $K-3>0\Rightarrow K>3$.
+3. Real axis: the segment between the poles $[-3,1]$ is on the locus (one pole to the right).
+4. $K=-(s^2+2s-3)$, $\dfrac{dK}{ds}=-(2s+2)=0\Rightarrow s=-1$.
+5. $K$ at $s=-1$: $-(1-2-3)=4$.
+6. At $K=3$ the roots are $0$ and $-2$: the right-hand pole has just reached the origin.
+7. For $K>3$: stable. For $0<K<3$: one root in the right half plane.
+8. Check: $K=4$ gives $s^2+2s+1=(s+1)^2$, the double root at $-1$ ✓.
+:::
+
+:::answer
+**Case 5: gain for a given damping ratio.** Equation: a pole with damping ratio $\zeta$ lies on the line at angle $\cos^{-1}\zeta$ from the negative real axis; $K=\dfrac{\prod\lvert s-p_i\rvert}{\prod\lvert s-z_i\rvert}$ (magnitude condition).
+
+**Problem.** For $G=\dfrac{K}{s(s+2)(s+4)}$, find $K$ and all poles for $\zeta=0.5$.
+
+1. $\zeta=0.5\Rightarrow\theta=60^\circ$. Write $s=-x+j\sqrt3x$.
+2. The point is on the locus when $\mathrm{Im}\,[s^3+6s^2+8s]=0$ (so that $K$ is real).
+3. Compute with $s=x(-1+j\sqrt3)$: $s^2=x^2(1-j2\sqrt3-3)=x^2(-2-j2\sqrt3)$; $s^3=s\cdot s^2=x^3(-1+j\sqrt3)(-2-j2\sqrt3)=x^3(2+j2\sqrt3-j2\sqrt3+6)=8x^3$.
+4. So $s^3+6s^2+8s=8x^3+6x^2(-2-j2\sqrt3)+8x(-1+j\sqrt3)$.
+5. Imaginary part: $-12\sqrt3x^2+8\sqrt3x=0\Rightarrow x=\dfrac{8}{12}=0.6667$.
+6. $s=-0.667+j1.155$.
+7. Real part: $8x^3-12x^2-8x=8(0.2963)-12(0.4444)-8(0.6667)=2.370-5.333-5.333=-8.296$.
+8. $K=-(\text{real part})=8.296$.
+9. Third pole: the poles sum to $-6$, so $-6-2(-0.667)=-4.667$.
+10. Check by magnitudes: $\lvert s\rvert\,\lvert s+2\rvert\,\lvert s+4\rvert=1.333\times1.764\times3.528=8.30$ ✓. The pair has $\omega_n=1.333$ and $\zeta=\dfrac{0.667}{1.333}=0.5$ ✓. The third pole $-4.667$ is about seven times farther out than the pair, so the pair dominates.
+:::
+
+:::answer
+**Case 6: effect of adding a pole or a zero** (numbers behind the rule in Part 5).
+
+**Problem.** Compare $\dfrac{K}{s(s+2)}$, $\dfrac{K}{s(s+2)(s+4)}$ and $\dfrac{K(s+4)}{s(s+2)}$ for large $K$.
+
+1. $\dfrac K{s(s+2)}$: $s^2+2s+K=0$; stable for all $K>0$; asymptotes $\pm90^\circ$ at $\sigma=-1$.
+2. $\dfrac K{s(s+2)(s+4)}$: stable only for $K<48$ (Case 1); asymptotes $\pm60^\circ$.
+3. $\dfrac{K(s+4)}{s(s+2)}$: $s^2+(2+K)s+4K=0$; all coefficients positive for every $K>0$: stable for all $K$; one branch ends at the zero $-4$.
+4. The extra pole bends the locus to the right (limited $K$); the extra zero bends it to the left (stable for all $K$).
+:::
+
+### 10.3 Bode plot, gain margin and phase margin
+
+How to read a Bode plot: the magnitude is $20\log_{10}\lvert G(j\omega)\rvert$ in dB; the **gain-crossover** frequency $\omega_{gc}$ is where it is 0 dB; the **phase-crossover** frequency $\omega_{pc}$ is where the phase is $-180^\circ$. Then $PM=180^\circ+\angle G(j\omega_{gc})$ and $GM=-20\log\lvert G(j\omega_{pc})\rvert$ dB. Both positive means a stable minimum-phase loop.
+
+{{fig:ex_bd1|Bode plot of 10/(s(1+0.1s)(1+0.01s)) with its crossovers.}}
+
+:::answer
+**Case 1: asymptotic sketch, then exact margins.**
+
+**Problem.** $G=\dfrac{10}{s(1+0.1s)(1+0.01s)}$. Sketch the Bode magnitude and find $\omega_{gc}$, $PM$, $\omega_{pc}$, $GM$.
+
+1. Factors: gain $K=10$ ($20\log10=20$ dB), one integrator, corners at $\dfrac1{0.1}=10$ and $\dfrac1{0.01}=100$ rad/s.
+2. Asymptotes: slope $-20$ dB/dec from low frequency, passing $20$ dB at $\omega=1$. At $\omega=10$: $20-20=0$ dB. Slope becomes $-40$ after 10 and $-60$ after 100.
+3. The asymptotic crossing is at $\omega\approx10$, but at the corner the true curve is $3$ dB lower, so the exact crossing is below 10.
+4. Exact gain crossover: $\dfrac{10}{\omega\sqrt{1+0.01\omega^2}\sqrt{1+0.0001\omega^2}}=1$. Try $\omega=7.84$: $\sqrt{1.6147}=1.2707$, $\sqrt{1.00615}=1.0031$, product $7.84\times1.2707\times1.0031=9.994\approx10$ ✓. $\omega_{gc}=7.84$ rad/s.
+5. Phase at $\omega_{gc}$: $-90^\circ-\tan^{-1}(0.784)-\tan^{-1}(0.0784)=-90^\circ-38.1^\circ-4.5^\circ=-132.6^\circ$.
+6. $PM=180^\circ-132.6^\circ=$ **47.4°**.
+7. Phase crossover: $-90^\circ-\tan^{-1}0.1\omega-\tan^{-1}0.01\omega=-180^\circ\Rightarrow\tan^{-1}0.1\omega+\tan^{-1}0.01\omega=90^\circ$.
+8. The two angles add to $90^\circ$ when their tangents are reciprocals: $0.1\omega\times0.01\omega=1\Rightarrow\omega^2=1000\Rightarrow\omega_{pc}=31.62$ rad/s.
+9. $\lvert G\rvert=\dfrac{10}{31.62\sqrt{1+10}\sqrt{1.1}}=\dfrac{10}{31.62\times3.317\times1.049}=\dfrac{10}{110.0}=0.0909$.
+10. $GM=20\log\dfrac1{0.0909}=$ **20.8 dB**.
+11. Check: both margins positive, so the closed loop is stable ✓. (The asymptotic estimate $\omega_{gc}=10$ would give $PM=90-45-5.7=39^\circ$; the exact $47.4^\circ$ is better, which is why exact values are used for design.)
+:::
+
+:::answer
+**Case 2: find $K$ for a required phase margin.**
+
+**Problem.** $G=\dfrac{K}{s(1+s)(1+0.1s)}$. Find $K$ for $PM=45^\circ$.
+
+1. $PM=45^\circ$ means $\angle G(j\omega_{gc})=-135^\circ$: $-90^\circ-\tan^{-1}\omega-\tan^{-1}0.1\omega=-135^\circ$.
+2. So $\tan^{-1}\omega+\tan^{-1}0.1\omega=45^\circ$.
+3. Take the tangent: $\dfrac{\omega+0.1\omega}{1-0.1\omega^2}=1$.
+4. $1.1\omega=1-0.1\omega^2$, i.e. $0.1\omega^2+1.1\omega-1=0$.
+5. $\omega=\dfrac{-1.1+\sqrt{1.21+0.4}}{0.2}=\dfrac{-1.1+1.2689}{0.2}=0.8443$ rad/s.
+6. At this $\omega$ the magnitude must be 1: $K=\omega\sqrt{1+\omega^2}\sqrt{1+0.01\omega^2}$.
+7. $\sqrt{1+0.7129}=1.3088$; $\sqrt{1+0.00713}=1.0036$.
+8. $K=0.8443\times1.3088\times1.0036=$ **1.109**.
+9. Check: phase $=-90-40.2-4.8=-135.0^\circ$ ✓ ($\tan^{-1}0.8443=40.2^\circ$, $\tan^{-1}0.0844=4.8^\circ$).
+:::
+
+{{fig:ex_bd2|Bode plot of 2/(s(s+1)(s+2)).}}
+
+:::answer
+**Case 3: GM and PM of a third-order loop, and the effect of raising $K$.**
+
+**Problem.** $G=\dfrac{K}{s(s+1)(s+2)}$. Find $GM$ and $PM$ for $K=2$, and the $K$ for $GM=10$ dB.
+
+1. Phase crossover: $-90^\circ-\tan^{-1}\omega-\tan^{-1}\dfrac\omega2=-180^\circ\Rightarrow\tan^{-1}\omega+\tan^{-1}\dfrac\omega2=90^\circ$.
+2. Reciprocal tangents: $\omega\times\dfrac\omega2=1\Rightarrow\omega_{pc}=\sqrt2=1.414$ rad/s.
+3. $\lvert G\rvert$ there: $\dfrac{K}{\omega\sqrt{1+\omega^2}\sqrt{4+\omega^2}}=\dfrac{K}{1.414\times1.732\times2.449}=\dfrac K6$.
+4. $K=2$: $\lvert G\rvert=\dfrac13$, so $GM=20\log3=$ **9.54 dB**. The limit is $K=6$ (the loop is marginal there).
+5. Gain crossover for $K=2$: $\omega^2(1+\omega^2)(4+\omega^2)=4$. Try $\omega^2=0.5616$: $0.5616\times1.5616\times4.5616=4.000$ ✓. $\omega_{gc}=0.7494$ rad/s.
+6. Phase: $-90^\circ-\tan^{-1}0.7494-\tan^{-1}0.3747=-90^\circ-36.84^\circ-20.54^\circ=-147.4^\circ$.
+7. $PM=$ **32.6°**.
+8. For $GM=10$ dB: $\dfrac6K=10^{10/20}=3.162\Rightarrow K=1.897$.
+9. Raising $K$ to 3 gives $GM=20\log2=6.02$ dB and $PM=20.0^\circ$: both margins fall as $K$ rises ✓.
+:::
+
+:::answer
+**Case 4: read a transfer function from an asymptotic Bode plot.**
+
+**Problem.** A magnitude plot has slope $-20$ dB/dec at low frequency and equals 40 dB at $\omega=1$. The slope changes to $-40$ at $\omega=10$ and to $-60$ at $\omega=100$. Find $G(s)$.
+
+1. Low-frequency slope $-20$ dB/dec: one integrator, $G\to\dfrac Ks$.
+2. At $\omega=1$: $20\log K=40\Rightarrow K=100$.
+3. A slope change of $-20$ at 10 is a pole at 10: factor $\dfrac1{1+s/10}$. Another at 100: $\dfrac1{1+s/100}$.
+4. $G(s)=\dfrac{100}{s(1+s/10)(1+s/100)}=\dfrac{10^5}{s(s+10)(s+100)}$.
+5. Check: at $\omega=1$ the exact magnitude is $\dfrac{100}{1\times1.005\times1.00005}=99.5$, i.e. $39.96$ dB ✓. The slope between 10 and 100 is $-40$: from 40 dB at 1 down 20 dB to 20 dB at 10 (slope $-20$), then another $-40$ per decade to 100: $20-40=-20$ dB ✓.
+:::
+
+:::answer
+**Case 5: phase margin and the likely overshoot.**
+
+**Problem.** $G=\dfrac{10}{s(s+1)}$ in a unity loop. Find $PM$ and estimate the overshoot.
+
+1. $\lvert G\rvert=1$: $\omega^2(\omega^2+1)=100$.
+2. $\omega^2=\dfrac{-1+\sqrt{401}}{2}=9.5125$, $\omega_{gc}=3.084$ rad/s.
+3. $PM=90^\circ-\tan^{-1}3.084=90^\circ-72.0^\circ=$ **18.0°**.
+4. Rule of thumb $\zeta\approx\dfrac{PM}{100}=0.18$.
+5. Exact closed loop: $s^2+s+10$: $\omega_n=3.162$, $\zeta=\dfrac{1}{2\times3.162}=0.158$.
+6. Overshoot $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}=e^{-0.503}=0.605$: about **60 %**.
+7. A small phase margin means a lightly damped, ringing response ✓.
+:::
+
+### 10.4 Nyquist criterion: every case
+
+How to use it: $Z=N+P$, where $P$ is the number of open-loop poles in the right half plane, $N$ the number of **clockwise** encirclements of $-1$ by the plot of $G(j\omega)$ for $\omega$ from $-\infty$ to $+\infty$ (the mirror image completes the curve), and $Z$ the number of closed-loop poles in the right half plane. Stable needs $Z=0$.
+
+{{fig:ex_nq1|Nyquist plot of K/((s+1)(s+2)(s+3)) for K = 20, 60 and 100.}}
+
+:::answer
+**Case 1: three poles in the left half plane, the effect of $K$.**
+
+**Problem.** $G=\dfrac{K}{(s+1)(s+2)(s+3)}$. Use Nyquist to find the range of $K$ for stability.
+
+1. $P=0$ (no open-loop pole in the right half plane).
+2. $(s+1)(s+2)(s+3)=s^3+6s^2+11s+6$. At $s=j\omega$: $(6-6\omega^2)+j\omega(11-\omega^2)$.
+3. The plot crosses the negative real axis where the imaginary part is zero: $11-\omega^2=0\Rightarrow\omega=\sqrt{11}=3.317$ rad/s.
+4. The real part of the denominator there: $6-6\times11=-60$, so $G=\dfrac{K}{-60}=-\dfrac K{60}$.
+5. The plot passes through $-1$ when $\dfrac K{60}=1$: $K=60$.
+6. $K<60$: the crossing is between $0$ and $-1$, no encirclement, $N=0$, $Z=0+0=0$: **stable**.
+7. $K>60$: the crossing is left of $-1$, two clockwise encirclements, $N=2$, $Z=2$: **two unstable roots**.
+8. Check: for $K=100$ the roots of $s^3+6s^2+11s+106$ are $-6.71$ and $0.357\pm j3.958$: two in the right half plane ✓. Routh gave $K<60$ ✓.
+:::
+
+{{fig:ex_nq2|Nyquist plot of K/(s(s+1)(s+2)) for K = 3, 6 and 9.}}
+
+:::answer
+**Case 2: a pole at the origin.** The contour is indented round the origin, so the plot has an infinite arc at low frequency.
+
+**Problem.** $G=\dfrac{K}{s(s+1)(s+2)}$. Find the stable range of $K$.
+
+1. $P=0$. $s(s+1)(s+2)=s^3+3s^2+2s$; at $j\omega$: $-3\omega^2+j\omega(2-\omega^2)$.
+2. Negative real axis crossing: $2-\omega^2=0\Rightarrow\omega=\sqrt2$.
+3. Real part of the denominator: $-3\times2=-6$, so the crossing is at $-\dfrac K6$.
+4. Low-frequency behaviour: $G\approx\dfrac K{2j\omega}\left(1-1.5j\omega\right)=-j\dfrac K{2\omega}-0.75K$: the plot starts at infinity below the real axis with a real part of $-0.75K$.
+5. At $\omega\to0$ the angle is $-90^\circ$; at $\omega\to\infty$ it is $-270^\circ$.
+6. Critical: $\dfrac K6=1\Rightarrow K=6$. $K<6$: no encirclement ($N=0$), $Z=0$, stable. $K>6$: $N=2$, $Z=2$, unstable.
+7. Check: $K=9$: roots of $s^3+3s^2+2s+9$ are $-3.24$ and $0.120\pm j1.662$ (two unstable); $K=6$: $s^3+3s^2+2s+6=(s+3)(s^2+2)$, roots $\pm j1.414$ ✓.
+:::
+
+{{fig:ex_nq3|Nyquist plot of K/(s-1): a circle through -K.}}
+
+:::answer
+**Case 3: an open-loop pole in the right half plane.**
+
+**Problem.** $G=\dfrac K{s-1}$, unity feedback. Find the stable range of $K$ by Nyquist.
+
+1. $P=1$ (pole at $+1$).
+2. $G(j\omega)=\dfrac K{j\omega-1}=\dfrac{-K(1+j\omega)}{1+\omega^2}$.
+3. $\omega=0$: $-K$. $\omega\to\infty$: $0$. Real part $=-\dfrac K{1+\omega^2}$, imaginary $=-\dfrac{K\omega}{1+\omega^2}$: the locus is a circle with centre $-\dfrac K2$ and radius $\dfrac K2$.
+4. Going from $\omega=-\infty$ to $+\infty$ the circle is traced **counter-clockwise** (upper half first, then lower).
+5. It encircles $-1$ only if $K>1$. Then $N=-1$ (one counter-clockwise turn) and $Z=N+P=-1+1=0$: **stable**.
+6. For $K<1$: $N=0$, $Z=1$: **unstable**.
+7. Check: closed loop $s-1+K=0\Rightarrow s=1-K$, stable iff $K>1$ ✓.
+:::
+
+:::answer
+**Case 4: open-loop unstable with a pole at the origin.**
+
+**Problem.** $G=\dfrac{K(s+3)}{s(s-1)(s+5)}$. Use the Nyquist crossing to find the $K$ that gives stability.
+
+1. $P=1$.
+2. Denominator: $s(s-1)(s+5)$ at $j\omega$: $(j\omega-1)(j\omega+5)=-\omega^2-5+4j\omega$, times $j\omega$: $-4\omega^2-j\omega(\omega^2+5)$.
+3. Numerator: $K(3+j\omega)$.
+4. Multiply numerator and denominator by the conjugate of the denominator. Numerator becomes $K(3+j\omega)(-4\omega^2+j\omega(\omega^2+5))$.
+5. Real part: $K[-12\omega^2-\omega^2(\omega^2+5)]=-K\omega^2(\omega^2+17)$.
+6. Imaginary part: $K[3\omega(\omega^2+5)-4\omega^3]=K\omega(15-\omega^2)$.
+7. Imaginary part zero: $\omega^2=15$, $\omega=3.873$.
+8. Denominator magnitude squared: $16\omega^4+\omega^2(\omega^2+5)^2=16(225)+15(400)=9600$.
+9. Real part at crossing: $\dfrac{-K\times15\times32}{9600}=-0.05K$.
+10. The crossing passes $-1$ at $K=20$. For $K>20$ the crossing is left of $-1$: one counter-clockwise encirclement, $N=-1$, $Z=-1+1=0$: **stable**. For $K<20$: $N=0$, $Z=1$: unstable.
+11. Check: Routh (Part 10.1, Case 9) gave $K>20$ ✓.
+:::
+
+:::answer
+**Case 5: counting encirclements from a given plot.**
+
+**Problem.** For four loops, find $Z$.
+
+| Loop | $P$ | Encirclements of $-1$ | $N$ (clockwise positive) | $Z=N+P$ | Verdict |
+|---|---|---|---|---|---|
+| A | 0 | none | 0 | 0 | stable |
+| B | 0 | 2 clockwise | 2 | 2 | 2 unstable poles |
+| C | 2 | 2 counter-clockwise | $-2$ | 0 | stable |
+| D | 1 | 1 clockwise | 1 | 2 | 2 unstable poles |
+
+1. Rule used each time: $Z=N+P$ with counter-clockwise turns counted as negative $N$.
+2. A stable loop with $P$ unstable open-loop poles needs exactly $P$ counter-clockwise turns.
+3. Check loop C: the plot has to turn counter-clockwise twice to cancel two unstable poles ✓.
+:::
+
+### 10.5 Time response: every case
+
+:::answer
+**Case 1: all the measures from a transfer function.** Equations: $\omega_d=\omega_n\sqrt{1-\zeta^2}$, $\theta=\cos^{-1}\zeta$, $t_r=\dfrac{\pi-\theta}{\omega_d}$, $t_p=\dfrac\pi{\omega_d}$, $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, $t_s=\dfrac4{\zeta\omega_n}$.
+
+**Problem.** $T(s)=\dfrac{25}{s^2+4s+25}$. Find $t_r,\ t_p,\ M_p,\ t_s$.
+
+1. Compare with $s^2+2\zeta\omega_ns+\omega_n^2$: $\omega_n^2=25\Rightarrow\omega_n=5$ rad/s.
+2. $2\zeta\omega_n=4\Rightarrow\zeta=\dfrac{4}{10}=0.4$.
+3. $\omega_d=5\sqrt{1-0.16}=5\times0.9165=4.583$ rad/s.
+4. $\theta=\cos^{-1}0.4=66.42^\circ=1.1593$ rad.
+5. $t_r=\dfrac{3.1416-1.1593}{4.583}=$ **0.433 s** (0 to 100 %).
+6. $t_p=\dfrac{3.1416}{4.583}=$ **0.686 s**.
+7. $M_p=e^{-\pi\times0.4/0.9165}=e^{-1.371}=$ **0.254** (25.4 %).
+8. $t_s=\dfrac{4}{0.4\times5}=$ **2.0 s** (2 %); $\dfrac3{2}=1.5$ s for 5 %.
+9. Check: the peak value is $1.254$, the final value is $T(0)=1$ ✓.
+:::
+
+:::answer
+**Case 2: design from specifications.**
+
+**Problem.** Find $\zeta$ and $\omega_n$ for $M_p=20\,\%$ and $t_p=1$ s.
+
+1. $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}=0.2$. Take logs: $\dfrac{\pi\zeta}{\sqrt{1-\zeta^2}}=-\ln0.2=1.6094$.
+2. Square: $\dfrac{\pi^2\zeta^2}{1-\zeta^2}=2.590$.
+3. $9.8696\zeta^2=2.590-2.590\zeta^2$, so $12.4596\zeta^2=2.590$.
+4. $\zeta^2=0.2079$, $\zeta=$ **0.456**.
+5. $t_p=\dfrac\pi{\omega_d}=1\Rightarrow\omega_d=3.1416$ rad/s.
+6. $\omega_n=\dfrac{\omega_d}{\sqrt{1-\zeta^2}}=\dfrac{3.1416}{0.8900}=$ **3.53 rad/s**.
+7. The system: $\dfrac{12.46}{s^2+3.22s+12.46}$ (from $2\zeta\omega_n=3.219$, $\omega_n^2=12.46$).
+8. Settling time $t_s=\dfrac{4}{\zeta\omega_n}=\dfrac4{1.61}=2.49$ s.
+:::
+
+:::answer
+**Case 3: poles to specifications.**
+
+**Problem.** The closed-loop poles are $-3\pm j4$. Find $\zeta,\ \omega_n,\ M_p,\ t_s$.
+
+1. $\omega_n=\lvert s\rvert=\sqrt{9+16}=5$ rad/s.
+2. $\zeta\omega_n=3\Rightarrow\zeta=\dfrac35=0.6$.
+3. $\omega_d=4$ rad/s.
+4. $M_p=e^{-\pi\times0.6/0.8}=e^{-2.356}=$ **9.5 %**.
+5. $t_s=\dfrac4{3}=$ **1.33 s**.
+:::
+
+:::answer
+**Case 4: overdamped system and dominant pole.**
+
+**Problem.** $T=\dfrac{10}{s^2+7s+10}$. Find the step response and an approximate settling time.
+
+1. $s^2+7s+10=(s+2)(s+5)$: poles $-2$ and $-5$; $\zeta=\dfrac{7}{2\sqrt{10}}=1.107>1$.
+2. $C(s)=\dfrac{10}{s(s+2)(s+5)}=\dfrac As+\dfrac B{s+2}+\dfrac D{s+5}$.
+3. $A=\dfrac{10}{(2)(5)}=1$. $B=\dfrac{10}{(-2)(3)}=-\dfrac53$. $D=\dfrac{10}{(-5)(-3)}=\dfrac23$.
+4. $c(t)=1-\dfrac53e^{-2t}+\dfrac23e^{-5t}$.
+5. At $t=1$: $1-1.6667\times0.1353+0.6667\times0.00674=1-0.2256+0.0045=0.779$.
+6. The pole at $-5$ decays 2.5 times faster, so the slow pole at $-2$ dominates: time constant $0.5$ s, $t_s\approx\dfrac42=2$ s.
+7. No overshoot: $c(t)$ rises monotonically to 1 ✓.
+:::
+
+:::answer
+**Case 5: first-order system.**
+
+**Problem.** $T=\dfrac1{0.5s+1}$. Find the step value at $t=1$, the 10–90 % rise time and the 2 % settling time.
+
+1. Time constant $\tau=0.5$ s. $c(t)=1-e^{-t/\tau}$.
+2. $c(1)=1-e^{-2}=1-0.1353=$ **0.865**.
+3. $t_{10}=-\tau\ln0.9=0.0527$ s; $t_{90}=-\tau\ln0.1=1.151$ s.
+4. $t_r=1.151-0.0527=$ **1.10 s** ($=2.2\tau$).
+5. $t_s=4\tau=$ **2.0 s**.
+:::
+
+### 10.6 Steady-state error: every case
+
+:::answer
+**Case 1: a type-0 loop.** Equations: $K_p=\lim G$; step $e_{ss}=\dfrac1{1+K_p}$.
+
+**Problem.** $G=\dfrac{20}{(s+1)(s+4)}$, unity feedback, unit step.
+
+1. No pole at the origin: type 0.
+2. $K_p=G(0)=\dfrac{20}{1\times4}=5$.
+3. $e_{ss}=\dfrac1{1+5}=$ **0.1667**.
+4. Ramp: $K_v=\lim sG=0$, so $e_{ss}=\infty$.
+:::
+
+:::answer
+**Case 2: choose $K$ for a ramp error.**
+
+**Problem.** $G=\dfrac K{s(s+4)}$, unity feedback. Ramp error $\le0.05$ for a unit ramp.
+
+1. Type 1: $K_v=\lim sG=\dfrac K4$.
+2. $e_{ss}=\dfrac1{K_v}=\dfrac4K\le0.05\Rightarrow K\ge80$.
+3. Take $K=80$: closed loop $s^2+4s+80$, $\omega_n=8.94$, $\zeta=\dfrac4{2\times8.94}=0.224$.
+4. $M_p=e^{-\pi\times0.224/0.9747}=e^{-0.721}=$ **48.6 %**.
+5. The accuracy was bought with overshoot: a compensator is needed for both.
+:::
+
+:::answer
+**Case 3: a combined input.**
+
+**Problem.** $G=\dfrac{50}{s(s+5)}$, unity feedback, input $r(t)=2+3t$.
+
+1. Type 1: $K_v=\lim sG=\dfrac{50}5=10$.
+2. Step part (2): error $0$ (type 1).
+3. Ramp part ($3t$): error $\dfrac{3}{K_v}=0.3$.
+4. Total $e_{ss}=0+0.3=$ **0.3** (superposition).
+:::
+
+:::answer
+**Case 4: a type-2 loop and a parabolic input.**
+
+**Problem.** $G=\dfrac{10(s+2)}{s^2(s+5)}$, $r(t)=\dfrac{t^2}2\cdot A$ with $A=3$.
+
+1. Two poles at the origin: type 2.
+2. $K_a=\lim s^2G=\dfrac{10\times2}{5}=4$.
+3. Step and ramp errors are zero.
+4. Parabola: $e_{ss}=\dfrac A{K_a}=\dfrac34=$ **0.75**.
+5. Check stability: closed loop $s^3+5s^2+10s+20$; row $s^1$: $\dfrac{5\times10-20}{5}=6>0$, stable ✓.
+:::
+
+### 10.7 State space: every case
+
+:::answer
+**Case 1: transfer function to state model.**
+
+**Problem.** $G=\dfrac{2s+5}{s^3+6s^2+11s+6}$. Write the controllable canonical form.
+
+1. Denominator coefficients: $a_2=6,\ a_1=11,\ a_0=6$. Numerator: $b_2=0,\ b_1=2,\ b_0=5$.
+2. $A=\begin{bmatrix}0&1&0\\0&0&1\\-6&-11&-6\end{bmatrix}$, $B=\begin{bmatrix}0\\0\\1\end{bmatrix}$, $C=[5\ \ 2\ \ 0]$.
+3. Check at $s=j$: $C(sI-A)^{-1}B=0.2-0.5j$, and $\dfrac{2j+5}{-j-6+11j+6}=\dfrac{5+2j}{10j}=0.2-0.5j$ ✓.
+:::
+
+:::answer
+**Case 2: state model to transfer function and poles.**
+
+**Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 0]$. Find $G(s)$ and the poles.
+
+1. $sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}$, $\lvert sI-A\rvert=s(s+3)+2=s^2+3s+2$.
+2. $(sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}$.
+3. $(sI-A)^{-1}B=\dfrac1{s^2+3s+2}\begin{bmatrix}1\\s\end{bmatrix}$.
+4. $G=C(sI-A)^{-1}B=\dfrac1{s^2+3s+2}$.
+5. Poles: roots of $s^2+3s+2=0$: $-1,\ -2$ (the eigenvalues of $A$).
+:::
+
+:::answer
+**Case 3: state transition matrix and zero-input response.**
+
+**Problem.** For the $A$ above find $\Phi(t)=e^{At}$ and the response from $x(0)=[1\ \ 0]^T$.
+
+1. $\Phi(s)=(sI-A)^{-1}=\dfrac1{(s+1)(s+2)}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}$.
+2. Partial fractions: $\dfrac{s+3}{(s+1)(s+2)}=\dfrac2{s+1}-\dfrac1{s+2}$ (residue at $-1$: $\dfrac{2}{1}$; at $-2$: $\dfrac{1}{-1}$).
+3. $\dfrac1{(s+1)(s+2)}=\dfrac1{s+1}-\dfrac1{s+2}$.
+4. $\dfrac{-2}{(s+1)(s+2)}=\dfrac{-2}{s+1}+\dfrac2{s+2}$.
+5. $\dfrac{s}{(s+1)(s+2)}=\dfrac{-1}{s+1}+\dfrac2{s+2}$.
+6. $\Phi(t)=\begin{bmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{bmatrix}$.
+7. $x(t)=\Phi(t)x(0)$ = first column: $\begin{bmatrix}2e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}\end{bmatrix}$.
+8. Check: $\Phi(0)=I$ ✓; $\dot\Phi(0)$: first column $[-2+2,\ 2-4]=[0,\ -2]$, second column $[-1+2,\ 1-4]=[1,\ -3]$, which equals $A$ ✓.
+:::
+
+:::answer
+**Case 4: controllability.** Equation: controllable iff $\mathrm{rank}[B\ AB\ \dots\ A^{n-1}B]=n$.
+
+**Problem.** Test (a) the companion form $A=\begin{bmatrix}0&1&0\\0&0&1\\-6&-11&-6\end{bmatrix}$, $B=\begin{bmatrix}0\\0\\1\end{bmatrix}$; (b) $A=\mathrm{diag}(1,2)$, $B=\begin{bmatrix}1\\0\end{bmatrix}$.
+
+1. (a) $AB=\begin{bmatrix}0\\1\\-6\end{bmatrix}$; $A^2B=A(AB)=\begin{bmatrix}1\\-6\\25\end{bmatrix}$ ($-6\cdot0-11\cdot1-6\cdot(-6)=25$).
+2. $M_c=\begin{bmatrix}0&0&1\\0&1&-6\\1&-6&25\end{bmatrix}$, $\det M_c=-1\ne0$: rank 3, **controllable**.
+3. (b) $AB=\begin{bmatrix}1\\0\end{bmatrix}$, so $M_c=\begin{bmatrix}1&1\\0&0\end{bmatrix}$, rank 1: **not controllable**.
+4. The mode at $s=2$ is not reached by the input (the second state is decoupled from $u$).
+:::
+
+:::answer
+**Case 5: observability and a hidden pole-zero cancellation.**
+
+**Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 1]$. Is it observable?
+
+1. $CA=[1\ \ 1]\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=[-2\ \ -2]$.
+2. $O=\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}1&1\\-2&-2\end{bmatrix}$, $\det=-2+2=0$: rank 1, **not observable**.
+3. Transfer function: $C(sI-A)^{-1}B=\dfrac{1+s}{s^2+3s+2}=\dfrac{s+1}{(s+1)(s+2)}=\dfrac1{s+2}$.
+4. The pole at $-1$ is cancelled by a zero: it is hidden from the output. The transfer function sees only one pole, while the state model has two ✓.
+:::
+
+### 10.8 Compensators: every case
+
+:::answer
+**Case 1: lead compensator design.** Equations: $\sin\phi_m=\dfrac{1-\alpha}{1+\alpha}$, $\omega_m=\dfrac1{T\sqrt\alpha}$, gain at $\omega_m$ is $\dfrac1{\sqrt\alpha}$.
+
+**Problem.** $G=\dfrac K{s(s+2)}$ with $K_v=20$ and $PM\ge50^\circ$.
+
+1. $K_v=\dfrac K2=20\Rightarrow K=40$.
+2. Uncompensated crossover: $\omega^2(\omega^2+4)=1600\Rightarrow\omega=6.17$ rad/s.
+3. $PM=90^\circ-\tan^{-1}\dfrac{6.17}{2}=90^\circ-72.0^\circ=18.0^\circ$.
+4. Lead needed: $50^\circ-18.0^\circ+5^\circ$ (margin, as the crossover moves right) $=37.0^\circ$.
+5. $\sin37.0^\circ=0.6018$: $\alpha=\dfrac{1-0.6018}{1+0.6018}=0.248$.
+6. The lead adds $\dfrac1{\sqrt\alpha}=2.007$ (6.05 dB) at $\omega_m$, so choose $\omega_m$ where $\lvert G\rvert=\sqrt\alpha=0.498$: $\dfrac{40}{\omega\sqrt{\omega^2+4}}=0.498\Rightarrow\omega_m=8.85$ rad/s.
+7. $T=\dfrac1{\omega_m\sqrt\alpha}=\dfrac1{8.85\times0.498}=0.2268$ s.
+8. $G_c=\dfrac{1+0.2268s}{1+0.0563s}$ (zero at 4.41, pole at 17.8 rad/s). Its DC gain is 1, so $K_v$ stays 20.
+9. Check: new crossover $8.85$; phase $=-90^\circ-\tan^{-1}\dfrac{8.85}{2}+\tan^{-1}(0.2268\times8.85)-\tan^{-1}(0.0563\times8.85)=-90-77.3+63.5-26.5=-130.3^\circ$; $PM=$ **49.8°** ✓.
+10. Network: choose $C_1=1\ \mu$F: $R_1=\dfrac T{C_1}=226.8$ k$\Omega$; $\alpha=\dfrac{R_2}{R_1+R_2}\Rightarrow R_2=\dfrac{\alpha R_1}{1-\alpha}=74.9$ k$\Omega$.
+:::
+
+:::answer
+**Case 2: lag compensator design.** Equations: put the compensator zero a decade below the new crossover; attenuate by $\beta=\lvert G(j\omega_{new})\rvert$.
+
+**Problem.** Same plant $G=\dfrac{40}{s(s+2)}$ ($K_v=20$), $PM\ge45^\circ$, using a lag.
+
+1. Choose the new crossover where the plant alone has $PM\approx53^\circ$ ($\ge45^\circ+$ allowance): $90^\circ-\tan^{-1}\dfrac\omega2=53^\circ\Rightarrow\omega=2\tan37^\circ=1.5$ rad/s.
+2. $\lvert G(j1.5)\rvert=\dfrac{40}{1.5\sqrt{2.25+4}}=\dfrac{40}{1.5\times2.5}=10.67$.
+3. $\beta=10.67$ (20.6 dB).
+4. Zero one decade below the crossover: $\dfrac1T=0.15\Rightarrow T=6.667$ s. Pole at $\dfrac1{\beta T}=0.0141$ rad/s.
+5. $G_c=\dfrac{1+6.667s}{1+71.1s}$. DC gain 1, so $K_v=20$ is kept.
+6. Check: new crossover $1.505$ rad/s; phase $=-90-\tan^{-1}0.7527+\tan^{-1}(10.03)-\tan^{-1}(107.0)=-90-36.97+84.31-89.46=-132.1^\circ$; $PM=$ **47.9°** ✓.
+7. Network: $T=R_2C$ and $\beta=\dfrac{R_1+R_2}{R_2}$; with $C=100\ \mu$F: $R_2=66.7$ k$\Omega$, $R_1=(\beta-1)R_2=644$ k$\Omega$.
+8. Cost: the response is slower (crossover fell from 6.17 to 1.5 rad/s), the price of using a lag.
+:::
+
+:::answer
+**Case 3: which compensator for which job.**
+
+**Problem.** Choose the compensator for each requirement.
+
+1. Steady-state error too large, transient already good: **lag** (or PI), raises low-frequency gain without moving the crossover.
+2. Transient too slow or too oscillatory, error acceptable: **lead** (or PD), adds phase at the crossover and raises bandwidth.
+3. Both required: **lag–lead** (or PID).
+4. Check with the cases above: Case 1 raised the crossover from 6.17 to 8.85 rad/s with $PM=49.8^\circ$ (faster); Case 2 lowered it to 1.5 rad/s with $PM=47.9^\circ$ (slower, but with the same $K_v$) ✓.
+:::

@@ -75,7 +75,7 @@ Data: 6 poles, $f=50$ Hz, $s=0.04$.
 :::derive Referring the rotor to the stator frequency
 1. Rotor current at slip $s$: $I_2=\dfrac{sE_2}{R_2+jsX_2}$.
 2. Divide numerator and denominator by $s$: $I_2=\dfrac{E_2}{R_2/s+jX_2}$. The current is the same, but the circuit now looks like one at supply frequency with a resistance $R_2/s$ and a reactance $X_2$.
-3. Refer to the stator with the effective turns ratio $a$: $R_2'=a^2R_2$, $X_2'=a^2X_2$.
+3. Refer to the stator with the effective turns ratio $a=\dfrac{E_2}{E_1}$ (rotor over stator, as for a transformer: secondary over primary): $R_2'=\dfrac{R_2}{a^2}$, $X_2'=\dfrac{X_2}{a^2}$.
 4. Split $\dfrac{R_2'}{s}=R_2'+R_2'\dfrac{1-s}{s}$. The first part is the rotor copper loss resistance; the second represents the mechanical load.
 :::
 

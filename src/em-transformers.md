@@ -6,7 +6,7 @@ One chapter, in the order a course follows: ideal transformer, practical transfo
 
 | Symbol | Meaning |
 |---|---|
-| $E_1,E_2$; $N_1,N_2$ | induced EMFs, turns; $a=N_1/N_2$ |
+| $E_1,E_2$; $N_1,N_2$ | induced EMFs, turns; **$a=\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}$** (secondary over primary; subscripts 1 = primary, 2 = secondary) |
 | $R_{01},X_{01}$; $Z_{pu}$ | total series impedance referred to side 1; per unit |
 | $R_c,X_m$ | core-loss resistance, magnetising reactance |
 | $P_i,P_{cu}$ | iron loss, full-load copper loss |
@@ -25,8 +25,8 @@ Two coils share one alternating flux. The flux is fixed by the applied voltage a
 2. Faraday: $e=-N\dfrac{d\phi}{dt}=-N\omega\Phi_m\cos\omega t$.
 3. Peak EMF $E_m=N\omega\Phi_m=2\pi fN\Phi_m$ (V).
 4. RMS $E=\dfrac{E_m}{\sqrt2}=\dfrac{2\pi}{\sqrt2}fN\Phi_m=4.44\,fN\Phi_m$.
-5. Both windings link the same flux, so $\dfrac{E_1}{N_1}=\dfrac{E_2}{N_2}$ (the **volts per turn** is common) and $\dfrac{E_1}{E_2}=\dfrac{N_1}{N_2}=a$.
-6. No losses: $V_1I_1=V_2I_2$, so $\dfrac{I_1}{I_2}=\dfrac1a$, i.e. ampere-turns balance: $N_1I_1=N_2I_2$.
+5. Both windings link the same flux, so $\dfrac{E_1}{N_1}=\dfrac{E_2}{N_2}$ (the **volts per turn** is common) and $\dfrac{E_2}{E_1}=\dfrac{N_2}{N_1}=a$, so $E_2=aE_1$.
+6. No losses: $V_1I_1=V_2I_2$, so $\dfrac{I_2}{I_1}=\dfrac{V_1}{V_2}=\dfrac1a$, i.e. ampere-turns balance: $N_1I_1=N_2I_2$ and $I_2=I_1/a$.
 :::
 
 :::result
@@ -47,12 +47,14 @@ Real windings have resistance ($R_1,R_2$), real flux leaks ($X_1,X_2$ represent 
 
 No-load current is small (2–5%), lags by a large angle and is distorted: a sine voltage needs a sine flux, and the B–H loop then needs a peaked current with third harmonic.
 
-:::derive Referring to the primary
+:::derive Referring impedances from one side to the other
 1. A secondary impedance $Z_2$ carries $I_2$ at $V_2$. We want an equivalent on the primary side that dissipates the same power and stores the same energy.
-2. Voltage scales by $a$: $V_2'=aV_2$. Current scales by $1/a$: $I_2'=I_2/a$.
-3. Impedance: $Z_2'=\dfrac{V_2'}{I_2'}=\dfrac{aV_2}{I_2/a}=a^2Z_2$.
-4. Therefore $R_2'=a^2R_2$ and $X_2'=a^2X_2$. Check by power: $I_2'^2R_2'=\dfrac{I_2^2}{a^2}a^2R_2=I_2^2R_2$ ✓.
-5. Equivalent series impedance referred to primary: $R_{eq}=R_1+a^2R_2$, $X_{eq}=X_1+a^2X_2$.
+2. With $a=V_2/V_1$, a secondary voltage is seen on the primary side divided by $a$: $V_2'=V_2/a$. A secondary current is seen multiplied by $a$ ($I_1=aI_2$ for an ideal transformer): $I_2'=aI_2$.
+3. Impedance referred to the primary: $Z_2'=\dfrac{V_2'}{I_2'}=\dfrac{V_2/a}{aI_2}=\dfrac{Z_2}{a^2}$.
+4. Therefore $R_2'=\dfrac{R_2}{a^2}$ and $X_2'=\dfrac{X_2}{a^2}$. Check by power: $I_2'^2R_2'=a^2I_2^2\dfrac{R_2}{a^2}=I_2^2R_2$ ✓.
+5. Equivalent series impedance referred to the **primary**: $R_{01}=R_1+\dfrac{R_2}{a^2}$, $X_{01}=X_1+\dfrac{X_2}{a^2}$.
+6. The same steps the other way (primary quantities seen from the secondary: $V_1'=aV_1$, $I_1'=I_1/a$) give $Z_1'=a^2Z_1$. Referred to the **secondary**: $R_{02}=R_2+a^2R_1$, $X_{02}=X_2+a^2X_1$.
+7. Rule to remember: going **to the primary side divide by $a^2$; going to the secondary side multiply by $a^2$**. Voltages move by $a$ (to the secondary: multiply; to the primary: divide) and currents the opposite way.
 :::
 
 ### Exact, approximate and series-only circuits
@@ -94,8 +96,8 @@ Phasor order for lagging load: $V_2'$ reference; $I_2'$ lags by $\phi_2$; $E_1=V
 1. **OC test** on the LV side (rated voltage, HV open): the current is small and the copper loss is negligible, so the wattmeter reads the core loss $P_{oc}=V_{oc}I_0\cos\phi_0$.
 2. $\cos\phi_0=\dfrac{P_{oc}}{V_{oc}I_0}$, $I_c=I_0\cos\phi_0$, $I_m=I_0\sin\phi_0$, $R_c=\dfrac{V_{oc}}{I_c}$, $X_m=\dfrac{V_{oc}}{I_m}$.
 3. **SC test** on the HV side (LV shorted, rated current): the applied voltage is a few percent so the flux and core loss are tiny, and $P_{sc}$ is the full-load copper loss.
-4. $R_{eq}=\dfrac{P_{sc}}{I_{sc}^2}$, $Z_{eq}=\dfrac{V_{sc}}{I_{sc}}$, $X_{eq}=\sqrt{Z_{eq}^2-R_{eq}^2}$ (referred to the side where the test was done).
-5. The tests are done where convenient (OC on LV: low voltage; SC on HV: low current), and the results are referred to whichever side is needed with $a^2$.
+4. $R_{eq}=\dfrac{P_{sc}}{I_{sc}^2}$, $Z_{eq}=\dfrac{V_{sc}}{I_{sc}}$, $X_{eq}=\sqrt{Z_{eq}^2-R_{eq}^2}$ (referred to the side where the test was done; $R_{eq}=R_{01}$ if the supply was on the primary, $R_{02}$ if on the secondary).
+5. The tests are done where convenient (OC on LV: low voltage; SC on HV: low current), and the results are referred to whichever side is needed: multiply by $a^2$ to go from primary to secondary, divide by $a^2$ to go from secondary to primary.
 6. Equivalent forms: $R_c=\dfrac{V_{oc}^2}{P_{oc}}$ and $I_m=\sqrt{I_0^2-(V_{oc}/R_c)^2}$. Short-circuit: $R_{eq}=P_{sc}/I_{sc}^2$.
 :::
 
@@ -179,39 +181,39 @@ Data: 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW (full load), unity pf.
 {{fig:tr_auto|Step-down autotransformer: part of the winding is common to input and output.}}
 
 :::derive Currents, ratings and saving
-1. One winding with $N_H$ turns, tapped at $N_L$ turns. Volts per turn is common: $\dfrac{V_H}{V_L}=\dfrac{N_H}{N_L}=a>1$.
-2. Ampere-turn balance (magnetising current neglected): the series part ($N_H-N_L$ turns) carries $I_H$, the common part ($N_L$ turns) carries $I_L-I_H$. $(N_H-N_L)I_H=N_L(I_L-I_H)$ gives $N_HI_H=N_LI_L$, so $I_L=aI_H$.
+1. One winding with $N_H$ turns, tapped at $N_L$ turns; the supply $V_H$ is across the whole winding and the load $V_L$ across the tapped part. Volts per turn is common: $a=\dfrac{V_s}{V_p}=\dfrac{V_L}{V_H}=\dfrac{N_L}{N_H}<1$ (step-down).
+2. Ampere-turn balance (magnetising current neglected): the series part ($N_H-N_L$ turns) carries $I_H$, the common part ($N_L$ turns) carries $I_L-I_H$. $(N_H-N_L)I_H=N_L(I_L-I_H)$ gives $N_HI_H=N_LI_L$, so $I_L=\dfrac{I_H}a$.
 3. Input = output power: $S_{auto}=V_HI_H=V_LI_L$.
-4. The same core and copper as a two-winding transformer: its winding rating is $S_{2w}=(V_H-V_L)I_H$ (the series winding). So $S_{auto}=\dfrac{V_HI_H}{(V_H-V_L)I_H}S_{2w}=\dfrac{a}{a-1}S_{2w}$ (series additive connection).
-5. **Conductive** (direct) power $=V_LI_H=\dfrac{S_{auto}}a$; **inductive** (transformed) power $=S_{auto}\left(1-\dfrac1a\right)$.
-6. Copper needed is proportional to ampere-turns of both parts: the ratio of copper in the autotransformer to that of two windings is $\dfrac{a-1}a=1-\dfrac1a$. So the saving $=\dfrac1a$ of the two-winding copper.
-7. Per-unit impedance, losses and regulation as an autotransformer are $\left(1-\dfrac1a\right)$ times those of the two-winding transformer, so the **fault current is larger** by $\dfrac a{a-1}$ and the efficiency is better.
-8. Rating gain from the voltages, with $k=V_L/V_H=1/a$: $\dfrac{S_{auto}}{S_{2w}}=\dfrac{V_H}{V_H-V_L}=\dfrac1{1-k}$. The gain is large when the two voltages are close and tends to 1 when they are very different.
-9. Power split: transferred **conductively** $=k\,S_{auto}$; transferred **inductively** $=(1-k)S_{auto}$.
+4. The same core and copper as a two-winding transformer: its winding rating is $S_{2w}=(V_H-V_L)I_H$ (the series winding). So $S_{auto}=\dfrac{V_HI_H}{(V_H-V_L)I_H}S_{2w}=\dfrac{1}{1-a}S_{2w}$ (series additive connection).
+5. **Conductive** (direct) power $=V_LI_H=aS_{auto}$; **inductive** (transformed) power $=(1-a)S_{auto}=S_{2w}$.
+6. Copper needed is proportional to ampere-turns of both parts: the ratio of copper in the autotransformer to that of two windings is $1-a$. So the saving $=a$ of the two-winding copper.
+7. Per-unit impedance, losses and regulation as an autotransformer are $(1-a)$ times those of the two-winding transformer, so the **fault current is larger** by $\dfrac1{1-a}$ and the efficiency is better.
+8. Rating gain: $\dfrac{S_{auto}}{S_{2w}}=\dfrac{V_H}{V_H-V_L}=\dfrac1{1-a}$. The gain is large when the two voltages are close ($a$ near 1) and tends to 1 when they are very different.
+9. For a **step-up** autotransformer ($a>1$) swap the roles of the two voltages: $S_{auto}=\dfrac{a}{a-1}S_{2w}$, conductive part $S_{auto}/a$.
 :::
 
 :::result
-Rating as auto $=\dfrac{\text{two-winding rating}}{1-k}$. Conductor material $=(1-k)\times$ that of a two-winding unit. Per-unit impedance is $(1-k)$ times.
+Step-down ($a=V_L/V_H<1$): rating as auto $=\dfrac{\text{two-winding rating}}{1-a}$. Conductor material $=(1-a)\times$ that of a two-winding unit. Per-unit impedance is $(1-a)$ times. Conductive part $aS_{auto}$, inductive part $(1-a)S_{auto}$.
 :::
 
 Drawbacks: no isolation between the two sides, and a higher fault current.
 
 :::answer
-**Reference equations:** autotransformer ratio $a=\dfrac{V_{high}}{V_{low}}$; apparent power transferred $S_{auto}=\dfrac{a}{a-1}S_{tw}$, where $S_{tw}$ is the rating of the two-winding unit; conductively transferred part $S_{cond}=S_{auto}-S_{tw}=\dfrac{S_{auto}}a$; inductively (transformer-action) transferred part $=S_{tw}$. Why: the series winding carries the rated current at $\dfrac{V_h-V_l}{}$ volts, $S_{tw}=(V_h-V_l)I_h$, while $S_{auto}=V_hI_h$, so $\dfrac{S_{auto}}{S_{tw}}=\dfrac{V_h}{V_h-V_l}=\dfrac a{a-1}$.
+**Reference equations:** autotransformer ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_{low}}{V_{high}}<1$ (step-down); apparent power $S_{auto}=\dfrac{S_{tw}}{1-a}$, where $S_{tw}$ is the rating of the two-winding unit; conductively transferred part $S_{cond}=aS_{auto}=S_{auto}-S_{tw}$; inductively (transformer-action) transferred part $=S_{tw}$. Why: the series winding carries the rated current at $V_h-V_l$ volts, $S_{tw}=(V_h-V_l)I_h$, while $S_{auto}=V_hI_h$, so $\dfrac{S_{auto}}{S_{tw}}=\dfrac{V_h}{V_h-V_l}=\dfrac1{1-a}$.
 
 Data: 10 kVA, 220/110 V two-winding unit connected as a 330/220 V step-down auto.
 
-1. $a=\dfrac{330}{220}=\mathbf{1.5}$ (series winding $=110$ V, common winding $=220$ V).
-2. $S_{auto}=\dfrac{1.5}{0.5}\times10=\mathbf{30}$ kVA.
-3. Inductive $=10$ kVA; conductive $=30-10=\mathbf{20}$ kVA.
-4. Check: $S_{cond}=\dfrac{S_{auto}}{a}=\dfrac{30}{1.5}=20$ ✓. The saving is greatest when $a$ is near 1 and falls as $a$ grows (conductive fraction $1/a$), so large ratios gain little.
+1. $a=\dfrac{V_s}{V_p}=\dfrac{220}{330}=\mathbf{0.667}$ (series winding $=110$ V, common winding $=220$ V).
+2. $S_{auto}=\dfrac{10}{1-0.667}=\mathbf{30}$ kVA.
+3. Inductive $=10$ kVA; conductive $=aS_{auto}=0.667\times30=\mathbf{20}$ kVA.
+4. Check: $20+10=30$ ✓. The saving $a$ is greatest when $a$ is near 1 (voltages close) and small when $a$ is small, so large ratios gain little.
 :::
 
 ## 8. Multi-winding transformer and the coupled circuit
 
 :::derive Three-winding transformer
 1. Common flux: $\dfrac{V_1}{N_1}=\dfrac{V_2}{N_2}=\dfrac{V_3}{N_3}$.
-2. Ampere-turn balance (phasors, magnetising neglected): $N_1I_1=N_2I_2+N_3I_3$, so $I_1=\dfrac{N_2}{N_1}I_2+\dfrac{N_3}{N_1}I_3$. Complex power adds: $S_1=S_2+S_3$.
+2. Ampere-turn balance (phasors, magnetising neglected): $N_1I_1=N_2I_2+N_3I_3$, so $I_1=\dfrac{N_2}{N_1}I_2+\dfrac{N_3}{N_1}I_3=a_2I_2+a_3I_3$ with $a_2=\dfrac{N_2}{N_1}=\dfrac{V_2}{V_1}$ and $a_3=\dfrac{N_3}{N_1}=\dfrac{V_3}{V_1}$. Complex power adds: $S_1=S_2+S_3$.
 3. Equivalent circuit: a star of three impedances $Z_p,Z_s,Z_t$ (all referred to one side, with the shunt branch at the primary terminals).
 4. Short-circuit tests with the third winding open: $Z_{ps}=Z_p+Z_s$, $Z_{pt}=Z_p+Z_t$, $Z_{st}=Z_s+Z_t$.
 5. Solving: $Z_p=\tfrac12(Z_{ps}+Z_{pt}-Z_{st})$, $Z_s=\tfrac12(Z_{ps}+Z_{st}-Z_{pt})$, $Z_t=\tfrac12(Z_{pt}+Z_{st}-Z_{ps})$. One of them (usually $Z_s$ or $Z_t$) can come out slightly negative: this is normal for a mathematical star point.
@@ -219,9 +221,9 @@ Data: 10 kVA, 220/110 V two-winding unit connected as a 330/220 V step-down auto
 
 :::derive Coupled-circuit model and coupling coefficient
 1. Two coils with self inductances $L_1,L_2$ and mutual inductance $M$: $v_1=L_1\dfrac{di_1}{dt}+M\dfrac{di_2}{dt}$, $v_2=M\dfrac{di_1}{dt}+L_2\dfrac{di_2}{dt}$.
-2. Referred to the primary with $a=N_1/N_2$: $L_2'=a^2L_2$, $M'=aM$. The T equivalent has series arms $(L_1-aM)$ on the primary and $(a^2L_2-aM)$ on the secondary and a shunt arm $aM$ (it models the transformer with no ideal transformer between the two sides).
-3. Coupling coefficient: $k=\dfrac{M}{\sqrt{L_1L_2}}=\sqrt{k_1k_2}$, with $k_1=\dfrac{aM}{L_1}$ and $k_2=\dfrac M{aL_2}$ ($0\le k\le1$). $k=1$ means no leakage flux, $L_1:L_2=N_1^2:N_2^2$.
-4. Leakage inductances: $L_{l1}=L_1(1-k_1)$, $L_{l2}'=a^2L_2(1-k_2)$.
+2. Referred to the primary with $a=N_2/N_1$: $L_2'=\dfrac{L_2}{a^2}$, $M'=\dfrac Ma$. The T equivalent has series arms $\left(L_1-\dfrac Ma\right)$ on the primary and $\left(\dfrac{L_2}{a^2}-\dfrac Ma\right)$ on the secondary and a shunt arm $\dfrac Ma$ (it models the transformer with no ideal transformer between the two sides).
+3. Coupling coefficient: $k=\dfrac{M}{\sqrt{L_1L_2}}=\sqrt{k_1k_2}$, with $k_1=\dfrac{M}{aL_1}$ and $k_2=\dfrac{aM}{L_2}$ ($0\le k\le1$). $k=1$ means no leakage flux, $L_1:L_2=N_1^2:N_2^2$.
+4. Leakage inductances: $L_{l1}=L_1(1-k_1)$, $L_{l2}'=\dfrac{L_2}{a^2}(1-k_2)$.
 :::
 
 Self and mutual inductance from the core dimensions:
@@ -255,20 +257,20 @@ In **Dyn11**: capital letter = HV connection, small letters = LV connection, *n*
 
 Only transformers of the **same** group can be paralleled directly; groups 3 and 4 can be paralleled with each other by interchanging two leads on both sides.
 
-:::derive Voltage ratio of each connection (turns per phase $a=N_1/N_2$)
+:::derive Voltage ratio of each connection (turns per phase $a=N_s/N_p$)
 1. Line voltage = phase voltage in Δ, $\sqrt3$ times it in Y
-2. Yy and Dd: line ratio $a$
-3. Yd: $\sqrt3a$
-4. Dy: $a/\sqrt3$
+2. Yy and Dd: line ratio $V_{sL}/V_{pL}=a$
+3. Yd (primary Y, secondary Δ): $V_{sL}=aV_{p,ph}=a\dfrac{V_{pL}}{\sqrt3}$, so the ratio is $\dfrac a{\sqrt3}$
+4. Dy (primary Δ, secondary Y): $V_{sL}=\sqrt3\,aV_{pL}$, so the ratio is $\sqrt3\,a$
 :::
 
-Voltage and current ratios, with $a_t=N_{HV}/N_{LV}$ the turns ratio per phase (HV line voltage divided by LV line voltage):
+Voltage and current ratios, secondary over primary, with $a=N_s/N_p$ the turns ratio per phase (primary = HV side for a step-down unit, so the entries of Yd and Dy are for the connection written **primary then secondary**):
 
-| Connection | Line-voltage ratio (HV:LV) | Phase-voltage ratio | Line-current ratio (HV:LV) |
+| Connection | Line-voltage ratio $V_{sL}/V_{pL}$ | Phase-voltage ratio | Line-current ratio $I_{sL}/I_{pL}$ |
 |---|---|---|---|
-| Yy, Dd | $a_t:1$ | $a_t:1$ | $1:a_t$ |
-| Yd | $\sqrt3\,a_t:1$ | $a_t:1$ | $1:\sqrt3\,a_t$ |
-| Dy | $\dfrac{a_t}{\sqrt3}:1$ | $a_t:1$ | $1:\dfrac{a_t}{\sqrt3}$ |
+| Yy, Dd | $a$ | $a$ | $\dfrac1a$ |
+| Yd | $\dfrac a{\sqrt3}$ | $a$ | $\dfrac{\sqrt3}{a}$ |
+| Dy | $\sqrt3\,a$ | $a$ | $\dfrac1{\sqrt3\,a}$ |
 
 Star is preferred on the HV side (insulation and neutral earthing); delta on the LV side except in distribution, where the neutral is needed for mixed single- and three-phase loads.
 
@@ -311,9 +313,9 @@ It is worst in shell-type units and in banks of single-phase transformers; a del
 :::derive Scott connection (3-phase to 2-phase)
 1. The main transformer is connected across two lines $B$–$C$ with its primary centre-tapped at $D$. The teaser is connected from $D$ to the third line $A$.
 2. For a balanced system, $V_{BC}=V_L$ and $V_{AD}$ is the altitude of the equilateral triangle of line voltages: $V_{AD}=\dfrac{\sqrt3}2V_L=0.866V_L$, and it is perpendicular to $V_{BC}$.
-3. To get equal secondary voltages the teaser primary uses $\dfrac{\sqrt3}2$ of the main's primary turns. If both secondaries have $T_s$ turns: $a_t=\dfrac{\sqrt3}2\dfrac{T_p}{T_s}$ (teaser), $a_m=\dfrac{T_p}{T_s}$ (main).
+3. To get equal secondary voltages the teaser primary uses $\dfrac{\sqrt3}2$ of the main's primary turns. If both secondaries have $T_s$ turns and the main primary has $T_p$: $a_m=\dfrac{T_s}{T_p}$ (main) and $a_t=\dfrac{T_s}{(\sqrt3/2)T_p}=\dfrac2{\sqrt3}\dfrac{T_s}{T_p}$ (teaser).
 4. The neutral point $N$ on the teaser divides it so that $AN:ND=2:1$.
-5. The primary line currents follow from the winding currents: $I_A=\dfrac{I_{2t}}{a_t}$ (the teaser current), and the main-winding current $I_{BC}=\dfrac{I_{2m}}{a_m}$ splits at the centre tap: $I_B=I_{BC}-\dfrac{I_A}2$, $I_C=-\left(I_{BC}+\dfrac{I_A}2\right)$ (phasors). With equal two-phase loads these three currents are balanced and equal in magnitude.
+5. The primary line currents follow from the winding currents: $I_A=a_tI_{2t}$ (the teaser current), and the main-winding current $I_{BC}=a_mI_{2m}$ splits at the centre tap: $I_B=I_{BC}-\dfrac{I_A}2$, $I_C=-\left(I_{BC}+\dfrac{I_A}2\right)$ (phasors). With equal two-phase loads these three currents are balanced and equal in magnitude.
 :::
 
 ## 10. Parallel operation
@@ -389,7 +391,7 @@ Same materials and densities, all linear dimensions $\times k$:
 - Copper loss at load fraction $x$ is $x^2P_{cu}$. Maximum efficiency at $x=\sqrt{P_i/P_{cu}}$, where total loss $=2P_i$.
 - All-day efficiency uses energy; distribution transformers are built with low core loss because they are energised all day.
 - Autotransformer, $k=V_L/V_H$: rating $=S_{2w}/(1-k)=\dfrac a{a-1}S_{2w}$; conductive part $kS$; copper $=(1-k)\times$ two-winding copper. Losses unchanged so efficiency rises. Fault current larger, no isolation.
-- Yd or Dy shift is $\pm30^\circ$. Groups: 1 (0°), 2 (180°), 3 (−30°), 4 (+30°). Line ratio: Yd $\sqrt3a$, Dy $a/\sqrt3$.
+- Yd or Dy shift is $\pm30^\circ$. Groups: 1 (0°), 2 (180°), 3 (−30°), 4 (+30°). Line ratio $V_s/V_p$: Yy, Dd $a$; Yd $a/\sqrt3$; Dy $\sqrt3a$ ($a=N_s/N_p$ per phase).
 - Delta winding (or tertiary) gives a path for third-harmonic exciting current.
 - Open delta (V–V): capacity $57.7\%$ of the delta bank, utilisation of the two units $86.6\%$; if the full bank load stays, each remaining unit is overloaded by $73.2\%$.
 - Scott connection: 3-phase to 2-phase; teaser turns $86.6\%$ of the main.
@@ -427,11 +429,11 @@ $$\text{Reg}\approx\epsilon_r\cos\phi\pm\epsilon_x\sin\phi\quad(+\text{ for lagg
 **3.** A 10 kVA, 200/100 V transformer is connected as a 300/200 V autotransformer. Rating?
 
 :::answer
-**Reference equations** (autotransformer): with ratio $k=\dfrac{V_{low}}{V_{high}}$,
-$$S_{auto}=\frac{S_{2w}}{1-k}$$
+**Reference equations** (autotransformer): with ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_{low}}{V_{high}}$,
+$$S_{auto}=\frac{S_{2w}}{1-a}$$
 **Derivation.** The series winding carries the input current $I_1$ and has voltage $V_1-V_2$. Its rating is $(V_1-V_2)I_1=S_{2w}$. So $S_{auto}=V_1I_1=\dfrac{S_{2w}}{1-V_2/V_1}$.
 
-1. Connect the 100 V winding in series with the 200 V winding: input $200+100=300$ V, output across the 200 V winding. So $k=\dfrac{200}{300}=\dfrac23$.
+1. Connect the 100 V winding in series with the 200 V winding: input $200+100=300$ V, output across the 200 V winding. So $a=\dfrac{200}{300}=\dfrac23$.
 2. $S_{auto}=\dfrac{10}{1-2/3}=$ **30 kVA**.
 3. Check: the series (100 V) winding carries $\dfrac{10\,000}{100}=100$ A, so the input is $300\times100=30$ kVA ✓. Output current $=\dfrac{30\,000}{200}=150$ A. The common (200 V) winding carries $150-100=50$ A, equal to its own rating ✓.
 :::
@@ -468,9 +470,9 @@ $$x=\sqrt{\frac{P_i}{P_{cu,fl}}}$$
 **7.** An auto with $V_H=400$ V, $V_L=300$ V, $S=20$ kVA (auto rating). Conductive and inductive kVA?
 
 :::answer
-**Reference equations** (autotransformer with ratio $a=\dfrac{V_H}{V_L}>1$): of the rating $S_{auto}$, the part transferred by conduction is $\dfrac{S_{auto}}a$ and by transformer action (induction) $S_{auto}\left(1-\dfrac1a\right)$.
+**Reference equations** (step-down autotransformer with ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_L}{V_H}<1$): of the rating $S_{auto}$, the part transferred by conduction is $aS_{auto}$ and by transformer action (induction) $(1-a)S_{auto}$.
 
-1. $a=\dfrac{400}{300}=\dfrac43$, so $\dfrac1a=0.75$.
+1. $a=\dfrac{300}{400}=0.75$.
 2. Conductive: $20\times0.75=$ **15 kVA**.
 3. Inductive: $20\times(1-0.75)=$ **5 kVA** (the size of the two-winding transformer needed).
 4. Check: $15+5=20$ kVA ✓.
@@ -614,7 +616,7 @@ $$S_{auto}=V_1I_1,\qquad I_1=\text{rated current of the series winding}$$
 1. Rated current on the HV side is $\dfrac{100\,000}{\sqrt3\times11000}=5.2$ A. On the LV side it is $139$ A.
 2. The short-circuit test needs full-load current, but only $5$ to $10$ % of rated voltage (the impedance voltage). On the HV side this is about 550 to 1100 V and 5.2 A: easy to measure and to supply.
 3. On the LV side it would be 20 to 40 V and 139 A: the supply must deliver a large current, and the low voltage is harder to read accurately.
-4. The reading gives the equivalent resistance and reactance referred to the side where it was done, so we choose the side where the test is easiest and refer values to the other side with the turns ratio squared.
+4. The reading gives the equivalent resistance and reactance referred to the side where it was done, so we choose the side where the test is easiest and refer values to the other side (divide by $a^2$ to go to the primary, multiply by $a^2$ to go to the secondary).
 :::
 
 **What happens if frequency falls at rated voltage?**
@@ -645,5 +647,5 @@ $$\Phi_m=\frac{V}{4.44fN}\propto\frac Vf$$
 
 1. **Open-circuit (iron loss) test:** it needs rated voltage and gives the core loss (almost independent of load). On the **LV** side the rated voltage is smaller (415 V against 11 kV), so it is easier and safer to supply.
 2. **Short-circuit (copper loss) test:** it needs rated current. On the **HV** side that current is much smaller, and the voltage needed is only 5 to 10 % of rated.
-3. Each test gives results referred to the side it was done on. They are transferred to the other side with the turns ratio, and the total losses are the same on either side.
+3. Each test gives results referred to the side it was done on. They are transferred to the other side (divide by $a^2$ to the primary, multiply by $a^2$ to the secondary), and the total losses are the same on either side.
 :::

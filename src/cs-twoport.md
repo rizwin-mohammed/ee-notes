@@ -65,7 +65,7 @@ $g$ is the inverse matrix of $h$, and $y$ of $z$.
 | π: shunts $Y_a$, $Y_b$, series $Y_c$ | $y_{11}=Y_a+Y_c$, $y_{22}=Y_b+Y_c$, $y_{12}=-Y_c$ | — |
 | series $Z$ only | $A=1,B=Z,C=0,D=1$ | $z$ |
 | shunt $Y$ only | $A=1,B=0,C=Y,D=1$ | $y$ |
-| ideal transformer $a:1$ | $A=a,B=0,C=0,D=1/a$ | $z$, $y$ |
+| ideal transformer, $a=V_s/V_p$ | $A=1/a,B=0,C=0,D=a$ | $z$, $y$ |
 
 ## Interconnections
 

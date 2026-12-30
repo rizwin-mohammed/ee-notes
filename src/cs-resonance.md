@@ -93,7 +93,7 @@ Measuring $M$: $M=(L_{aid}-L_{opp})/4$.
 
 **Reflected impedance:** with secondary loop impedance $Z_2$ (including $j\omega L_2$), $Z_{in}=Z_1+\dfrac{(\omega M)^2}{Z_2}$, where $Z_1$ includes $j\omega L_1$. The sign of $M$ does not matter here.
 
-**Ideal transformer** ($k=1$, infinite inductance, no loss): $v_1/v_2=N_1/N_2=a$, $i_1/i_2=1/a$, $Z_{in}=a^2Z_L$.
+**Ideal transformer** ($k=1$, infinite inductance, no loss): $v_2/v_1=N_2/N_1=a$, $i_2/i_1=1/a$, and a load $Z_L$ on the secondary looks like $Z_{in}=Z_L/a^2$ from the primary.
 
 ## Passive filters
 

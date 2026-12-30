@@ -50,6 +50,34 @@ Real windings have resistance ($R_1,R_2$), real flux leaks ($X_1,X_2$ represent 
 
 No-load current is small (2–5%), lags by a large angle and is distorted: a sine voltage needs a sine flux, and the B–H loop then needs a peaked current with third harmonic.
 
+{{fig:tr_noload|No-load phasor diagram: the flux is the reference, the current I0 is the sum of a core-loss part and a magnetising part.}}
+
+:::derive No-load phasor diagram and the shunt branch
+1. Take the flux $\Phi$ as the reference phasor (it is set by the applied voltage and frequency, $\Phi_m=V_1/4.44fN_1$).
+2. Faraday gives $e_1=-N_1\,d\phi/dt$. For $\phi=\Phi_m\sin\omega t$ the EMF is $-N_1\omega\Phi_m\cos\omega t$, so $E_1$ lags $\Phi$ by $90^\circ$ (it is $\Phi$ turned back by a quarter cycle).
+3. With negligible primary drop, $V_1\approx-E_1$: $V_1$ leads $\Phi$ by $90^\circ$.
+4. Magnetising current $I_m$ creates the flux, so it is in phase with $\Phi$ (in a linear core). Its size: $I_m=\dfrac{\mathcal R\Phi_m}{\sqrt2\,N_1}$ (rms) with $\mathcal R$ the core reluctance.
+5. The core loses power (hysteresis and eddy current) $P_0$. A current must supply it, and a power component is in phase with the voltage: $I_c=\dfrac{P_0}{V_1}$.
+6. The two parts are $90^\circ$ apart, so $I_0=\sqrt{I_c^2+I_m^2}$, and $\cos\phi_0=\dfrac{I_c}{I_0}=\dfrac{P_0}{V_1I_0}$.
+7. Shunt branch: $R_c=\dfrac{V_1}{I_c}$ (carries $I_c$) and $X_m=\dfrac{V_1}{I_m}$ (carries $I_m$), in parallel across $V_1$.
+:::
+
+:::answer
+
+**Reference equations:**
+
+- $\cos\phi_0=\dfrac{P_0}{V_1I_0}$, $I_c=I_0\cos\phi_0$ (A, in phase with $V_1$), $I_m=I_0\sin\phi_0$ (A, in phase with $\Phi$).
+- $R_c=V_1/I_c$ and $X_m=V_1/I_m$ (ohm, both on the side supplied). **Why:** the two currents flow in parallel branches that see the same voltage.
+
+Data: 230 V supply, $I_0=0.8$ A, $P_0=60$ W.
+
+1. $\cos\phi_0=\dfrac{60}{230\times0.8}=\dfrac{60}{184}=\mathbf{0.326}$ and $\sin\phi_0=\sqrt{1-0.326^2}=0.945$.
+2. $I_c=0.8\times0.326=\mathbf{0.261\,A}$, $I_m=0.8\times0.945=\mathbf{0.756\,A}$.
+3. $R_c=\dfrac{230}{0.261}=\mathbf{881\,\Omega}$, $X_m=\dfrac{230}{0.756}=\mathbf{304\,\Omega}$.
+4. Check: $V_1I_c=230\times0.261=60$ W ✓.
+:::
+
+
 :::derive Referring impedances from one side to the other
 1. A secondary impedance $Z_2$ carries $I_2$ at $V_2$. We want an equivalent on the primary side that dissipates the same power and stores the same energy.
 2. With $a=V_2/V_1$, a secondary voltage is seen on the primary side divided by $a$: $V_2'=V_2/a$. A secondary current is seen multiplied by $a$ ($I_1=aI_2$ for an ideal transformer): $I_2'=aI_2$.
@@ -93,7 +121,7 @@ Phasor order for lagging load: $V_2'$ reference; $I_2'$ lags by $\phi_2$; $E_1=V
 | Short circuit | HV, rated current | other side shorted | copper loss, $R_{eq}$, $X_{eq}$ |
 | Sumpner (back to back) | two identical units | full-load losses, little power | temperature rise |
 
-{{fig:xfmr|OC test measures the shunt branch Rc and Xm; SC test measures the series branch.}}
+{{fig:tr_tests|Test connections: open-circuit on the LV side measures the shunt branch, short-circuit on the HV side measures the series branch.}}
 
 :::derive Open-circuit and short-circuit tests
 1. **OC test** on the LV side (rated voltage, HV open): the current is small and the copper loss is negligible, so the wattmeter reads the core loss $P_{oc}=V_{oc}I_0\cos\phi_0$.
@@ -107,6 +135,42 @@ Phasor order for lagging load: $V_2'$ reference; $I_2'$ lags by $\phi_2$; $E_1=V
 **Per-unit.** $Z_{pu}=\dfrac{Z}{Z_{base}}$ with $Z_{base}=\dfrac{V_{base}^2}{S_{base}}$. At rated current $Z_{pu}=V_{sc}/V_{rated}$ and $R_{pu}=P_{cu(fl)}/S_{rated}$. A transformer has the same per-unit impedance seen from either side. Change of base: $Z_{pu,new}=Z_{pu,old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
 
 Sumpner (back-to-back) test: two identical units, primaries in parallel on rated voltage (draws $2P_i$), secondaries in opposition with a low voltage circulating full current (supplies $2P_{cu}$). Full-load heating with only the losses supplied.
+
+{{fig:tr_sumpner|Sumpner test: two identical transformers, primaries in parallel and secondaries in series opposition.}}
+
+:::derive Sumpner (back-to-back) test
+1. Why: the OC and SC tests give the parameters, but not the temperature rise, because the iron and copper loss never occur together. We want both at once without loading the transformer.
+2. Connect the primaries of two identical units in parallel across the rated voltage. Each core sees rated flux, so the supply wattmeter $W_1$ reads the two core losses: $W_1=2P_i$.
+3. Connect the secondaries in series so that their EMFs oppose. The net voltage across the open loop is zero, so no current flows from the secondaries (the primaries take only no-load current).
+4. Now inject a small voltage $V_s$ in that series loop from a low-voltage source. A current flows in the loop, and it is the full-load secondary current when $V_s=I_{2,fl}(Z_{02,1}+Z_{02,2})$.
+5. The secondary current is rated, so the primary current is rated as well (ampere-turn balance), and the injected-source wattmeter $W_2$ reads the copper loss of both units: $W_2=2P_{cu}$.
+6. Each unit therefore carries its rated iron and copper loss together. The supply has to give only $W_1+W_2=2(P_i+P_{cu})$, not the rated output.
+7. From the readings $P_i=W_1/2$ and $P_{cu}=W_2/2$; the temperature rise is then observed under full-load heating.
+:::
+
+{{fig:tr_pol|Polarity test: join one primary and one secondary terminal and read the voltage between the other two.}}
+
+**Polarity test.** The voltmeter reads $V_1-V_2$ (subtractive) or $V_1+V_2$ (additive). Parallel operation and three-phase groups need the correct polarity: reversing one winding turns a $+$ into a $-$ and gives a $180^\circ$ displacement.
+
+:::answer
+
+**Reference equations:**
+
+- OC (LV side): $\cos\phi_0=\dfrac{P_{oc}}{V_{oc}I_{oc}}$, $R_c=\dfrac{V_{oc}}{I_{oc}\cos\phi_0}$, $X_m=\dfrac{V_{oc}}{I_{oc}\sin\phi_0}$ (LV values).
+- SC (HV side): $R_{eq}=\dfrac{P_{sc}}{I_{sc}^2}$, $Z_{eq}=\dfrac{V_{sc}}{I_{sc}}$, $X_{eq}=\sqrt{Z_{eq}^2-R_{eq}^2}$ (HV values). Divide by $a^2$ (here 100) to go to the LV side.
+- $Z_{base}=V^2/S$ for per unit.
+
+Data: 50 kVA, 2400/240 V. OC on LV: 240 V, 5.41 A, 186 W. SC on HV: 57 V, 20.8 A, 615 W.
+
+1. Rated currents: $I_{HV}=\dfrac{50000}{2400}=20.83$ A (the SC test is at rated current ✓), $I_{LV}=208.3$ A.
+2. OC: $\cos\phi_0=\dfrac{186}{240\times5.41}=\mathbf{0.143}$, $I_c=5.41\times0.143=0.775$ A, $I_m=5.41\sqrt{1-0.143^2}=5.354$ A.
+3. $R_c=\dfrac{240}{0.775}=\mathbf{309.7\,\Omega}$ and $X_m=\dfrac{240}{5.354}=\mathbf{44.8\,\Omega}$ (LV side).
+4. SC: $R_{eq,H}=\dfrac{615}{20.8^2}=\mathbf{1.42\,\Omega}$, $Z_{eq,H}=\dfrac{57}{20.8}=\mathbf{2.74\,\Omega}$, $X_{eq,H}=\sqrt{2.74^2-1.42^2}=\mathbf{2.34\,\Omega}$.
+5. On the LV side: $R_{eq,L}=1.42/100=\mathbf{0.0142\,\Omega}$, $X_{eq,L}=2.34/100=\mathbf{0.0234\,\Omega}$.
+6. Per unit: $Z_{base,H}=\dfrac{2400^2}{50000}=115.2\,\Omega$, so $R_{pu}=\dfrac{1.42}{115.2}=\mathbf{0.0123}$, $X_{pu}=\mathbf{0.0203}$, $Z_{pu}=\mathbf{0.0238}=\dfrac{57}{2400}$ ✓.
+7. Check: $R_{pu}=P_{cu}/S=615/50000=0.0123$ ✓.
+:::
+
 
 ## 5. Voltage regulation
 
@@ -155,6 +219,25 @@ Data: $R_{pu}=0.012$, $X_{pu}=0.05$.
 3. Zero VR (leading): $\cos\phi=\dfrac XZ=\dfrac{0.0500}{0.0514}=\mathbf{0.972}$ leading.
 4. Maximum VR $=Z_{pu}=\mathbf{5.14\,\%}$ at $\cos\phi=\dfrac RZ=\dfrac{0.012}{0.0514}=\mathbf{0.233}$ lagging.
 5. Check: at $\cos\phi=0.233$, $\sin\phi=0.972$: $0.012(0.233)+0.05(0.972)=0.0028+0.0486=0.0514$ ✓.
+:::
+
+
+:::answer
+
+**Reference equations:**
+
+- Exact: $E_2=V_2+I(R_{eq}+jX_{eq})$ referred to one side with $V_2$ as the reference and $I=I\angle-\phi$ (lagging, $\phi>0$) or $I\angle+\phi$ (leading).
+- $VR=\dfrac{|E_2|-V_2}{V_2}$; efficiency $\eta=\dfrac{xS\cos\phi}{xS\cos\phi+P_i+x^2P_{cu}}$.
+
+Data: the transformer of the test example ($R_{eq,H}=1.42\,\Omega$, $X_{eq,H}=2.34\,\Omega$ on the HV side, rated current 20.83 A, $V_2=2400$ V, $P_i=186$ W, $P_{cu}=615$ W). Load: full load, $0.8$ pf.
+
+1. Voltage drop terms: $IR=20.83\times1.42=29.6$ V and $IX=20.83\times2.34=48.7$ V.
+2. Lagging, $\cos\phi=0.8$, $\sin\phi=0.6$: $E=2400+(29.6)(0.8)+(48.7)(0.6)=2400+23.7+29.2=2452.9$ V, to first order. The exact phasor sum $2400+20.83\angle-36.87^\circ(1.42+j2.34)$ gives $|E|=\mathbf{2453.1\,V}$.
+3. $VR_{lag}=\dfrac{2453.1-2400}{2400}=\mathbf{2.21\,\%}$.
+4. Leading, $0.8$ pf: $E=2400+23.7-29.2\approx2394.5$ (approximate); exact $|E|=2395.1$ V, so $VR_{lead}=\mathbf{-0.21\,\%}$ (the secondary voltage rises on load).
+5. Efficiency at full load, $0.8$ pf lagging: output $=50000\times0.8=40$ kW; losses $=186+615=801$ W; $\eta=\dfrac{40000}{40000+801}=\mathbf{98.04\,\%}$.
+6. Maximum efficiency at $x=\sqrt{P_i/P_{cu}}=\sqrt{186/615}=\mathbf{0.55}$ (about $27.5$ kVA).
+7. Check: at $x=0.55$, copper loss $=0.55^2\times615=186$ W $=P_i$ ✓.
 :::
 
 ## 6. Losses and efficiency
@@ -266,6 +349,17 @@ $$L_1=\frac{N_1^2}{\mathcal R},\qquad L_2=\frac{N_2^2}{\mathcal R},\qquad M=\fra
 {{fig:tr_clock|Vector groups on the clock: the HV line voltage is at 12; the LV hand shows the displacement.}}
 
 **Phase shift between line voltages** depends on the connection: Yy0, Dd0 (0°), Yy6, Dd6 (180°), Yd1, Dy1 (LV lags 30°), Yd11, Dy11 (LV leads 30°). In Yd the LV phase voltage equals the LV line voltage; in Dy the HV phase voltage equals HV line voltage.
+
+{{fig:tr_dy11|Dy11 connection: each LV winding is on the same limb as an HV delta coil, so V_an is in phase with V_AB; V_AB leads V_AN by 30 degrees.}}
+
+:::derive Why Dy11 gives a 30 degree displacement
+1. HV delta: the winding on limb $AB$ has the full line voltage across it, $V_{AB}$. The LV winding on the same limb has an EMF in phase with $V_{AB}$ (same flux, same polarity).
+2. LV star: that winding is a phase winding $a$-$n$, so $V_{an}$ is in phase with $V_{AB}$.
+3. For a balanced set, the HV line-to-neutral voltage $V_{AN}$ lags the line voltage $V_{AB}$ by $30^\circ$ ($V_{AB}=\sqrt3V_{AN}\angle30^\circ$).
+4. So $V_{an}$ leads $V_{AN}$ by $30^\circ$. On the clock, the HV phasor at 12 means the LV phasor at 11 (the minute hand moving backwards by $30^\circ$ is 11 o'clock). The group is **11**.
+5. Voltage ratio: $\dfrac{V_{LV,line}}{V_{HV,line}}=\dfrac{\sqrt3\,N_{LV}V_{HV}/N_{HV}}{V_{HV}}=\sqrt3\dfrac{N_{LV}}{N_{HV}}$, not just the turns ratio.
+:::
+
 
 ### Reading a vector group <span class="tag">GATE</span> <span class="tag">PSC / KSEB</span>
 
@@ -407,6 +501,11 @@ Same materials and densities, all linear dimensions $\times k$:
 
 ## 13. Construction facts
 
+{{fig:tr_core|Core type (two limbs, coils on both) and shell type (three limbs, both coils on the centre limb).}}
+
+Core type: the coils surround the core, two magnetic paths in series, good cooling, easy insulation; used for high voltage. Shell type: the core surrounds the coils, the centre limb carries the whole flux $\Phi$ and the outer limbs $\Phi/2$ each, so the centre limb has twice the area; better short-circuit mechanical strength, used for low voltage and high current.
+
+
 | Item | Fact |
 |---|---|
 | Stacking factor | $\dfrac{\text{net core area}}{\text{gross area}}<1$ because of the insulation between laminations: $E=4.44f\Phi_mN=4.44fB_m(S_kA)N$ |
@@ -417,6 +516,31 @@ Same materials and densities, all linear dimensions $\times k$:
 | Disc coils | good cooling by oil contact at every turn |
 | Spiral coils | LV, high current |
 | Conservator | tank above the main tank (tilted 3–5° towards the Buchholz relay) taking the oil expansion and contraction |
+
+
+{{fig:tr_tap|On-load tap changer: the selector prepares the next tap while the diverter switch moves the load through transition resistors.}}
+
+:::derive Why tap changing regulates the voltage
+1. The secondary voltage is $V_2=V_1\dfrac{N_2}{N_1}$. If the supply falls, $V_2$ falls with it.
+2. Changing the number of HV turns in use ($N_1$) restores $V_2$ without changing the LV winding: fewer HV turns raise $V_2$.
+3. Taps are put on the HV winding because it carries the smaller current (cheaper switch contacts) and has more turns (finer steps).
+4. Off-circuit tap changers change the tap with the transformer de-energised; on-load tap changers (OLTC) change it under load. The transition resistor (or reactor) limits the circulating current while the tap changer briefly bridges two taps.
+:::
+
+:::answer
+
+**Reference equations:**
+
+- $V_2=V_{supply}\dfrac{N_2}{N_1}$, with $N_1=N_{1,nom}(1+t)$ for a tap of $t$ (fraction).
+- **Why:** a larger $N_1$ gives a smaller volts-per-turn on the secondary side.
+
+Data: 11 kV/415 V with HV taps from $-5\%$ to $+5\%$ in $2.5\%$ steps. The supply is $10.5$ kV.
+
+1. At nominal tap ($t=0$): $V_2=415\times\dfrac{10.5}{11}=\mathbf{396.1\,V}$ (4.5 % low).
+2. At $t=-2.5\%$: $V_2=415\times\dfrac{10.5}{11(0.975)}=\mathbf{406.3\,V}$.
+3. At $t=-5\%$: $V_2=415\times\dfrac{10.5}{11(0.95)}=\mathbf{417.0\,V}$, within $0.5\,\%$ of 415 V.
+4. So the $-5\%$ tap is chosen.
+:::
 
 ## Key points
 
@@ -434,6 +558,12 @@ Same materials and densities, all linear dimensions $\times k$:
 - Parallel: same polarity, phase sequence, ratio and vector group (essential); same per-unit impedance for proportional sharing and same $X/R$ for the same pf (desirable). The lowest $Z_{pu}$ unit reaches its rating first: $S_{max}=S_{A,rated}+S_{B,rated}Z_{pu,A}/Z_{pu,B}$ (own-rating per-unit values).
 - Inrush: up to about $2\Phi_m$ plus residual flux; rich in 2nd harmonic; worst when switched at a voltage zero.
 - Scaling: rating $\propto k^4$, losses $\propto k^3$, so larger units are more efficient.
+- **No-load:** $I_0=I_c+I_m$, $I_c$ in phase with $V_1$ ($P_0=V_1I_0\cos\phi_0$), $I_m$ in phase with $\Phi$; $R_c=V_1/I_c$, $X_m=V_1/I_m$.
+- **Tests:** OC on the LV side gives $R_c,X_m$; SC on the HV side at rated current gives $R_{eq}=P_{sc}/I_{sc}^2$, $X_{eq}=\sqrt{Z^2-R^2}$; per unit $R_{pu}=P_{cu}/S$, $Z_{pu}=V_{sc}/V_{rated}$. Sumpner: $W_1=2P_i$, $W_2=2P_{cu}$.
+- **Regulation:** $VR=\epsilon_r\cos\phi\pm\epsilon_x\sin\phi$; maximum $Z_{pu}$ at $\tan\phi=X/R$ lagging; zero at leading $\tan\phi=R/X$.
+- **Dy11:** LV leads HV by $30^\circ$ because $V_{an}\parallel V_{AB}$ and $V_{AB}$ leads $V_{AN}$ by $30^\circ$; line ratio is $\sqrt3N_{LV}/N_{HV}$ times the HV line voltage ratio.
+- **Tap changing:** taps on the HV winding; fewer HV turns raise $V_2$; OLTC uses transition resistors.
+- **Core vs shell:** shell centre limb carries $\Phi$ and the outer limbs $\Phi/2$.
 
 ## Practice numericals
 

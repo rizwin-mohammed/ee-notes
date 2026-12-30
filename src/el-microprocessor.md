@@ -16,9 +16,82 @@ A microprocessor repeats one loop: fetch an instruction byte, decode it, execute
 
 {{fig:arch8085|8085 block diagram.}}
 
-## 8085 essentials
+## 1. 8085 architecture and registers
 
 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ are multiplexed: **ALE** is high in T1 of every machine cycle and latches the low address byte (e.g. into a 74LS373). The first machine cycle fetches the opcode, and decoding it tells the CPU how many more bytes to fetch.
+
+PC and SP are 16-bit registers. The **instruction register** holds the opcode being decoded; it is not accessible to the programmer. Active-low signals: $\overline{RD}$, $\overline{WR}$, $\overline{INTA}$, $\overline{RESET\,IN}$; $IO/\overline M$ is low for memory. 40 pins, +5 V, internal clock 3 MHz from a 6 MHz crystal.
+
+**Stack:** `PUSH` stores the high byte at SP−1 and the low byte at SP−2; `POP` reverses it (last in, first out).
+
+## 2. Status signals and timing
+
+| Machine cycle | $IO/\bar M$ | $S_1$ | $S_0$ |
+|---|---|---|---|
+| Opcode fetch | 0 | 1 | 1 |
+| Memory read | 0 | 1 | 0 |
+| Memory write | 0 | 0 | 1 |
+| I/O read | 1 | 1 | 0 |
+| I/O write | 1 | 0 | 1 |
+| Halt | Z (floating) | 0 | 0 |
+
+- $IO/\bar M$ high means an I/O operation, low means memory.
+- PC and SP are 16-bit registers. INTR is the only **non-vectored** interrupt.
+- CALL takes 18 T-states; a **conditional** call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.
+
+### Instruction timing in detail <span class="tag">PSC / KSEB</span>
+
+| Instruction | Bytes | Machine cycles | T-states |
+|---|---|---|---|
+| MOV r,r; ADD r; XRA A | 1 | opcode fetch | 4 |
+| MOV r,M; MOV M,r; LDAX, STAX | 1 | fetch + one read or write | 7 |
+| MVI r; ADI | 2 | fetch + read | 7 |
+| INX, DCX | 1 | 6-T fetch | 6 |
+| LXI rp | 3 | fetch + 2 reads | 10 |
+| MVI M | 2 | fetch, read, write | 10 |
+| INR M, DCR M | 1 | fetch, read, write | 10 |
+| LDA, STA | 3 | fetch, 2 reads, 1 data cycle | 13 |
+| LHLD, SHLD | 3 | five cycles | 16 |
+| RET | 1 | fetch + 2 stack reads | 10 |
+| PUSH | 1 | 6-T fetch + 2 writes | 12 |
+| POP | 1 | fetch + 2 reads | 10 |
+| CALL | 3 | | 18 |
+| XTHL | 1 | | 16 |
+
+- **ALE** is high during T1 and latches the low address from AD0–AD7; this demultiplexing is finished before T2.
+
+- **INX and DCX change no flag.** They use a 16-bit incrementer/decrementer latch, not the ALU. **INR and DCR** change every flag except carry.
+- **XRA A** clears A and the carry and sets zero and parity: the shortest way to clear.
+- STAX works only with BC or DE; through HL use MOV M,A.
+
+## 3. Flags and addressing modes
+
+Flag byte, bit 7 to 0: **S Z – AC – P – CY**.
+
+| Instructions | S, Z, P | AC | CY |
+|---|---|---|---|
+| ADD, ADC, SUB, SBB, CMP (and immediate forms) | by result | by result | by result |
+| ANA, ANI | by result | set | reset |
+| ORA, ORI, XRA, XRI | by result | reset | reset |
+| INR, DCR | by result | by result | unchanged |
+| DAD | unchanged | unchanged | by result |
+| RLC, RRC, RAL, RAR, STC, CMC | unchanged | unchanged | changed |
+| CMA, all data transfers, jumps, INX, DCX | unchanged | unchanged | unchanged |
+
+`XRA A` clears A and CY. `ORA A` sets the flags from A and clears CY. **DAA** corrects A after BCD addition using AC and CY.
+
+- **RLC / RRC** rotate the 8 bits (the bit shifted out also goes to CY); **RAL / RAR** rotate through CY as a ninth bit.
+- **CMP r:** computes A − r without storing: $Z=1$ if equal, CY $=1$ if A is smaller (unsigned).
+
+| Addressing mode | Operand is | Example |
+|---|---|---|
+| immediate | in the instruction | MVI A, 32H |
+| register | in a register | MOV A, B |
+| direct | at the given address | LDA 2050H |
+| register indirect | at the address in a pair | MOV A, M; LDAX B |
+| implied | fixed by the opcode | CMA, STC |
+
+## 4. Interrupts, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
 
 | Interrupt | Vector | Masking | Trigger |
 |---|---|---|---|
@@ -30,7 +103,13 @@ A microprocessor repeats one loop: fetch an instruction byte, decode it, execute
 
 Priority runs from top to bottom. `EI`/`DI` enable or disable all maskable ones; `SIM` sets masks. **Stack:** `PUSH` stores the high byte at SP−1 and the low byte at SP−2; `POP` reverses it (last in, first out).
 
-## Programs that are asked often
+| SIM, A register | D7 SOD | D6 SOE | D5 – | D4 R7.5 reset | D3 MSE (mask set enable) | D2 M7.5 | D1 M6.5 | D0 M5.5 |
+|---|---|---|---|---|---|---|---|---|
+| **RIM, A register** | SID | I7.5 pending | I6.5 | I5.5 | IE | M7.5 | M6.5 | M5.5 |
+
+In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put `EI` before returning from a service routine.
+
+## 5. Programs that are asked often
 
 **Parity of a byte** (store 00 for even, 01 for odd):
 
@@ -103,7 +182,9 @@ KEEP: DCR C
       HLT
 ```
 
-## Interfacing and support chips
+## 6. Memory interfacing and support chips
+
+A chip with $2^n$ locations uses $n$ address lines; the rest go to a decoder. **Absolute** decoding uses all of them; **partial** decoding leaves some out and creates mirror (fold-back) addresses.
 
 - **Memory and I/O decoding:** low address lines go to the chip; high lines drive a decoder such as the 74LS138, whose outputs are chip selects. With $A_{13}$–$A_{15}$ as inputs, each output covers 8 KB. $IO/\bar M$ separates I/O from memory.
 - **Memory-mapped I/O** uses memory instructions and address space; **I/O-mapped** uses `IN`/`OUT` with 256 ports.
@@ -111,107 +192,6 @@ KEEP: DCR C
 - **8253/8254:** three 16-bit down counters, modes 0–5 (mode 3 is a square-wave generator).
 - **8259:** 8 interrupt inputs, cascadable to 64; registers IRR, ISR and IMR with a priority resolver.
 - **EPROM** is erased by ultraviolet light; EEPROM electrically.
-
-## 8086 essentials
-
-16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.
-
-## Flags and addressing modes
-
-Flag register bits 7 to 0: S, Z, –, AC, –, P, –, CY. P is set for even parity. INR and DCR leave CY unchanged; DAD affects only CY.
-
-| Addressing mode | Operand is | Example |
-|---|---|---|
-| immediate | in the instruction | MVI A, 32H |
-| register | in a register | MOV A, B |
-| direct | at the given address | LDA 2050H |
-| register indirect | at the address in a pair | MOV A, M; LDAX B |
-| implied | fixed by the opcode | CMA, STC |
-
-## Memory interfacing
-
-A chip with $2^n$ locations uses $n$ address lines; the rest go to a decoder. **Absolute** decoding uses all of them; **partial** decoding leaves some out and creates mirror (fold-back) addresses.
-
-## Key points (8085)
-
-- 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ multiplexed, latched by ALE.
-- Flags: S, Z, AC, P, CY.
-- Interrupts by priority: TRAP (non-maskable), RST 7.5, 6.5, 5.5, INTR.
-- Vectors: TRAP 0024H, 5.5 002CH, 6.5 0034H, 7.5 003CH.
-- INR and DCR do not change CY; INX and DCX change no flags.
-- MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.
-- Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.
-
-## Status signals and timing
-
-| Machine cycle | $IO/\bar M$ | $S_1$ | $S_0$ |
-|---|---|---|---|
-| Opcode fetch | 0 | 1 | 1 |
-| Memory read | 0 | 1 | 0 |
-| Memory write | 0 | 0 | 1 |
-| I/O read | 1 | 1 | 0 |
-| I/O write | 1 | 0 | 1 |
-| Halt | Z (floating) | 0 | 0 |
-
-- $IO/\bar M$ high means an I/O operation, low means memory.
-- PC and SP are 16-bit registers. INTR is the only **non-vectored** interrupt.
-- CALL takes 18 T-states; a **conditional** call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.
-
-## Instruction timing in detail <span class="tag">PSC / KSEB</span>
-
-| Instruction | Bytes | Machine cycles | T-states |
-|---|---|---|---|
-| MOV r,r; ADD r; XRA A | 1 | opcode fetch | 4 |
-| MOV r,M; MOV M,r; LDAX, STAX | 1 | fetch + one read or write | 7 |
-| MVI r; ADI | 2 | fetch + read | 7 |
-| INX, DCX | 1 | 6-T fetch | 6 |
-| LXI rp | 3 | fetch + 2 reads | 10 |
-| MVI M | 2 | fetch, read, write | 10 |
-| INR M, DCR M | 1 | fetch, read, write | 10 |
-| LDA, STA | 3 | fetch, 2 reads, 1 data cycle | 13 |
-| LHLD, SHLD | 3 | five cycles | 16 |
-| RET | 1 | fetch + 2 stack reads | 10 |
-| PUSH | 1 | 6-T fetch + 2 writes | 12 |
-| POP | 1 | fetch + 2 reads | 10 |
-| CALL | 3 | | 18 |
-| XTHL | 1 | | 16 |
-
-- **ALE** is high during T1 and latches the low address from AD0–AD7; this demultiplexing is finished before T2.
-- The **instruction register** holds the opcode being decoded; it is not accessible to the programmer.
-- **INX and DCX change no flag.** They use a 16-bit incrementer/decrementer latch, not the ALU. **INR and DCR** change every flag except carry.
-- **XRA A** clears A and the carry and sets zero and parity: the shortest way to clear.
-- STAX works only with BC or DE; through HL use MOV M,A.
-
-## Flags after each instruction group, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
-
-Flag byte, bit 7 to 0: **S Z – AC – P – CY**.
-
-| Instructions | S, Z, P | AC | CY |
-|---|---|---|---|
-| ADD, ADC, SUB, SBB, CMP (and immediate forms) | by result | by result | by result |
-| ANA, ANI | by result | set | reset |
-| ORA, ORI, XRA, XRI | by result | reset | reset |
-| INR, DCR | by result | by result | unchanged |
-| DAD | unchanged | unchanged | by result |
-| RLC, RRC, RAL, RAR, STC, CMC | unchanged | unchanged | changed |
-| CMA, all data transfers, jumps, INX, DCX | unchanged | unchanged | unchanged |
-
-`XRA A` clears A and CY. `ORA A` sets the flags from A and clears CY. **DAA** corrects A after BCD addition using AC and CY.
-
-- **RLC / RRC** rotate the 8 bits (the bit shifted out also goes to CY); **RAL / RAR** rotate through CY as a ninth bit.
-- **CMP r:** computes A − r without storing: $Z=1$ if equal, CY $=1$ if A is smaller (unsigned).
-
-| SIM, A register | D7 SOD | D6 SOE | D5 – | D4 R7.5 reset | D3 MSE (mask set enable) | D2 M7.5 | D1 M6.5 | D0 M5.5 |
-|---|---|---|---|---|---|---|---|---|
-| **RIM, A register** | SID | I7.5 pending | I6.5 | I5.5 | IE | M7.5 | M6.5 | M5.5 |
-
-In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put `EI` before returning from a service routine.
-
-## Numbers and chips that are asked <span class="tag">PSC / KSEB</span> <span class="tag">IES</span>
-
-- 8085: 40 pins, +5 V, internal clock 3 MHz from a 6 MHz crystal; 256 input and 256 output ports with `IN`/`OUT`.
-- Active-low signals: $\overline{RD}$, $\overline{WR}$, $\overline{INTA}$, $\overline{RESET\,IN}$; $IO/\overline M$ is low for memory.
-- **Assembler** converts assembly to machine code; a **compiler** translates a whole high-level program at once; an **interpreter** does it statement by statement.
 
 | IC | Function |
 |---|---|
@@ -225,6 +205,22 @@ In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put `EI` before retu
 | 7447 | BCD to seven-segment decoder |
 | 7490, 7493 | decade, 4-bit binary counter |
 | 74182 | look-ahead carry generator |
+
+An **assembler** converts assembly to machine code; a **compiler** translates a whole high-level program at once; an **interpreter** does it statement by statement. The 8085 has 256 input and 256 output ports with `IN`/`OUT`.
+
+## 7. 8086 essentials
+
+16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.
+
+## Key points (8085)
+
+- 8-bit data, 16-bit address (64 KB). $AD_0$–$AD_7$ multiplexed, latched by ALE.
+- Flags: S, Z, AC, P, CY.
+- Interrupts by priority: TRAP (non-maskable), RST 7.5, 6.5, 5.5, INTR.
+- Vectors: TRAP 0024H, 5.5 002CH, 6.5 0034H, 7.5 003CH.
+- INR and DCR do not change CY; INX and DCX change no flags.
+- MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.
+- Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.
 
 ## Scaling and proportionality
 
@@ -314,8 +310,6 @@ RST 6.5: $8\times6.5=52=34$H; RST 5.5: $8\times5.5=44=2C$H; TRAP: $8\times4.5=36
 | RST 5.5 | **002CH** |
 :::
 
-## Further numericals
-
 **P.** <span class="tag">GATE</span> Practice. A delay loop of DCR (4 T) and JNZ (10 T taken, 7 T not) runs with count 10. Total T-states?
 
 :::answer
@@ -330,7 +324,6 @@ $$T=N\,T_{DCR}+(N-1)T_{JNZ,taken}+T_{JNZ,not}$$
 ## Interview questions
 
 :::answer
-- **Why is the lower address bus multiplexed?** The 8085 has 40 pins. Sharing $AD_0$–$AD_7$ between the low address byte and the data saves 8 pins; the ALE signal and a latch separate the two in time.
 - **Microprocessor or microcontroller?** A microprocessor is only a CPU (it needs external memory, I/O and clock). A microcontroller (8051, PIC) puts the CPU, RAM, ROM, timers, serial and I/O ports on one chip: a cheaper and smaller embedded system.
 - **What is a flag?** A flip-flop that records a property of the last arithmetic or logic result: Sign, Zero, Auxiliary Carry, Parity, Carry in the 8085. The conditional jumps (JZ, JNC, etc.) test them.
 :::

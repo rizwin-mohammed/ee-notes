@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Microprocessors · EE Notes</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css?v=a0ad23cd"></head>
 <body><header><button id="menu" aria-label="Menu">☰</button><a href="index.html">EE Notes</a><span>Microprocessors</span><button id="open">Open all</button><button id="theme">Light / dark</button></header>
-<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-distribution.html">Distribution and substations</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-batteries.html">Batteries and storage</a><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-special.html">Special motors and duty classes</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details open><summary>Electronics</summary><a class="" href="el-power-devices.html">Power electronics: devices and thyristors</a><a class="" href="el-power-rectifiers.html">Power electronics: controlled rectifiers</a><a class="" href="el-power-choppers.html">Power electronics: DC choppers</a><a class="" href="el-power-inverters.html">Power electronics: inverters</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="here" href="el-microprocessor.html">Microprocessors</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#8085-essentials">8085 essentials</a><a class="sub" href="#programs-that-are-asked-often">Programs that are asked often</a><a class="sub" href="#interfacing-and-support-chips">Interfacing and support chips</a><a class="sub" href="#8086-essentials">8086 essentials</a><a class="sub" href="#flags-and-addressing-modes">Flags and addressing modes</a><a class="sub" href="#memory-interfacing">Memory interfacing</a><a class="sub" href="#key-points-8085">Key points (8085)</a><a class="sub" href="#status-signals-and-timing">Status signals and timing</a><a class="sub" href="#instruction-timing-in-detail">Instruction timing in detail <span class="tag">PSC / KSEB</span></a><a class="sub" href="#flags-after-each-instruction-group-sim-and-rim">Flags after each instruction group, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></a><a class="sub" href="#numbers-and-chips-that-are-asked">Numbers and chips that are asked <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#further-numericals">Further numericals</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-ac.html">AC fundamentals</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-transducers.html">Transducers and sensors</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Microprocessors (8085 / 8086)</h1>
+<div class="wrap"><nav><a class="" href="index.html">Home</a><details><summary>Power systems</summary><a class="" href="ps-basics.html">Basics and per unit</a><a class="" href="ps-transmission-lines.html">Transmission lines</a><a class="" href="ps-cables-corona.html">Line design, corona, cables, distribution</a><a class="" href="ps-distribution.html">Distribution and substations</a><a class="" href="ps-load-flow.html">Load flow</a><a class="" href="ps-faults.html">Faults</a><a class="" href="ps-stability.html">Stability</a><a class="" href="ps-protection.html">Protection and switchgear</a><a class="" href="ps-generation.html">Generation</a><a class="" href="ps-operation.html">Economic operation and control</a><a class="" href="ps-hvdc-facts.html">HVDC, FACTS, power quality</a></details><details><summary>Utilisation and safety</summary><a class="" href="el-batteries.html">Batteries and storage</a><a class="" href="el-utilization.html">Lighting, heating, traction, earthing, rules</a></details><details><summary>Electrical machines</summary><a class="" href="em-energy.html">Energy conversion</a><a class="" href="em-transformers.html">Transformers</a><a class="" href="em-dc.html">DC machines</a><a class="" href="em-induction.html">Induction machines</a><a class="" href="em-special.html">Special motors and duty classes</a><a class="" href="em-synchronous.html">Synchronous machines</a></details><details open><summary>Electronics</summary><a class="" href="el-power-devices.html">Power electronics: devices and thyristors</a><a class="" href="el-power-rectifiers.html">Power electronics: controlled rectifiers</a><a class="" href="el-power-choppers.html">Power electronics: DC choppers</a><a class="" href="el-power-inverters.html">Power electronics: inverters</a><a class="" href="el-analog.html">Analog electronics</a><a class="" href="el-digital.html">Digital electronics</a><a class="here" href="el-microprocessor.html">Microprocessors</a><a class="sub" href="#conventions-and-symbols">Conventions and symbols</a><a class="sub" href="#the-idea-first">The idea first</a><a class="sub" href="#1-8085-architecture-and-registers">1. 8085 architecture and registers</a><a class="sub" href="#2-status-signals-and-timing">2. Status signals and timing</a><a class="sub" href="#3-flags-and-addressing-modes">3. Flags and addressing modes</a><a class="sub" href="#4-interrupts-sim-and-rim">4. Interrupts, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></a><a class="sub" href="#5-programs-that-are-asked-often">5. Programs that are asked often</a><a class="sub" href="#6-memory-interfacing-and-support-chips">6. Memory interfacing and support chips</a><a class="sub" href="#7-8086-essentials">7. 8086 essentials</a><a class="sub" href="#key-points-8085">Key points (8085)</a><a class="sub" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="sub" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="sub" href="#more-worked-numericals">More worked numericals</a><a class="sub" href="#interview-questions">Interview questions</a><a class="" href="el-communication.html">Communication</a></details><details><summary>Circuits and systems</summary><a class="" href="cs-network.html">Circuit laws and theorems</a><a class="" href="cs-ac.html">AC fundamentals</a><a class="" href="cs-transients.html">Transients</a><a class="" href="cs-resonance.html">Resonance, coupling and filters</a><a class="" href="cs-twoport.html">Two-port networks</a><a class="" href="cs-threephase.html">Three-phase circuits</a><a class="" href="cs-control.html">Control systems</a><a class="" href="cs-signals.html">Signals and DSP</a><a class="" href="cs-measurements.html">Measurements</a><a class="" href="cs-transducers.html">Transducers and sensors</a><a class="" href="cs-emf.html">Electromagnetics</a><a class="" href="cs-materials.html">Electrical materials</a></details><details><summary>Mathematics</summary><a class="" href="ma-linear-algebra.html">Linear algebra</a><a class="" href="ma-calculus.html">Calculus and vector calculus</a><a class="" href="ma-differential.html">Differential equations</a><a class="" href="ma-complex.html">Complex variables</a><a class="" href="ma-probability.html">Probability and statistics</a><a class="" href="ma-numerical.html">Numerical methods</a><a class="" href="maths.html">Formula sheet (last day)</a></details></nav><main><h1>Microprocessors (8085 / 8086)</h1>
 <h2 id="conventions-and-symbols">Conventions and symbols</h2>
 <div class="scroll"><table>
 <thead>
@@ -37,173 +37,11 @@
 <h2 id="the-idea-first">The idea first</h2>
 <p>A microprocessor repeats one loop: fetch an instruction byte, decode it, execute it. Everything else, such as timing, interrupts and interfacing, is about who owns the buses and when.</p>
 <figure><svg viewBox="0 0 600 230" width="600" fill="none" stroke="currentColor" stroke-width="1.6" role="img"><rect x="20" y="20" width="110" height="40"/><text stroke="none" x="75" y="45" text-anchor="middle" class="">accumulator</text><rect x="140" y="20" width="70" height="40"/><text stroke="none" x="175" y="45" text-anchor="middle" class="">temp</text><rect x="75" y="85" width="80" height="35"/><text stroke="none" x="115" y="107.5" text-anchor="middle" class="">ALU</text><rect x="75" y="135" width="80" height="30"/><text stroke="none" x="115" y="155" text-anchor="middle" class="">flags</text><line x1="75" y1="60" x2="100" y2="85" /><line x1="175" y1="60" x2="130" y2="85" /><rect x="250" y="20" width="150" height="30"/><text stroke="none" x="325" y="40" text-anchor="middle" class="">instruction register</text><rect x="250" y="60" width="150" height="30"/><text stroke="none" x="325" y="80" text-anchor="middle" class="">decoder</text><rect x="250" y="100" width="150" height="40"/><text stroke="none" x="325" y="125" text-anchor="middle" class="">timing and control</text><rect x="430" y="20" width="150" height="120"/><text stroke="none" x="505" y="85" text-anchor="middle" class=""></text><text stroke="none" x="505" y="40" text-anchor="middle" class="">B   C</text><text stroke="none" x="505" y="62" text-anchor="middle" class="">D   E</text><text stroke="none" x="505" y="84" text-anchor="middle" class="">H   L</text><text stroke="none" x="505" y="106" text-anchor="middle" class="">SP</text><text stroke="none" x="505" y="128" text-anchor="middle" class="">PC</text><line x1="20" y1="190" x2="580" y2="190" stroke-width="5"/><line x1="75" y1="60" x2="75" y2="188" stroke-dasharray="5 4"/><line x1="175" y1="60" x2="175" y2="188" stroke-dasharray="5 4"/><line x1="325" y1="140" x2="325" y2="188" stroke-dasharray="5 4"/><line x1="505" y1="140" x2="505" y2="188" stroke-dasharray="5 4"/><text stroke="none" x="300" y="215" text-anchor="middle" class="">8-bit internal data bus</text></svg><figcaption>8085 block diagram.</figcaption></figure>
-<h2 id="8085-essentials">8085 essentials</h2>
+<h2 id="1-8085-architecture-and-registers">1. 8085 architecture and registers</h2>
 <p>8-bit data, 16-bit address (64 KB). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> are multiplexed: <strong>ALE</strong> is high in T1 of every machine cycle and latches the low address byte (e.g. into a 74LS373). The first machine cycle fetches the opcode, and decoding it tells the CPU how many more bytes to fetch.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Interrupt</th>
-<th>Vector</th>
-<th>Masking</th>
-<th>Trigger</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TRAP</td>
-<td>0024H</td>
-<td>non-maskable</td>
-<td>edge and level</td>
-</tr>
-<tr>
-<td>RST 7.5</td>
-<td>003CH</td>
-<td>maskable</td>
-<td>rising edge</td>
-</tr>
-<tr>
-<td>RST 6.5</td>
-<td>0034H</td>
-<td>maskable</td>
-<td>level</td>
-</tr>
-<tr>
-<td>RST 5.5</td>
-<td>002CH</td>
-<td>maskable</td>
-<td>level</td>
-</tr>
-<tr>
-<td>INTR</td>
-<td>from device</td>
-<td>maskable</td>
-<td>level</td>
-</tr>
-</tbody>
-</table></div>
-<p>Priority runs from top to bottom. <code>EI</code>/<code>DI</code> enable or disable all maskable ones; <code>SIM</code> sets masks. <strong>Stack:</strong> <code>PUSH</code> stores the high byte at SP−1 and the low byte at SP−2; <code>POP</code> reverses it (last in, first out).</p>
-<h2 id="programs-that-are-asked-often">Programs that are asked often</h2>
-<p><strong>Parity of a byte</strong> (store 00 for even, 01 for odd):</p>
-<pre><code>      LDA 2050H
-      ORA A        ; set flags
-      JPE EVEN     ; parity even
-      MVI A,01H
-      JMP SAVE
-EVEN: MVI A,00H
-SAVE: STA 2051H
-      HLT
-</code></pre>
-<p><strong>Look-up table</strong> (square of the number at 2050H, table at 2200H):</p>
-<pre><code>      LDA 2050H
-      MOV L,A
-      MVI H,22H
-      MOV A,M
-      STA 2051H
-      HLT
-</code></pre>
-<p><strong>Shift-and-add multiplication</strong> (8 × 8 → 16 bits):</p>
-<pre><code>      LXI H,2050H
-      MOV E,M      ; multiplicand
-      MVI D,00H
-      INX H
-      MOV A,M      ; multiplier
-      LXI H,0000H
-      MVI B,08H
-NEXT: DAD H        ; shift product left
-      RAL          ; next multiplier bit to carry
-      JNC SKIP
-      DAD D
-SKIP: DCR B
-      JNZ NEXT
-      SHLD 2052H
-      HLT
-</code></pre>
-<p><strong>Sorting in ascending order</strong> (count at 2050H, data follows):</p>
-<pre><code>PASS: LXI H,2050H
-      MOV C,M
-      DCR C
-      MVI D,00H    ; swap flag
-      INX H
-CMPR: MOV A,M
-      INX H
-      CMP M
-      JC  KEEP
-      JZ  KEEP
-      MOV B,M
-      MOV M,A
-      DCX H
-      MOV M,B
-      INX H
-      MVI D,01H
-KEEP: DCR C
-      JNZ CMPR
-      MOV A,D
-      ORA A
-      JNZ PASS
-      HLT
-</code></pre>
-<h2 id="interfacing-and-support-chips">Interfacing and support chips</h2>
-<ul>
-<li><strong>Memory and I/O decoding:</strong> low address lines go to the chip; high lines drive a decoder such as the 74LS138, whose outputs are chip selects. With <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>13</mn></msub></mrow><annotation encoding="application/x-tex">A_{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>15</mn></msub></mrow><annotation encoding="application/x-tex">A_{15}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">15</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> as inputs, each output covers 8 KB. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>O</mi><mi mathvariant="normal">/</mi><mover accent="true"><mi>M</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">IO/\bar M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0701em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord">/</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span> separates I/O from memory.</li>
-<li><strong>Memory-mapped I/O</strong> uses memory instructions and address space; <strong>I/O-mapped</strong> uses <code>IN</code>/<code>OUT</code> with 256 ports.</li>
-<li><strong>8255:</strong> three 8-bit ports; modes 0 (simple), 1 (strobed), 2 (bidirectional). Control 80H = all output, 9BH = all input (mode 0).</li>
-<li><strong>8253/8254:</strong> three 16-bit down counters, modes 0–5 (mode 3 is a square-wave generator).</li>
-<li><strong>8259:</strong> 8 interrupt inputs, cascadable to 64; registers IRR, ISR and IMR with a priority resolver.</li>
-<li><strong>EPROM</strong> is erased by ultraviolet light; EEPROM electrically.</li>
-</ul>
-<h2 id="8086-essentials">8086 essentials</h2>
-<p>16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.</p>
-<h2 id="flags-and-addressing-modes">Flags and addressing modes</h2>
-<p>Flag register bits 7 to 0: S, Z, –, AC, –, P, –, CY. P is set for even parity. INR and DCR leave CY unchanged; DAD affects only CY.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Addressing mode</th>
-<th>Operand is</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>immediate</td>
-<td>in the instruction</td>
-<td>MVI A, 32H</td>
-</tr>
-<tr>
-<td>register</td>
-<td>in a register</td>
-<td>MOV A, B</td>
-</tr>
-<tr>
-<td>direct</td>
-<td>at the given address</td>
-<td>LDA 2050H</td>
-</tr>
-<tr>
-<td>register indirect</td>
-<td>at the address in a pair</td>
-<td>MOV A, M; LDAX B</td>
-</tr>
-<tr>
-<td>implied</td>
-<td>fixed by the opcode</td>
-<td>CMA, STC</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="memory-interfacing">Memory interfacing</h2>
-<p>A chip with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> locations uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> address lines; the rest go to a decoder. <strong>Absolute</strong> decoding uses all of them; <strong>partial</strong> decoding leaves some out and creates mirror (fold-back) addresses.</p>
-<h2 id="key-points-8085">Key points (8085)</h2>
-<ul>
-<li>8-bit data, 16-bit address (64 KB). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> multiplexed, latched by ALE.</li>
-<li>Flags: S, Z, AC, P, CY.</li>
-<li>Interrupts by priority: TRAP (non-maskable), RST 7.5, 6.5, 5.5, INTR.</li>
-<li>Vectors: TRAP 0024H, 5.5 002CH, 6.5 0034H, 7.5 003CH.</li>
-<li>INR and DCR do not change CY; INX and DCX change no flags.</li>
-<li>MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.</li>
-<li>Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.</li>
-</ul>
-<h2 id="status-signals-and-timing">Status signals and timing</h2>
+<p>PC and SP are 16-bit registers. The <strong>instruction register</strong> holds the opcode being decoded; it is not accessible to the programmer. Active-low signals: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>R</mi><mi>D</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{RD}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>W</mi><mi>R</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{WR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>I</mi><mi>N</mi><mi>T</mi><mi>A</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{INTA}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">A</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>R</mi><mi>E</mi><mi>S</mi><mi>E</mi><mi>T</mi><mtext> </mtext><mi>I</mi><mi>N</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{RESET\,IN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>O</mi><mi mathvariant="normal">/</mi><mover accent="true"><mi>M</mi><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">IO/\overline M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1333em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord">/</span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span> is low for memory. 40 pins, +5 V, internal clock 3 MHz from a 6 MHz crystal.</p>
+<p><strong>Stack:</strong> <code>PUSH</code> stores the high byte at SP−1 and the low byte at SP−2; <code>POP</code> reverses it (last in, first out).</p>
+<h2 id="2-status-signals-and-timing">2. Status signals and timing</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -257,7 +95,7 @@ KEEP: DCR C
 <li>PC and SP are 16-bit registers. INTR is the only <strong>non-vectored</strong> interrupt.</li>
 <li>CALL takes 18 T-states; a <strong>conditional</strong> call takes 18 if taken and 9 if not. RET takes 10; a conditional return 12 or 6.</li>
 </ul>
-<h2 id="instruction-timing-in-detail">Instruction timing in detail <span class="tag">PSC / KSEB</span></h2>
+<h3 id="instruction-timing-in-detail">Instruction timing in detail <span class="tag">PSC / KSEB</span></h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -355,13 +193,20 @@ KEEP: DCR C
 </tbody>
 </table></div>
 <ul>
-<li><strong>ALE</strong> is high during T1 and latches the low address from AD0–AD7; this demultiplexing is finished before T2.</li>
-<li>The <strong>instruction register</strong> holds the opcode being decoded; it is not accessible to the programmer.</li>
-<li><strong>INX and DCX change no flag.</strong> They use a 16-bit incrementer/decrementer latch, not the ALU. <strong>INR and DCR</strong> change every flag except carry.</li>
-<li><strong>XRA A</strong> clears A and the carry and sets zero and parity: the shortest way to clear.</li>
-<li>STAX works only with BC or DE; through HL use MOV M,A.</li>
+<li>
+<p><strong>ALE</strong> is high during T1 and latches the low address from AD0–AD7; this demultiplexing is finished before T2.</p>
+</li>
+<li>
+<p><strong>INX and DCX change no flag.</strong> They use a 16-bit incrementer/decrementer latch, not the ALU. <strong>INR and DCR</strong> change every flag except carry.</p>
+</li>
+<li>
+<p><strong>XRA A</strong> clears A and the carry and sets zero and parity: the shortest way to clear.</p>
+</li>
+<li>
+<p>STAX works only with BC or DE; through HL use MOV M,A.</p>
+</li>
 </ul>
-<h2 id="flags-after-each-instruction-group-sim-and-rim">Flags after each instruction group, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></h2>
+<h2 id="3-flags-and-addressing-modes">3. Flags and addressing modes</h2>
 <p>Flag byte, bit 7 to 0: <strong>S Z – AC – P – CY</strong>.</p>
 <div class="scroll"><table>
 <thead>
@@ -425,6 +270,86 @@ KEEP: DCR C
 <div class="scroll"><table>
 <thead>
 <tr>
+<th>Addressing mode</th>
+<th>Operand is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>immediate</td>
+<td>in the instruction</td>
+<td>MVI A, 32H</td>
+</tr>
+<tr>
+<td>register</td>
+<td>in a register</td>
+<td>MOV A, B</td>
+</tr>
+<tr>
+<td>direct</td>
+<td>at the given address</td>
+<td>LDA 2050H</td>
+</tr>
+<tr>
+<td>register indirect</td>
+<td>at the address in a pair</td>
+<td>MOV A, M; LDAX B</td>
+</tr>
+<tr>
+<td>implied</td>
+<td>fixed by the opcode</td>
+<td>CMA, STC</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-interrupts-sim-and-rim">4. Interrupts, SIM and RIM <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Interrupt</th>
+<th>Vector</th>
+<th>Masking</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRAP</td>
+<td>0024H</td>
+<td>non-maskable</td>
+<td>edge and level</td>
+</tr>
+<tr>
+<td>RST 7.5</td>
+<td>003CH</td>
+<td>maskable</td>
+<td>rising edge</td>
+</tr>
+<tr>
+<td>RST 6.5</td>
+<td>0034H</td>
+<td>maskable</td>
+<td>level</td>
+</tr>
+<tr>
+<td>RST 5.5</td>
+<td>002CH</td>
+<td>maskable</td>
+<td>level</td>
+</tr>
+<tr>
+<td>INTR</td>
+<td>from device</td>
+<td>maskable</td>
+<td>level</td>
+</tr>
+</tbody>
+</table></div>
+<p>Priority runs from top to bottom. <code>EI</code>/<code>DI</code> enable or disable all maskable ones; <code>SIM</code> sets masks. <strong>Stack:</strong> <code>PUSH</code> stores the high byte at SP−1 and the low byte at SP−2; <code>POP</code> reverses it (last in, first out).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
 <th>SIM, A register</th>
 <th>D7 SOD</th>
 <th>D6 SOE</th>
@@ -451,11 +376,75 @@ KEEP: DCR C
 </tbody>
 </table></div>
 <p>In a mask bit, 1 = masked. TRAP (RST 4.5) cannot be masked. Put <code>EI</code> before returning from a service routine.</p>
-<h2 id="numbers-and-chips-that-are-asked">Numbers and chips that are asked <span class="tag">PSC / KSEB</span> <span class="tag">IES</span></h2>
+<h2 id="5-programs-that-are-asked-often">5. Programs that are asked often</h2>
+<p><strong>Parity of a byte</strong> (store 00 for even, 01 for odd):</p>
+<pre><code>      LDA 2050H
+      ORA A        ; set flags
+      JPE EVEN     ; parity even
+      MVI A,01H
+      JMP SAVE
+EVEN: MVI A,00H
+SAVE: STA 2051H
+      HLT
+</code></pre>
+<p><strong>Look-up table</strong> (square of the number at 2050H, table at 2200H):</p>
+<pre><code>      LDA 2050H
+      MOV L,A
+      MVI H,22H
+      MOV A,M
+      STA 2051H
+      HLT
+</code></pre>
+<p><strong>Shift-and-add multiplication</strong> (8 × 8 → 16 bits):</p>
+<pre><code>      LXI H,2050H
+      MOV E,M      ; multiplicand
+      MVI D,00H
+      INX H
+      MOV A,M      ; multiplier
+      LXI H,0000H
+      MVI B,08H
+NEXT: DAD H        ; shift product left
+      RAL          ; next multiplier bit to carry
+      JNC SKIP
+      DAD D
+SKIP: DCR B
+      JNZ NEXT
+      SHLD 2052H
+      HLT
+</code></pre>
+<p><strong>Sorting in ascending order</strong> (count at 2050H, data follows):</p>
+<pre><code>PASS: LXI H,2050H
+      MOV C,M
+      DCR C
+      MVI D,00H    ; swap flag
+      INX H
+CMPR: MOV A,M
+      INX H
+      CMP M
+      JC  KEEP
+      JZ  KEEP
+      MOV B,M
+      MOV M,A
+      DCX H
+      MOV M,B
+      INX H
+      MVI D,01H
+KEEP: DCR C
+      JNZ CMPR
+      MOV A,D
+      ORA A
+      JNZ PASS
+      HLT
+</code></pre>
+<h2 id="6-memory-interfacing-and-support-chips">6. Memory interfacing and support chips</h2>
+<p>A chip with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> locations uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> address lines; the rest go to a decoder. <strong>Absolute</strong> decoding uses all of them; <strong>partial</strong> decoding leaves some out and creates mirror (fold-back) addresses.</p>
 <ul>
-<li>8085: 40 pins, +5 V, internal clock 3 MHz from a 6 MHz crystal; 256 input and 256 output ports with <code>IN</code>/<code>OUT</code>.</li>
-<li>Active-low signals: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>R</mi><mi>D</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{RD}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>W</mi><mi>R</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{WR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>I</mi><mi>N</mi><mi>T</mi><mi>A</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{INTA}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">A</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>R</mi><mi>E</mi><mi>S</mi><mi>E</mi><mi>T</mi><mtext> </mtext><mi>I</mi><mi>N</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\overline{RESET\,IN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>O</mi><mi mathvariant="normal">/</mi><mover accent="true"><mi>M</mi><mo stretchy="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">IO/\overline M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1333em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord">/</span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span> is low for memory.</li>
-<li><strong>Assembler</strong> converts assembly to machine code; a <strong>compiler</strong> translates a whole high-level program at once; an <strong>interpreter</strong> does it statement by statement.</li>
+<li><strong>Memory and I/O decoding:</strong> low address lines go to the chip; high lines drive a decoder such as the 74LS138, whose outputs are chip selects. With <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>13</mn></msub></mrow><annotation encoding="application/x-tex">A_{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>15</mn></msub></mrow><annotation encoding="application/x-tex">A_{15}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">15</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> as inputs, each output covers 8 KB. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>O</mi><mi mathvariant="normal">/</mi><mover accent="true"><mi>M</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">IO/\bar M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0701em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord">/</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span> separates I/O from memory.</li>
+<li><strong>Memory-mapped I/O</strong> uses memory instructions and address space; <strong>I/O-mapped</strong> uses <code>IN</code>/<code>OUT</code> with 256 ports.</li>
+<li><strong>8255:</strong> three 8-bit ports; modes 0 (simple), 1 (strobed), 2 (bidirectional). Control 80H = all output, 9BH = all input (mode 0).</li>
+<li><strong>8253/8254:</strong> three 16-bit down counters, modes 0–5 (mode 3 is a square-wave generator).</li>
+<li><strong>8259:</strong> 8 interrupt inputs, cascadable to 64; registers IRR, ISR and IMR with a priority resolver.</li>
+<li><strong>EPROM</strong> is erased by ultraviolet light; EEPROM electrically.</li>
 </ul>
 <div class="scroll"><table>
 <thead>
@@ -507,6 +496,19 @@ KEEP: DCR C
 </tr>
 </tbody>
 </table></div>
+<p>An <strong>assembler</strong> converts assembly to machine code; a <strong>compiler</strong> translates a whole high-level program at once; an <strong>interpreter</strong> does it statement by statement. The 8085 has 256 input and 256 output ports with <code>IN</code>/<code>OUT</code>.</p>
+<h2 id="7-8086-essentials">7. 8086 essentials</h2>
+<p>16-bit data, 20 address lines (1 MB). The BIU fetches into a 6-byte queue while the EU executes. Physical address = segment × 16 + offset. Segment registers: CS, DS, SS, ES. Minimum mode is single-processor; maximum mode uses an 8288 bus controller.</p>
+<h2 id="key-points-8085">Key points (8085)</h2>
+<ul>
+<li>8-bit data, 16-bit address (64 KB). <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> multiplexed, latched by ALE.</li>
+<li>Flags: S, Z, AC, P, CY.</li>
+<li>Interrupts by priority: TRAP (non-maskable), RST 7.5, 6.5, 5.5, INTR.</li>
+<li>Vectors: TRAP 0024H, 5.5 002CH, 6.5 0034H, 7.5 003CH.</li>
+<li>INR and DCR do not change CY; INX and DCX change no flags.</li>
+<li>MOV r,r: 4 T-states; MVI r: 7; LDA: 13; CALL: 18; RET: 10.</li>
+<li>Memory-mapped I/O: 16-bit address, any memory instruction. I/O-mapped: IN, OUT, 256 ports.</li>
+</ul>
 <h2 id="scaling-and-proportionality">Scaling and proportionality</h2>
 <div class="scroll"><table>
 <thead>
@@ -636,7 +638,6 @@ RST 6.5: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.
 </table></div>
 
 </details>
-<h2 id="further-numericals">Further numericals</h2>
 <p><strong>P.</strong> <span class="tag">GATE</span> Practice. A delay loop of DCR (4 T) and JNZ (10 T taken, 7 T not) runs with count 10. Total T-states?</p>
 
 <details class="answer"><summary>Show answer</summary>
@@ -654,7 +655,6 @@ RST 6.5: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.
 
 <details class="answer"><summary>Show answer</summary>
 <ul>
-<li><strong>Why is the lower address bus multiplexed?</strong> The 8085 has 40 pins. Sharing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">AD_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding="application/x-tex">AD_7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> between the low address byte and the data saves 8 pins; the ALE signal and a latch separate the two in time.</li>
 <li><strong>Microprocessor or microcontroller?</strong> A microprocessor is only a CPU (it needs external memory, I/O and clock). A microcontroller (8051, PIC) puts the CPU, RAM, ROM, timers, serial and I/O ports on one chip: a cheaper and smaller embedded system.</li>
 <li><strong>What is a flag?</strong> A flip-flop that records a property of the last arithmetic or logic result: Sign, Zero, Auxiliary Carry, Parity, Carry in the 8085. The conditional jumps (JZ, JNC, etc.) test them.</li>
 </ul>
@@ -704,4 +704,4 @@ RST 6.5: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.
 </ol>
 
 </details>
-</main><aside class="toc"><p>On this page</p><a class="h2" href="#conventions-and-symbols">Conventions and symbols</a><a class="h2" href="#the-idea-first">The idea first</a><a class="h2" href="#8085-essentials">8085 essentials</a><a class="h2" href="#programs-that-are-asked-often">Programs that are asked often</a><a class="h2" href="#interfacing-and-support-chips">Interfacing and support chips</a><a class="h2" href="#8086-essentials">8086 essentials</a><a class="h2" href="#flags-and-addressing-modes">Flags and addressing modes</a><a class="h2" href="#memory-interfacing">Memory interfacing</a><a class="h2" href="#key-points-8085">Key points (8085)</a><a class="h2" href="#status-signals-and-timing">Status signals and timing</a><a class="h2" href="#instruction-timing-in-detail">Instruction timing in detail </a><a class="h2" href="#flags-after-each-instruction-group-sim-and-rim">Flags after each instruction group, SIM and RIM  </a><a class="h2" href="#numbers-and-chips-that-are-asked">Numbers and chips that are asked  </a><a class="h2" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="h2" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="h2" href="#more-worked-numericals">More worked numericals</a><a class="h2" href="#further-numericals">Further numericals</a><a class="h2" href="#interview-questions">Interview questions</a></aside></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js?v=8425b60f"></script><script src="assets/ask.js?v=1079aa85"></script></body></html>
+</main><aside class="toc"><p>On this page</p><a class="h2" href="#conventions-and-symbols">Conventions and symbols</a><a class="h2" href="#the-idea-first">The idea first</a><a class="h2" href="#1-8085-architecture-and-registers">1. 8085 architecture and registers</a><a class="h2" href="#2-status-signals-and-timing">2. Status signals and timing</a><a class="h3" href="#instruction-timing-in-detail">Instruction timing in detail </a><a class="h2" href="#3-flags-and-addressing-modes">3. Flags and addressing modes</a><a class="h2" href="#4-interrupts-sim-and-rim">4. Interrupts, SIM and RIM  </a><a class="h2" href="#5-programs-that-are-asked-often">5. Programs that are asked often</a><a class="h2" href="#6-memory-interfacing-and-support-chips">6. Memory interfacing and support chips</a><a class="h2" href="#7-8086-essentials">7. 8086 essentials</a><a class="h2" href="#key-points-8085">Key points (8085)</a><a class="h2" href="#scaling-and-proportionality">Scaling and proportionality</a><a class="h2" href="#past-exam-questions-worked">Past exam questions (worked)</a><a class="h2" href="#more-worked-numericals">More worked numericals</a><a class="h2" href="#interview-questions">Interview questions</a></aside></div><button id="back" hidden>← Back to where I was</button><script src="assets/app.js?v=8425b60f"></script><script src="assets/ask.js?v=1079aa85"></script></body></html>

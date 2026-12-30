@@ -358,7 +358,9 @@ $$S_A=S_L\frac{Z_B}{Z_A+Z_B}\qquad(\text{impedances in ohms, or on a common base
 1. Both transformers feed the same terminal voltage, so the voltage drop is equal: $I_AZ_A=I_BZ_B$ (ohms on the same side).
 2. $I_A+I_B=I_L$ gives $I_A=I_L\dfrac{Z_B}{Z_A+Z_B}$ and $I_B=I_L\dfrac{Z_A}{Z_A+Z_B}$.
 3. For loading in terms of the ratings: with $Z_{pu}$ on own rating the load fraction is inversely proportional to $Z_{pu}$ (for equal voltage ratio): $\dfrac{S_A/S_{A,rated}}{S_B/S_{B,rated}}=\dfrac{Z_{pu,B}}{Z_{pu,A}}$.
-4. The unit with the smaller $Z_{pu}$ reaches its rating first. So the maximum load without overloading any unit is $S_{max}=S_A+S_B\dfrac{Z_{pu,A}}{Z_{pu,B}}$ (with $Z_{pu,A}<Z_{pu,B}$).
+4. The unit with the smaller $Z_{pu}$ reaches its rating first. Let it be A, so $S_A=S_{A,rated}$ and from step 3 the fraction loaded on B is $\dfrac{S_B}{S_{B,rated}}=\dfrac{Z_{pu,A}}{Z_{pu,B}}$.
+5. So $S_B=S_{B,rated}\dfrac{Z_{pu,A}}{Z_{pu,B}}$ and the maximum load without overloading any unit is $S_{max}=S_{A,rated}+S_{B,rated}\dfrac{Z_{pu,A}}{Z_{pu,B}}$ (with $Z_{pu,A}<Z_{pu,B}$).
+6. Here $Z_{pu}$ is each unit's impedance **on its own rating**, so the ratio multiplies B's **rating**. Check: A 500 kVA 4 %, B 250 kVA 5 %: $S_{max}=500+250\times\dfrac45=700$ kVA, the same as the common-base method.
 :::
 
 :::answer
@@ -429,7 +431,7 @@ Same materials and densities, all linear dimensions $\times k$:
 - Delta winding (or tertiary) gives a path for third-harmonic exciting current.
 - Open delta (V–V): capacity $57.7\%$ of the delta bank, utilisation of the two units $86.6\%$; if the full bank load stays, each remaining unit is overloaded by $73.2\%$.
 - Scott connection: 3-phase to 2-phase; teaser turns $86.6\%$ of the main.
-- Parallel: same polarity, phase sequence, ratio and vector group (essential); same per-unit impedance for proportional sharing and same $X/R$ for the same pf (desirable). The lowest $Z_{pu}$ unit saturates first: $S_{max}=S_A+S_BZ_A/Z_B$.
+- Parallel: same polarity, phase sequence, ratio and vector group (essential); same per-unit impedance for proportional sharing and same $X/R$ for the same pf (desirable). The lowest $Z_{pu}$ unit reaches its rating first: $S_{max}=S_{A,rated}+S_{B,rated}Z_{pu,A}/Z_{pu,B}$ (own-rating per-unit values).
 - Inrush: up to about $2\Phi_m$ plus residual flux; rich in 2nd harmonic; worst when switched at a voltage zero.
 - Scaling: rating $\propto k^4$, losses $\propto k^3$, so larger units are more efficient.
 

@@ -66,6 +66,13 @@ The **field MMF is stationary**. The armature conductors rotate, but the commuta
 - Between two brushes the coils that lie in between form one **parallel path**. The number of parallel paths is called $A$.
 - The two classical ways of connecting the coil ends to the segments are the **lap** winding and the **wave** winding. They differ in how far apart on the commutator the two ends of a coil are joined.
 
+### Symbols used in this section
+
+- $P$ = number of poles. $Z$ = total number of armature conductors. $A$ = number of parallel paths.
+- $C$ = number of coils, which equals the number of commutator segments (each segment joins two coil ends). $T$ = turns per coil, so $Z=2CT$.
+- $m$ = **plex** of the winding: the number of independent windings on the armature (simplex 1, duplex 2, triplex 3). Most machines are simplex, $m=1$.
+- $y_b$, $y_f$ = back and front pitch (in conductors). $y_c$ = commutator pitch (in segments).
+
 ### Lap and wave: what the pictures mean
 
 {{fig:lapwave_coil|Left: a lap coil ends on adjacent commutator segments. Right: a wave coil ends on segments about two pole pitches apart.}}

@@ -332,7 +332,7 @@ Deflection $d=\dfrac{lLV_d}{2dV_a}$ (plate length $l$, separation $d$, screen di
 
 ## 9. Transducers
 
-Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rho}{\epsilon}$. LVDT: displacement. Thermocouple (Seebeck), RTD (linear, platinum), thermistor (sensitive, non-linear, negative coefficient). Piezoelectric: dynamic force only. Hall effect: flux and contactless current.
+Strain gauges, LVDT, thermocouples, RTDs, thermistors, Hall and piezoelectric sensors are covered together in <a class="xref" href="cs-transducers.html">Transducers and sensors</a>.
 
 ## Key points
 

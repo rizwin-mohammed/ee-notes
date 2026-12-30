@@ -28,3 +28,10 @@ exports.linesec=(()=>{let b=L(40,60,120,60)+rc(120,45,60,30)+T(150,64,'RΔz')+L(
 exports.drift=(()=>{let b=`<rect x="80" y="50" width="380" height="80"/>`+arr(100,160,440,160,'acc')+T(270,185,'applied field E','tacc')+T(520,100,'J','tred');for(let i=0;i<7;i++){const x=120+i*50,y=70+(i%3)*20;b+=circ(x,y,5,'red')+arr(x,y,x-22,y,'red')}b+=arr(470,90,520,90,'red')+T(270,40,'electrons drift against E, with average speed v_d = μE','');return svg(560,200,b)})();
 // driven earth pipe
 exports.earthpipe=(()=>{let b=L(20,60,540,60)+rc(260,60,16,120)+T(300,130,'pipe, length l','','start')+T(300,150,'diameter d','','start')+`<path d="M200 60 Q268 220 336 60" class="acc" stroke-dasharray="5 4"/>`+T(100,95,'current spreads out','tacc')+T(100,115,'through the soil ρ_s','tacc')+arr(268,50,268,62,'red')+T(268,40,'I','tred')+T(540,52,'ground level','','end');return svg(560,215,b)})();
+// communication figures
+exports.amwave=(()=>{const N=500,c=[],u=[],l=[];for(let i=0;i<=N;i++){const t=i/N*2*Math.PI*2,x=40+i;c.push([x,100-(1+.6*Math.cos(t))*40*Math.cos(t*12)]);u.push([x,100-(1+.6*Math.cos(t))*40]);l.push([x,100+(1+.6*Math.cos(t))*40])}
+ return svg(560,200,arr(40,100,545,100)+path(c,'acc')+path(u,'red')+path(l,'red')+T(300,190,'carrier with envelope A_c(1 + m cos ω_m t); here m = 0.6','')+T(540,92,'t','','end'))})();
+exports.pcmstair=(()=>{const N=300,s=[],q=[];for(let i=0;i<=N;i++){const x=i/N,y=Math.sin(x*2*Math.PI);s.push([40+x*480,100-y*70]);q.push([40+x*480,100-Math.round(y*3.5)/3.5*70])}
+ return svg(560,210,arr(40,100,545,100)+arr(40,190,40,10)+path(s,'acc')+path(q,'red')+T(300,205,'sampled and quantised: error lies within ±Δ/2, Δ = 2Vm/2ⁿ','')+T(300,18,'smooth signal (blue) and its n-bit quantised version (red)',''))})();
+exports.noisechain=(()=>{let b='';const xs=[40,230,420];xs.forEach((x,i)=>{b+=rc(x,50,110,60)+T(x+55,75,`Stage ${i+1}`)+T(x+55,95,`G${i+1}, F${i+1}`,'tacc');if(i<2)b+=arr(x+110,80,xs[i+1],80,'acc')});
+ b+=arr(10,80,40,80,'acc')+arr(530,80,560,80,'acc')+T(300,160,'F = F1 + (F2−1)/G1 + (F3−1)/(G1G2): later stages count less','');return svg(570,190,b)})();

@@ -10,7 +10,7 @@ module.exports=[
  [/symmetrical components?/i,'ps-faults','symmetrical-components'],
  [/sequence impedances?|zero[- ]sequence/i,'ps-faults','sequence-impedances'],
  [/(two|three)[- ]wattmeters?( method)?/i,'cs-measurements','three-wattmeter-method'],
- [/slot harmonics?|distribution factor|pitch factor|chording|skewing/i,'em-synchronous','why-the-winding-shape-removes-harmonics'],
+ [/slot harmonics?|distribution factor|pitch factor|chording|skewing/i,'em-synchronous','2-winding-factors-and-harmonics'],
  [/th[eé]venin/i,'cs-network','thevenin-and-norton-three-cases'],
  [/maximum power transfer/i,'cs-network','maximum-power-transfer-all-cases'],
  [/equali[sz]er rings?|dummy coils?|wave winding|lap winding/i,'em-dc','key-points-armature-winding'],

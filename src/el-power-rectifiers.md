@@ -1,6 +1,6 @@
 # Power electronics: controlled rectifiers
 
-A controlled rectifier turns AC into variable DC by firing thyristors late by a **firing (delay) angle** $\alpha$ after the natural conduction point. This page derives the average output of every standard circuit in the book's rectifier chapter: half-wave, full-converter, mid-point, semi-converter, three-phase versions, the effect of source inductance (overlap) and the dual converter. The devices themselves are on [Power electronics: devices and thyristors](el-power-devices.html); the older summary is [Power electronics](el-power.html).
+A controlled rectifier turns AC into variable DC by firing thyristors late by a **firing (delay) angle** $\alpha$ after the natural conduction point. This page derives the average output of every standard circuit in the book's rectifier chapter: half-wave, full-converter, mid-point, semi-converter, three-phase versions, the effect of source inductance (overlap) and the dual converter. The devices themselves are on [Power electronics: devices and thyristors](el-power-devices.html).
 
 ## 1. Performance parameters
 
@@ -36,6 +36,20 @@ A controlled rectifier turns AC into variable DC by firing thyristors late by a 
 4. $RF=\sqrt{1.11^2-1}=\mathbf{0.48}$.
 5. Check: the full-wave circuit has the lower ripple, because the lowest ripple frequency doubles ✓.
 :::
+
+### Ripple frequency and power factor of each converter
+
+| Converter | Ripple frequency | Power factor, level load current |
+|---|---|---|
+| 1-φ half wave | $f$ | — |
+| 1-φ semiconverter | $2f$ | displacement factor $\cos(\alpha/2)$; total pf $\dfrac{\sqrt2(1+\cos\alpha)}{\sqrt{\pi(\pi-\alpha)}}$ |
+| 1-φ full converter | $2f$ | $\dfrac{2\sqrt2}{\pi}\cos\alpha=0.9\cos\alpha$ |
+| 3-φ half wave | $3f$ | — |
+| 3-φ bridge | $6f$ | $\dfrac3\pi\cos\alpha=0.955\cos\alpha$ |
+
+- Input pf = distortion factor ($I_{s1}/I_s$) × displacement factor ($\cos\phi_1$).
+- 1-phase full converter, constant load current $I$: fundamental rms $I_{s1}=2\sqrt2I/\pi=0.9I$, displacement factor $\cos\alpha$, pf $=0.9\cos\alpha$, THD $=48.4\%$.
+- 6-pulse bridge line-current harmonics are $6k\pm1$ (5, 7, 11, 13), of size $I_1/n$.
 
 ## 2. Single-phase half-wave controlled rectifier
 
@@ -186,6 +200,20 @@ Data: $V_L=415$ V.
 
 {{fig:pe_vo_alpha|Normalised average output against firing angle.}}
 
+### Summary of average outputs (continuous current)
+
+| Converter | $V_{dc}$ |
+|---|---|
+| 1-phase half wave, R load | $\dfrac{V_m}{2\pi}(1+\cos\alpha)$ |
+| 1-phase full converter | $\dfrac{2V_m}{\pi}\cos\alpha$ |
+| 1-phase semiconverter | $\dfrac{V_m}{\pi}(1+\cos\alpha)$ |
+| 3-phase half wave | $\dfrac{3V_{ml}}{2\pi}\cos\alpha$ |
+| 3-phase full converter | $\dfrac{3V_{ml}}{\pi}\cos\alpha$ |
+
+### Inversion
+
+A full converter returns power to the source for $90^\circ<\alpha<180^\circ$, if the DC side has a source of reversed polarity. A semi-converter or a converter with a freewheeling diode cannot invert, because the load voltage cannot go negative.
+
 ## 6. Effect of source inductance (overlap)
 
 The supply has an inductance $L_s$ (transformer leakage plus line). The current in an SCR cannot fall from $I_o$ to zero instantly, so when the next SCR is fired both conduct for an **overlap angle** $\mu$.
@@ -225,6 +253,29 @@ $\dfrac{2\omega L_s}{\pi}=\dfrac{2X_s}\pi$ appears as an equivalent resistance i
 
 **Commutation failure in the inverter.** In inverter operation the voltage going forward after the overlap decides the SCR's turn-off time. The extinction angle (**margin angle**) $\gamma=\pi-\alpha-\mu$ must correspond to a time of at least $t_q$: $\gamma\ge\omega t_q$. If $\gamma$ is too small the outgoing SCR does not recover and takes over again: commutation failure.
 
+### Charging a battery through a rectifier
+
+{{fig:pe_dioderlc|A diode conducts only while the source exceeds the opposing voltage (here the battery EMF).}}
+
+:::derive Average current, half wave through R
+1. Device conducts only while $v>E$
+2. Starts at $\theta_1=\sin^{-1}(E/V_m)$
+3. Stops at $\pi-\theta_1$
+4. Average $(v-E)/R$ over a full period
+:::
+
+:::result
+$$I_{av}=\frac{2V_m\cos\theta_1-E(\pi-2\theta_1)}{2\pi R}$$
+:::
+
+With a **series inductor** instead of R (bridge rectifier), $L\,di/dt=v-E$ gives, from $\omega t=\theta_1$,
+$$i=\frac{V_m(\cos\theta_1-\cos\omega t)-E(\omega t-\theta_1)}{\omega L}$$
+The peak is at $\omega t=\pi-\theta_1$, and the pulse ends where $i$ returns to zero.
+
+### Freewheeling diode: effects
+
+Load voltage cannot go negative, so average output rises; load current is smoother and less likely to be discontinuous; source current flows for less time, so input pf improves and reactive demand falls. Inversion is then impossible.
+
 ## 7. Dual converter
 
 {{fig:pe_quadrant|The four quadrants of a dual converter.}}
@@ -240,6 +291,24 @@ A single converter gives current in one direction only. A **dual converter** put
 
 - **With circulating current:** both converters conduct continuously, the load current reverses smoothly (the better dynamic response); needs reactors and over-rated SCRs.
 - **Without circulating current:** only one converter is fired at a time (a logic circuit blanks the other); no reactors needed, but a dead time on reversal.
+
+### Quadrants and dual-converter operating modes
+
+| Quadrant | $V$, $I$ | DC machine |
+|---|---|---|
+| I | +, + | forward motoring |
+| II | +, − | forward braking |
+| III | −, − | reverse motoring |
+| IV | −, + | reverse braking |
+
+A full converter gives $\pm V$ with current one way (two quadrants); a semiconverter only one quadrant. A **dual converter** is two full converters back to back, giving all four, with $\alpha_1+\alpha_2=180^\circ$ so that their average voltages are equal.
+
+| | Non-circulating current | Circulating current |
+|---|---|---|
+| operation | one converter at a time | both together |
+| reactor between them | none | needed |
+| changeover | dead time, slower | immediate and smooth |
+| losses, rating | lower | higher |
 
 ## 8. Practice
 
@@ -300,3 +369,78 @@ $$V_{dc}=\frac{3\sqrt3}{2\pi}V_m\cos\alpha=0.827\,V_m\cos\alpha$$
 - Overlap: $\Delta V=\frac{2\omega L_sI_o}\pi$ (1-φ bridge), $\frac{3\omega L_sI_o}\pi$ (3-φ bridge); lost without dissipation.
 - Inverter mode only in full converters (α > 90°) with a source in the load; limit α for margin angle $\gamma\ge\omega t_q$.
 - Dual converter: $\alpha_1+\alpha_2=180^\circ$; circulating current limited by $L_r$.
+
+- Overlap drop written with frequency: $4fL_sI$ (1-φ full converter) and $6fL_sI$ (3-φ bridge), the same as $2\omega L_sI/\pi$ and $3\omega L_sI/\pi$. Advance angle $\beta_a=\pi-\alpha$.
+
+- 1-φ full converter pf $=0.9\cos\alpha$; 3-φ bridge pf $=0.955\cos\alpha$; semi-converter displacement factor $\cos(\alpha/2)$.
+- Ripple frequency: 1-φ half wave $f$; 1-φ full or semi $2f$; 3-φ half wave $3f$; 3-φ bridge $6f$.
+- Freewheeling diode: output rises, current smoother, input pf improves, no inversion.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> A 500 V battery feeds 5 kW into a 440 V, 50 Hz three-phase supply through a line-commutated converter; choke resistance 12.4 Ω. Find α, input pf, fundamental current and efficiency.
+
+:::answer
+**Reference equations** (line-commutated converter in **inversion**, delivering the battery power to the ac supply; $R=12.4$ Ω is the choke resistance):
+$$P_{ac}=V_dI,\qquad V_d=V_{batt}-IR,\qquad V_d=1.35V_L\cos\alpha,\qquad\text{pf}\approx\frac3\pi\lvert\cos\alpha\rvert\ (=0.955\lvert\cos\alpha\rvert),\qquad I_1=\frac{\sqrt6}\pi I\ (=0.78I)$$
+1. Power balance on the dc side: $(500-12.4I)\,I=5000\Rightarrow12.4I^2-500I+5000=0$.
+2. $I=\dfrac{500-\sqrt{500^2-4\times12.4\times5000}}{2\times12.4}=\dfrac{500-\sqrt{2000}}{24.8}=\dfrac{500-44.7}{24.8}=$ **18.36 A** (the smaller root: the other is an unrealistic high-loss point).
+3. $V_d=\dfrac{5000}{18.36}=272.4$ V.
+4. $\cos\alpha=\dfrac{-272.4}{1.35\times440}=-0.4586$ (negative: inversion), so $\alpha=$ **117.3°**.
+5. $\text{pf}=0.955\times0.4586=$ **0.44**.
+6. $I_1=0.78\times18.36=$ **14.3 A** (fundamental line current).
+7. Efficiency $=\dfrac{5000}{500\times18.36}=\dfrac{5000}{9180}=$ **54.5 %**. (The loss is the $I^2R=4.2$ kW in the choke.)
+8. For inversion, $\alpha$ can not exceed $180^\circ-(\mu+\gamma_{min})$, to leave the commutation margin.
+:::
+
+<span class="tag">IES 2015</span> A single-phase full converter on 220 V, 50 Hz at α = 90° feeds a motor with back EMF 180 V through 50 mH. Neglect resistance. Find the peak current.
+
+:::answer
+**Reference equations** (single-phase full converter, load = motor back emf $E$ + inductance, $R$ neglected). The load voltage during conduction equals the supply voltage $v_s=V_m\sin\theta$ ($\theta=\omega t$):
+$$L\frac{di}{dt}=v_s-E\ \Rightarrow\ i(\theta)=\frac{1}{\omega L}\int_\alpha^\theta\left(V_m\sin x-E\right)dx$$
+The current is largest where $\dfrac{di}{d\theta}=0$, i.e. where $v_s=E$.
+
+1. $V_m=220\sqrt2=311$ V. $\omega L=2\pi\times50\times0.05=15.71$ Ω. $\alpha=90^\circ=1.5708$ rad.
+2. $v_s=E$ at $\sin\theta=\dfrac{180}{311}=0.5788$, so $\theta=180^\circ-35.4^\circ=144.6^\circ=2.524$ rad (the second solution; the first, $35.4^\circ$, is before the firing angle).
+3. $i(\theta)=\dfrac{1}{15.71}\left[-311\cos\theta-180(\theta-\alpha)\right]_{\theta=144.6^\circ}$.
+4. $-311\cos144.6^\circ=-311\times(-0.8153)=253.6$. $180\times(2.524-1.5708)=180\times0.9532=171.6$.
+5. $i_{max}=\dfrac{253.6-171.6}{15.71}=$ **5.2 A**.
+:::
+
+## More worked numericals
+
+**1.** 230 V, 50 Hz full converter, $\alpha=60^\circ$, constant current 10 A. Find $V_{dc}$, power and pf.
+
+:::answer
+**Reference equations** (single-phase full converter, highly inductive load so the current is constant at $I_d$):
+$$V_{dc}=\frac{2V_m}{\pi}\cos\alpha,\qquad P=V_{dc}I_d,\qquad\text{pf}=\frac{P}{V_{rms}I_{s,rms}}=\frac{2\sqrt2}{\pi}\cos\alpha$$
+**Why.** The output voltage is $V_m\sin\theta$ over $[\alpha,\pi+\alpha]$, so its average is $\dfrac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\dfrac{2V_m}{\pi}\cos\alpha$. The source current is a square wave of amplitude $I_d$ (rms $=I_d$), whose fundamental rms is $\dfrac{2\sqrt2}\pi I_d$ and lags the voltage by $\alpha$.
+
+1. $V_m=230\sqrt2=325.3$ V.
+2. $V_{dc}=\dfrac{2\times325.3\times\cos60^\circ}{\pi}=\dfrac{2\times325.3\times0.5}{\pi}=$ **103.5 V**.
+3. $P=103.5\times10=$ **1035 W**.
+4. Apparent power $S=V_{rms}I_{rms}=230\times10=2300$ VA, so pf $=\dfrac{1035}{2300}=$ **0.45 lagging** ($=0.9\times\cos60^\circ$ ✓).
+:::
+
+**3.** Three-phase full converter on 400 V line, $\alpha=30^\circ$. Find $V_{dc}$.
+
+:::answer
+**Reference equation** (three-phase full converter, continuous current):
+$$V_{dc}=\frac{3\sqrt2}{\pi}V_L\cos\alpha=1.35\,V_L\cos\alpha$$
+(where $V_L$ is the rms line-to-line voltage; the average of the line voltage $\sqrt2V_L\sin\theta$ over a $60^\circ$ pulse.)
+
+1. $\dfrac{3\sqrt2}\pi=1.3505$.
+2. $V_{dc}=1.3505\times400\times\cos30^\circ=1.3505\times400\times0.8660=$ **467.8 V**.
+:::
+
+## Interview questions
+
+**Why does a semiconverter give better power factor than a full converter?**
+
+:::answer
+**Reasoning with the waveforms.**
+
+1. **Full converter:** the load current is constant and the source current is a square wave in phase with the thyristor conduction. Its fundamental lags the voltage by the full $\alpha$. $\text{pf}=\dfrac{2\sqrt2}\pi\cos\alpha$.
+2. **Semiconverter:** the freewheeling diode takes the current when the voltage would be negative, so the source current flows only for $\pi-\alpha$ in each half cycle and is zero for the rest. The pulse is centred at $\dfrac{\pi+\alpha}2$, so the fundamental lags by only $\alpha/2$. The displacement factor is $\cos\dfrac\alpha2$, and the power factor is $\dfrac{2\sqrt2}{\pi}\cdot\dfrac{1+\cos\alpha}{2}\cdot\dfrac{1}{\sqrt{(\pi-\alpha)/\pi}}$ (the last factor from the rms of the narrower current pulse).
+3. Because $\cos(\alpha/2)>\cos\alpha$, the semiconverter's pf is better at the same output voltage, but it works in one quadrant only (no inversion).
+:::

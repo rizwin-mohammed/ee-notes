@@ -1,6 +1,6 @@
 # Power electronics: devices and thyristors
 
-This page builds the device side of power electronics from the ground up: what a power switch is, why it loses power, how each device (diode, BJT, MOSFET, IGBT, thyristor family) works, how to rate, protect and trigger it, and how to connect devices in series or parallel. The converters built from these devices are on the pages for [rectifiers](el-power-rectifiers.html), choppers and inverters; the older one-page summary is [Power electronics](el-power.html).
+This page builds the device side of power electronics from the ground up: what a power switch is, why it loses power, how each device (diode, BJT, MOSFET, IGBT, thyristor family) works, how to rate, protect and trigger it, and how to connect devices in series or parallel. The converters built from these devices are on the pages for [rectifiers](el-power-rectifiers.html), choppers and inverters.
 
 ## Conventions and symbols
 
@@ -175,6 +175,24 @@ A thyristor has four layers p–n–p–n with three junctions J1, J2, J3, three
 - **Reverse blocking:** J1 and J3 are reverse biased; only a small reverse leakage flows. The reverse breakdown voltage $V_{BR}$ is about the same as the forward breakover voltage $V_{BO}$ in a symmetrical SCR.
 - **Forward blocking:** J2 holds the forward voltage; only a small forward leakage flows.
 - **Forward conduction:** after triggering all junctions are forward biased. To stay on the anode current must exceed the **latching current** $I_L$ when the gate pulse ends; to stop it the current must fall below the **holding current** $I_H$. Typically $I_L\approx2$–$3\,I_H$.
+
+### Two-transistor model of the thyristor
+
+{{fig:pe_scr4|The four layers seen as a pnp and an npn transistor feeding each other.}}
+
+:::derive Anode current
+1. Treat the SCR as a pnp ($\alpha_1$) and an npn ($\alpha_2$) feeding each other
+2. $I_A=\alpha_1I_A+I_{CBO1}+\alpha_2I_K+I_{CBO2}$
+3. $I_K=I_A+I_G$
+4. Solve for $I_A$
+:::
+
+:::result
+$$I_A=\frac{\alpha_2I_G+I_{CBO1}+I_{CBO2}}{1-(\alpha_1+\alpha_2)}$$
+Turn-on as $\alpha_1+\alpha_2\to1$; gate current raises $\alpha_2$.
+:::
+
+**$dv/dt$ turn-on:** the middle junction is a capacitor, so $i=C_j\,dv/dt$ acts like gate current.
 
 ### Turn-on methods
 Forward voltage above $V_{BO}$ (destructive, not used), **gate current** (normal: constant, pulsed or high-frequency train), $dv/dt$ (unwanted), temperature (unwanted) and light (LASCR). A gate pulse applied while the SCR is reverse biased raises the leakage current and the loss, and can damage it.
@@ -360,6 +378,40 @@ Data: $V_s=3$ kV, $V_{bm}=1$ kV, $n=4$, $\Delta I_b=10$ mA, $\Delta Q=20$ µC.
 5. Check: the voltage margin $1000$ V is shared by the 4 devices as $250$ V each ✓.
 :::
 
+### Commutation (turn-off) classes
+
+| Class | Name | How current is forced to zero |
+|---|---|---|
+| A | load | resonant load, under damped |
+| B | resonant pulse | LC across the thyristor |
+| C | complementary | firing a second load thyristor |
+| D | auxiliary (impulse) | auxiliary thyristor switches a charged capacitor |
+| E | external pulse | separate source |
+| F | line | AC supply reverses |
+
+The **circuit** turn-off time $t_c$ (time the device is reverse biased) must exceed the device turn-off time $t_q$. Converter-grade SCRs: $t_q$ about 50–100 µs; inverter-grade: a few to 50 µs. SCR latching current is about 2 to 3 times the holding current.
+
+### Device comparison
+
+| Device | Control | Turn-off | Notes |
+|---|---|---|---|
+| Diode | none | current reversal | reverse recovery $Q_{rr}$ |
+| SCR | current pulse on | only by current falling below holding value | highest ratings |
+| GTO | gate on and off | negative gate pulse | large off pulse |
+| TRIAC | both directions | natural | AC voltage control |
+| BJT | base current | remove drive | second breakdown |
+| MOSFET | gate voltage | remove gate | fastest, low power, positive temperature coefficient |
+| IGBT | gate voltage | remove gate | MOSFET input, BJT conduction |
+
+| Device | Gate drive | Blocks | Switching frequency (typical) | Trait |
+|---|---|---|---|---|
+| SCR | current pulse | both polarities (common type) | below about 1 kHz | highest V and I; needs commutation |
+| Power MOSFET | voltage | one polarity | above 100 kHz | $R_{DS(on)}$ has positive temperature coefficient: easy paralleling |
+| IGBT | voltage | mainly one polarity | 5–50 kHz | MOS input with low BJT-like on-state drop |
+| GTO, IGCT | current on and off | depends on type: many are asymmetric or reverse conducting | hundreds of Hz to low kHz | GTO turn-off gain only about 3–5 |
+
+GTO turn-off gain is only about 3–5, so the negative gate pulse is large. Unwanted turn-on by high $dv/dt$ needs a snubber; damage by high $di/dt$ needs a series inductor.
+
 ## 6. Other members of the thyristor family
 
 {{fig:pe_diactriac|DIAC and TRIAC characteristics.}}
@@ -408,6 +460,53 @@ Data: $\eta=0.6$, $R=10$ kΩ, $C=0.1$ µF.
 2. $\ln\dfrac1{1-0.6}=\ln2.5=0.916$.
 3. $T=10^{-3}\times0.916=\mathbf{0.92}$ ms.
 4. $f=\dfrac1{0.916\times10^{-3}}=\mathbf{1.09}$ kHz.
+:::
+
+### Firing circuits compared
+
+| Firing circuit | Range of $\alpha$ | Note |
+|---|---|---|
+| resistance | 0 to $90^\circ$ | gate voltage in phase with supply, so it cannot fire after the peak |
+| RC | 0 to nearly $180^\circ$ | capacitor voltage lags |
+| UJT relaxation oscillator | wide, stable | sharp pulses, synchronised by the supply |
+| pulse transformer or optocoupler | | isolate the control circuit from power |
+
+{{fig:pe_snubber|Snubber across the SCR: C_s limits dv/dt and R_s limits the discharge current at turn-on.}}
+
+:::derive Choosing the values (step voltage $V_s$, load resistance $R$): second criterion
+1. At the instant of the step $C_s$ is uncharged: it behaves as a short, the diode bypasses $R_s$
+2. $\dfrac{dv}{dt}\Big|_{max}=\dfrac{V_s}{\tau}=\dfrac{V_s}{RC_s}$, so $C_s=\dfrac{V_s}{R\,(dv/dt)}$
+3. At turn-on $C_s$ discharges through $R_s$: peak $V_s/R_s$, added to the load current $V_s/R$
+4. $R_s\ge V_s/(I_{pk}-V_s/R)$
+:::
+
+With series inductance $L$: $di/dt_{max}=V_s/L$.
+
+**Switching loss** (linear change of $v$ and $i$ over $t_{sw}$, inductive load): $P=\tfrac12VI\,t_{sw}f$ per transition.
+
+**Worked example for the snubber.**
+
+:::answer
+**Reference equations:** $C_s=\dfrac{V_s}{R\,(dv/dt)}$, $R_s\ge\dfrac{V_s}{I_{pk}-V_s/R}$ (derived above); energy lost in $R_s$ per switching $=\tfrac12C_sV_s^2$, so power $=\tfrac12C_sV_s^2f$. Symbols: $V_s$ step voltage, $R$ load resistance, $dv/dt$ allowed rate (V/s), $I_{pk}$ allowed SCR turn-on current, $f$ switching frequency.
+
+Data: $V_s=400$ V, $R=10$ Ω, $dv/dt=200$ V/µs $=2\times10^8$ V/s, $I_{pk}=100$ A.
+
+1. $C_s=\dfrac{400}{10\times2\times10^8}=2\times10^{-7}$ F $=\mathbf{0.2}\ \mu$F.
+2. Load current $=\dfrac{400}{10}=40$ A, so the snubber may add $100-40=60$ A.
+3. $R_s\ge\dfrac{400}{60}=\mathbf{6.7}$ Ω.
+4. Loss per switching $=\tfrac12\times0.2\times10^{-6}\times400^2=\mathbf{16}$ mJ, so $P=0.016f$ W (for example 0.8 W at 50 Hz).
+5. Check: peak discharge $\dfrac{400}{6.7}=60$ A plus the load $40$ A $=100$ A $=I_{pk}$ ✓.
+:::
+
+**Gate-pulse width example.**
+
+:::answer
+**Reference equation** (pure inductive load): $i=\dfrac VLt$ (constant voltage across $L$), so the current reaches $I_L$ at $t=\dfrac{LI_L}{V}$.
+
+Data: $V=100$ V, $L=0.1$ H, $I_L=100$ mA.
+
+1. $t=\dfrac{0.1\times0.1}{100}=10^{-4}$ s $=\mathbf{100}\ \mu$s.
+2. Check: $i=\dfrac{100}{0.1}\times10^{-4}=0.1$ A $=I_L$ ✓.
 :::
 
 ## 8. Practice
@@ -470,3 +569,45 @@ $$I_{av,max}=\frac{I_{rms,rated}}{FF},\qquad FF_{half\ sine}=\frac{I_m/2}{I_m/\p
 - $L=V/(di/dt)$, $C_s=V/(R_L\,dv/dt)$, $R_s=2\sqrt{L/C_s}$.
 - Static $R=(nV_{bm}-V_s)/((n-1)\Delta I_b)$; dynamic $C=(n-1)\Delta Q/(nV_{bm}-V_s)$.
 - UJT oscillator: $T=RC\ln\frac1{1-\eta}$.
+
+- Two-transistor model: $I_A=\dfrac{\alpha_2I_G+I_{CBO1}+I_{CBO2}}{1-(\alpha_1+\alpha_2)}$; turn-on as $\alpha_1+\alpha_2\to1$.
+- Commutation classes: A load, B resonant pulse, C complementary, D auxiliary (impulse), E external pulse, F line.
+- GTO turn-off gain about 3–5; TRIAC bidirectional, DIAC breaks over near 30 V; MOSFET fastest and easy to parallel, IGBT MOS input with BJT conduction.
+- String efficiency $=\dfrac{\text{string rating}}{n\times\text{device rating}}$.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2013</span> An 11 kV, 4 kA string uses 1.7 kV, 1 kA thyristors with 90% string efficiency. $\Delta I_b=15$ mA, $\Delta Q=24$ µC. Find the numbers, R and C.
+
+:::answer
+**Reference equations** (series–parallel string of thyristors):
+$$n_s=\frac{V_s}{\eta\,V_{dm}},\qquad n_p=\frac{I_s}{\eta\,I_{dm}},\qquad R=\frac{n_sV_{dm}-V_s}{(n_s-1)\Delta I_b},\qquad C=\frac{(n_s-1)\Delta Q}{n_sV_{dm}-V_s}$$
+$\eta$ string efficiency, $V_{dm}$ and $I_{dm}$ the device ratings, $\Delta I_b$ the spread of the blocking current (for the static equalising resistor) and $\Delta Q$ the spread of recovered charge (for the dynamic equalising capacitor). **Why:** $R$ is chosen so that the string withstands the full voltage when the thyristor with the lowest leakage takes up the unequal sharing.
+
+1. $n_s=\dfrac{11}{1.7\times0.9}=7.19\to$ **8** in series.
+2. $n_p=\dfrac{4}{1\times0.9}=4.44\to$ **5** in parallel.
+3. $R=\dfrac{8\times1700-11000}{7\times0.015}=\dfrac{13600-11000}{0.105}=\dfrac{2600}{0.105}=$ **24.8 kΩ**.
+4. $C=\dfrac{7\times24\times10^{-6}}{2600}=$ **0.065 μF**.
+:::
+
+## Interview questions
+
+**Why is a snubber needed?**
+
+:::answer
+**Reasoning with the junction capacitance.**
+
+1. A thyristor's reverse-biased middle junction has a capacitance $C_j$. A rapidly rising voltage drives a displacement current $i=C_j\dfrac{dv}{dt}$ through it.
+2. If $\dfrac{dv}{dt}$ is high, this current acts like gate current and can turn the device on without a gate pulse (false triggering).
+3. A snubber (series $R$–$C$ across the thyristor) slows the rate of rise: $\dfrac{dv}{dt}\le\dfrac{V}{RC}$ at the start. It also limits the voltage spike at turn-off and absorbs the energy of the stored charge in the circuit inductance.
+:::
+
+**Why does a thyristor need line or forced commutation?**
+
+:::answer
+**Reasoning with the device structure.**
+
+1. A thyristor is a four-layer $p$–$n$–$p$–$n$ device. Once the gate pulse has made the two internal transistors regenerate, the loop gain stays above 1 as long as the current stays above the **holding current**, even after the gate pulse is removed. The gate can turn it on but cannot turn it off.
+2. Turn-off needs the anode current to fall below the holding current (and stay there for the turn-off time $t_q$) while the device is held reverse-biased.
+3. With ac supply this happens naturally every half cycle (**line commutation**). In dc circuits (choppers, inverters) no natural zero exists, so extra commutation components ($L$–$C$ circuits) must force it to zero (**forced commutation**).
+:::

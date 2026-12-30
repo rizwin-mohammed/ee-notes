@@ -101,6 +101,37 @@ The square wave has large low-order harmonics that are hard to filter. In **PWM*
 - **Multiple-pulse PWM:** $p$ pulses per half cycle, each of width $\delta$: output rms $V_o=V_s\sqrt{\dfrac{p\delta}\pi}$. The lowest harmonic order rises to $2p\pm1$.
 - **Sinusoidal PWM:** the pulse width follows a sine reference, compared with a triangular carrier of frequency $f_c$. The modulation index is $M=A_r/A_c$. In the linear range ($M\le1$) the fundamental peak is $MV_s$; the dominant harmonics are near $f_c$ and its multiples; for $M>1$ (overmodulation) the output approaches the square wave ($4V_s/\pi=1.273V_s$ peak).
 
+### Summary of fundamental output voltages
+
+| Output | rms of fundamental |
+|---|---|
+| Half bridge square wave | $\sqrt2V_{dc}/\pi=0.45V_{dc}$ |
+| Full bridge square wave | $2\sqrt2V_{dc}/\pi=0.9V_{dc}$ |
+| Full bridge SPWM, $m_a\le1$ | $m_aV_{dc}/\sqrt2$ |
+| 3-phase 180° mode, line | $\sqrt6V_{dc}/\pi=0.78V_{dc}$ |
+| 3-phase SPWM, line | $0.612\,m_aV_{dc}$ |
+| Space vector PWM, line (max) | $V_{dc}/\sqrt2$, 15.5% above SPWM |
+
+### Three-phase inverter values
+
+| Mode | Devices on | Line voltage rms | Fundamental line rms |
+|---|---|---|---|
+| 180° | 3 | $\sqrt{2/3}\,V_{dc}=0.816V_{dc}$ | $\dfrac{\sqrt6}{\pi}V_{dc}=0.78V_{dc}$ |
+| 120° | 2 | $V_{dc}/\sqrt2=0.707V_{dc}$ | $\dfrac{3}{\sqrt2\pi}V_{dc}=0.675V_{dc}$ |
+
+The 120° mode leaves a gap between the two switches of a leg, so there is no shoot-through risk. Full-bridge square wave: $V_{rms}=V_{dc}$.
+
+### Space vector PWM
+
+**Space vector PWM** uses 6 active and 2 zero vectors. Its largest linear fundamental is $V_{dc}/\sqrt2=0.707V_{dc}$ (line rms), against $0.612V_{dc}$ for sine PWM: $2/\sqrt3$, that is 15.5% more, with lower distortion.
+
+### Harmonics of shaped inverter outputs
+
+- Quasi-square (pulse width $\delta$): $b_n=\dfrac{4V}{n\pi}\sin\dfrac{n\pi}{2}\sin\dfrac{n\delta}{2}$. $\delta=120^\circ$ removes triplens.
+- Bipolar PWM with quarter-wave symmetry and notches at $\alpha_1,\alpha_2,\alpha_3$ (**selective harmonic elimination**: set $b_1$ to the wanted value and $b_3=b_5=0$):
+
+$$b_n=\frac{4V}{n\pi}\left(1-2\cos n\alpha_1+2\cos n\alpha_2-2\cos n\alpha_3\right)$$
+
 ## 5. Current-source inverters (CSI) and ASCI
 
 In a **current-source inverter** a large inductor makes the DC-link current constant, so the **current** (not the voltage) is the square wave. It is naturally short-circuit proof (the current is controlled) and regenerates simply (reverse the DC-link voltage). The **auto-sequential commutated inverter (ASCI)** is a thyristor CSI in which commutation capacitors and series diodes transfer the current from one phase to the next in sequence; its drawbacks are that the load must be a motor with good matching of the capacitor value (the commutation depends on the load) and that the output voltage has spikes.
@@ -113,7 +144,22 @@ In a **current-source inverter** a large inductor makes the DC-link current cons
 | short-circuit at the output | dangerous | protected |
 | regeneration | needs a bridge reversal | reverse the link voltage |
 
-## 6. Practice
+## 6. AC–AC conversion: voltage controllers, cycloconverters and drives
+
+:::derive Single-phase AC voltage controller, R load
+1. $V_{rms}^2=\dfrac1\pi\displaystyle\int_\alpha^{\pi}V_m^2\sin^2\theta\,d\theta$
+2. Use $\sin^2\theta=(1-\cos2\theta)/2$
+3. $=\dfrac{V_m^2}{2\pi}\left(\pi-\alpha+\dfrac{\sin2\alpha}{2}\right)$
+4. Put $V_m=\sqrt2V_s$ and take the root
+:::
+
+:::result 1-phase AC voltage controller, R load
+$$V_o=V_s\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)}$$
+:::
+
+With RL load, control exists only for $\alpha>\phi=\tan^{-1}\omega L/R$. A **cycloconverter** converts AC to lower-frequency AC directly (typically below $f/3$). DC drives: armature control by rectifier or chopper. AC drives: V/f, **vector control** (separate flux and torque currents), direct torque control.
+
+## 7. Practice
 
 **1.** What is the rms fundamental voltage of a single-phase full-bridge inverter with $V_s=100$ V?
 
@@ -160,3 +206,38 @@ $$V_n=\frac{4V_s}{n\pi}\sin\frac{n\delta}2$$
 - Single-pulse PWM $V_o=V_s\sqrt{\delta/\pi}$; $\delta=120^\circ$ kills the third.
 - SPWM: $M=A_r/A_c$, fundamental $=MV_s$.
 - Series inverter: underdamped, $f_o<f_r$.
+
+- Space vector PWM: line rms up to $V_{dc}/\sqrt2=0.707V_{dc}$, 15.5% above sine PWM.
+- AC controller (R load): $V_o=V_s\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}2\right)}$; with RL load control exists only for $\alpha>\phi$.
+- SPWM: fundamental linear in $m_a$ up to 1.
+
+- Multiple-pulse PWM with $N$ equal pulses per half cycle: $N=f_c/2f_o$; harmonics move to higher order and are easier to filter, but switching loss rises. Square-wave harmonics are odd with amplitude $1/n$ and THD 48.3%.
+
+## Past exam questions (worked)
+
+<span class="tag">IES 2014</span> A 120 V AC regulator feeds 15 Ω. Find α for 500 W, then source current, pf and THD.
+
+:::answer
+**Reference equations** (single-phase ac voltage controller with a resistive load, firing delay $\alpha$):
+$$V_o=V\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)},\qquad P=\frac{V_o^2}{R},\qquad\text{pf}=\frac{P}{VI}=\frac{V_o}{V}$$
+($V$, $V_o$ rms.) **Why:** $V_o^2=\dfrac1\pi\int_\alpha^\pi(\sqrt2V\sin\theta)^2d\theta$.
+
+1. $V_o=\sqrt{PR}=\sqrt{500\times15}=86.6$ V.
+2. $\left(\dfrac{V_o}V\right)^2=0.5208=\dfrac1\pi\left(\pi-\alpha+\tfrac12\sin2\alpha\right)$, so $\pi-\alpha+\tfrac12\sin2\alpha=1.636$.
+3. Trial: $\alpha=88.1^\circ=1.5377$ rad gives $1.6039+0.0331=1.637$ ✓. So $\alpha=$ **88.1°**.
+4. $I=\dfrac{86.6}{15}=$ **5.77 A**.
+5. $\text{pf}=\dfrac{500}{120\times5.77}=\dfrac{86.6}{120}=$ **0.72**.
+6. The fundamental of $v_o$ (from the Fourier series) is $V_1=73.2$ V rms.
+7. $\text{THD}=\dfrac{\sqrt{V_o^2-V_1^2}}{V_1}=\dfrac{\sqrt{86.6^2-73.2^2}}{73.2}=\dfrac{46.3}{73.2}=$ **63 %**.
+:::
+
+<span class="tag">IES 2015</span> A 220 V, 50 Hz AC regulator with 100 Ω heater at α = 90°. Find current, power and pf.
+
+:::answer
+**Reference equations** (same as the previous question): $V_o=V\sqrt{\dfrac1\pi\left(\pi-\alpha+\dfrac{\sin2\alpha}2\right)}$, $I=\dfrac{V_o}{R}$, $P=I^2R$, $\text{pf}=\dfrac{V_o}V$.
+
+1. $\alpha=90^\circ$: $\pi-\alpha=\dfrac\pi2$, $\sin180^\circ=0$. $V_o=V\sqrt{\dfrac{1}{\pi}\cdot\dfrac\pi2}=\dfrac{V}{\sqrt2}=\dfrac{220}{1.414}=$ **155.6 V**.
+2. $I=\dfrac{155.6}{100}=$ **1.556 A**.
+3. $P=1.556^2\times100=$ **242 W** (half the full power of $220^2/100=484$ W).
+4. $\text{pf}=\dfrac{242}{220\times1.556}=\dfrac1{\sqrt2}=$ **0.707 lagging**.
+:::

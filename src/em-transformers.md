@@ -374,8 +374,9 @@ Data: A 500 kVA, 4 %; B 250 kVA, 5 %; total load 600 kVA.
 1. On a 500 kVA base: $Z_A=4\,\%$, $Z_B=5\times\dfrac{500}{250}=10\,\%$.
 2. $S_A=600\times\dfrac{10}{4+10}=\mathbf{428.6}$ kVA, i.e. $\dfrac{428.6}{500}=85.7\,\%$ loaded.
 3. $S_B=600\times\dfrac{4}{14}=\mathbf{171.4}$ kVA, i.e. $\dfrac{171.4}{250}=68.6\,\%$ loaded.
-4. Maximum load without overload: the lower-impedance unit A reaches full load first. When A carries 500 kVA, B carries $500\times\dfrac{4}{10}=200$ kVA, so the total is $500+200=\mathbf{700}$ kVA (not 750, the sum of the ratings).
-5. Check: the products $S_AZ_A=428.6\times4=1714$ and $S_BZ_B=171.4\times10=1714$ are equal ✓ (same drop).
+4. Maximum load without overload: the lower-impedance unit A reaches full load first. When A carries 500 kVA, B carries $500\times\dfrac{4}{10}=200$ kVA, so the total is $500+200=\mathbf{700}$ kVA (not 750, the sum of the ratings). The ratio $\dfrac4{10}$ is a ratio of **actual kVA on the common 500 kVA base**, so it multiplies A's 500 kVA.
+5. Same result on each unit's own rating: the per-unit drop is equal, $x_A\times4\,\%=x_B\times5\,\%$, so $x_B=\dfrac45x_A=0.8$ when $x_A=1$. Then $S_B=0.8\times250=200$ kVA ✓.
+6. Check: the products $S_AZ_A=428.6\times4=1714$ and $S_BZ_B=171.4\times10=1714$ are equal ✓ (same drop).
 :::
 
 ## 11. Magnetising inrush and harmonics

@@ -13,11 +13,9 @@
 
 A material's use follows from how its charges and atomic magnets respond to a field: free to drift (conductor), only able to shift (dielectric), or able to line up together (magnet).
 
-{{fig:polarise|Permittivity falls as slower polarisation mechanisms drop out.}}
+## 1. Conduction
 
-{{fig:bh|Hysteresis loop: narrow for cores, wide for permanent magnets.}}
-
-## Conduction
+{{fig:drift|Carriers drift opposite to the field with average speed μE, giving J = σE.}}
 
 :::derive
 1. Drift velocity: $v_d=\mu E$
@@ -37,60 +35,10 @@ $$J=\sigma E,\qquad\sigma=nq\mu,\qquad\sigma_{semi}=q(n\mu_n+p\mu_p),\qquad np=n
 
 **Four-point probe** (current through outer pins, voltage across inner, spacing $s$): thick sample $\rho=2\pi sV/I$; thin sheet of thickness $t$, $\rho=\dfrac{\pi t}{\ln2}\dfrac VI$. It removes contact resistance.
 
-## Dielectrics
+- **Wiedemann–Franz:** $K/\sigma T=$ constant $\approx2.45\times10^{-8}$ W·Ω/K².
+- Relaxation time $\tau$: drift velocity $v_d=eE\tau/m$, mean free path $\lambda=v\tau$.
 
-$P=\varepsilon_0(\varepsilon_r-1)E$. Polarisation: electronic, ionic, orientational (temperature dependent) and interfacial. As frequency rises the slow ones drop out first. Clausius–Mossotti: $\dfrac{\varepsilon_r-1}{\varepsilon_r+2}=\dfrac{N\alpha}{3\varepsilon_0}$. Loss $=V^2\omega C\tan\delta$.
-
-**Breakdown:** intrinsic (electronic), thermal (heat generated exceeds heat removed), electrochemical, and internal discharge in voids.
-
-**Ferroelectrics** (BaTiO₃, Rochelle salt) keep a polarisation and show a P–E hysteresis loop below the Curie temperature; used in capacitors, memories and transducers. Piezoelectric: stress ↔ charge (quartz).
-
-## Magnetic materials
-
-| Class | Susceptibility | Example |
-|---|---|---|
-| Diamagnetic | small, negative | copper |
-| Paramagnetic | small, positive | aluminium |
-| Ferromagnetic | very large | iron |
-| Antiferromagnetic | small, peaks at Néel point | MnO |
-| Ferrimagnetic | large, high resistivity | ferrites |
-
-Curie–Weiss: $\chi=C/(T-\theta)$. **Soft** materials (CRGO steel, ferrite) have narrow loops for cores; **hard** ones (Alnico, NdFeB) have large coercivity for magnets.
-
-## Superconductors
-
-Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_0\left[1-(T/T_c)^2\right]$. **Type I** loses superconductivity abruptly at one low critical field; **type II** has two ($H_{c1}$, $H_{c2}$) with a mixed state, and is used for magnets (NbTi, Nb₃Sn).
-
-## Insulation classes
-
-| Class | Y | A | E | B | F | H | C |
-|---|---|---|---|---|---|---|---|
-| Max °C | 90 | 105 | 120 | 130 | 155 | 180 | above 180 |
-
-## Key points
-
-- Diamagnetic: $\chi<0$. Paramagnetic: small positive. Ferromagnetic: large, above Curie temperature becomes paramagnetic.
-- Soft iron, silicon steel: narrow loop (cores). Hard: wide loop (permanent magnets). Ferrites: high resistivity, high frequency.
-- Metal resistance rises with temperature; semiconductor and insulator resistance falls.
-- Superconductor: zero resistance, Meissner effect, critical temperature, field and current.
-- Insulation classes: Y 90, A 105, E 120, B 130, F 155, H 180 °C.
-
-## Magnetic materials and insulation class examples
-
-- **Soft:** silicon steel (CRGO, about 3–4% Si for transformers), permalloy, soft ferrites.
-- **Hard:** Alnico, NdFeB, SmCo.
-
-| Class | Max °C | Typical materials |
-|---|---|---|
-| Y | 90 | cotton, silk, paper, not impregnated |
-| A | 105 | the same, impregnated |
-| E | 120 | wire enamels, epoxy resins |
-| B | 130 | mica, glass fibre, asbestos with organic binder |
-| F | 155 | mica, glass fibre with better synthetic binder |
-| H | 180 | silicone elastomer, mica or glass with silicone resin |
-| C | above 180 | mica, porcelain, glass, quartz, PTFE |
-
-## Bonding, crystal structure and defects <span class="tag">IES</span> <span class="tag">ISRO</span> <span class="tag">PSC / KSEB</span>
+## 2. Bonding, crystal structure and defects <span class="tag">IES</span> <span class="tag">ISRO</span> <span class="tag">PSC / KSEB</span>
 
 | Bond | Nature | Typical properties |
 |---|---|---|
@@ -109,7 +57,11 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 
 **Defects.** Point: vacancy, interstitial, substitutional impurity; **Schottky** = a cation–anion pair missing (density falls); **Frenkel** = an ion moved to an interstitial site (density unchanged). Line: dislocation. Surface: grain boundary.
 
-## Polarization in detail <span class="tag">IES</span> <span class="tag">GATE</span>
+## 3. Dielectrics
+
+{{fig:polarise|Permittivity falls as slower polarisation mechanisms drop out.}}
+
+$P=\varepsilon_0(\varepsilon_r-1)E$. Polarisation: electronic, ionic, orientational (temperature dependent) and interfacial. As frequency rises the slow ones drop out first. Clausius–Mossotti: $\dfrac{\varepsilon_r-1}{\varepsilon_r+2}=\dfrac{N\alpha}{3\varepsilon_0}$. Loss $=V^2\omega C\tan\delta$.
 
 | Mechanism | Cause | Temperature | Effective up to about |
 |---|---|---|---|
@@ -119,10 +71,28 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 | space charge | charge piles up at interfaces | rises | power and audio frequencies |
 
 - $\varepsilon_r$ therefore **falls in steps** as frequency rises.
-- **Piezoelectric:** stress gives charge, and field gives strain (quartz). **Pyroelectric:** temperature change gives charge. **Ferroelectric:** spontaneous polarization reversible by a field, with hysteresis and a Curie temperature (BaTiO₃). Every ferroelectric is pyroelectric, and every pyroelectric is piezoelectric.
+
+- **Piezoelectric:** stress gives charge, and field gives strain (quartz). **Pyroelectric:** temperature change gives charge. **Ferroelectric:** (used in capacitors, memories and transducers) spontaneous polarization reversible by a field, with hysteresis and a Curie temperature (BaTiO₃). Every ferroelectric is pyroelectric, and every pyroelectric is piezoelectric.
 - Quartz resonator $Q$: about $10^4$ to $10^6$.
 
-## Magnetism: moments, anisotropy, alloys <span class="tag">IES</span>
+**Breakdown:** intrinsic (electronic), thermal (heat generated exceeds heat removed), electrochemical, and internal discharge in voids.
+
+## 4. Magnetic materials
+
+{{fig:bh|Hysteresis loop: narrow for cores, wide for permanent magnets.}}
+
+| Class | Susceptibility | Example |
+|---|---|---|
+| Diamagnetic | small, negative | copper |
+| Paramagnetic | small, positive | aluminium |
+| Ferromagnetic | very large | iron |
+| Antiferromagnetic | small, peaks at Néel point | MnO |
+| Ferrimagnetic | large, high resistivity | ferrites |
+
+Curie–Weiss: $\chi=C/(T-\theta)$. **Soft** materials (CRGO steel, ferrite) have narrow loops for cores; **hard** ones (Alnico, NdFeB) have large coercivity for magnets.
+
+- **Soft:** silicon steel (CRGO, about 3–4% Si for transformers), permalloy, soft ferrites.
+- **Hard:** Alnico, NdFeB, SmCo.
 
 - **Bohr magneton** $\mu_B=\dfrac{eh}{4\pi m}=9.27\times10^{-24}$ A·m². A transition ion's moment in $\mu_B$ (spin only) is about its number of unpaired 3d electrons: Fe²⁺ 4, Fe³⁺ 5, Co²⁺ 3, Ni²⁺ 2.
 - Ferromagnetism of Fe, Co, Ni needs exchange interaction favouring parallel spins (ratio of atom spacing to 3d orbit diameter above about 1.5).
@@ -136,12 +106,34 @@ Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_
 | invar (36 % Ni) | very low thermal expansion |
 | alnico, hard ferrite, NdFeB | permanent magnets |
 
-## Conductors, solders and insulating oil <span class="tag">PSC / KSEB</span>
+## 5. Superconductors
 
-- **Wiedemann–Franz:** $K/\sigma T=$ constant $\approx2.45\times10^{-8}$ W·Ω/K².
-- Relaxation time $\tau$: drift velocity $v_d=eE\tau/m$, mean free path $\lambda=v\tau$.
+Zero resistance and flux expulsion (**Meissner effect**) below $T_c$. $H_c(T)=H_0\left[1-(T/T_c)^2\right]$. **Type I** loses superconductivity abruptly at one low critical field; **type II** has two ($H_{c1}$, $H_{c2}$) with a mixed state, and is used for magnets (NbTi, Nb₃Sn).
+
+## 6. Insulation classes
+
+| Class | Max °C | Typical materials |
+|---|---|---|
+| Y | 90 | cotton, silk, paper, not impregnated |
+| A | 105 | the same, impregnated |
+| E | 120 | wire enamels, epoxy resins |
+| B | 130 | mica, glass fibre, asbestos with organic binder |
+| F | 155 | mica, glass fibre with better synthetic binder |
+| H | 180 | silicone elastomer, mica or glass with silicone resin |
+| C | above 180 | mica, porcelain, glass, quartz, PTFE |
+
+## 7. Conductors, solders and insulating oil <span class="tag">PSC / KSEB</span>
+
 - Phosphor bronze: springs, brush holders. Soft solder: tin–lead (lead-free now tin based), below about 450 °C; hard solder or brazing above it.
 - Transformer oil: insulates **and** cools; wants high breakdown strength, high flash point, low viscosity, low pour point. Moisture cuts breakdown strength; silica gel in the breather dries the air. **Askarels** (PCBs) are non-flammable but toxic and banned in new equipment.
+
+## Key points
+
+- Diamagnetic: $\chi<0$. Paramagnetic: small positive. Ferromagnetic: large, above Curie temperature becomes paramagnetic.
+- Soft iron, silicon steel: narrow loop (cores). Hard: wide loop (permanent magnets). Ferrites: high resistivity, high frequency.
+- Metal resistance rises with temperature; semiconductor and insulator resistance falls.
+- Superconductor: zero resistance, Meissner effect, critical temperature, field and current.
+- Insulation classes: Y 90, A 105, E 120, B 130, F 155, H 180 °C.
 
 ## Scaling and proportionality
 
@@ -243,8 +235,6 @@ $$\vec P=\varepsilon_0\chi_e\vec E=\varepsilon_0(\varepsilon_r-1)\vec E,\qquad\v
 1. $\mu_r=0.99999<1$ (susceptibility $\chi_m=\mu_r-1=-10^{-5}$, negative): **diamagnetic**. The field is slightly expelled from the material (as in copper, bismuth and, in the extreme, a superconductor with $\mu_r=0$).
 :::
 
-## Further numericals
-
 **P.** <span class="tag">GATE</span> Practice. Copper with $n=8.5\times10^{28}$ m⁻³ carries 5 A in 1 mm². Drift speed?
 
 :::answer
@@ -261,7 +251,6 @@ $$v_d=\frac{J}{nq}=\frac{I}{nqA}$$
 :::answer
 - **Why is silicon preferred to germanium?** The saturation current is proportional to $n_i^2$ and $n_i$ is much smaller in Si ($1.5\times10^{10}$ against $2.4\times10^{13}$ cm⁻³), so the leakage is lower. The wider gap (1.12 against 0.67 eV) lets it work to about 150 °C (Ge about 75 °C). Its stable native oxide SiO₂ allows planar processing and MOS devices.
 - **Why are ferrites used at high frequency?** The eddy-current loss is $\propto f^2B^2/\rho$, and ferrites are ceramic with a very high resistivity ($10^2$ to $10^{6}$ Ω·m, against $5\times10^{-7}$ Ω·m for steel), so the loss stays small.
-- **Why are transformer laminations of silicon steel?** About 3 % Si raises the resistivity (less eddy loss, $\propto1/\rho$) and narrows the hysteresis loop (less hysteresis loss), at the cost of some brittleness.
 :::
 
 **Why is silicon steel used for cores?**

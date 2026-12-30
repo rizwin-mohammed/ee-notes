@@ -1,6 +1,6 @@
 # Synchronous machines
 
-One chapter: the idea, frequency and construction, winding factors and harmonics, armature reaction, phasor diagrams and regulation, power-angle equation, synchronising power and parallel operation, the synchronous motor, slip test and reactances, transients, then key points and worked questions.
+One chapter: the idea, frequency and construction, winding factors and harmonics, the rotating field and armature reaction, phasor diagrams, regulation by EMF, MMF and Potier methods, salient-pole two-reaction theory, power-angle equation, synchronising power and parallel operation, the synchronous motor, slip test and reactances, transients, then key points and worked questions.
 
 ## Conventions and symbols
 
@@ -147,19 +147,59 @@ The cost: its MMF can contain **sub-harmonics**, causing extra loss, noise and v
 
 - Reducing slot harmonics: skewing (about one slot pitch), fractional-slot winding, semi-closed or closed slots, more slots per pole (raises the order, lowers the amplitude), damper bars at a different pitch. Skew factor is exactly zero when $n\sigma=360^\circ$.
 
-## 3. Armature reaction
+## 3. Rotating field and armature reaction
 
-The armature (stator) current produces its own MMF that rotates at synchronous speed and is stationary with respect to the field MMF. Its effect on the main flux depends on the angle $\psi$ between the armature current and the no-load EMF $E_f$.
+### 3.1 The rotating field of a three-phase winding
 
-| Load | Armature reaction (generator) | Effect |
+{{fig:sy_rotfield|The three phase MMFs at four instants and their constant-length rotating sum.}}
+
+:::derive MMF of a three-phase winding: constant amplitude 1.5 F_m, rotating at synchronous speed
+1. **Symbols:**
+   - $F_m$ peak MMF of one phase (ampere-turns per pole)
+   - $\theta$ electrical angle round the air gap, measured from the axis of phase a
+   - $\omega$ electrical angular frequency of the currents
+2. Each phase has a **space-sinusoidal** MMF pulsating in **time**. The three phase axes are $120^\circ$ apart in space and the currents are $120^\circ$ apart in time:
+   - $F_a=F_m\cos\omega t\,\cos\theta$
+   - $F_b=F_m\cos(\omega t-120^\circ)\cos(\theta-120^\circ)$
+   - $F_c=F_m\cos(\omega t-240^\circ)\cos(\theta-240^\circ)$
+3. Use $\cos A\cos B=\tfrac12\bigl[\cos(A-B)+\cos(A+B)\bigr]$ on each term:
+   - $F_a=\tfrac{F_m}2\bigl[\cos(\omega t-\theta)+\cos(\omega t+\theta)\bigr]$
+   - $F_b=\tfrac{F_m}2\bigl[\cos(\omega t-\theta)+\cos(\omega t+\theta-240^\circ)\bigr]$
+   - $F_c=\tfrac{F_m}2\bigl[\cos(\omega t-\theta)+\cos(\omega t+\theta-480^\circ)\bigr]$
+4. Add the three. The first terms are identical:
+   - $3\cdot\tfrac{F_m}2\cos(\omega t-\theta)$
+5. The second terms are three cosines of the same angle $\omega t+\theta$ shifted by $0^\circ$, $-240^\circ$ and $-480^\circ\equiv-120^\circ$: three equal phasors $120^\circ$ apart, which sum to zero.
+6. The result:
+   - $F=\dfrac32F_m\cos(\theta-\omega t)$
+7. This is a **wave of constant amplitude $1.5F_m$ travelling round the gap**. The peak is at $\theta=\omega t$, so it moves at $\omega$ electrical radians per second.
+8. In mechanical terms the field speed is $N_s=\dfrac{120f}{P}$ rpm (Section 1).
+9. **Reversing the direction:** exchange any two of the three phases. The sequence changes, and the field turns the other way.
+10. **MMF per pole of one phase** (with fundamental winding factor $K_w$, $N_{ph}$ series turns): $F_m=\dfrac{4}{\pi}\cdot\dfrac{\sqrt2\,K_wN_{ph}I}{2P}=0.9\,\dfrac{K_wN_{ph}I}{P}$. So the three-phase armature MMF is $F_{ar}=1.5F_m=1.35\,\dfrac{K_wN_{ph}I}{P}$ ampere-turns per pole.
+:::
+
+### 3.2 Armature reaction
+
+{{fig:sy_arfig|Armature MMF F_a against the field MMF F_f at unity, zero lagging and zero leading power factor (generator).}}
+
+- The armature MMF rotates at synchronous speed, so it is **stationary relative to the rotor**, and its effect on the rotor field depends on the angle $\psi$ between the armature current and the no-load EMF $E_f$.
+
+| Load (generator) | Armature reaction | Effect |
 |---|---|---|
-| Unity pf | cross-magnetising | distorts the field; slight reduction in flux |
-| Zero pf lagging | directly demagnetising | weakens the field: terminal voltage falls |
-| Zero pf leading | directly magnetising | strengthens the field: voltage rises |
+| unity pf | cross-magnetising | distorts the field, slight flux reduction |
+| zero pf lagging | directly demagnetising | flux falls, terminal voltage falls |
+| zero pf leading | directly magnetising | flux rises, terminal voltage rises |
 | 0.8 lagging | demagnetising + cross | net demagnetising |
 | 0.8 leading | magnetising + cross | net magnetising |
 
-For a motor the effects at lagging and leading are reversed (lagging current is magnetising for the motor).
+- For a **motor** the current direction is reversed relative to $E_f$, so lagging and leading swap roles.
+
+:::why Why armature reaction can be treated as a reactance
+- The armature MMF produces a flux $\Phi_{ar}$ in the air gap, proportional to $I_a$ and **in phase** with it (the magnetic circuit has no loss in the model).
+- The flux induces an EMF $E_{ar}$ in the phase winding that **lags the flux by $90^\circ$**, so $E_{ar}$ lags $I_a$ by $90^\circ$ and is proportional to it.
+- A voltage that is proportional to current and lags by $90^\circ$ is the drop across a reactance, so $\overline E_{ar}=-jX_{ar}\overline I_a$.
+- The armature leakage flux gives a similar term $-jX_l\overline I_a$.
+- So the terminal voltage is $\overline V=\overline E_f-jX_{ar}\overline I_a-jX_l\overline I_a-R_a\overline I_a$, i.e. $\overline E_f=\overline V+\overline I_a(R_a+jX_s)$ with $X_s=X_{ar}+X_l$.
+:::
 
 ## 4. Phasor diagrams and regulation
 
@@ -173,6 +213,7 @@ For a motor the effects at lagging and leading are reversed (lagging current is 
 5. Voltage regulation: $\%\text{VR}=\dfrac{E_f-V}{V}\times100$ (taking the rated terminal voltage $V$ at full load, $E_f$ is the no-load voltage when the excitation is not changed).
 6. Motor: the current flows into the machine, so $\overline V=\overline E_f+\overline I_a(R_a+jX_s)$, i.e. $\overline E_f=\overline V-\overline I_a(R_a+jX_s)$ and $\delta$ is negative.
 :::
+
 
 :::answer
 
@@ -192,34 +233,152 @@ Data: $V=1$, $I_a=1$ at $0.8$ lagging, $X_s=1.2$, $R_a=0$.
 5. Leading loads can give negative regulation (the Ferranti-type rise): for a leading pf below $0.8$, $E_f<V$.
 :::
 
-### Regulation methods compared
 
-| Method | Data | Treats armature reaction as | Regulation found |
-|---|---|---|---|
-| EMF (synchronous impedance) | OCC, SCC | a reactance drop | pessimistic (too high) |
-| MMF (ampere-turn) | OCC, SCC | a field MMF | optimistic (too low) |
-| ZPF (Potier) | OCC, SCC, zero-pf curve | separates leakage reactance and reaction MMF | most accurate for cylindrical rotors |
-| two-reaction | $X_d,X_q$ | resolved into d and q | needed for salient poles |
+- **Voltage regulation:** $\text{VR}=\dfrac{E_f-V}{V}\times100\,\%$, with $V$ the rated terminal voltage and $E_f$ the no-load voltage for the same excitation.
+- **Lagging** loads give a positive regulation. **Leading** loads give a small or negative regulation, because the armature reaction is magnetising.
 
-EMF is pessimistic, MMF (Rothert) optimistic, ZPF (Potier) separates $X_l$ and is the most accurate for cylindrical rotors, ASA is a corrected EMF method. Order of the computed regulation: EMF $>$ ASA $>$ ZPF $>$ MMF.
+## 5. Finding X_s and the regulation by test
 
-### Short-circuit ratio
+{{fig:sy_occscc|Open-circuit and short-circuit characteristics, and the field currents used for Z_s.}}
 
-$$\text{SCR}=\frac{I_f\text{ for rated }V\text{ (OC)}}{I_f\text{ for rated }I\text{ (SC)}}=\frac1{X_s(\text{pu, saturated})}$$
+- **Open-circuit characteristic (OCC):** $E_f$ against $I_f$ at rated speed, armature open. It is the magnetisation curve (linear, then saturating).
+- **Short-circuit characteristic (SCC):** armature current against $I_f$ with the terminals shorted, at rated speed. It is a **straight line** because under short circuit the armature reaction is almost purely demagnetising and the flux is small, so the iron does not saturate.
+- **Air-gap line:** the straight line through the initial part of the OCC (no saturation).
 
-A high SCR means a longer air gap, smaller $X_s$, better stability and regulation, a larger and costlier machine and a **higher fault current**; a low SCR is cheaper but gives poor regulation and stability. Turbo-alternators: about 0.5–0.7; hydro: about 1–1.5.
-
-## 5. Power-angle equation
-
-{{fig:sy_power|Power against load angle for a salient-pole machine, split into excitation and reluctance parts.}}
-
-:::derive Round rotor: $P=\dfrac{VE_f}{X_s}\sin\delta$
-1. Neglect $R_a$. The generator delivers $\overline I_a=\dfrac{\overline E_f-\overline V}{jX_s}$, with $\overline V=V\angle0$ and $\overline E_f=E_f\angle\delta$.
-2. Complex power per phase $S=\overline V\,\overline I_a^{\,*}$. $\overline I_a^{\,*}=\dfrac{E_f\angle-\delta-V}{-jX_s}=\dfrac{j(E_f\angle-\delta-V)}{X_s}$.
-3. $S=\dfrac{jV}{X_s}(E_f\cos\delta-jE_f\sin\delta-V)=\dfrac{V E_f\sin\delta}{X_s}+j\dfrac{V(E_f\cos\delta-V)}{X_s}$.
-4. So $P=\dfrac{VE_f}{X_s}\sin\delta$ and $Q=\dfrac{V(E_f\cos\delta-V)}{X_s}$ per phase. Total power is $3\times$ these (with phase quantities) or use line quantities.
-5. Maximum power at $\delta=90^\circ$: $P_{max}=\dfrac{VE_f}{X_s}$. For a motor $\delta$ is negative, the formulas apply with $\delta\to-\delta$ and $Q=\dfrac V{X_s}(V-E_f\cos\delta)$.
+:::derive Synchronous impedance (EMF) method
+1. On a short circuit $V=0$, so the loop equation gives $E_f=I_{sc}(R_a+jX_s)=I_{sc}Z_s$, which is in magnitude
+   - $E_f=I_{sc}\,Z_s$
+2. Read the OCC voltage $E_{oc}$ at the field current $I_{f2}$ that gives **rated current** on the SCC. This is the EMF that drives $I_{sc}$.
+3. Hence the synchronous impedance:
+   - $Z_s=\dfrac{E_{oc}}{I_{sc}}$ at the same $I_f$ (per phase)
+4. $R_a$ is measured with DC (and increased 20 to 60 % for the AC value, skin effect). Then
+   - $X_s=\sqrt{Z_s^2-R_a^2}$
+5. **The value depends on saturation.** The SCC is at low flux, so $E_{oc}$ is read from the air-gap line to get the **unsaturated** $Z_s$. The EMF method uses this unsaturated value at all loads, which is too large at rated voltage.
+6. At rated load the generator iron is more saturated, so the true $X_s$ is smaller. The EMF method therefore **over-estimates** the regulation: it is the **pessimistic** method.
+7. For a load of pf $\cos\phi$, find $E_f$ from $\overline E_f=\overline V+\overline I_a(R_a+jX_s)$ and compute $\text{VR}=\dfrac{E_f-V}{V}$.
 :::
+
+:::answer
+**Reference equations:**
+
+- $Z_s=\dfrac{E_{oc}}{I_{sc}}$, $X_s=\sqrt{Z_s^2-R_a^2}$, $\overline E_f=\overline V+\overline I_a(R_a+jX_s)$.
+- $E_{oc}$ phase voltage on the OCC at the field current that gives $I_{sc}$.
+- **Why:** on a short circuit the only voltage in the loop is $E_f$, so it equals $I_{sc}Z_s$.
+
+Data: 3-phase star alternator 1000 kVA, 3300 V (line). $R_a=0.4$ Ω per phase. A field current that gives rated current on short circuit gives 1750 V (line) on open circuit. Find the regulation at 0.8 pf lagging.
+
+1. Rated current: $I=\dfrac{1000\times10^3}{\sqrt3\times3300}=\mathbf{174.95}$ A. Phase voltage $V=\dfrac{3300}{\sqrt3}=\mathbf{1905.3}$ V.
+2. $E_{oc}=\dfrac{1750}{\sqrt3}=1010.4$ V per phase, so $Z_s=\dfrac{1010.4}{174.95}=\mathbf{5.775}$ Ω.
+3. $X_s=\sqrt{5.775^2-0.4^2}=\sqrt{33.35-0.16}=\mathbf{5.761}$ Ω.
+4. Take $\overline V$ as reference: $\overline I=174.95(0.8-j0.6)=139.96-j104.97$ A.
+5. $\overline I(R_a+jX_s)=(139.96-j104.97)(0.4+j5.761)$
+   - real part: $139.96\times0.4+104.97\times5.761=55.98+604.7=660.7$ V
+   - imaginary part: $139.96\times5.761-104.97\times0.4=806.3-42.0=764.3$ V
+6. $\overline E_f=1905.3+660.7+j764.3=2566.0+j764.3$ V.
+7. $E_f=\sqrt{2566.0^2+764.3^2}=\mathbf{2677}$ V per phase, $\delta=\tan^{-1}\dfrac{764.3}{2566.0}=\mathbf{16.6^\circ}$.
+8. $\text{VR}=\dfrac{2677-1905.3}{1905.3}=\mathbf{40.5\,\%}$.
+9. Check: at 0.8 **leading**, $\overline I=139.96+j104.97$, $\overline I(R_a+jX_s)=(55.98-604.7)+j(806.3+42.0)=-548.7+j848.3$, $\overline E_f=1356.6+j848.3$, $E_f=1600$ V and $\text{VR}=-16.0\,\%$ (the terminal voltage **rises** when the load is thrown off a leading load) ✓.
+:::
+
+### 5.1 Short-circuit ratio
+
+:::derive Short-circuit ratio and X_s
+1. **Definition:** $\text{SCR}=\dfrac{\text{field current for rated }V\text{ on the OCC}}{\text{field current for rated }I\text{ on the SCC}}=\dfrac{I_{f1}}{I_{f2}}$ (see the OCC and SCC figure).
+2. Rated voltage at $I_{f1}$ on the OCC: $V=E_{oc}(I_{f1})$.
+3. On the air-gap line the EMF is proportional to $I_f$. If the OCC were linear, $E_{oc}(I_{f2})=V\dfrac{I_{f2}}{I_{f1}}$.
+4. Then $Z_s=\dfrac{E_{oc}(I_{f2})}{I_{rated}}$, in per unit ($V=1$, $I_{rated}=1$):
+   - $Z_{s}=\dfrac{I_{f2}}{I_{f1}}=\dfrac1{\text{SCR}}$
+5. So $\text{SCR}=\dfrac1{X_s\ (\text{pu})}$ with $X_s$ the **saturated** value.
+6. **High SCR** means a small $X_s$: better regulation and stability, a larger air gap and machine, and a larger fault current. Typical: turbo-alternators 0.5 to 0.7, hydro-alternators 1.0 to 1.5.
+:::
+
+### 5.2 MMF method
+
+{{fig:sy_mmf|MMF method: the field MMF for the terminal voltage plus the field MMF that balances the armature reaction.}}
+
+:::derive MMF (ampere-turn) method
+1. Treat the armature reaction as an **MMF** and the leakage as the drop $I_aR_a$ (the leakage reactance is not separated).
+2. Find the EMF behind the resistance drop: $E_1=\bigl|\overline V+I_aR_a\angle-\phi\bigr|$ (lagging).
+3. From the **OCC** read the field MMF $F_1$ that gives $E_1$.
+4. From the **SCC** read the field MMF $F_a$ that gives rated armature current on short circuit. It is the field MMF that balances the armature reaction at rated current.
+5. The angle between $F_1$ and $F_a$ in the phasor addition is:
+   - $90^\circ+\phi$ for a lagging load, $90^\circ-\phi$ for a leading load
+6. By the cosine rule (lagging):
+   - $F_f^2=F_1^2+F_a^2+2F_1F_a\sin\phi$
+7. From the OCC read the EMF $E_0$ that corresponds to $F_f$ and compute $\text{VR}=\dfrac{E_0-V}{V}$.
+8. **Why it is optimistic:** the leakage flux in the MMF method is lumped into the armature reaction, but the leakage flux saturates the pole tips at load and the SCC uses an unsaturated condition, so the extra field required is under-estimated. The EMF method errs the other way.
+:::
+
+:::answer
+**Reference equations:**
+
+- $E_1=\bigl|\overline V+I_aR_a\angle-\phi\bigr|$, $F_f=\sqrt{F_1^2+F_a^2+2F_1F_a\sin\phi}$ (lagging).
+- $F_1$ field MMF (here field current) for $E_1$ on the OCC, $F_a$ field current for rated $I_a$ on the SCC.
+- **Why:** the two field MMFs add as vectors, with the armature reaction displaced by $90^\circ+\phi$.
+
+Data: the 1000 kVA alternator above ($V=1905.3$ V per phase, $I=174.95$ A, $R_a=0.4$ Ω). OCC (phase V against field A): (0, 0), (20, 1000), (40, 1800), (60, 2300), (80, 2650), (100, 2850). Rated current on short circuit needs $F_a=30$ A. Load 0.8 lagging.
+
+1. $I_aR_a=174.95\times0.4=69.98$ V. $\overline E_1=1905.3+69.98(0.8-j0.6)=1961.3-j42.0$ V, so $E_1=\mathbf{1961.7}$ V.
+2. On the OCC, $E_1$ lies between 1800 V at 40 A and 2300 V at 60 A: $F_1=40+\dfrac{1961.7-1800}{500}\times20=\mathbf{46.47}$ A.
+3. $F_f^2=46.47^2+30^2+2\times46.47\times30\times0.6=2159.5+900+1672.9=4732.4$, so $F_f=\mathbf{68.79}$ A.
+4. On the OCC, 68.79 A lies between 2300 V at 60 A and 2650 V at 80 A: $E_0=2300+\dfrac{8.79}{20}\times350=\mathbf{2453.8}$ V.
+5. $\text{VR}=\dfrac{2453.8-1905.3}{1905.3}=\mathbf{28.8\,\%}$.
+6. Check against the EMF method: the data of this machine give a lower regulation by the MMF method (28.8 %) than the 40.5 % found by the EMF method above ✓: EMF pessimistic, MMF optimistic.
+:::
+
+### 5.3 Potier (zero power factor) method
+
+{{fig:sy_potier|ZPF curve, OCC and the Potier triangle that separates leakage reactance from armature reaction.}}
+
+:::derive Potier method
+1. Run the machine **overexcited at zero lagging power factor** (on a reactor, or as a synchronous motor on no load) at rated current. The current is then purely demagnetising, and the ZPF curve of terminal voltage against $I_f$ is **the OCC shifted** right and down.
+2. The shift is a triangle with two legs:
+   - **Horizontal $a$:** the field current needed to overcome the armature reaction at rated current. (It is the same as the SCC field current at that current, because on short circuit the current is almost zero pf lagging.)
+   - **Vertical $b$:** the leakage-reactance drop, $b=I_aX_l$.
+3. **Construction:** on the ZPF curve mark the point at rated voltage. Draw a horizontal line back to the left, of length $a$ (the SCC field current for rated current). From its end go up to the OCC: the length is $b$.
+4. **Leakage reactance:** $X_l=\dfrac{b}{I_a}$.
+5. **Procedure at the given load:**
+   - $\overline E_a=\overline V+\overline I_a(R_a+jX_l)$ (EMF behind the leakage reactance).
+   - From the OCC read the field current $F_1$ for $E_a$.
+   - The armature reaction field $F_{ar}=a\dfrac{I_a}{I_{rated}}$ is added at the angle $90^\circ+\phi$ (lagging): $F_f=\sqrt{F_1^2+F_{ar}^2+2F_1F_{ar}\sin\phi}$.
+   - Read $E_0$ from the OCC at $F_f$ and find the regulation.
+6. **Why it is accurate for cylindrical rotors:** it takes $X_l$ out separately and uses the true saturation of the OCC for the part of the flux that crosses the gap. For salient poles, two-reaction methods are better.
+:::
+
+:::answer
+**Reference equations:**
+
+- $X_l=\dfrac{b}{I_a}$, $\overline E_a=\overline V+\overline I_a(R_a+jX_l)$, $F_f=\sqrt{F_1^2+F_{ar}^2+2F_1F_{ar}\sin\phi}$.
+- $a$ is the field current for the armature reaction, $b$ the leakage drop (V per phase).
+- **Why:** the Potier triangle separates the leakage drop from the armature reaction.
+
+Data: the same alternator. From the ZPF test the Potier triangle gives $a=27$ A and $b=260$ V per phase. Load 0.8 lagging at rated current.
+
+1. $X_l=\dfrac{260}{174.95}=\mathbf{1.486}$ Ω.
+2. $\overline E_a=1905.3+(139.96-j104.97)(0.4+j1.486)$
+   - real part: $139.96\times0.4+104.97\times1.486=55.98+155.98=212.0$ V
+   - imaginary part: $139.96\times1.486-104.97\times0.4=207.98-41.99=166.0$ V
+3. $\overline E_a=2117.3+j166.0$ V, so $E_a=\mathbf{2123.7}$ V.
+4. From the OCC, 2123.7 V lies between 1800 V at 40 A and 2300 V at 60 A: $F_1=40+\dfrac{323.7}{500}\times20=\mathbf{52.95}$ A.
+5. $F_f^2=52.95^2+27^2+2\times52.95\times27\times0.6=2803.7+729.0+1715.6=5248.3$, so $F_f=\mathbf{72.44}$ A.
+6. $E_0$ at 72.44 A on the OCC: $2300+\dfrac{12.44}{20}\times350=\mathbf{2517.7}$ V.
+7. $\text{VR}=\dfrac{2517.7-1905.3}{1905.3}=\mathbf{32.1\,\%}$.
+8. Check: the order is EMF (40.5 %) $>$ Potier (32.1 %) $>$ MMF (28.8 %) ✓. The Potier value of $a$ (27 A) is a little below the SCC value (30 A) because the SCC field current also covers the leakage drop.
+:::
+
+| Method | Data | Treats armature reaction as | Result |
+|---|---|---|---|
+| EMF (synchronous impedance) | OCC, SCC | a reactance, unsaturated | highest (pessimistic) |
+| MMF (ampere-turn) | OCC, SCC | a field MMF, leakage lumped | lowest (optimistic) |
+| ZPF (Potier) | OCC, SCC, ZPF | MMF plus a separate leakage reactance | closest, best for cylindrical rotors |
+| ASA | OCC, SCC, ZPF | corrected EMF method | between EMF and Potier |
+| two-reaction | $X_d$, $X_q$ | resolved into d and q | needed for salient poles |
+
+Order of the computed regulation: EMF $>$ ASA $>$ ZPF $>$ MMF.
+
+## 6. Salient-pole machine: two-reaction theory
+
+{{fig:sy_salient|Phasor diagram of a salient-pole generator: E_q′, the d- and q-axis components, and E_f.}}
 
 :::derive Salient pole: two-reaction theory
 1. In a salient machine the air gap is not uniform: the armature current is split into a **direct-axis** part $I_d$ (along the pole) and a **quadrature-axis** part $I_q$ (between poles), each with its own reactance $X_d$ (small gap) and $X_q<X_d$ (large gap): $X_q\approx0.6$–$0.7X_d$.
@@ -231,6 +390,7 @@ A high SCR means a longer air gap, smaller $X_s$, better stability and regulatio
 7. The reluctance term $\dfrac{V^2}2\left(\dfrac1{X_q}-\dfrac1{X_d}\right)\sin2\delta$ peaks at $\delta=45^\circ$ by itself; added to the excitation term it makes the total peak below $90^\circ$.
 8. Finding $\delta$ from the loading: $\tan\psi=\dfrac{V\sin\phi+I_aX_q}{V\cos\phi+I_aR_a}$ and $\delta=\psi-\phi$ (lagging generator): $\psi$ is the angle of $\overline E_q=\overline V+(R_a+jX_q)\overline I_a$.
 :::
+
 
 :::answer
 
@@ -251,7 +411,42 @@ Data: $X_d=1$, $X_q=0.6$, $V=1$, $I_a=1$ at 0.8 lagging ($\overline I_a=0.8-j0.6
 5. Check: a round-rotor machine with $X_s=X_d=1$ would need $|1+j1(0.8-j0.6)|=|1.6+j0.8|=1.79$, close to $1.775$: the two models give the same order of excitation, the salient-pole value being slightly lower because $X_q<X_d$ ✓.
 :::
 
-## 6. Synchronising power, hunting and parallel operation
+
+- **Why the two reactances differ:** the gap is small along the pole axis (large flux per ampere-turn, so $X_d$ large) and large between the poles (small flux, $X_q$ small). Typically $X_q\approx0.6$ to $0.7X_d$.
+- **Regulation by two-reaction theory:** find $\delta$ from $\overline E_q'$, then $E_f=|E_q'|+(X_d-X_q)I_d$, and the regulation as before. This is the test of whether a salient-pole machine has been treated properly in an exam.
+
+## 7. Power-angle equation
+
+{{fig:sy_power|Power against load angle for a salient-pole machine, split into excitation and reluctance parts.}}
+
+:::derive Round rotor: $P=\dfrac{VE_f}{X_s}\sin\delta$
+1. Neglect $R_a$. The generator delivers $\overline I_a=\dfrac{\overline E_f-\overline V}{jX_s}$, with $\overline V=V\angle0$ and $\overline E_f=E_f\angle\delta$.
+2. Complex power per phase $S=\overline V\,\overline I_a^{\,*}$. $\overline I_a^{\,*}=\dfrac{E_f\angle-\delta-V}{-jX_s}=\dfrac{j(E_f\angle-\delta-V)}{X_s}$.
+3. $S=\dfrac{jV}{X_s}(E_f\cos\delta-jE_f\sin\delta-V)=\dfrac{V E_f\sin\delta}{X_s}+j\dfrac{V(E_f\cos\delta-V)}{X_s}$.
+4. So $P=\dfrac{VE_f}{X_s}\sin\delta$ and $Q=\dfrac{V(E_f\cos\delta-V)}{X_s}$ per phase. Total power is $3\times$ these (with phase quantities) or use line quantities.
+5. Maximum power at $\delta=90^\circ$: $P_{max}=\dfrac{VE_f}{X_s}$. For a motor $\delta$ is negative, the formulas apply with $\delta\to-\delta$ and $Q=\dfrac V{X_s}(V-E_f\cos\delta)$.
+:::
+
+
+:::answer
+**Reference equations:**
+
+- $P=\dfrac{VE_f}{X_s}\sin\delta$ per phase, $P_{max}=\dfrac{VE_f}{X_s}$.
+- $V$ phase voltage, $E_f$ excitation EMF, $X_s$ synchronous reactance, $\delta$ load angle.
+- **Why:** the power is the in-phase component of the current times the voltage.
+
+Data (per unit): $V=1$, $E_f=1.8$, $X_s=1.2$, $R_a=0$.
+
+1. $P_{max}=\dfrac{1\times1.8}{1.2}=\mathbf{1.5}$ pu at $\delta=90^\circ$.
+2. For a load of $P=0.8$ pu: $\sin\delta=\dfrac{0.8\times1.2}{1.8}=0.533$, so $\delta=\mathbf{32.2^\circ}$.
+3. Reactive power: $Q=\dfrac{V(E_f\cos\delta-V)}{X_s}=\dfrac{1.8\times0.8465-1}{1.2}=\mathbf{0.436}$ pu (delivered, over-excited).
+4. Synchronising power: $\dfrac{dP}{d\delta}=\dfrac{VE_f}{X_s}\cos\delta=1.5\times0.8465=\mathbf{1.27}$ pu per radian.
+5. Check: $P^2+\left(Q+\dfrac{V^2}{X_s}\right)^2=0.64+(0.436+0.833)^2=0.64+1.610=2.25=\left(\dfrac{VE_f}{X_s}\right)^2$ ✓.
+:::
+
+## 8. Synchronising power, hunting and parallel operation
+
+{{fig:sy_hunt|Swing of the load angle about its operating value, with and without damper bars.}}
 
 :::derive Synchronising power and stability
 1. A small change $\Delta\delta$ in load angle changes the power by $\Delta P=\dfrac{dP}{d\delta}\Delta\delta=P_{sy}$, the **synchronising power**.
@@ -261,51 +456,168 @@ Data: $X_d=1$, $X_q=0.6$, $V=1$, $I_a=1$ at 0.8 lagging ($\overline I_a=0.8-j0.6
 5. A large $P_{sy}$ (high excitation, small $X_s$, a strong grid) gives a stiff coupling. The rotor swings about its operating angle when disturbed (**hunting**); the **damper bars** damp this.
 :::
 
-Synchronising power per phase $P_{sy}=\dfrac{E_fV}{X_s}\cos\delta$ per electrical radian. Natural hunting frequency $f_n=\dfrac1{2\pi}\sqrt{\dfrac{K_s}{J_m}}$ with $K_s$ the synchronising torque per mechanical radian and $J_m$ the inertia.
 
-### Parallel operation
+### 8.1 Synchronising current when the EMFs differ
 
-Match voltage, frequency, phase sequence and phase at closing (dark lamp or synchroscope). On an infinite bus: **excitation controls Q**; **prime-mover input controls P**.
+:::derive Circulating (synchronising) current of two alternators
+1. **Two identical alternators** are connected in parallel, per-phase EMFs $E_1$ and $E_2$ of equal magnitude $E$, with a phase difference $\alpha$ (electrical). Each has synchronous impedance $Z_s$.
+2. The two EMFs act in series around the loop formed through the two machines. The resultant EMF in that loop is
+   - $E_R=|\overline E_1-\overline E_2|=2E\sin\dfrac\alpha2$
+3. The loop impedance is $2Z_s$, so the circulating (synchronising) current is
+   - $I_s=\dfrac{E_R}{2Z_s}=\dfrac{E}{Z_s}\sin\dfrac\alpha2$
+4. $\overline I_s$ is nearly $90^\circ$ out of phase with $E_R$ (reactance-dominated) and is in phase with the **average** of the two EMFs to within $\dfrac\alpha2$.
+5. Its in-phase component with respect to each EMF gives the **synchronising power** per phase:
+   - $P_s=E\,I_s\cos\dfrac\alpha2=\dfrac{E^2}{Z_s}\sin\dfrac\alpha2\cos\dfrac\alpha2=\dfrac{E^2}{2Z_s}\sin\alpha$
+6. This power flows from the leading machine to the lagging one. It slows the one that is ahead and speeds up the one that is behind, restoring the phase: a **stabilising** action.
+7. **If the EMF magnitudes differ** by $\Delta E$ (but with equal phase), the circulating current is $I=\dfrac{\Delta E}{Z_{s1}+Z_{s2}}$, nearly $90^\circ$ lagging in one machine and leading in the other: reactive, so it adjusts the **reactive power** shared, not the active power.
+:::
 
-Conditions: same phase sequence, voltage, frequency and phase. Damper bars give induction torque that damps oscillation about $\delta$, start a synchronous motor, and reduce negative-sequence heating.
+:::answer
+**Reference equations:**
+
+- $E_R=2E\sin\dfrac\alpha2$, $I_s=\dfrac{E_R}{2Z_s}$, $P_s=EI_s\cos\dfrac\alpha2$ per phase.
+- $E$ per-phase EMF (V), $Z_s$ synchronous impedance per machine (Ω), $\alpha$ phase difference.
+- **Why:** the two EMFs oppose around the loop of two machines in series.
+
+Data: two identical 3-phase star alternators, $E=1905.3$ V per phase, $X_s=5$ Ω each ($R_a\approx0$), paralleled with the phase of one $5^\circ$ (electrical) behind the other.
+
+1. $E_R=2\times1905.3\times\sin2.5^\circ=2\times1905.3\times0.04362=\mathbf{166.2}$ V.
+2. $I_s=\dfrac{166.2}{2\times5}=\mathbf{16.6}$ A.
+3. $P_s=1905.3\times16.6\times\cos2.5^\circ=31\,600\times0.999=\mathbf{31.6}$ kW per phase, so the three phases give $\mathbf{94.9}$ kW.
+4. Check: $P_s=\dfrac{E^2}{2X_s}\sin\alpha=\dfrac{1905.3^2}{10}\times0.08716=363\,000\times0.08716=31.6$ kW ✓.
+:::
+
+### 8.2 Parallel operation
+
+{{fig:sy_lamps|Three-lamp synchronising: all lamps dark means equal voltage, frequency and phase.}}
+
+- **Conditions** to close the switch: same voltage, same frequency, same phase sequence, same phase.
+- **Methods:** three-dark-lamp (cheap, shows the **sequence** through flicker order), the two-bright-one-dark method, and the **synchroscope** (a rotating pointer: fast or slow).
+- **On an infinite bus** (fixed $V$ and $f$):
+  - Excitation changes **Q** and the power factor, not $P$.
+  - Prime-mover (governor) input changes **P** and the load angle $\delta$.
+- **Load sharing between two machines:** each governor gives a drooping $f$–$P$ characteristic. For the same frequency the machine with the smaller droop takes more load. Raising the governor setpoint of one machine moves its load up and the other's down at the same bus frequency.
 
 | On an infinite bus | Changes |
 |---|---|
-| more excitation | reactive power output (and current), $\delta$ falls; $P$ same |
+| more excitation | $Q$ (and current) rises, $\delta$ falls, $P$ the same |
 | more prime-mover power | $P$ and $\delta$ rise |
-| $E_f$ up 10% | $P_{max}$ up 10% |
-| speed (hence $f$) on a stand-alone machine | $E_f\propto f\phi$ |
+| $E_f$ up 10 % | $P_{max}$ up 10 % |
+| stand-alone machine, speed (hence $f$) | $E_f\propto f\,\Phi$ |
 
-## 7. Synchronous motor
+## 9. Synchronous motor
 
-A synchronous motor is not self-starting: the stator field rotates at $N_s$ and the rotor is at rest. Starting: (i) **damper winding** (induction-motor action, field winding shorted through a resistor), (ii) a pony motor, (iii) variable-frequency supply.
+A synchronous motor is **not self-starting**: the stator field turns at $N_s$ and the rotor is at rest. Starting by (i) a damper winding (induction-motor action, with the field winding shorted through a resistor), (ii) a pony motor, (iii) a variable-frequency supply.
+
+{{fig:sy_motorphasor|Motor phasor diagrams: under-excited (lagging), normal (unity) and over-excited (leading).}}
+
+:::derive Motor equations: excitation, torque and the three cases of excitation
+1. For a motor the current flows **into** the machine. The loop equation is
+   - $\overline V=\overline E_f+\overline I_a(R_a+jX_s)$
+   - $\overline E_f=\overline V-\overline I_a(R_a+jX_s)$
+2. $E_f$ **lags** $V$ by the load angle $\delta$ (opposite to a generator).
+3. Neglecting $R_a$: the power input equals the power developed:
+   - $P=3VI_a\cos\phi=\dfrac{3VE_f}{X_s}\sin\delta$
+4. The torque is $T=\dfrac{P}{\omega_s}$ with $\omega_s=\dfrac{2\pi N_s}{60}$: it depends on $\delta$, not on slip. The speed is **exactly** synchronous at all loads.
+5. **Three cases** at constant power and constant $V$:
+   - **Under-excited** ($E_f$ small): $\overline I_a$ **lags** $\overline V$ (the motor acts as an inductor, absorbs vars).
+   - **Normal excitation:** $\overline I_a$ in phase with $\overline V$, unity pf, minimum $|I_a|$.
+   - **Over-excited** ($E_f$ large): $\overline I_a$ **leads** $\overline V$ (a capacitor, supplies vars to the grid).
+6. **Maximum power (pull-out):** $P_{max}=\dfrac{3VE_f}{X_s}$ at $\delta=90^\circ$. Beyond that the motor falls out of step.
+7. A **load increase** at fixed excitation raises $\delta$ (the rotor lags further), and the motor draws more current. The speed does not change.
+:::
+
+{{fig:sy_cp|At constant power and voltage the current tip moves on a vertical line and the E_f tip on a horizontal line.}}
+
+:::derive Why the V-curves look as they do
+1. At constant load power $P=3VI_a\cos\phi$ and constant $V$, the **in-phase component** $I_a\cos\phi$ is constant: the tip of $\overline I_a$ moves on a **vertical line** (see the figure).
+2. $\overline E_f=\overline V-jX_s\overline I_a$. Write $\overline I_a=I_p+jI_q$ (in-phase and quadrature parts). Then $-jX_s\overline I_a=-jX_sI_p+X_sI_q$, so
+   - $\overline E_f=(V+X_sI_q)-jX_sI_p$
+3. With $I_p$ fixed, the imaginary part of $\overline E_f$ is fixed: the tip of $\overline E_f$ moves on a **horizontal line**.
+4. Raising $I_f$ raises $|E_f|$ and moves the tip along that line; the real part $V+X_sI_q$ grows, so $I_q$ grows: the current goes from lagging ($I_q<0$) through unity to leading.
+5. $|I_a|=\sqrt{I_p^2+I_q^2}$ is **smallest** when $I_q=0$: unity pf. That is the bottom of the V.
+6. Each load $I_p$ gives its own V; larger loads lie higher and further right.
+7. The **inverted V** (pf against $I_f$) has its peak at unity pf. At the left of the minimum the pf is lagging, at the right it is leading.
+8. **Stability limit:** the left side of each V ends where $\delta=90^\circ$ (under-excitation): the dotted limit line.
+:::
 
 {{fig:sy_vcurve|V-curves: armature current against field current for several loads.}}
 
-:::why Why V-curves?
+- An over-excited synchronous motor on no load is a **synchronous condenser**: it supplies controllable reactive power to the grid (it draws a leading current), for power-factor correction and voltage control.
 
-- At fixed load (constant power $P=VI_a\cos\phi$ per phase, $V$ constant) the in-phase component of the current is fixed.
-- Increasing $I_f$ raises $E_f$ and changes the reactive component.
-- $I_a$ is minimum when the current is purely in-phase (unity pf).
-- Under-excited: lagging current (the motor behaves as an inductor); over-excited: leading current (a capacitor).
-- An over-excited synchronous motor on no load is a **synchronous condenser**, used for power-factor correction and voltage control (see [load flow](ps-load-flow.html)).
-- The inverted-V curve plots pf against $I_f$.
+:::answer
+**Reference equations:**
+
+- $\overline E_f=\overline V-jX_s\overline I_a$ (motor, $R_a=0$), $P=3VI_a\cos\phi$.
+- $\overline I_a=\dfrac{P}{3V\cos\phi}\angle\mp\phi$ (minus for lagging, plus for leading).
+- **Why:** the motor takes the current whose in-phase component supplies the power.
+
+Data: 3-phase star motor, 400 V (line), $X_s=2$ Ω, $R_a=0$, input 30 kW. Find $E_f$ and $\delta$ at unity pf, and at 0.8 pf lagging and leading with the same input.
+
+1. Phase voltage $V=\dfrac{400}{\sqrt3}=\mathbf{230.9}$ V.
+2. **Unity pf:** $I_a=\dfrac{30\,000}{3\times230.9}=\mathbf{43.30}$ A. $\overline E_f=230.9-j2\times43.30=230.9-j86.6$, so $E_f=\mathbf{246.6}$ V and $\delta=\tan^{-1}\dfrac{86.6}{230.9}=\mathbf{20.6^\circ}$ (lagging).
+3. **0.8 lagging:** $I_a=\dfrac{43.30}{0.8}=54.13$ A, $\overline I_a=54.13(0.8-j0.6)=43.30-j32.48$.
+   - $-jX_s\overline I_a=-j2(43.30-j32.48)=-j86.6-64.96$
+   - $\overline E_f=230.9-64.96-j86.6=165.9-j86.6$, so $E_f=\mathbf{187.2}$ V, $\delta=27.6^\circ$.
+4. **0.8 leading:** $\overline I_a=43.30+j32.48$.
+   - $-jX_s\overline I_a=-j86.6+64.96$
+   - $\overline E_f=230.9+64.96-j86.6=295.9-j86.6$, so $E_f=\mathbf{308.3}$ V, $\delta=16.3^\circ$.
+5. Check: the in-phase part $I_p=43.30$ A is the same in all three cases, so the imaginary part of $E_f$ is $-86.6$ V in each ✓ (horizontal line in the figure). $E_f$ rises with leading current ✓.
 :::
 
-Armature current against field current is a V; its minimum is unity pf (**normal excitation**). Over-excited, the motor must draw a leading current whose armature reaction demagnetises, keeping the air-gap flux matched to the applied voltage.
+:::derive Power-factor correction with a synchronous motor
+1. **Symbols:** an existing load $P_1$ at lagging pf $\cos\phi_1$, a synchronous motor adding $P_m$, and a target pf $\cos\phi$ for the whole plant.
+2. Reactive power of the existing load: $Q_1=P_1\tan\phi_1$ (lagging).
+3. Total active power: $P=P_1+P_m$.
+4. Total reactive power at the target pf: $Q=P\tan\phi$ (lagging).
+5. The motor must provide the difference:
+   - $Q_m=Q-Q_1$
+6. A negative $Q_m$ means the motor is **supplying** reactive power (it runs over-excited, leading).
+7. Motor kVA and power factor:
+   - $S_m=\sqrt{P_m^2+Q_m^2}$
+   - $\cos\phi_m=\dfrac{P_m}{S_m}$ (leading)
+:::
 
-Over-excited: leading pf, supplies vars; under-excited: lagging pf, absorbs vars. Large, low-speed drives (roughly above 300 kW) often favour synchronous motors over induction motors: better pf and efficiency.
+:::answer
+**Reference equations:**
 
-## 8. Slip test and reactances
+- $Q_1=P_1\tan\phi_1$, $Q=(P_1+P_m)\tan\phi$, $Q_m=Q-Q_1$, $S_m=\sqrt{P_m^2+Q_m^2}$.
+- **Why:** reactive powers add algebraically at a common bus.
 
-With the rotor driven slowly (slip about 1 %) with the field open and low voltage on the stator, the armature MMF sweeps over the rotor. When it is aligned with the direct axis the flux is greatest and the current least: $X_d=\dfrac{V_{max}}{I_{min}}$. When it is in the quadrature axis: $X_q=\dfrac{V_{min}}{I_{max}}$. The regulation order for the same ratings: round-rotor machines give a larger regulation than salient-pole machines.
+Data: a 500 kW load at 0.7 lagging; a synchronous motor of 200 kW is added; the plant pf is to become 0.95 lagging.
 
-The slip test is done with the rotor driven near synchronous speed, field open, and a reduced balanced voltage on the stator.
+1. $\phi_1=\cos^{-1}0.7=45.57^\circ$, $Q_1=500\times1.0202=\mathbf{510.1}$ kvar.
+2. $P=700$ kW and $\tan\phi=\tan(\cos^{-1}0.95)=0.3287$, so $Q=700\times0.3287=\mathbf{230.1}$ kvar.
+3. $Q_m=230.1-510.1=\mathbf{-280.0}$ kvar: the motor delivers 280 kvar.
+4. $S_m=\sqrt{200^2+280^2}=\sqrt{40\,000+78\,400}=\mathbf{344.1}$ kVA.
+5. $\cos\phi_m=\dfrac{200}{344.1}=\mathbf{0.581}$ leading.
+6. Check: $200^2+280^2=118\,400=344.1^2$ ✓.
+:::
 
-- In a cylindrical-rotor machine the negative-sequence reactance is about equal to the subtransient reactance (more generally $X_2\approx(X_d''+X_q'')/2$).
+- **Starting:** the damper (cage) winding develops induction-motor torque. The field winding is **short-circuited through a resistor** during run-up (never left open: the high induced voltage would break down the insulation, and never shorted: it would give a single-phase-brake torque). When near synchronous speed, DC is applied to the field and the rotor pulls into step.
+- **Hunting:** a swing in the load angle after a disturbance. The damper bars damp it.
+- **Use:** large, low-speed drives (compressors, mills) and power-factor correction.
+
+## 10. Slip test and reactances
+
+{{fig:sy_slip|Slip-test oscillogram: the armature current envelope between I_min and I_max.}}
+
+:::derive Slip test for X_d and X_q
+1. Drive the rotor slowly at a slip of about 1 %, with the **field open**, and apply a reduced balanced 3-phase voltage to the stator.
+2. The armature MMF wave sweeps slowly over the rotor poles.
+3. When it lines up with the **direct axis**, the reluctance is least, the reactance is largest and the current is **smallest**:
+   - $X_d=\dfrac{V_{max}}{I_{min}}$
+4. When it lines up with the **quadrature axis**, the reluctance is greatest, the reactance is smallest and the current is **largest**:
+   - $X_q=\dfrac{V_{min}}{I_{max}}$
+5. The terminal-voltage envelope moves oppositely to the current envelope. Readings are per phase.
+6. The ratio is typically $\dfrac{X_q}{X_d}\approx0.6$ to $0.7$.
+7. **Precautions:** the slip must be small so that the transient currents in the damper winding do not alter the values, and the field winding must be open (a high voltage appears across it: keep it insulated).
+:::
+
+- In a cylindrical-rotor machine the negative-sequence reactance is about the subtransient reactance (more generally $X_2\approx(X_d''+X_q'')/2$).
 - Zero-sequence reactance depends strongly on the **coil pitch**.
 
-## 9. Rotating field and speed voltage
+## 11. Rotating field and speed voltage
 
 A coil of $N$ turns with flux linkage $N\Phi(t)\cos\omega t$ has
 
@@ -313,18 +625,44 @@ $$e=-N\frac{d\Phi}{dt}\cos\omega t+\omega N\Phi\sin\omega t$$
 
 The first term is the **transformer EMF** (flux changing), the second the **speed (rotational) EMF** (motion). The speed EMF phasor lags the flux that produces it by 90°.
 
-## 10. Sudden three-phase short circuit
+## 12. Sudden three-phase short circuit
 
-Each phase current is a decaying AC part plus a DC offset that depends on the flux linkage at the instant of the fault (different in each phase).
+{{fig:sy_sc|Envelope of the AC component of the armature current after a sudden short circuit.}}
 
-$$i_{ac}(t)=E\left[\frac1{X_d}+\left(\frac1{X_d'}-\frac1{X_d}\right)e^{-t/T_d'}+\left(\frac1{X_d''}-\frac1{X_d'}\right)e^{-t/T_d''}\right]$$
+:::derive Three phases of the short-circuit current
+1. Before the fault the machine runs on no load at voltage $E$. The armature flux linkage cannot change suddenly, so the machine must **resist** the change with currents in the field and damper windings.
+2. **Sub-transient period** (the first few cycles). The damper winding and the field winding both oppose the change in flux, so the flux path is through the leakage paths only:
+   - $I''=\dfrac{E}{X_d''}$
+3. After the damper currents die away (time constant $T_d''$, about 0.03 s to 0.05 s) only the field winding holds the flux: **transient period**
+   - $I'=\dfrac{E}{X_d'}$
+4. After the field current has also settled (time constant $T_d'$, about 1 s), only the armature reaction remains: **steady state**
+   - $I=\dfrac{E}{X_d}$, with $X_d''<X_d'<X_d$
+5. The envelope of the AC component:
+   - $i_{ac}(t)=E\left[\dfrac1{X_d}+\left(\dfrac1{X_d'}-\dfrac1{X_d}\right)e^{-t/T_d'}+\left(\dfrac1{X_d''}-\dfrac1{X_d'}\right)e^{-t/T_d''}\right]$
+6. **DC offset.** The armature winding is an $R$-$L$ circuit, so each phase also has a unidirectional component that depends on the instant of the fault:
+   - $i_{dc}=-i_{ac}(0)\cos\alpha\,e^{-t/T_a}$ (with $\alpha$ the angle of the voltage wave at the fault, for each phase)
+   - $T_a=\dfrac{X_d''}{\omega R_a}$ is the armature time constant.
+   - The offset is greatest when the fault occurs at the zero of the voltage wave, giving up to **twice** the peak of the AC component.
+7. $T_{do}'=\dfrac{L_f}{R_f}$ (armature open) and $T_d'\approx T_{do}'\dfrac{X_d'}{X_d}$.
+8. On a steady short circuit the armature reaction is almost fully demagnetising, so the resultant flux and the core loss are small.
+:::
 
-- $X_d''$: armature leakage with field **and** damper currents opposing the flux change.
-- $X_d'$: damper current has died, field still opposes.
-- $X_d$: steady state, full armature reaction. $X_d''<X_d'<X_d$.
-- $T_{do}'=L_f/R_f$ (armature open); $T_d'\approx T_{do}'X_d'/X_d$.
+:::answer
+**Reference equations:**
 
-On steady short circuit armature reaction is almost fully demagnetising, so the resultant flux and hence **core loss are small**.
+- $I_{base}=\dfrac{S}{\sqrt3V_L}$, $I''=\dfrac{I_{base}}{X_d''}$, $I'=\dfrac{I_{base}}{X_d'}$, $I=\dfrac{I_{base}}{X_d}$ (pu reactances, $E=1$ pu).
+- $X_d''$, $X_d'$, $X_d$ per-unit reactances on the machine base.
+- **Why:** per unit, the current is $E/X$ and $E=1$ before the fault.
+
+Data: 10 MVA, 11 kV generator on no load at rated voltage, $X_d''=0.15$, $X_d'=0.3$, $X_d=1.0$ pu.
+
+1. $I_{base}=\dfrac{10\times10^6}{\sqrt3\times11\,000}=\mathbf{524.9}$ A.
+2. $I''=\dfrac{524.9}{0.15}=\mathbf{3499}$ A (rms, AC component at the instant of the fault).
+3. $I'=\dfrac{524.9}{0.3}=\mathbf{1750}$ A.
+4. $I=\dfrac{524.9}{1.0}=\mathbf{525}$ A.
+5. Peak of the fully offset current: about $\sqrt2\times3499\times2\approx\mathbf{9\,900}$ A.
+6. Check: $\dfrac1{0.15}>\dfrac1{0.3}>\dfrac1{1.0}$, so $I''>I'>I$ ✓.
+:::
 
 ## Key points
 
@@ -341,6 +679,13 @@ On steady short circuit armature reaction is almost fully demagnetising, so the 
 - Parallel: same voltage, frequency, phase sequence and phase. On an infinite bus excitation changes Q and prime-mover input changes P.
 - Motor: not self-starting; V-curve minimum current at unity pf; over-excited draws leading current.
 - Subtransient $X_d''<X_d'<X_d$; on steady short circuit the flux and core loss are small.
+- **Rotating field:** three phase MMFs add to a constant $1.5F_m$ rotating at $N_s=120f/P$; swapping two phases reverses it. $F_{ar}=1.35K_wN_{ph}I/P$.
+- **Armature reaction as a reactance:** $E_{ar}=-jX_{ar}I_a$, so $X_s=X_{ar}+X_l$.
+- **Tests:** $Z_s=E_{oc}/I_{sc}$ at the same $I_f$ (unsaturated, from the air-gap line); SCC is a straight line; SCR $=I_{f1}/I_{f2}=1/X_s$ (sat.). MMF: $F_f^2=F_1^2+F_a^2+2F_1F_a\sin\phi$ (lagging); Potier: $X_l=b/I_a$, $a$ = armature-reaction field current.
+- **Salient pole:** $E_q'=V+jX_qI$ gives $\delta$; $E_f=|E_q'|+(X_d-X_q)I_d$.
+- **Two alternators out of step by $\alpha$:** $E_R=2E\sin(\alpha/2)$, $I_s=E_R/2Z_s$, $P_s=\dfrac{E^2}{2Z_s}\sin\alpha$ per phase.
+- **Motor:** $E_f=V-jX_sI$; speed fixed, $\delta$ rises with load; constant power puts the $I$ tip on a vertical line and the $E_f$ tip on a horizontal line, giving the V-curves. Over-excited motor on no load is a synchronous condenser. $Q_m=P\tan\phi-P_1\tan\phi_1$ for power-factor correction.
+- **Sudden short circuit:** $I''=E/X_d''$, $I'=E/X_d'$, $I=E/X_d$; DC offset up to twice the peak of the AC component.
 
 ## Practice numericals
 

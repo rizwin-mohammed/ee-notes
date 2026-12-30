@@ -19,7 +19,21 @@ Media are linear and isotropic unless stated. $\varepsilon_0=8.854\times10^{-12}
 
 Charges are the sources of $\mathbf E$; currents are the sources of $\mathbf H$. A changing field of one kind creates the other, and that mutual creation lets energy travel as a wave with no wire. Symmetry is what makes most exam problems one line: choose a surface or loop on which the field is constant.
 
-## Electrostatics
+## 1. Coordinate systems and vector calculus
+
+| | Cartesian $(x,y,z)$ | Cylindrical $(\rho,\phi,z)$ | Spherical $(r,\theta,\phi)$ |
+|---|---|---|---|
+| Length element $d\mathbf l$ | $dx,dy,dz$ | $d\rho\,\hat a_\rho+\rho\,d\phi\,\hat a_\phi+dz\,\hat a_z$ | $dr\,\hat a_r+r\,d\theta\,\hat a_\theta+r\sin\theta\,d\phi\,\hat a_\phi$ |
+| Volume | $dx\,dy\,dz$ | $\rho\,d\rho\,d\phi\,dz$ | $r^2\sin\theta\,dr\,d\theta\,d\phi$ |
+| Scale factors $(h_1,h_2,h_3)$ | $(1,1,1)$ | $(1,\rho,1)$ | $(1,r,r\sin\theta)$ |
+| Laplacian of $V(\text{radial})$ | $V''$ | $\dfrac1\rho(\rho V')'$ | $\dfrac1{r^2}(r^2V')'$ |
+
+:::result
+$$\nabla V=\sum\frac{1}{h_i}\frac{\partial V}{\partial u_i}\hat a_i,\qquad\nabla\cdot\mathbf A=\frac1{h_1h_2h_3}\left[\frac{\partial(h_2h_3A_1)}{\partial u_1}+\dots\right]$$
+**Divergence theorem** $\oint\mathbf A\cdot d\mathbf S=\int\nabla\cdot\mathbf A\,dv$; **Stokes** $\oint\mathbf A\cdot d\mathbf l=\int(\nabla\times\mathbf A)\cdot d\mathbf S$
+:::
+
+## 2. Electrostatics
 
 Starting with **Coulomb's** law and **Gauss's** law.
 
@@ -27,10 +41,31 @@ $$\mathbf F=\frac{Q_1Q_2}{4\pi\varepsilon r^2}\hat r,\quad\oint\mathbf D\cdot d\
 
 | Source | Field |
 |---|---|
-| Point charge | $Q/4\pi\varepsilon r^2$ |
-| Infinite line | $\rho_l/2\pi\varepsilon\rho$ |
-| Infinite sheet | $\rho_s/2\varepsilon$ |
-| Sphere, uniform volume charge, inside | $\rho r/3\varepsilon$ |
+| Point charge $Q$ | $Q/4\pi\varepsilon r^2$ |
+| Infinite line $\rho_l$ | $\rho_l/2\pi\varepsilon\rho$ |
+| Infinite sheet $\rho_s$ | $\rho_s/2\varepsilon$ (independent of distance) |
+| Charged conducting sphere, radius $a$ | 0 inside, $Q/4\pi\varepsilon r^2$ outside |
+| Uniformly charged solid sphere (radius $a$, total $Q$) | $\dfrac{Qr}{4\pi\varepsilon a^3}=\dfrac{\rho r}{3\varepsilon}$ inside, $\dfrac{Q}{4\pi\varepsilon r^2}$ outside |
+
+$\mathbf E=\mathbf F/Q$, $\mathbf D=\varepsilon_0\varepsilon_r\mathbf E$ with $\varepsilon_0=8.854\times10^{-12}$ F/m, and $\nabla\cdot\mathbf D=\rho_v$.
+
+$$V_{AB}=-\int_B^A\mathbf E\cdot d\mathbf l,\qquad\text{Poisson }\nabla^2V=-\rho_v/\varepsilon,\qquad\text{Laplace }\nabla^2V=0,\qquad w_e=\tfrac12\mathbf D\cdot\mathbf E$$
+
+### Poisson and Laplace
+
+{{fig:sphereE|Field of a uniformly charged sphere: linear inside, inverse square outside.}}
+
+:::derive Poisson and Laplace
+1. $\nabla\cdot\mathbf D=\rho_v$
+2. $\mathbf D=\varepsilon\mathbf E=-\varepsilon\nabla V$
+3. For uniform $\varepsilon$: $\nabla^2V=-\rho_v/\varepsilon$
+4. Charge free: $\nabla^2V=0$
+5. Uniqueness: one solution fits the boundary values
+:::
+
+### Capacitance
+
+{{fig:capplates|Charges Q and −Q on two plates give a uniform field between them.}}
 
 :::derive Capacitance recipe
 1. Assume charges $+Q$ and $-Q$
@@ -41,89 +76,29 @@ $$\mathbf F=\frac{Q_1Q_2}{4\pi\varepsilon r^2}\hat r,\quad\oint\mathbf D\cdot d\
 
 Parallel plate $\varepsilon A/d$; coaxial $2\pi\varepsilon/\ln(b/a)$ per metre; isolated sphere $4\pi\varepsilon a$. Energy $\tfrac12CV^2$, density $\tfrac12\varepsilon E^2$.
 
-**Boundary conditions:** $E_{t1}=E_{t2}$, $D_{n1}-D_{n2}=\rho_s$; $H_{t1}-H_{t2}=K$, $B_{n1}=B_{n2}$.
-
-## Magnetostatics
-
-In order: the **Biot–Savart** law, **Ampère's** circuital law and the **Lorentz** force.
-
-$$d\mathbf H=\frac{I\,d\mathbf l\times\hat r}{4\pi r^2},\qquad\oint\mathbf H\cdot d\mathbf l=I_{enc},\qquad\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$$
-
-| Geometry | H |
+| Capacitor | $C$ |
 |---|---|
-| Long wire | $I/2\pi\rho$ |
-| Centre of circular loop | $I/2a$ |
-| Long solenoid | $NI/l$ |
-| Toroid | $NI/2\pi r$ |
-| Infinite current sheet | $K/2$ |
+| Parallel plate | $\varepsilon A/d$ |
+| Coaxial, radii $a<b$, length $l$ | $2\pi\varepsilon l/\ln(b/a)$ |
+| Concentric spheres | $4\pi\varepsilon ab/(b-a)$ |
+| Isolated sphere | $4\pi\varepsilon a$ |
+| Two-wire, per metre (radius $r$, spacing $D\gg r$) | $\pi\varepsilon/\ln(D/r)$ |
 
-Energy density $\tfrac12\mu H^2$. Reluctance $\mathcal R=l/\mu A$, flux $=NI/\mathcal R$.
+{{fig:concsph|Concentric spheres: the field exists only between the two shells.}}
 
-## Maxwell's equations
-
-| Differential | Meaning |
-|---|---|
-| $\nabla\cdot\mathbf D=\rho_v$ | Gauss |
-| $\nabla\cdot\mathbf B=0$ | no magnetic monopole |
-| $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$ | Faraday |
-| $\nabla\times\mathbf H=\mathbf J+\partial\mathbf D/\partial t$ | Ampère–Maxwell |
-
-:::derive Why displacement current
-1. Identity: $\nabla\cdot(\nabla\times\mathbf H)=0$ always
-2. If $\nabla\times\mathbf H=\mathbf J$ only, then $\nabla\cdot\mathbf J=0$
-3. But continuity says $\nabla\cdot\mathbf J=-\partial\rho/\partial t$
-4. Contradiction when charge changes
-5. Adding $\partial\mathbf D/\partial t$ removes it
+:::derive Concentric spheres
+1. Gauss: $E=Q/4\pi\varepsilon r^2$ for $a<r<b$
+2. $V=\int_a^bE\,dr=\dfrac{Q}{4\pi\varepsilon}\left(\dfrac1a-\dfrac1b\right)$
+3. $C=Q/V=\dfrac{4\pi\varepsilon ab}{b-a}$
+4. Let $b\to\infty$: isolated sphere $4\pi\varepsilon a$
 :::
 
-## Waves
+### Images, multipoles
 
-:::derive Wave equation
-1. Faraday: $\nabla\times\mathbf E=-\mu\,\partial\mathbf H/\partial t$
-2. Curl both sides: $\nabla\times\nabla\times\mathbf E=-\mu\,\partial(\nabla\times\mathbf H)/\partial t$
-3. Source free: $\nabla\times\mathbf H=\varepsilon\,\partial\mathbf E/\partial t$
-4. Identity, with $\nabla\cdot\mathbf E=0$: left side $=-\nabla^2\mathbf E$
-5. Result: $\nabla^2\mathbf E=\mu\varepsilon\,\partial^2\mathbf E/\partial t^2$
-:::
+- **Method of images:** a charge $q$ above a grounded conducting plane is replaced by $-q$ at the mirror point (valid only on the charge's side). Force $q^2/16\pi\varepsilon h^2$. Two planes at angle $\theta$ need $360^\circ/\theta-1$ images.
+- Potential and field fall as: point charge $1/r$, $1/r^2$; dipole $1/r^2$, $1/r^3$; quadrupole $1/r^3$, $1/r^4$.
 
-:::result
-$$v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\mu/\varepsilon}\approx377\ \Omega\text{ in free space},\qquad\mathbf P=\mathbf E\times\mathbf H$$
-:::
-
-Lossy medium: $\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$. Good conductor: skin depth $\delta=1/\sqrt{\pi f\mu\sigma}$. Reflection at normal incidence $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$.
-
-## Coordinate systems
-
-| | Cartesian $(x,y,z)$ | Cylindrical $(\rho,\phi,z)$ | Spherical $(r,\theta,\phi)$ |
-|---|---|---|---|
-| Length element | $dx,dy,dz$ | $d\rho,\ \rho\,d\phi,\ dz$ | $dr,\ r\,d\theta,\ r\sin\theta\,d\phi$ |
-| Volume | $dx\,dy\,dz$ | $\rho\,d\rho\,d\phi\,dz$ | $r^2\sin\theta\,dr\,d\theta\,d\phi$ |
-| Laplacian of $V(\text{radial})$ | $V''$ | $\dfrac1\rho(\rho V')'$ | $\dfrac1{r^2}(r^2V')'$ |
-
-## Field formulas by symmetry
-
-| Source | Field |
-|---|---|
-| point charge $Q$ | $E=Q/4\pi\varepsilon r^2$ |
-| infinite line $\rho_l$ | $E=\rho_l/2\pi\varepsilon\rho$ |
-| infinite sheet $\rho_s$ | $E=\rho_s/2\varepsilon$ (independent of distance) |
-| charged conducting sphere, radius $a$ | 0 inside, $Q/4\pi\varepsilon r^2$ outside |
-| uniformly charged solid sphere | $Qr/4\pi\varepsilon a^3$ inside |
-| infinite straight current $I$ | $H=I/2\pi\rho$ |
-| finite straight wire | $H=\dfrac I{4\pi\rho}(\cos\theta_1-\cos\theta_2)$ |
-| centre of circular loop, radius $a$ | $H=I/2a$; on the axis $\dfrac{Ia^2}{2(a^2+z^2)^{3/2}}$ |
-| long solenoid | $H=nI$ inside |
-| toroid | $H=NI/2\pi\rho$ inside, 0 outside |
-
-:::derive Poisson and Laplace
-1. $\nabla\cdot\mathbf D=\rho_v$
-2. $\mathbf D=\varepsilon\mathbf E=-\varepsilon\nabla V$
-3. For uniform $\varepsilon$: $\nabla^2V=-\rho_v/\varepsilon$
-4. Charge free: $\nabla^2V=0$
-5. Uniqueness: one solution fits the boundary values
-:::
-
-## Boundary conditions
+## 3. Boundary conditions
 
 {{fig:boundary|What is continuous across an interface.}}
 
@@ -135,7 +110,28 @@ With no surface charge the field lines refract as $\tan\theta_1/\tan\theta_2=\va
 $D_n$ is the same, so the field is $\varepsilon_r$ times **larger** in the air void. That is why voids discharge first in cables.
 :::
 
-## Forces and inductance
+In a charge-free dielectric boundary $\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$. The magnetic case: $B_{n1}=B_{n2}$, and with $K=0$, $\tan\theta_1/\tan\theta_2=\mu_1/\mu_2$.
+
+## 4. Magnetostatics
+
+In order: the **Biot–Savart** law, **Ampère's** circuital law and the **Lorentz** force.
+
+$$d\mathbf H=\frac{I\,d\mathbf l\times\hat r}{4\pi r^2},\qquad\oint\mathbf H\cdot d\mathbf l=I_{enc},\qquad\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$$
+
+| Geometry | H |
+|---|---|
+| Infinite straight wire | $I/2\pi\rho$ |
+| Finite straight wire | $\dfrac I{4\pi\rho}(\cos\alpha_1-\cos\alpha_2)$ |
+| Centre of circular loop, radius $a$ | $I/2a$; on the axis $\dfrac{Ia^2}{2(a^2+z^2)^{3/2}}$ |
+| Long solenoid | $NI/l=nI$ inside |
+| Toroid | $NI/2\pi\rho$ inside, 0 outside |
+| Infinite current sheet | $K/2$ |
+
+For the finite wire $\alpha_1,\alpha_2$ are the angles from the current direction to the lines joining the start and the finish of the wire to the point; an infinite wire has $\alpha_1=0$, $\alpha_2=180^\circ$, giving $I/2\pi\rho$. Energy density $w_m=\tfrac12\mathbf B\cdot\mathbf H=B^2/2\mu$.
+
+**Magnetic dipole** $m=IA$: far away on the axis $B=\mu_0m/2\pi r^3$, on the equator half of that; the scalar potential $V_m=m\cos\theta/4\pi r^2$ (in amperes).
+
+## 5. Forces and inductance
 
 Lorentz: $\mathbf F=Q(\mathbf E+\mathbf u\times\mathbf B)$. On a conductor $\mathbf F=I\,\mathbf l\times\mathbf B$. Parallel wires: $F/l=\mu_0I_1I_2/2\pi d$, attracting for like directions. Magnetic pressure in a gap $B^2/2\mu_0$.
 
@@ -148,93 +144,7 @@ Lorentz: $\mathbf F=Q(\mathbf E+\mathbf u\times\mathbf B)$. On a conductor $\mat
 
 Internal inductance of a round wire is $\mu/8\pi$ per metre at low frequency. For a lossless line $LC=\mu\varepsilon$ (external $L$).
 
-## Loss tangent and wave regimes
-
-$$\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)},\qquad\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\tan\delta_d=\frac\sigma{\omega\varepsilon}$$
-
-| Regime | Test | $\alpha$ | $\beta$ |
-|---|---|---|---|
-| perfect dielectric | $\sigma=0$ | 0 | $\omega\sqrt{\mu\varepsilon}$ |
-| low loss | $\tan\delta_d\ll1$ | $\dfrac\sigma2\sqrt{\mu/\varepsilon}$ | $\omega\sqrt{\mu\varepsilon}$ |
-| good conductor | $\tan\delta_d\gg1$ | $\sqrt{\pi f\mu\sigma}$ | same as $\alpha$ |
-
-{{fig:emwave|Attenuation in a lossy medium.}}
-
-Skin depth $\delta_s=1/\alpha$. Poynting vector $\mathbf S=\mathbf E\times\mathbf H$; time average $\tfrac12\mathrm{Re}(\mathbf E\times\mathbf H^*)$ for peak phasors.
-
-## Key points
-
-- $\nabla\cdot D=\rho$, $\nabla\cdot B=0$, $\nabla\times E=-\partial B/\partial t$, $\nabla\times H=J+\partial D/\partial t$.
-- Boundary: tangential $E$ and normal $B$ continuous; normal $D$ jumps by surface charge; tangential $H$ by surface current.
-- Free space $\eta=377$ Ω; $v=1/\sqrt{\mu\varepsilon}$.
-- Skin depth $1/\sqrt{\pi f\mu\sigma}$.
-- $\Gamma=(Z_L-Z_0)/(Z_L+Z_0)$; VSWR $(1+\lvert\Gamma\rvert)/(1-\lvert\Gamma\rvert)$.
-- Quarter-wave line: $Z_{in}=Z_0^2/Z_L$. Half-wave repeats $Z_L$.
-
-## Coordinate elements
-
-| System | $d\mathbf l$ | $dV$ |
-|---|---|---|
-| Cylindrical $(\rho,\phi,z)$ | $d\rho\,\hat a_\rho+\rho\,d\phi\,\hat a_\phi+dz\,\hat a_z$ | $\rho\,d\rho\,d\phi\,dz$ |
-| Spherical $(r,\theta,\phi)$ | $dr\,\hat a_r+r\,d\theta\,\hat a_\theta+r\sin\theta\,d\phi\,\hat a_\phi$ | $r^2\sin\theta\,dr\,d\theta\,d\phi$ |
-
-## Potential, fields and capacitances
-
-$\mathbf E=\mathbf F/Q$, $\mathbf D=\varepsilon_0\varepsilon_r\mathbf E$ with $\varepsilon_0=8.854\times10^{-12}$ F/m, and $\nabla\cdot\mathbf D=\rho_v$.
-
-$$V_{AB}=-\int_B^A\mathbf E\cdot d\mathbf l,\qquad\text{Poisson }\nabla^2V=-\rho_v/\varepsilon,\qquad\text{Laplace }\nabla^2V=0,\qquad w_e=\tfrac12\mathbf D\cdot\mathbf E$$
-
-**Uniformly charged sphere** (radius $a$, total $Q$): inside $E=\dfrac{Qr}{4\pi\varepsilon_0a^3}$, outside $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$. An infinite sheet gives a field independent of distance.
-
-| Capacitor | $C$ |
-|---|---|
-| Coaxial, radii $a<b$, length $l$ | $2\pi\varepsilon l/\ln(b/a)$ |
-| Concentric spheres | $4\pi\varepsilon ab/(b-a)$ |
-
-:::derive Concentric spheres
-1. Gauss: $E=Q/4\pi\varepsilon r^2$ for $a<r<b$
-2. $V=\int_a^bE\,dr=\dfrac{Q}{4\pi\varepsilon}\left(\dfrac1a-\dfrac1b\right)$
-3. $C=Q/V=\dfrac{4\pi\varepsilon ab}{b-a}$
-4. Let $b\to\infty$: isolated sphere $4\pi\varepsilon a$
-:::
-
-**Charge-free dielectric boundary:** $\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$, so $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\varepsilon_1}{\varepsilon_2}$ (angles measured from the normal).
-
-## Magnetics: more results
-
-**Finite straight wire**, distance $\rho$, with $\alpha_1$ and $\alpha_2$ the angles from the current direction to the lines joining the start and the finish of the wire to the point:
-
-$$H=\frac{I}{4\pi\rho}(\cos\alpha_1-\cos\alpha_2)$$
-
-(An infinite wire has $\alpha_1=0$, $\alpha_2=180^\circ$, giving $I/2\pi\rho$.)
-
-**Forces:** $d\mathbf F=I\,d\mathbf l\times\mathbf B$. Between parallel wires $F/l=\dfrac{\mu_0I_1I_2}{2\pi d}$: **attract** for currents in the same direction, repel if opposite. $\mu_0=4\pi\times10^{-7}$ H/m, $w_m=\tfrac12\mathbf B\cdot\mathbf H=B^2/2\mu$.
-
-**Magnetic boundary:** $B_{n1}=B_{n2}$, $H_{t1}-H_{t2}$ equals the surface current $K$. If $K=0$: $\dfrac{\tan\theta_1}{\tan\theta_2}=\dfrac{\mu_1}{\mu_2}$.
-
-| Inductance | $L$ |
-|---|---|
-| Coaxial cable, external, per metre | $\dfrac{\mu_0}{2\pi}\ln\dfrac ba$ |
-| Solid round wire, internal, per metre | $\mu_0\mu_r/8\pi$ |
-| Solenoid | $\mu N^2A/l$ |
-| Toroid | $\mu N^2A/2\pi R$ |
-
-## Maxwell in integral form, continuity and plane waves
-
-| Law | Integral form | Meaning |
-|---|---|---|
-| Gauss (electric) | $\oint\mathbf D\cdot d\mathbf S=Q_{enc}$ | flux leaves charges |
-| Gauss (magnetic) | $\oint\mathbf B\cdot d\mathbf S=0$ | no monopoles |
-| Faraday | $\oint\mathbf E\cdot d\mathbf l=-d\Phi/dt$ | changing B makes E |
-| Ampère–Maxwell | $\oint\mathbf H\cdot d\mathbf l=I_c+I_d$ | conduction and displacement current make H |
-
-**Continuity:** $\nabla\cdot\mathbf J=-\partial\rho_v/\partial t$. **Relaxation time** $\tau=\varepsilon/\sigma$.
-
-$$v=\frac{c}{\sqrt{\mu_r\varepsilon_r}},\quad c=3\times10^8\ \text{m/s},\qquad\eta=\eta_0\sqrt{\mu_r/\varepsilon_r},\quad\eta_0=120\pi\approx377\ \Omega$$
-
-Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\sigma\gg\omega\varepsilon$. Time-average power density $P_{avg}=\tfrac12\text{Re}(\mathbf E\times\mathbf H^*)$, which is $|E_0|^2/2\eta$ in a lossless medium.
-
-## Magnetic circuits <span class="tag">PSC / KSEB</span> <span class="tag">GATE</span>
+## 6. Magnetic circuits <span class="tag">PSC / KSEB</span> <span class="tag">GATE</span>
 
 | Electric circuit | Magnetic circuit |
 |---|---|
@@ -243,6 +153,8 @@ Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\s
 | resistance $\rho l/A$ | reluctance $\mathcal R=l/\mu A$ (A/Wb) |
 | conductance | permeance $\mathcal P=1/\mathcal R$ (Wb/A) |
 | field $E$ | $H=NI/l$ (A/m) |
+
+{{fig:magcore|A core with an air gap carries one flux through iron and gap.}}
 
 :::derive Core with an air gap
 1. Same flux passes through iron and gap
@@ -260,11 +172,98 @@ Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\s
 
 **Hysteresis loop on a graph:** loss per unit volume per cycle = loop area in cm² × (A/m per cm) × (T per cm), in J/m³. Multiply by volume and frequency for watts.
 
-**Magnetic dipole** $m=IA$: far away on the axis $B=\mu_0m/2\pi r^3$, on the equator half of that; the scalar potential $V_m=m\cos\theta/4\pi r^2$ (in amperes).
+## 7. Maxwell's equations
 
-## Transmission lines (field view) <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
+| Differential | Meaning |
+|---|---|
+| $\nabla\cdot\mathbf D=\rho_v$ | Gauss |
+| $\nabla\cdot\mathbf B=0$ | no magnetic monopole |
+| $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$ | Faraday |
+| $\nabla\times\mathbf H=\mathbf J+\partial\mathbf D/\partial t$ | Ampère–Maxwell |
+
+{{fig:dispcur|The conduction current ends at the plates; displacement current continues between them.}}
+
+:::derive Why displacement current
+1. Identity: $\nabla\cdot(\nabla\times\mathbf H)=0$ always
+2. If $\nabla\times\mathbf H=\mathbf J$ only, then $\nabla\cdot\mathbf J=0$
+3. But continuity says $\nabla\cdot\mathbf J=-\partial\rho/\partial t$
+4. Contradiction when charge changes
+5. Adding $\partial\mathbf D/\partial t$ removes it
+:::
+
+| Law | Integral form | Meaning |
+|---|---|---|
+| Gauss (electric) | $\oint\mathbf D\cdot d\mathbf S=Q_{enc}$ | flux leaves charges |
+| Gauss (magnetic) | $\oint\mathbf B\cdot d\mathbf S=0$ | no monopoles |
+| Faraday | $\oint\mathbf E\cdot d\mathbf l=-d\Phi/dt$ | changing B makes E |
+| Ampère–Maxwell | $\oint\mathbf H\cdot d\mathbf l=I_c+I_d$ | conduction and displacement current make H |
+
+**Continuity:** $\nabla\cdot\mathbf J=-\partial\rho_v/\partial t$. **Relaxation time** $\tau=\varepsilon/\sigma$.
+
+**Conduction = displacement current** when $\sigma=\omega\varepsilon$.
+
+## 8. Waves
+
+{{fig:planewave|A plane wave: E and H are perpendicular to each other and to the direction of travel.}}
+
+:::derive Wave equation
+1. Faraday: $\nabla\times\mathbf E=-\mu\,\partial\mathbf H/\partial t$
+2. Curl both sides: $\nabla\times\nabla\times\mathbf E=-\mu\,\partial(\nabla\times\mathbf H)/\partial t$
+3. Source free: $\nabla\times\mathbf H=\varepsilon\,\partial\mathbf E/\partial t$
+4. Identity, with $\nabla\cdot\mathbf E=0$: left side $=-\nabla^2\mathbf E$
+5. Result: $\nabla^2\mathbf E=\mu\varepsilon\,\partial^2\mathbf E/\partial t^2$
+:::
+
+:::result
+$$v=\frac1{\sqrt{\mu\varepsilon}},\qquad\eta=\sqrt{\mu/\varepsilon}\approx377\ \Omega\text{ in free space},\qquad\mathbf P=\mathbf E\times\mathbf H$$
+:::
+
+$$v=\frac{c}{\sqrt{\mu_r\varepsilon_r}},\quad c=3\times10^8\ \text{m/s},\qquad\eta=\eta_0\sqrt{\mu_r/\varepsilon_r},\quad\eta_0=120\pi\approx377\ \Omega$$
+
+### Lossy media and the three regimes
+
+$$\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)},\qquad\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\tan\delta_d=\frac\sigma{\omega\varepsilon}$$
+
+{{fig:emwave|Attenuation in a lossy medium.}}
+
+:::derive
+1. $\gamma^2=j\omega\mu(\sigma+j\omega\varepsilon)$
+2. Rewrite: $\gamma^2=-\omega^2\mu\varepsilon\left(1-j\dfrac{\sigma}{\omega\varepsilon}\right)$
+3. Small $\sigma/\omega\varepsilon$: use $\sqrt{1-jx}\approx1-jx/2$
+4. Then $\gamma\approx j\omega\sqrt{\mu\varepsilon}+\dfrac\sigma2\sqrt{\mu/\varepsilon}$
+5. Large $\sigma/\omega\varepsilon$: $\gamma\approx\sqrt{j\omega\mu\sigma}$
+6. So $\gamma=(1+j)\sqrt{\pi f\mu\sigma}$
+:::
+
+| Regime | Test | $\alpha$ | $\beta$ |
+|---|---|---|---|
+| perfect dielectric | $\sigma=0$ | 0 | $\omega\sqrt{\mu\varepsilon}$ |
+| low loss | $\tan\delta_d\ll1$ | $\dfrac\sigma2\sqrt{\mu/\varepsilon}$ | $\omega\sqrt{\mu\varepsilon}$ |
+| good conductor | $\tan\delta_d\gg1$ | $\sqrt{\pi f\mu\sigma}$ | same as $\alpha$ |
+
+The intrinsic impedance of a good conductor has a phase angle of $45^\circ$. Skin depth $\delta_s=1/\alpha$; **relaxation time** $\tau=\varepsilon/\sigma$.
+
+Skin depth $\delta_s=1/\alpha$. Poynting vector $\mathbf S=\mathbf E\times\mathbf H$; time average $\tfrac12\mathrm{Re}(\mathbf E\times\mathbf H^*)$ for peak phasors.
+
+Loss tangent $\tan\delta=\sigma/\omega\varepsilon$; a **good conductor** has $\sigma\gg\omega\varepsilon$. Time-average power density $P_{avg}=\tfrac12\text{Re}(\mathbf E\times\mathbf H^*)$, which is $|E_0|^2/2\eta$ in a lossless medium.
+
+Reflection at normal incidence $\Gamma=\dfrac{\eta_2-\eta_1}{\eta_2+\eta_1}$.
+
+### Oblique incidence and polarization <span class="tag">GATE</span> <span class="tag">IES</span>
+
+:::result
+**Snell:** $\sqrt{\mu_1\varepsilon_1}\sin\theta_i=\sqrt{\mu_2\varepsilon_2}\sin\theta_t$
+**Critical angle** ($\varepsilon_1>\varepsilon_2$): $\sin\theta_c=\sqrt{\varepsilon_2/\varepsilon_1}$; beyond it, total internal reflection
+**Brewster angle** (parallel polarization only): $\tan\theta_B=\sqrt{\varepsilon_2/\varepsilon_1}$, no reflection
+:::
+
+For $E=E_1\cos(\omega t-\beta z)\hat a_x+E_2\cos(\omega t-\beta z+\phi)\hat a_y$: **linear** if $\phi=0$ or $180^\circ$; **circular** if $E_1=E_2$ and $\phi=\pm90^\circ$; otherwise elliptical. For travel along $+z$, $y$ lagging $x$ by $90^\circ$ is right-hand circular (IEEE sense). A circular wave hitting at the Brewster angle reflects as linear.
+
+## 9. Transmission lines (field view) <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
 
 Per unit length: $R$ (conductor loss), $L$ (magnetic storage), $G$ (dielectric leakage), $C$ (electric storage).
+
+{{fig:linesec|One section of a transmission line.}}
 
 :::derive Line equations
 1. $-\dfrac{dV}{dz}=(R+j\omega L)I,\quad-\dfrac{dI}{dz}=(G+j\omega C)V$
@@ -299,35 +298,21 @@ $$\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta,\qquad Z_0=\sqrt{\frac{
 - **Smith chart:** normalised $z=Z/Z_0$; centre = matched; upper half inductive; one full turn $=\lambda/2$; clockwise = towards the generator; a quarter wave turns $z$ into $y$.
 - **Switching transient:** the first step launched is $V_sZ_0/(R_s+Z_0)$; it reflects with $\Gamma_L$ at the load and $\Gamma_s$ at the source, each trip taking $l/v_p$.
 
-## Oblique incidence and polarization <span class="tag">GATE</span> <span class="tag">IES</span>
-
-:::result
-**Snell:** $\sqrt{\mu_1\varepsilon_1}\sin\theta_i=\sqrt{\mu_2\varepsilon_2}\sin\theta_t$
-**Critical angle** ($\varepsilon_1>\varepsilon_2$): $\sin\theta_c=\sqrt{\varepsilon_2/\varepsilon_1}$; beyond it, total internal reflection
-**Brewster angle** (parallel polarization only): $\tan\theta_B=\sqrt{\varepsilon_2/\varepsilon_1}$, no reflection
-:::
-
-For $E=E_1\cos(\omega t-\beta z)\hat a_x+E_2\cos(\omega t-\beta z+\phi)\hat a_y$: **linear** if $\phi=0$ or $180^\circ$; **circular** if $E_1=E_2$ and $\phi=\pm90^\circ$; otherwise elliptical. For travel along $+z$, $y$ lagging $x$ by $90^\circ$ is right-hand circular (IEEE sense). A circular wave hitting at the Brewster angle reflects as linear.
-
-## Images, multipoles, curvilinear coordinates <span class="tag">GATE</span> <span class="tag">IES</span>
-
-- **Method of images:** a charge $q$ above a grounded conducting plane is replaced by $-q$ at the mirror point (valid only on the charge's side). Force $q^2/16\pi\varepsilon h^2$. Two planes at angle $\theta$ need $360^\circ/\theta-1$ images.
-- Potential and field fall as: point charge $1/r$, $1/r^2$; dipole $1/r^2$, $1/r^3$; quadrupole $1/r^3$, $1/r^4$.
-- **Continuity:** $\nabla\cdot\mathbf J=-\partial\rho_v/\partial t$. **Conduction = displacement current** when $\sigma=\omega\varepsilon$.
-
-With scale factors $(h_1,h_2,h_3)$: Cartesian $(1,1,1)$, cylindrical $(1,\rho,1)$, spherical $(1,r,r\sin\theta)$.
-
-:::result
-$$\nabla V=\sum\frac{1}{h_i}\frac{\partial V}{\partial u_i}\hat a_i,\qquad\nabla\cdot\mathbf A=\frac1{h_1h_2h_3}\left[\frac{\partial(h_2h_3A_1)}{\partial u_1}+\dots\right]$$
-**Divergence theorem** $\oint\mathbf A\cdot d\mathbf S=\int\nabla\cdot\mathbf A\,dv$; **Stokes** $\oint\mathbf A\cdot d\mathbf l=\int(\nabla\times\mathbf A)\cdot d\mathbf S$
-:::
-
-## Antennas and wave propagation (basics) <span class="tag">IES</span> <span class="tag">ISRO</span>
+## 10. Antennas and wave propagation (basics) <span class="tag">IES</span> <span class="tag">ISRO</span>
 
 - Short dipole $R_{rad}=80\pi^2(l/\lambda)^2$ Ω; half-wave dipole 73 Ω, gain 1.64 (2.15 dBi).
 - Friis: $P_r=P_tG_tG_r(\lambda/4\pi d)^2$. Aperture $A_e=G\lambda^2/4\pi$.
 - Ground wave (low frequency), sky wave (HF, reflected by the ionosphere), space wave (VHF up, line of sight).
 - Critical frequency $f_c\approx9\sqrt{N_{max}}$; maximum usable frequency $f_c\sec\phi_i$.
+
+## Key points
+
+- $\nabla\cdot D=\rho$, $\nabla\cdot B=0$, $\nabla\times E=-\partial B/\partial t$, $\nabla\times H=J+\partial D/\partial t$.
+- Boundary: tangential $E$ and normal $B$ continuous; normal $D$ jumps by surface charge; tangential $H$ by surface current.
+- Free space $\eta=377$ Ω; $v=1/\sqrt{\mu\varepsilon}$.
+- Skin depth $1/\sqrt{\pi f\mu\sigma}$.
+- $\Gamma=(Z_L-Z_0)/(Z_L+Z_0)$; VSWR $(1+\lvert\Gamma\rvert)/(1-\lvert\Gamma\rvert)$.
+- Quarter-wave line: $Z_{in}=Z_0^2/Z_L$. Half-wave repeats $Z_L$.
 
 ## Scaling and proportionality
 
@@ -369,25 +354,6 @@ $$v=\frac{c}{\sqrt{\varepsilon_r}},\qquad\eta=\sqrt{\frac\mu\varepsilon}=\frac{\
 $$\oint\vec H\cdot d\vec l=H\,2\pi r=I\ \Rightarrow\ H=\frac{I}{2\pi r}$$
 1. $H=\dfrac{10}{2\pi\times0.02}=\dfrac{10}{0.1257}=$ **79.6 A/m** (azimuthal, by the right-hand rule).
 2. $B=\mu_0H=100\ \mu$T.
-:::
-
-## Lossy media
-
-$$\eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad\gamma=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}$$
-
-:::derive
-1. $\gamma^2=j\omega\mu(\sigma+j\omega\varepsilon)$
-2. Rewrite: $\gamma^2=-\omega^2\mu\varepsilon\left(1-j\dfrac{\sigma}{\omega\varepsilon}\right)$
-3. Small $\sigma/\omega\varepsilon$: use $\sqrt{1-jx}\approx1-jx/2$
-4. Then $\gamma\approx j\omega\sqrt{\mu\varepsilon}+\dfrac\sigma2\sqrt{\mu/\varepsilon}$
-5. Large $\sigma/\omega\varepsilon$: $\gamma\approx\sqrt{j\omega\mu\sigma}$
-6. So $\gamma=(1+j)\sqrt{\pi f\mu\sigma}$
-:::
-
-:::result
-- Loss tangent $\sigma/\omega\varepsilon$.
-- Poor conductor ($\sigma\ll\omega\varepsilon$): $\alpha\approx\dfrac\sigma2\sqrt{\mu/\varepsilon}$.
-- Good conductor: $\alpha=\beta=\sqrt{\pi f\mu\sigma}$, $\delta=1/\alpha$, $\eta$ at 45°.
 :::
 
 ## Past exam questions (worked)

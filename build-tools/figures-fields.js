@@ -1,0 +1,26 @@
+// extra figures for the electromagnetics chapter
+const svg=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" fill="none" stroke="currentColor" stroke-width="1.6" role="img">${b.replace(/<text /g,'<text stroke="none" ')}</svg>`;
+const T=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L=(a,b,c,d,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${x}/>`;
+const dash='stroke-dasharray="5 4"';
+const arr=(a,b,c,d,cls='')=>L(a,b,c,d,`class="${cls}"`)+`<path d="M-8 -4.5L0 0L-8 4.5" transform="translate(${c} ${d}) rotate(${Math.atan2(d-b,c-a)*180/Math.PI})" class="${cls}"/>`;
+const circ=(x,y,r,c='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const path=(pts,c='')=>`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" class="${c}"/>`;
+const rc=(x,y,w,h,c='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+// potential and field of a uniformly charged sphere
+exports.sphereE=(()=>{const a=1,N=200,pts=[];for(let i=0;i<=N;i++){const r=i/N*4;pts.push([50+r*100,170-(r<=a?r:1/(r*r))*110])}
+ let b=arr(50,170,520,170)+arr(50,170,50,20)+T(525,175,'r','','start')+T(60,22,'E','','start')+path(pts,'acc')+L(150,170,150,60,dash)+T(150,188,'a')+T(160,48,'E = ρr/3ε inside','tacc','start')+T(260,100,'E = Q/4πεr² outside','tred','start');
+ return svg(560,200,b)})();
+// parallel plates for the capacitance recipe
+exports.capplates=(()=>{let b=rc(120,40,300,10)+rc(120,130,300,10)+T(95,50,'+Q')+T(95,140,'−Q');for(let x=160;x<=380;x+=55)b+=arr(x,52,x,128,'acc');b+=T(280,35,'plate area A','','middle')+arr(440,52,440,128,'red')+T(480,95,'d','tred')+T(300,115,'E = σ/ε uniform','tacc');return svg(560,170,b)})();
+// concentric spheres cross-section
+exports.concsph=(()=>{let b=circ(280,100,80)+circ(280,100,35)+T(280,105,'+Q')+arr(280,100,280+80*.7,100-80*.7,'red')+T(350,58,'b','tred')+arr(280,100,280-35*.7,100+35*.7,'acc')+T(250,125,'a','tacc')+T(280,200,'field exists only in the shell a < r < b','',"middle");return svg(560,215,b)})();
+// iron core with air gap
+exports.magcore=(()=>{let b=rc(120,30,260,150)+rc(170,70,160,70)+rc(370,95,10,20,'')+T(250,105,'flux Φ','tacc')+path([[200,105],[200,50],[300,50],[300,160],[200,160],[200,105]],'acc')+T(430,100,'air gap l_g','tred','start')+T(60,100,'N turns')+T(250,200,'iron path l_i, area A, permeability μ','');return svg(560,215,b)})();
+// capacitor charging: displacement current
+exports.dispcur=(()=>{let b=L(60,60,220,60)+L(220,60,220,95)+L(220,125,220,160)+L(60,160,220,160)+L(60,60,60,160)+rc(190,95,60,0)+L(190,95,250,95)+L(190,125,250,125)+arr(100,50,160,50,'acc')+T(130,40,'I conduction','tacc')+arr(240,98,240,122,'red')+T(330,115,'∂D/∂t between the plates','tred','start')+T(330,70,'same current continues as','','start')+T(330,88,'displacement current','','start');return svg(560,190,b)})();
+// plane wave: E and H orthogonal
+exports.planewave=(()=>{let e=[],h=[];for(let i=0;i<=200;i++){const z=i/200*4*Math.PI;e.push([60+z*35,90-45*Math.sin(z)]);h.push([60+z*35,90+0*z+ -20*Math.sin(z)*0])}
+ let b=arr(60,90,520,90)+T(525,95,'z','','start')+path(e,'acc')+T(100,35,'E (in the xz plane)','tacc','start')+L(60,90,140,130,'')+arr(60,90,140,130,'red')+T(150,138,'H (in the yz plane, ⊥ E)','tred','start')+T(300,190,'E × H points along +z, E/H = η = √(μ/ε)','');return svg(560,205,b)})();
+// transmission line section
+exports.linesec=(()=>{let b=L(40,60,120,60)+rc(120,45,60,30)+T(150,64,'RΔz')+L(180,60,260,60)+rc(260,45,60,30)+T(290,64,'LΔz')+L(320,60,400,60)+L(400,60,400,95)+rc(385,95,30,50)+T(450,125,'GΔz','','start')+L(340,60,340,95)+L(325,95,355,95)+L(325,103,355,103)+L(340,103,340,145)+T(375,100,'CΔz','','start')+L(40,145,400,145)+T(45,50,'V(z)','','start')+T(395,50,"V(z+Δz)",'','end')+T(220,190,'one section of length Δz: series R, L and shunt G, C','');return svg(560,205,b)})();

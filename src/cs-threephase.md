@@ -68,7 +68,9 @@ $$V_{nN}=\frac{E_aY_a+E_bY_b+E_cY_c}{Y_a+Y_b+Y_c},\qquad V_{an}=E_a-V_{nN}$$
 {{fig:neutralshift|The load star point moves; line voltages stay.}}
 
 :::trap Exam trigger: broken neutral
-In a four-wire supply with unequal loads, a broken neutral raises the voltage on the lightly loaded phases towards line voltage and can burn appliances. This is why the neutral is never fused.
+
+- In a four-wire supply with unequal loads, a broken neutral raises the voltage on the lightly loaded phases towards line voltage and can burn appliances.
+- This is why the neutral is never fused.
 :::
 
 ### Phase-sequence indicator
@@ -98,7 +100,9 @@ A capacitor in phase a and two equal lamps ($R=X_C$) in b and c, no neutral. The
 
 :::result
 $$P=W_1+W_2,\qquad\tan\phi=\sqrt3\,\frac{W_H-W_L}{W_H+W_L}$$
-$W_H=V_LI_L\cos(30^\circ-\phi)$ and $W_L=V_LI_L\cos(30^\circ+\phi)$ for a lagging load. For a leading load the two meters exchange readings.
+
+- $W_H=V_LI_L\cos(30^\circ-\phi)$ and $W_L=V_LI_L\cos(30^\circ+\phi)$ for a lagging load.
+- For a leading load the two meters exchange readings.
 :::
 
 {{fig:wattmeters|How the two readings vary with the load angle.}}
@@ -265,7 +269,9 @@ $$Q_C=P(\tan\phi_1-\tan\phi_2),\qquad C_\Delta=\frac{Q_C}{3\,\omega\,V_L^2}\quad
 **Why do two wattmeters work for unbalanced loads?**
 
 :::answer
-**Reasoning (Blondel's theorem).** In a three-wire system $i_a+i_b+i_c=0$, so $i_c=-(i_a+i_b)$. The instantaneous power is
+
+- **Reasoning (Blondel's theorem).** In a three-wire system $i_a+i_b+i_c=0$, so $i_c=-(i_a+i_b)$.
+- The instantaneous power is
 $$p=v_ai_a+v_bi_b+v_ci_c=v_ai_a+v_bi_b-v_c(i_a+i_b)=(v_a-v_c)\,i_a+(v_b-v_c)\,i_b=v_{ac}i_a+v_{bc}i_b$$
 1. The two terms are exactly what two wattmeters read: one with current coil in line $a$ and pressure coil across $a$–$c$, the other in line $b$ across $b$–$c$.
 2. No assumption of balance was used, so the sum of the two readings is the total power for any load (and any waveform) on a three-wire system.

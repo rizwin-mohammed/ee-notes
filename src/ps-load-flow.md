@@ -61,7 +61,11 @@ So load flow works by **guessing and correcting**:
 {{fig:ybus|Worked example: line admittances in pu.}}
 
 :::answer
-**Reference equations** ($Y_{bus}$ by inspection): $Y_{ii}=\sum_ky_{ik}$ (sum of the admittances of all lines connected to bus $i$, including shunts) and $Y_{ik}=-y_{ik}$. Why: KCL at bus $i$ gives $I_i=\sum_ky_{ik}(V_i-V_k)=\left(\sum_ky_{ik}\right)V_i-\sum_ky_{ik}V_k$.
+
+**Reference equations** ($Y_{bus}$ by inspection):
+
+- $Y_{ii}=\sum_ky_{ik}$ (sum of the admittances of all lines connected to bus $i$, including shunts) and $Y_{ik}=-y_{ik}$.
+- **Why:** KCL at bus $i$ gives $I_i=\sum_ky_{ik}(V_i-V_k)=\left(\sum_ky_{ik}\right)V_i-\sum_ky_{ik}V_k$.
 
 Data: lines 1–2 is $-j10$, 1–3 is $-j5$, 2–3 is $-j4$ (from the figure).
 
@@ -247,7 +251,11 @@ It is not the number of buses. It is the number of **numbers** that describe the
 :::
 
 :::answer
-**Reference equations:** number of Newton–Raphson unknowns $=2n-2-m$, where $n$ is the number of buses and $m$ the number of PV buses. Why: the slack bus has no unknown (its $|V|$ and $\delta$ are fixed), every PV bus fixes $|V|$ and so has only its angle unknown ($n-1$ angles), and only the PQ buses ($n-1-m$) have unknown magnitudes.
+
+**Reference equations:**
+
+- Number of Newton–Raphson unknowns $=2n-2-m$, where $n$ is the number of buses and $m$ the number of PV buses.
+- **Why:** the slack bus has no unknown (its $|V|$ and $\delta$ are fixed), every PV bus fixes $|V|$ and so has only its angle unknown ($n-1$ angles), and only the PQ buses ($n-1-m$) have unknown magnitudes.
 
 Data: 5 buses, bus 1 slack, buses 2 and 3 PV ($m=2$), buses 4 and 5 PQ.
 
@@ -266,7 +274,9 @@ $$\begin{bmatrix}\Delta P_2\\\Delta P_3\\\Delta P_4\\\Delta P_5\\\Delta Q_4\\\De
 - The slack bus (1) never appears in any row or column. Its voltage is a fixed number that enters the formulas for the other buses' $P$ and $Q$.
 
 :::result Size of the Jacobian
-There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), so the matrix is $(2n-2-m)\times(2n-2-m)$. With no PV buses ($m=0$) it is $(2n-2)\times(2n-2)$; with every non-slack bus PV ($m=n-1$) it shrinks to $(n-1)\times(n-1)$, just $J_1$.
+
+- There are $n-1$ angle unknowns and $n-1-m$ magnitude unknowns (PQ buses only), so the matrix is $(2n-2-m)\times(2n-2-m)$.
+- With no PV buses ($m=0$) it is $(2n-2)\times(2n-2)$; with every non-slack bus PV ($m=n-1$) it shrinks to $(n-1)\times(n-1)$, just $J_1$.
 :::
 
 ### 8.3 The Jacobian elements, derived
@@ -336,7 +346,10 @@ It converges to $\lvert V_2\rvert=0.9525$, $\delta_2=-6.03^\circ$. To bring the 
 
 :::result Fast decoupled load flow
 $$\frac{\Delta P}{\lvert V\rvert}=-B'\Delta\delta,\qquad\frac{\Delta Q}{\lvert V\rvert}=-B''\Delta\lvert V\rvert$$
-$B'$ and $B''$ are constant and are factorised **once**. $B'$ is built from the series reactances only (shunts, taps and resistances left out). $B''$ is built from the full susceptance matrix.
+
+- $B'$ and $B''$ are constant and are factorised **once**.
+- $B'$ is built from the series reactances only (shunts, taps and resistances left out).
+- $B''$ is built from the full susceptance matrix.
 :::
 
 :::derive DC load flow
@@ -353,9 +366,17 @@ $B'$ and $B''$ are constant and are factorised **once**. $B'$ is built from the 
 {{fig:lfdc|DC load flow on the three-bus network. Slack at bus 1; loads 0.8 pu at bus 2 and 0.5 pu at bus 3.}}
 
 :::answer
-**Reference equations** (DC load flow): $\mathbf P=B'\boldsymbol\delta$ with $B'_{ii}=\sum_k\dfrac1{X_{ik}}$, $B'_{ik}=-\dfrac1{X_{ik}}$ for the non-slack buses; flows $P_{ik}=\dfrac{\delta_i-\delta_k}{X_{ik}}$. Why: assuming $|V|=1$, small angle differences and no resistance, $P_{ik}=\dfrac{\sin(\delta_i-\delta_k)}{X_{ik}}\approx\dfrac{\delta_i-\delta_k}{X_{ik}}$; summing the flows out of a bus gives $P_i$.
 
-Data: $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X=10,\ 5,\ 4$. Bus 1 is the slack ($\delta_1=0$). Injections $P_2=-0.8$, $P_3=-0.5$ pu.
+**Reference equations** (DC load flow):
+
+- $\mathbf P=B'\boldsymbol\delta$ with $B'_{ii}=\sum_k\dfrac1{X_{ik}}$, $B'_{ik}=-\dfrac1{X_{ik}}$ for the non-slack buses
+- Flows $P_{ik}=\dfrac{\delta_i-\delta_k}{X_{ik}}$.
+- **Why:** assuming $|V|=1$, small angle differences and no resistance, $P_{ik}=\dfrac{\sin(\delta_i-\delta_k)}{X_{ik}}\approx\dfrac{\delta_i-\delta_k}{X_{ik}}$
+- Summing the flows out of a bus gives $P_i$.
+
+- Data: $X_{12}=0.1$, $X_{13}=0.2$, $X_{23}=0.25$, so $1/X=10,\ 5,\ 4$.
+- Bus 1 is the slack ($\delta_1=0$).
+- Injections $P_2=-0.8$, $P_3=-0.5$ pu.
 
 1. Reduced matrix (buses 2 and 3): $B'=\begin{bmatrix}10+4&-4\\-4&5+4\end{bmatrix}=\begin{bmatrix}14&-4\\-4&9\end{bmatrix}$.
 2. Determinant $=14\times9-16=110$, so $B'^{-1}=\dfrac1{110}\begin{bmatrix}9&4\\4&14\end{bmatrix}$.
@@ -391,7 +412,13 @@ Distribution feeders have high $R/X$ and a tree shape, so the decoupling assumpt
 :::
 
 :::answer
-**Reference equations** (backward/forward sweep, derived above): load current $I_i=\left(\dfrac{S_i}{V_i}\right)^*$; backward: $I_{12}=I_2$, $I_{01}=I_1+I_{12}$; forward: $V_1=V_0-Z_{01}I_{01}$, $V_2=V_1-Z_{12}I_{12}$. Repeat until the voltages change by less than the tolerance.
+
+**Reference equations** (backward/forward sweep, derived above):
+
+- Load current $I_i=\left(\dfrac{S_i}{V_i}\right)^*$
+- Backward: $I_{12}=I_2$, $I_{01}=I_1+I_{12}$
+- Forward: $V_1=V_0-Z_{01}I_{01}$, $V_2=V_1-Z_{12}I_{12}$.
+- Repeat until the voltages change by less than the tolerance.
 
 Data: $V_0=1\angle0^\circ$; $Z_{01}=0.02+j0.06$, $Z_{12}=0.03+j0.08$; loads $S_1=0.5+j0.3$, $S_2=0.4+j0.2$ pu.
 
@@ -456,7 +483,11 @@ $Z_{bus}=Y_{bus}^{-1}$ gives $\mathbf V=Z_{bus}\mathbf I$. **Meaning of the elem
 | between old buses $j,k$ through $z_b$ | $Z-\dfrac{(Z_{\cdot j}-Z_{\cdot k})(Z_{j\cdot}-Z_{k\cdot})}{Z_{jj}+Z_{kk}-2Z_{jk}+z_b}$ |
 
 :::answer
-**Reference equations** ($Z_{bus}$ building): type 2 (new bus $p$ from existing bus $k$ through $z_b$): new row and column equal row/column $k$, with $Z_{pp}=Z_{kk}+z_b$. Type 3 (existing bus $k$ to the reference through $z_b$): $Z_{ij}^{new}=Z_{ij}-\dfrac{Z_{ik}Z_{kj}}{Z_{kk}+z_b}$ (derived above).
+
+**Reference equations** ($Z_{bus}$ building):
+
+- Type 2 (new bus $p$ from existing bus $k$ through $z_b$): new row and column equal row/column $k$, with $Z_{pp}=Z_{kk}+z_b$.
+- Type 3 (existing bus $k$ to the reference through $z_b$): $Z_{ij}^{new}=Z_{ij}-\dfrac{Z_{ik}Z_{kj}}{Z_{kk}+z_b}$ (derived above).
 
 Data (reactances in pu): bus 1 to the reference $j0.25$; bus 2 from bus 1 through $j0.15$; bus 2 to the reference $j0.4$.
 
@@ -520,9 +551,16 @@ With no mutual coupling $[y]$ is diagonal, and the result is the same as the ins
 :::
 
 :::answer
-**Reference equations:** $Y_{bus}=A^T[y]A$, where $A$ is the branch–bus incidence matrix (one row per edge, columns for the non-reference buses; $-1$ at the sending bus, $+1$ at the receiving bus; the reference bus column is dropped) and $[y]$ the diagonal matrix of edge admittances. Why: the edge currents are $\mathbf i=[y]A\mathbf V$ and the bus injections are $A^T\mathbf i$ by KCL, so $\mathbf I=A^T[y]A\,\mathbf V$.
 
-Data: edge $e$ has $y_e=e$ ($e=1\ldots6$). Edges: 1 is 0→1, 2 is 0→2, 3 is 1→3, 4 is 2→3, 5 is 1→2, 6 is 0→3 (bus 0 is the reference).
+**Reference equations:**
+
+- $Y_{bus}=A^T[y]A$, where $A$ is the branch–bus incidence matrix (one row per edge, columns for the non-reference buses
+- $-1$ at the sending bus, $+1$ at the receiving bus
+- The reference bus column is dropped) and $[y]$ the diagonal matrix of edge admittances.
+- **Why:** the edge currents are $\mathbf i=[y]A\mathbf V$ and the bus injections are $A^T\mathbf i$ by KCL, so $\mathbf I=A^T[y]A\,\mathbf V$.
+
+- Data: edge $e$ has $y_e=e$ ($e=1\ldots6$).
+- Edges: 1 is 0→1, 2 is 0→2, 3 is 1→3, 4 is 2→3, 5 is 1→2, 6 is 0→3 (bus 0 is the reference).
 
 $$A=\begin{bmatrix}-1&0&0\\0&-1&0\\1&0&-1\\0&1&-1\\1&-1&0\\0&0&-1\end{bmatrix},\qquad Y_{bus}=A^T[y]A=\begin{bmatrix}9&-5&-3\\-5&11&-4\\-3&-4&13\end{bmatrix}$$
 
@@ -547,7 +585,13 @@ Measurements $\mathbf z=h(\mathbf x)+\mathbf e$ are noisy and more numerous than
 :::
 
 :::answer
-**Reference equations** (weighted least squares, one state): $\hat x=\dfrac{\sum z_i/\sigma_i^2}{\sum1/\sigma_i^2}$ (the normal equation $H^TR^{-1}H\,\hat x=H^TR^{-1}z$ with $h(x)=x$, $H=[1,1]^T$, $R=\mathrm{diag}(\sigma_1^2,\sigma_2^2)$); objective $J=\sum\left(\dfrac{z_i-\hat x}{\sigma_i}\right)^2$. $\sigma_i$ is the standard deviation of meter $i$ (pu); a smaller $\sigma$ means a more trusted meter.
+
+**Reference equations** (weighted least squares, one state):
+
+- $\hat x=\dfrac{\sum z_i/\sigma_i^2}{\sum1/\sigma_i^2}$ (the normal equation $H^TR^{-1}H\,\hat x=H^TR^{-1}z$ with $h(x)=x$, $H=[1,1]^T$, $R=\mathrm{diag}(\sigma_1^2,\sigma_2^2)$)
+- Objective $J=\sum\left(\dfrac{z_i-\hat x}{\sigma_i}\right)^2$.
+- $\sigma_i$ is the standard deviation of meter $i$ (pu)
+- A smaller $\sigma$ means a more trusted meter.
 
 Data: $z_1=1.02$ ($\sigma_1=0.01$), $z_2=0.98$ ($\sigma_2=0.02$).
 
@@ -583,7 +627,11 @@ Bad data is detected by a chi-square test on $J$ (degrees of freedom = number of
 **1.** A system has 100 buses, 1 slack and 20 PV buses. Jacobian size?
 
 :::answer
-**Reference equations** (Newton–Raphson Jacobian). Unknowns: the angle $\delta$ at every bus except the slack ($n-1$ of them) and $\lvert V\rvert$ at every PQ bus ($n-1-m$ of them, where $m$ is the number of PV buses). So
+
+**Reference equations** (Newton–Raphson Jacobian):
+
+- Unknowns: the angle $\delta$ at every bus except the slack ($n-1$ of them) and $\lvert V\rvert$ at every PQ bus ($n-1-m$ of them, where $m$ is the number of PV buses).
+- So
 $$\text{size}=(n-1)+(n-1-m)=2n-2-m$$
 1. $n=100$, $m=20$.
 2. Angles: $99$. Voltage magnitudes at PQ buses: $100-1-20=79$.
@@ -622,7 +670,9 @@ $$Y_{ii}=\sum_k y_{ik}\ (\text{all branch admittances at bus }i),\qquad Y_{ik}=-
 :::answer
 **Reference equation** (Gauss–Seidel for bus $i$; $S_i=P_i+jQ_i$ is the **net injection**, positive for generation and negative for load):
 $$V_i^{new}=\frac1{Y_{ii}}\left[\frac{P_i-jQ_i}{V_i^{*}}-\sum_{k\ne i}Y_{ik}V_k\right]$$
-**Why.** The current injected at bus $i$ is $I_i=\left(\dfrac{S_i}{V_i}\right)^*=\sum_kY_{ik}V_k$. Solve this for the $V_i$ in the $k=i$ term.
+
+- **Why.** The current injected at bus $i$ is $I_i=\left(\dfrac{S_i}{V_i}\right)^*=\sum_kY_{ik}V_k$.
+- Solve this for the $V_i$ in the $k=i$ term.
 
 1. Admittance: with a single line $y_{12}=-j5$, $Y_{22}=-j5$ and $Y_{21}=-y_{12}=+j5$.
 2. The bus is a load: $P_2=-0.5$, $Q_2=-0.2$. So $\dfrac{P_2-jQ_2}{V_2^*}=\dfrac{-0.5+j0.2}{1}=-0.5+j0.2$.
@@ -701,7 +751,9 @@ At convergence (table in section 10): $I_{12}=0.419-j0.251$, $I_{01}=0.932-j0.59
 **Why does fast decoupled load flow struggle in distribution systems?**
 
 :::answer
-**Reasoning with the equations.** Fast decoupled load flow replaces the Jacobian blocks $J_2=\partial P/\partial\lvert V\rvert$ and $J_3=\partial Q/\partial\delta$ by zero, giving two separate equations $\Delta P/V=B'\Delta\delta$ and $\Delta Q/V=B''\Delta V$. This needs $X\gg R$.
+
+- **Reasoning with the equations.** Fast decoupled load flow replaces the Jacobian blocks $J_2=\partial P/\partial\lvert V\rvert$ and $J_3=\partial Q/\partial\delta$ by zero, giving two separate equations $\Delta P/V=B'\Delta\delta$ and $\Delta Q/V=B''\Delta V$.
+- This needs $X\gg R$.
 
 1. In distribution lines $R/X$ is about 1 or higher (e.g. 3 to 5 for small cables).
 2. For a line, $P\approx\dfrac{V\,\Delta V\,R+V^2\delta X}{R^2+X^2}$: with $R$ comparable to $X$, real power depends on *both* $\delta$ and $\Delta V$, and reactive power too.

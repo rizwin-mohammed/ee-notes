@@ -44,11 +44,17 @@ We need one equation that says how fast the rotor angle $\delta$ changes when $P
 
 :::result Swing equation
 $$\frac{2H}{\omega_s}\frac{d^2\delta}{dt^2}=P_m-P_e\ \text{(pu)},\qquad\text{i.e.}\quad\frac{H}{\pi f}\frac{d^2\delta}{dt^2}=P_m-P_e$$
-$\delta$ in electrical radians. With $\delta$ in electrical degrees: $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2}=P_m-P_e$. In MW: $M\dfrac{d^2\delta}{dt^2}=P_m-P_e$ with $M=\dfrac{GH}{180f}$.
+
+- $\delta$ in electrical radians.
+- With $\delta$ in electrical degrees: $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2}=P_m-P_e$.
+- In MW: $M\dfrac{d^2\delta}{dt^2}=P_m-P_e$ with $M=\dfrac{GH}{180f}$.
 :::
 
 :::why Why $H$ and not $J$?
-$J$ varies from 10³ to 10⁶ kg·m² and depends on the machine size. $H$ falls in a narrow band (about 2–10 s for steam and gas turbines, 2–4 s for hydro) whatever the size, so typical values can be used when data are missing. $H$ is also the number of seconds the machine could supply its rated power from its stored energy alone.
+
+- $J$ varies from 10³ to 10⁶ kg·m² and depends on the machine size.
+- $H$ falls in a narrow band (about 2–10 s for steam and gas turbines, 2–4 s for hydro) whatever the size, so typical values can be used when data are missing.
+- $H$ is also the number of seconds the machine could supply its rated power from its stored energy alone.
 :::
 
 ### Which "P" is it? Pm, Pe, Pa and Ps are different things
@@ -168,7 +174,9 @@ After a large disturbance we cannot linearise. The equal-area criterion gives th
 {{fig:eacfull|Three curves: before, during and after the fault. The red area A₁ gained energy; the blue area A₂ gives it back.}}
 
 :::why Why the area is energy
-$P\,d\delta$ has units of power × angle, and $d\delta=\omega\,dt$ in effect, so $P_a\,d\delta$ is accelerating power times time: energy. $A_1$ is the kinetic energy the rotor picked up during the fault; $A_2$ is the energy the post-fault network can take back by braking.
+
+- $P\,d\delta$ has units of power × angle, and $d\delta=\omega\,dt$ in effect, so $P_a\,d\delta$ is accelerating power times time: energy.
+- $A_1$ is the kinetic energy the rotor picked up during the fault; $A_2$ is the energy the post-fault network can take back by braking.
 :::
 
 If $A_2$ available (up to $\delta_{max}=\pi-\sin^{-1}(P_m/P_3)$) is smaller than $A_1$, the rotor passes $\delta_{max}$, $P_e$ falls below $P_m$ again and the machine runs away: **loss of synchronism**.
@@ -203,7 +211,14 @@ If $P_e\ne0$ during the fault, no closed form exists and the swing equation has 
 **Data.** Generator $X'_d=0.3$, transformer $0.1$, two identical parallel lines of $0.4$ each, $E'=1.1$, $V=1$, $P_m=1$ pu. A three-phase fault occurs at the sending-end bus and is cleared by tripping one line.
 
 :::answer
-**Reference equations:** $P=\dfrac{E'V}{X}\sin\delta$; $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$; $\delta_{max}=\pi-\sin^{-1}\dfrac{P_m}{P_3^{max}}$; for a fault with $P_2=0$ the equal-area criterion gives $\cos\delta_{cr}=\dfrac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}}{P_3^{max}}$; and the critical clearing time from constant acceleration $P_m$: $\delta_{cr}-\delta_0=\dfrac{\pi f}{2H}P_mt_{cr}^2$, so $t_{cr}=\sqrt{\dfrac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}$ ($\omega_s=2\pi f$, angles in rad, $H$ in MJ/MVA).
+
+**Reference equations:**
+
+- $P=\dfrac{E'V}{X}\sin\delta$
+- $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$
+- $\delta_{max}=\pi-\sin^{-1}\dfrac{P_m}{P_3^{max}}$
+- For a fault with $P_2=0$ the equal-area criterion gives $\cos\delta_{cr}=\dfrac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}}{P_3^{max}}$
+- And the critical clearing time from constant acceleration $P_m$: $\delta_{cr}-\delta_0=\dfrac{\pi f}{2H}P_mt_{cr}^2$, so $t_{cr}=\sqrt{\dfrac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}$ ($\omega_s=2\pi f$, angles in rad, $H$ in MJ/MVA).
 
 1. **Before the fault.**
    - Total reactance: the two lines are in parallel, so $X=X'_d+X_T+\dfrac{X_{line}}{2}=0.3+0.1+\dfrac{0.4}{2}$.
@@ -286,7 +301,9 @@ The same three-curve formula covers every textbook case; only the three peak pow
 :::answer
 **Reference equations** (equal-area criterion, fault applied then cleared by opening one line): power-angle curves $P=\dfrac{EV}{X}\sin\delta$ for each network state; initial angle $\delta_0=\sin^{-1}\dfrac{P_m}{P_1^{max}}$; after-fault maximum angle $\delta_{max}=180^\circ-\sin^{-1}\dfrac{P_m}{P_3^{max}}$; critical clearing angle from equal areas, $A_{acc}=A_{dec}$:
 $$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_3^{max}\cos\delta_{max}-P_2^{max}\cos\delta_0}{P_3^{max}-P_2^{max}}\quad(\delta\text{ in rad in the first term}).$$
-Symbols: $E$ generator EMF, $V$ infinite-bus voltage (pu), $X_g$ generator reactance, $X$ each line's reactance, $P_m$ mechanical input (pu). The subscripts 1, 2, 3 mean before, during and after the fault.
+
+- Symbols: $E$ generator EMF, $V$ infinite-bus voltage (pu), $X_g$ generator reactance, $X$ each line's reactance, $P_m$ mechanical input (pu).
+- The subscripts 1, 2, 3 mean before, during and after the fault.
 
 Data: $X_g=0.3$, $X=0.4$ (each of two lines), $E=1.2$, $V=1$, $P_m=1$ pu; the fault is at mid-line and its reactance puts $X_2=1.3$.
 
@@ -334,7 +351,10 @@ At a switching instant (fault applied or cleared) use the **average** of $P_a$ j
 :::
 
 :::answer
-**Reference equations** (point-by-point method, derived above): $M=\dfrac{H}{180f}$ (pu·s²/deg) and $k=\dfrac{(\Delta t)^2}{M}$ (degrees per pu), $\Delta\delta_n=\Delta\delta_{n-1}+kP_{a,n-1}$.
+
+**Reference equations** (point-by-point method, derived above):
+
+- $M=\dfrac{H}{180f}$ (pu·s²/deg) and $k=\dfrac{(\Delta t)^2}{M}$ (degrees per pu), $\Delta\delta_n=\Delta\delta_{n-1}+kP_{a,n-1}$.
 
 Data: $H=5$ MJ/MVA, $f=50$ Hz, $\Delta t=0.05$ s.
 
@@ -366,7 +386,11 @@ $$\Delta T_e=K_s\Delta\delta+K_d\Delta\omega$$
 {{fig:torquecomp|A fast, high-gain AVR makes ΔT_e lag Δδ, which adds a component opposite to Δω: negative damping.}}
 
 :::why Why a fast AVR can cause oscillation
-The AVR sees a terminal-voltage change a little after the angle changes and responds with a flux change. That flux change takes time to affect torque because of the field-winding time constant. The extra torque therefore lags the angle by up to 90° and so has a component that opposes speed deviation's direction: **negative damping**. At heavy load over a long line the effect can exceed the natural damping and low-frequency oscillations grow.
+
+- The AVR sees a terminal-voltage change a little after the angle changes and responds with a flux change.
+- That flux change takes time to affect torque because of the field-winding time constant.
+- The extra torque therefore lags the angle by up to 90° and so has a component that opposes speed deviation's direction: **negative damping**.
+- At heavy load over a long line the effect can exceed the natural damping and low-frequency oscillations grow.
 :::
 
 A **power system stabiliser (PSS)** measures speed or power, passes it through a washout (to ignore steady values) and lead-lag blocks (to cancel the AVR lag), and injects it into the AVR reference. The extra torque is then in phase with $\Delta\omega$, so $K_d$ becomes positive.
@@ -420,7 +444,10 @@ Two roots mean two operating points for the same load: the upper one is normal, 
 {{fig:pvfam|PV curves for three load power factors. Leading loads (or capacitors at the load) push the nose out and up.}}
 
 :::why Why the nose is where it is
-Past the nose, more current needs more voltage drop, which lowers $V$ so that constant-power load draws still more current. The loop is self-reinforcing. Before the nose, extra current lowers $V$ only a little and the load power still rises.
+
+- Past the nose, more current needs more voltage drop, which lowers $V$ so that constant-power load draws still more current.
+- The loop is self-reinforcing.
+- Before the nose, extra current lowers $V$ only a little and the load power still rises.
 :::
 
 **Q–V curves** show the reactive power needed at the bus to hold a given $V$ for a fixed $P$. The bottom of the curve is the stability limit and its distance from $Q=0$ is the **reactive margin**.
@@ -503,7 +530,9 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
    - $\delta_0=\sin^{-1}0.5=30^\circ$.
 2. **Where the cosine comes from.** A small swing $\Delta\delta$ about $\delta_0$ changes the electrical power by $\Delta P_e\approx\left.\dfrac{dP_e}{d\delta}\right|_{\delta_0}\Delta\delta$. This slope is the synchronising power coefficient:
    $$P_s=\frac{d}{d\delta}\left(P_{max}\sin\delta\right)\Big|_{\delta_0}=P_{max}\cos\delta_0=2\cos30^\circ=1.732\ \text{pu/rad}.$$
-   The derivative of $\sin$ is $\cos$, so the cosine is just the slope of the power–angle curve at the operating point. It is the restoring-power-per-radian that pulls the rotor back.
+
+- The derivative of $\sin$ is $\cos$, so the cosine is just the slope of the power–angle curve at the operating point.
+- It is the restoring-power-per-radian that pulls the rotor back.
 3. **Swing equation for small swings** (derived in section 3): $\dfrac{2H}{\omega_s}\dfrac{d^2\Delta\delta}{dt^2}+P_s\Delta\delta=0$, which is simple harmonic motion with $\omega_n^2=\dfrac{\omega_sP_s}{2H}$.
 4. **Numbers.**
    - $\omega_s=2\pi\times50=314.16$ rad/s.
@@ -511,7 +540,8 @@ Stability improves if the rotor **accelerates less** during the fault (small $A_
    - $\omega_n=\sqrt{54.41}=7.38$ rad/s.
    - $f_n=\dfrac{\omega_n}{2\pi}=\dfrac{7.38}{6.283}=1.17$ Hz.
 
-The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delta_0=0$, $P_s=0$ and $\omega_n=0$. Beyond $90^\circ$, $P_s<0$ and the system is unstable.
+- The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delta_0=0$, $P_s=0$ and $\omega_n=0$.
+- Beyond $90^\circ$, $P_s<0$ and the system is unstable.
 :::
 
 **2.** Same machine, a fault makes $P_e=0$; line is restored on clearing. Find $\delta_{cr}$ and $t_{cr}$.
@@ -520,7 +550,11 @@ The cosine also explains the stability limit: at $\delta_0=90^\circ$, $\cos\delt
 **Reference equations** (equal-area criterion, $P_e=0$ during the fault, same $P_{max}$ before and after):
 $$\sin\delta_0=\frac{P_m}{P_{max}},\quad\delta_{max}=\pi-\delta_0,\quad\cos\delta_{cr}=\frac{P_m}{P_{max}}(\delta_{max}-\delta_0)+\cos\delta_{max}$$
 $$t_{cr}=\sqrt{\frac{4H(\delta_{cr}-\delta_0)}{\omega_sP_m}}\quad(\delta\text{ in rad})$$
-**Where they come from.** During the fault $P_a=P_m$, so the accelerating area is $A_1=P_m(\delta_{cr}-\delta_0)$. After clearing, the decelerating area is $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max}\sin\delta-P_m)d\delta=P_{max}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$. Setting $A_1=A_2$ and dividing by $P_{max}$ gives the $\cos\delta_{cr}$ formula. For the time, with constant acceleration $\ddot\delta=\omega_sP_m/2H$ starting from rest, $\delta-\delta_0=\tfrac12\ddot\delta t^2$.
+
+- **Where they come from.** During the fault $P_a=P_m$, so the accelerating area is $A_1=P_m(\delta_{cr}-\delta_0)$.
+- After clearing, the decelerating area is $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max}\sin\delta-P_m)d\delta=P_{max}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$.
+- Setting $A_1=A_2$ and dividing by $P_{max}$ gives the $\cos\delta_{cr}$ formula.
+- For the time, with constant acceleration $\ddot\delta=\omega_sP_m/2H$ starting from rest, $\delta-\delta_0=\tfrac12\ddot\delta t^2$.
 
 **Numbers** ($P_m=1$, $P_{max}=2$, $H=5$ s, $f=50$ Hz):
 
@@ -558,9 +592,13 @@ $H$ is in seconds (MJ per MVA of its own rating), so $H_iG_i$ is the stored ener
 <span class="tag">IES 2014</span> A 500 MVA, 20 kV, 60 Hz, 4-pole generator with $H=6$ delivers 1.0 pu. A fault reduces output to zero. Find the acceleration, and speed and angle change after 15 cycles.
 
 :::answer
-**Electrical and mechanical speed: the one idea to keep straight.** The angle $\delta$ and the swing equation are in **electrical** radians or degrees. A machine with $P$ poles completes $P/2$ electrical cycles for each mechanical revolution, so
+
+- **Electrical and mechanical speed: the one idea to keep straight.** The angle $\delta$ and the swing equation are in **electrical** radians or degrees.
+- A machine with $P$ poles completes $P/2$ electrical cycles for each mechanical revolution, so
 $$\theta_{elec}=\frac P2\,\theta_{mech},\qquad \omega_{elec}=\frac P2\,\omega_{mech},\qquad N_s=\frac{120f}{P}\ \text{rpm}\ \ (\text{mechanical}).$$
-Everything in the swing equation comes out in electrical units. The rpm you are asked for is mechanical, so convert once at the end, dividing by $P/2$.
+
+- Everything in the swing equation comes out in electrical units.
+- The rpm you are asked for is mechanical, so convert once at the end, dividing by $P/2$.
 
 **Reference equations** (fault with $P_e=0$, so $P_a=P_m$):
 
@@ -588,7 +626,9 @@ Everything in the swing equation comes out in electrical units. The rpm you are 
    - Check with equation 4: $\dfrac{60}{2\pi}\times\dfrac{7.854}{2}=9.549\times3.927=37.5$ rpm ✓.
 7. $N=1800+37.5=$ **1837.5 rpm**.
 
-Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle that appears in $P_{max}\sin\delta$. Only the speed is converted to mechanical rpm. A 4-pole machine's rotor turns physically through half of $56.25^\circ$, which is $28.1^\circ$ mechanical.
+- Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle that appears in $P_{max}\sin\delta$.
+- Only the speed is converted to mechanical rpm.
+- A 4-pole machine's rotor turns physically through half of $56.25^\circ$, which is $28.1^\circ$ mechanical.
 :::
 
 <span class="tag">IES 2015</span> Pre-fault peak power is 5 pu with 2.5 pu being transmitted; peaks are 2 pu during and 4 pu after the fault. Find the critical clearing angle.
@@ -597,7 +637,10 @@ Note: $\Delta\delta=56.25^\circ$ stays electrical, because that is the angle tha
 **Reference equations.** Three curves: before the fault $P_{max1}$, during $P_{max2}$, after $P_{max3}$. For a fault that is cleared at $\delta_{cr}$:
 $$\sin\delta_0=\frac{P_m}{P_{max1}},\qquad\delta_{max}=\pi-\sin^{-1}\frac{P_m}{P_{max3}}$$
 $$\cos\delta_{cr}=\frac{P_m(\delta_{max}-\delta_0)+P_{max3}\cos\delta_{max}-P_{max2}\cos\delta_0}{P_{max3}-P_{max2}}$$
-**Derivation of the last one.** Accelerating area $A_1=\int_{\delta_0}^{\delta_{cr}}(P_m-P_{max2}\sin\delta)d\delta=P_m(\delta_{cr}-\delta_0)+P_{max2}(\cos\delta_{cr}-\cos\delta_0)$. Decelerating area $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max3}\sin\delta-P_m)d\delta=P_{max3}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$. Setting $A_1=A_2$, the $P_m\delta_{cr}$ terms cancel and collecting $\cos\delta_{cr}$ on one side gives the formula.
+
+- **Derivation of the last one.** Accelerating area $A_1=\int_{\delta_0}^{\delta_{cr}}(P_m-P_{max2}\sin\delta)d\delta=P_m(\delta_{cr}-\delta_0)+P_{max2}(\cos\delta_{cr}-\cos\delta_0)$.
+- Decelerating area $A_2=\int_{\delta_{cr}}^{\delta_{max}}(P_{max3}\sin\delta-P_m)d\delta=P_{max3}(\cos\delta_{cr}-\cos\delta_{max})-P_m(\delta_{max}-\delta_{cr})$.
+- Setting $A_1=A_2$, the $P_m\delta_{cr}$ terms cancel and collecting $\cos\delta_{cr}$ on one side gives the formula.
 
 **Numbers** ($P_m=2.5$, $P_{max1}=5$, $P_{max2}=2$, $P_{max3}=4$):
 
@@ -631,7 +674,9 @@ Symbols: $P$ active power transmitted (pu), $Q_r$ reactive power at the receivin
 4. Reactive power: $Q_r=\dfrac{1\times(1\times0.9798-1)}{0.1}=\dfrac{-0.0202}{0.1}=-0.202$ pu.
 5. In MVAr: $-0.202\times1000=-202$ MVAr.
 
-The negative sign means the infinite bus does not absorb reactive power: it **supplies** 202 MVAr into the line. By symmetry the generator end also supplies 202 MVAr, since $E=V$ makes the two ends identical. Check: the line itself absorbs $I^2X=(2^2+0.202^2)\times0.1=0.404$ pu, which is exactly the two supplies, $0.202+0.202$, added together.
+- The negative sign means the infinite bus does not absorb reactive power: it **supplies** 202 MVAr into the line.
+- By symmetry the generator end also supplies 202 MVAr, since $E=V$ makes the two ends identical.
+- Check: the line itself absorbs $I^2X=(2^2+0.202^2)\times0.1=0.404$ pu, which is exactly the two supplies, $0.202+0.202$, added together.
 :::
 
 ## Further numericals

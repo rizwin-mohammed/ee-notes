@@ -78,7 +78,9 @@ For $ay''+by'+cy=f(x)$ the general solution is $y=y_h+y_p$.
 | $e^{px}\cos qx$ | $e^{px}(A\cos qx+B\sin qx)$ |
 
 :::trap Exam trigger: resonance
-If the trial term already solves the homogeneous equation, multiply it by $x$ (by $x^2$ if it is a double root). For $y''+y=\cos x$ the answer is $y_p=\tfrac x2\sin x$: the amplitude grows without bound.
+
+- If the trial term already solves the homogeneous equation, multiply it by $x$ (by $x^2$ if it is a double root).
+- For $y''+y=\cos x$ the answer is $y_p=\tfrac x2\sin x$: the amplitude grows without bound.
 :::
 
 Operator shortcut: for $f=e^{px}$, $y_p=e^{px}/\Phi(p)$ where $\Phi(D)y=f$, valid if $\Phi(p)\ne0$.

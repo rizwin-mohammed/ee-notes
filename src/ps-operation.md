@@ -71,7 +71,12 @@ $IC$ is the extra rupees per hour needed to raise output by 1 MW: the **marginal
 :::
 
 :::why Why is equal incremental cost the best?
-Suppose unit 1 has $IC=40$ and unit 2 has $IC=30$ ₹/MWh. Move 1 MW from unit 1 to unit 2: the total output is unchanged, unit 1 saves ₹40/h and unit 2 spends ₹30/h more, so ₹10/h is saved. Repeating the shift, the dearer unit's $IC$ falls and the cheaper one's rises (costs are convex) until they are equal. After that, any move loses money. The multiplier $\lambda$ is also the **cost of the next MW** of demand.
+
+- Suppose unit 1 has $IC=40$ and unit 2 has $IC=30$ ₹/MWh.
+- Move 1 MW from unit 1 to unit 2: the total output is unchanged, unit 1 saves ₹40/h and unit 2 spends ₹30/h more, so ₹10/h is saved.
+- Repeating the shift, the dearer unit's $IC$ falls and the cheaper one's rises (costs are convex) until they are equal.
+- After that, any move loses money.
+- The multiplier $\lambda$ is also the **cost of the next MW** of demand.
 :::
 
 ### Graphical solution and an example
@@ -176,7 +181,11 @@ For several units with the same $\Delta f$, $\Delta P_i=-\Delta f/R_i$ (own base
 :::
 
 :::why Why can droop never restore 50 Hz by itself?
-The valve is held open only by a steady frequency error. If frequency returned to 50 Hz, the input $-\Delta f/R$ would be zero and the valve would close again. To bring the frequency back, another action is needed: the set point must move. That is secondary control (below).
+
+- The valve is held open only by a steady frequency error.
+- If frequency returned to 50 Hz, the input $-\Delta f/R$ would be zero and the valve would close again.
+- To bring the frequency back, another action is needed: the set point must move.
+- That is secondary control (below).
 :::
 
 :::answer
@@ -269,7 +278,8 @@ $$\Delta f(t)=-\frac{RK_p}{R+K_p}\Delta P_D\left(1-e^{-t/\tau}\right),\qquad\tau
 - With the governor: $\Delta f_{ss}=-\dfrac{K_p\,\Delta P_D}{1+K_p/R}$ and time constant $\tau=\dfrac{T_p}{1+K_p/R}$.
 - Without the governor ($R\to\infty$): $\Delta f_{ss}=-K_p\Delta P_D$, $\tau=T_p$.
 
-Symbols: $K_p$ power-system gain (Hz/pu), $T_p$ power-system time constant (s), $R$ droop (Hz/pu), $\Delta P_D$ load step (pu). The factor $1+K_p/R$ is the loop gain plus one: feedback divides both the error and the time constant by it.
+- Symbols: $K_p$ power-system gain (Hz/pu), $T_p$ power-system time constant (s), $R$ droop (Hz/pu), $\Delta P_D$ load step (pu).
+- The factor $1+K_p/R$ is the loop gain plus one: feedback divides both the error and the time constant by it.
 
 Data: $K_p=100$, $T_p=20$, $R=2.5$, $\Delta P_D=0.02$.
 
@@ -331,7 +341,10 @@ Data: $P_{rated}=1000$ MW, $R_{pu}=0.04$, $f_0=50$ Hz, $D=20$ MW/Hz, $\Delta P_{
 
 :::result Area control error and tie-line bias control
 $$ACE_i=\Delta P_{tie,i}+B_i\Delta f_i,\qquad B_i\approx\beta_i=D_i+\frac1{R_i}$$
-Each area integrates its own ACE: $\Delta P_{ref,i}=-K_i\int ACE_i\,dt$. In steady state both $ACE$ are zero, so $\Delta f=0$ and $\Delta P_{tie}=0$, and the area that suffered the load change picks it up itself. Flat-frequency control uses $\Delta f$ only; flat tie-line control uses $\Delta P_{tie}$ only; tie-line bias uses both.
+
+- Each area integrates its own ACE: $\Delta P_{ref,i}=-K_i\int ACE_i\,dt$.
+- In steady state both $ACE$ are zero, so $\Delta f=0$ and $\Delta P_{tie}=0$, and the area that suffered the load change picks it up itself.
+- Flat-frequency control uses $\Delta f$ only; flat tie-line control uses $\Delta P_{tie}$ only; tie-line bias uses both.
 :::
 
 ## Voltage and reactive power control
@@ -401,7 +414,9 @@ Four conditions must hold before the breaker closes: equal **voltage** (otherwis
 :::
 
 :::why Why close the breaker when the incoming machine is slightly fast?
-Slightly fast means the machine leads the bus; after closing it supplies a small positive power and acts as a generator. If it were slightly slow it would act as a motor, the reverse-power relay would trip, and the set would have to be re-synchronised.
+
+- Slightly fast means the machine leads the bus; after closing it supplies a small positive power and acts as a generator.
+- If it were slightly slow it would act as a motor, the reverse-power relay would trip, and the set would have to be re-synchronised.
 :::
 
 ## Key points
@@ -489,7 +504,10 @@ $$\text{RoCoF}=\frac{df}{dt}=\frac{f_0\,(\Delta P_m-\Delta P_L)}{2H}$$
 **B.** <span class="tag">GATE</span> Practice. $P_L=0.001P_1^2$, plant 1 at 100 MW. Penalty factor.
 
 :::answer
-**Reference equations** (coordination with losses). Minimum cost requires $\dfrac{dC_i}{dP_i}\,L_i=\lambda$, with the penalty factor
+
+**Reference equations** (coordination with losses):
+
+- Minimum cost requires $\dfrac{dC_i}{dP_i}\,L_i=\lambda$, with the penalty factor
 $$L_i=\frac{1}{1-\dfrac{\partial P_L}{\partial P_i}}$$
 **Why.** An extra MW at plant $i$ delivers only $1-\partial P_L/\partial P_i$ MW to the load (the rest is extra loss), so its effective cost is $IC_i/(1-\partial P_L/\partial P_i)$.
 
@@ -544,7 +562,11 @@ $$f=\frac{PN}{120}\ (\text{Hz, with }N\text{ in rpm}),\qquad f_{beat}=\lvert f-f
 <span class="tag">IES 2015</span> Generator 1 (no-load 51.5 Hz, slope 1 MW/Hz) and generator 2 (51 Hz, 0.8 MW/Hz; value as read from a scanned paper) share 2.5 MW. Find frequency and sharing, then raise set point 2 by 0.5 Hz.
 
 :::answer
-**Reference equations** (droop lines). Output $P_i=s_i\,(f_{0i}-f)$, where $s_i$ is the slope in MW/Hz and $f_{0i}$ the no-load frequency. Sharing: both machines run at the same frequency and the outputs add to the load.
+
+**Reference equations** (droop lines):
+
+- Output $P_i=s_i\,(f_{0i}-f)$, where $s_i$ is the slope in MW/Hz and $f_{0i}$ the no-load frequency.
+- Sharing: both machines run at the same frequency and the outputs add to the load.
 
 **Machine 1 and machine 2 on their own droop lines:**
 
@@ -592,7 +614,9 @@ $$f=\frac{PN}{120}\ (\text{Hz, with }N\text{ in rpm}),\qquad f_{beat}=\lvert f-f
 **Why equal incremental cost and not equal load?**
 
 :::answer
-**Reasoning.** Two units supply a fixed total. Unit 1 has incremental cost $IC_1$ and unit 2 has $IC_2$ (cost of the next MW).
+
+- **Reasoning.** Two units supply a fixed total.
+- Unit 1 has incremental cost $IC_1$ and unit 2 has $IC_2$ (cost of the next MW).
 
 1. Move $\delta P$ MW from the dearer unit (say unit 1, $IC_1>IC_2$) to the cheaper one. The cost falls by $IC_1\delta P$ and rises by $IC_2\delta P$: a net saving $(IC_1-IC_2)\delta P>0$.
 2. Savings continue until $IC_1=IC_2$. At that point no shift can help, which is the minimum.
@@ -622,7 +646,9 @@ $$\frac{\Delta P_m(s)}{\Delta G(s)}=\frac{1-T_ws}{1+\tfrac12T_ws}$$
 **Why do nodal prices differ?**
 
 :::answer
-**Reasoning with an example.** The nodal (locational marginal) price at a bus is the cost of supplying one more MW at that bus. It has three parts: energy, loss and congestion.
+
+- **Reasoning with an example.** The nodal (locational marginal) price at a bus is the cost of supplying one more MW at that bus.
+- It has three parts: energy, loss and congestion.
 
 1. Example: bus 1 has cheap generation (₹20/MWh), bus 2 has dear generation (₹40/MWh), connected by a line limited to 100 MW.
 2. If the load at bus 2 is below 100 MW, cheap power covers it and both buses cost ₹20.

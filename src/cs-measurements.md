@@ -77,7 +77,13 @@ A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in
 
 
 :::answer
-**Reference equations:** a voltmeter's resistance $R_V=S\times V_{range}$, where $S$ is the sensitivity in Ω/V; full-scale current $I_{fs}=\dfrac1S$. Meters in series carry the same current, so the string may carry at most the **smallest** full-scale current; the maximum total voltage is $I_{min}\sum R_V$.
+
+**Reference equations:**
+
+- A voltmeter's resistance $R_V=S\times V_{range}$, where $S$ is the sensitivity in Ω/V
+- Full-scale current $I_{fs}=\dfrac1S$.
+- Meters in series carry the same current, so the string may carry at most the **smallest** full-scale current
+- The maximum total voltage is $I_{min}\sum R_V$.
 
 Data: meter A: 100 V range, $S=10$ kΩ/V; meter B: 100 V range, $S=20$ kΩ/V.
 
@@ -179,7 +185,12 @@ Used for a **three-phase four-wire** system, or any unbalanced load where the ne
 | 3-phase, balanced, neutral available | 1, then × 3 |
 
 :::answer
-**Reference equations:** per-phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}$ (balanced star); a wattmeter in a phase reads $W=V_{ph}I\cos\phi$; total power is the sum of the readings, equal to $\sqrt3V_LI\cos\phi$ for a balanced load.
+
+**Reference equations:**
+
+- Per-phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}$ (balanced star)
+- A wattmeter in a phase reads $W=V_{ph}I\cos\phi$
+- Total power is the sum of the readings, equal to $\sqrt3V_LI\cos\phi$ for a balanced load.
 
 **Balanced.** Data: $V_L=400$ V, $I=10$ A, pf $0.8$.
 
@@ -364,7 +375,9 @@ Strain gauges, LVDT, thermocouples, RTDs, thermistors, Hall and piezoelectric se
 :::answer
 **Reference equations** (meter with full-scale current $I_m$ and resistance $R_m$):
 $$\text{Ammeter shunt: }R_{sh}=\frac{I_mR_m}{I-I_m},\qquad\text{Voltmeter multiplier: }R_s=\frac{V}{I_m}-R_m$$
-**Why.** The shunt carries the excess current $I-I_m$ at the same voltage $I_mR_m$ as the meter. The multiplier drops the excess voltage $V-I_mR_m$ at the current $I_m$.
+
+- **Why.** The shunt carries the excess current $I-I_m$ at the same voltage $I_mR_m$ as the meter.
+- The multiplier drops the excess voltage $V-I_mR_m$ at the current $I_m$.
 
 **Ammeter (10 A).**
 
@@ -419,7 +432,9 @@ $$\bar x=\frac{\sum x_i}n,\quad d_i=x_i-\bar x,\quad\text{AD}=\frac{\sum\lvert d
 :::answer
 **Reference equations** (moving-iron instrument, energy method):
 $$T_d=\frac12I^2\frac{dL}{d\theta},\qquad T_c=K\theta,\qquad\text{at rest }T_d=T_c$$
-**Why.** The magnetic energy is $\tfrac12LI^2$. A small rotation $d\theta$ at constant current gives a mechanical work $T_d\,d\theta=\tfrac12I^2dL$.
+
+- **Why.** The magnetic energy is $\tfrac12LI^2$.
+- A small rotation $d\theta$ at constant current gives a mechanical work $T_d\,d\theta=\tfrac12I^2dL$.
 
 1. $\dfrac{dL}{d\theta}=\left(3-\dfrac\theta2\right)\mu$H/rad $=(3-0.5\theta)\times10^{-6}$ H/rad.
 2. $T_d=\dfrac12\times5^2\times(3-0.5\theta)\times10^{-6}=\dfrac{25}2(3-0.5\theta)\times10^{-6}$.

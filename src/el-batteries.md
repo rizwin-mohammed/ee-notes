@@ -151,7 +151,12 @@ $$\eta_{Ah}=\frac{Ah_{out}}{Ah_{in}},\qquad\eta_{Wh}=\frac{V_{dis}\,Ah_{out}}{V_
 **5.** <span class="tag">IES</span> Practice. 24 cells (2 V, 0.02 Ω) are arranged to give maximum current into 0.12 Ω. Arrangement?
 
 :::answer
-**Reference equations** (series–parallel group with $n_s$ cells per string and $n_p$ strings): total emf $=n_sE$; total internal resistance $=\dfrac{n_sr}{n_p}$. For maximum current into a fixed load, the load takes the maximum power when $R=\dfrac{n_sr}{n_p}$ (internal resistance equal to the load resistance).
+
+**Reference equations** (series–parallel group with $n_s$ cells per string and $n_p$ strings):
+
+- Total emf $=n_sE$
+- Total internal resistance $=\dfrac{n_sr}{n_p}$.
+- For maximum current into a fixed load, the load takes the maximum power when $R=\dfrac{n_sr}{n_p}$ (internal resistance equal to the load resistance).
 
 1. $n_sn_p=24$ and $\dfrac{n_s\times0.02}{n_p}=0.12\Rightarrow\dfrac{n_s}{n_p}=6$.
 2. $n_s=6n_p$ and $6n_p^2=24\Rightarrow n_p=2$, $n_s=$ **12**.

@@ -104,7 +104,9 @@ A single-phase line has two such conductors in series: $L_{loop}=4\times10^{-7}\
 :::
 
 :::trap Read the question
-"Inductance **per conductor**" uses $2\times10^{-7}$. "**Loop** inductance" uses $4\times10^{-7}$. $r'$ is a fictitious hollow tube radius that has the same total flux as the solid wire.
+
+- "Inductance **per conductor**" uses $2\times10^{-7}$. "**Loop** inductance" uses $4\times10^{-7}$.
+- $r'$ is a fictitious hollow tube radius that has the same total flux as the solid wire.
 :::
 
 If the conductor is magnetic, $L_{int}=\mu_0\mu_r/8\pi$ and $r'=re^{-\mu_r/4}$. The external flux is unchanged.
@@ -150,7 +152,12 @@ $$D_m=\sqrt[mn]{\prod_{i=1}^{m}\prod_{j=1}^{n}D_{ij}},\qquad D_s=\sqrt[m^2]{\pro
 :::
 
 :::answer
-**Reference equations** (composite conductors): inductance per conductor-side $L_X=2\times10^{-7}\ln\dfrac{D_m}{D_s}$ H/m, where $D_m$ is the geometric mean distance (GMD) between the two sides, $D_m=\left(\prod d_{ij}\right)^{1/(mn)}$ over all $mn$ pairs, and $D_s$ is the geometric mean radius (GMR) of one side: $D_s=\left(\prod d_{ii'}\right)^{1/n^2}$ including each wire's own $r'=0.7788r$. Loop inductance $=2L_X$ (two sides, same size). Why $0.7788$: the internal flux linkage of a solid round wire is equivalent to that of a hollow wire of radius $e^{-1/4}r=0.7788r$.
+
+**Reference equations** (composite conductors):
+
+- Inductance per conductor-side $L_X=2\times10^{-7}\ln\dfrac{D_m}{D_s}$ H/m, where $D_m$ is the geometric mean distance (GMD) between the two sides, $D_m=\left(\prod d_{ij}\right)^{1/(mn)}$ over all $mn$ pairs, and $D_s$ is the geometric mean radius (GMR) of one side: $D_s=\left(\prod d_{ii'}\right)^{1/n^2}$ including each wire's own $r'=0.7788r$.
+- Loop inductance $=2L_X$ (two sides, same size).
+- **Why:** $0.7788$: the internal flux linkage of a solid round wire is equivalent to that of a hollow wire of radius $e^{-1/4}r=0.7788r$.
 
 Data: each side has 2 wires, $r=5$ mm, spacing $0.2$ m; sides $5$ m apart.
 
@@ -227,7 +234,9 @@ $$C_{an}=\frac{2\pi\varepsilon}{\ln\left(\dfrac dr\cdot\dfrac{2h}{\sqrt{4h^2+d^2
 for height $h$ with the return conductor $d$ away.
 
 :::trap Useful check
-$LC=\mu_0\varepsilon_0$ if internal flux is ignored, so wave speed $1/\sqrt{LC}\approx3\times10^8$ m/s on an overhead line. Anything that lowers $L$ raises $C$.
+
+- $LC=\mu_0\varepsilon_0$ if internal flux is ignored, so wave speed $1/\sqrt{LC}\approx3\times10^8$ m/s on an overhead line.
+- Anything that lowers $L$ raises $C$.
 :::
 
 ## What changes L and C
@@ -564,7 +573,10 @@ Some books write $\alpha=\theta_A$ and $\beta=\theta_B$.
 :::
 
 :::why Where does the angle $\theta_B-\delta$ come from?
-The current driven by $V_s$ passes through $B$, so it has angle $\delta-\theta_B$: the voltage angle $\delta$, pulled back by the impedance angle $\theta_B$. Power angle is voltage angle minus current angle: $0-(\delta-\theta_B)=\theta_B-\delta$. The conjugate in $VI^*$ does exactly this subtraction.
+
+- The current driven by $V_s$ passes through $B$, so it has angle $\delta-\theta_B$: the voltage angle $\delta$, pulled back by the impedance angle $\theta_B$.
+- Power angle is voltage angle minus current angle: $0-(\delta-\theta_B)=\theta_B-\delta$.
+- The conjugate in $VI^*$ does exactly this subtraction.
 :::
 
 :::result Receiving end
@@ -606,7 +618,12 @@ Short line, $Z\angle\theta$: put $\lvert A\rvert=1$, $\theta_A=0$, $B=Z$, $\thet
 {{fig:circlebuild|Receiving-end circle drawn to scale for the example. Each value of δ is one point on it.}}
 
 :::answer
-**Reference equations** (receiving-end power circle): $P_r+jQ_r=\dfrac{|V_s||V_r|}{|B|}\angle(\theta_B-\delta)-\dfrac{|A||V_r|^2}{|B|}\angle(\theta_B-\theta_A)$. The circle centre is the second term's negative, i.e. $(P_0,Q_0)=\left(-\dfrac{|A|V_r^2}{|B|}\cos(\theta_B-\theta_A),\ -\dfrac{|A|V_r^2}{|B|}\sin(\theta_B-\theta_A)\right)$ and the radius is $\dfrac{|V_s||V_r|}{|B|}$. Symbols: $A,B$ are the ABCD constants of the line, $\delta$ the angle between $V_s$ and $V_r$, powers in MVA for voltages in kV and $B$ in Ω.
+
+**Reference equations** (receiving-end power circle):
+
+- $P_r+jQ_r=\dfrac{|V_s||V_r|}{|B|}\angle(\theta_B-\delta)-\dfrac{|A||V_r|^2}{|B|}\angle(\theta_B-\theta_A)$.
+- The circle centre is the second term's negative, i.e. $(P_0,Q_0)=\left(-\dfrac{|A|V_r^2}{|B|}\cos(\theta_B-\theta_A),\ -\dfrac{|A|V_r^2}{|B|}\sin(\theta_B-\theta_A)\right)$ and the radius is $\dfrac{|V_s||V_r|}{|B|}$.
+- Symbols: $A,B$ are the ABCD constants of the line, $\delta$ the angle between $V_s$ and $V_r$, powers in MVA for voltages in kV and $B$ in Ω.
 
 Data: $A=0.95\angle0.8^\circ$, $B=100\angle75^\circ$ Ω, $V_s=V_r=220$ kV.
 
@@ -743,7 +760,14 @@ $$Z_c'=Z_c\sqrt{\frac{1-k_{se}}{1-k_{sh}}},\qquad\beta'l=\beta l\sqrt{(1-k_{se})
 | shunt capacitor | falls | rises | rises |
 
 :::answer
-**Reference equations** (compensation by a fraction $k$): series capacitor cancels a fraction $k$ of $X$: $Z_c'=Z_c\sqrt{1-k}$, $\beta'l=\beta l\sqrt{1-k}$. Shunt reactor compensating a fraction $k$ of $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1-k}}$, $\beta'l=\beta l\sqrt{1-k}$. Shunt capacitor adding $k$ to $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1+k}}$, $\beta'l=\beta l\sqrt{1+k}$. Why: $Z_c=\sqrt{z/y}$ and $\beta=\sqrt{zy}$ (per unit length, lossless), so scaling $z$ or $y$ scales them as shown. $\text{SIL}=\dfrac{V^2}{Z_c}$, so SIL $\propto\dfrac1{Z_c'}$.
+
+**Reference equations** (compensation by a fraction $k$):
+
+- Series capacitor cancels a fraction $k$ of $X$: $Z_c'=Z_c\sqrt{1-k}$, $\beta'l=\beta l\sqrt{1-k}$.
+- Shunt reactor compensating a fraction $k$ of $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1-k}}$, $\beta'l=\beta l\sqrt{1-k}$.
+- Shunt capacitor adding $k$ to $Y$: $Z_c'=\dfrac{Z_c}{\sqrt{1+k}}$, $\beta'l=\beta l\sqrt{1+k}$.
+- **Why:** $Z_c=\sqrt{z/y}$ and $\beta=\sqrt{zy}$ (per unit length, lossless), so scaling $z$ or $y$ scales them as shown.
+- $\text{SIL}=\dfrac{V^2}{Z_c}$, so SIL $\propto\dfrac1{Z_c'}$.
 
 Data: $k=0.5$ in each case.
 
@@ -795,7 +819,11 @@ The compensator holds the midpoint at the same voltage $V$ as both ends.
 3. Capacitor: $Q_C=Q_{load}-Q_r$
 
 :::answer
-**Reference equations** (lossless line, $A=\cos\beta l\approx1$, $B=jX$): $P_r=\dfrac{V_sV_r}{X}\sin\delta$ and $Q_r=\dfrac{V_sV_r\cos\delta-V_r^2}{X}$ (reactive power delivered **by the line** at the receiving end). The compensator at the receiving end must supply the difference between the load's $Q$ and what the line delivers: $Q_C=Q_{load}-Q_r$.
+
+**Reference equations** (lossless line, $A=\cos\beta l\approx1$, $B=jX$):
+
+- $P_r=\dfrac{V_sV_r}{X}\sin\delta$ and $Q_r=\dfrac{V_sV_r\cos\delta-V_r^2}{X}$ (reactive power delivered **by the line** at the receiving end).
+- The compensator at the receiving end must supply the difference between the load's $Q$ and what the line delivers: $Q_C=Q_{load}-Q_r$.
 
 Data: $V_s=V_r=1$ pu, $X=0.5$ pu, load $1$ pu at $0.8$ lagging.
 
@@ -830,7 +858,10 @@ $$X=\frac{Z_c\sin\beta l}{1-\cos\beta l}=\frac{Z_c}{\tan(\beta l/2)},\qquad Q_{r
 :::
 
 :::trap $Z_c/\tan$, not $Z_c\tan$
-Check with a very short line: there is almost no charging current, so the reactor should be very weak, that is $X$ very large. $Z_c/\tan(\beta l/2)\to\infty$ is right; $Z_c\tan(\beta l/2)\to0$ would be a short circuit. Example: 300 km, $\beta l=18^\circ$, $Z_c=400$ Ω gives $X=400/\tan9^\circ=2526$ Ω.
+
+- Check with a very short line: there is almost no charging current, so the reactor should be very weak, that is $X$ very large.
+- $Z_c/\tan(\beta l/2)\to\infty$ is right; $Z_c\tan(\beta l/2)\to0$ would be a short circuit.
+- Example: 300 km, $\beta l=18^\circ$, $Z_c=400$ Ω gives $X=400/\tan9^\circ=2526$ Ω.
 :::
 
 ## Travelling waves
@@ -892,7 +923,10 @@ For the two junction cases, the voltage passed into $Z_2$ is $\dfrac{2VZ_2}{Z_1+
 :::
 
 :::result Thevenin form for a surge
-Replace the incoming line by a source of **twice the incident voltage in series with its surge impedance**: $V_{th}=2V$, $Z_{th}=Z_1$. Then the voltage at any junction or termination is the ordinary voltage-divider answer, e.g. $V''=2V\dfrac{Z_L}{Z_1+Z_L}$. For a capacitor or inductor in the load, the same source and a first-order circuit give the exponential forms above.
+
+- Replace the incoming line by a source of **twice the incident voltage in series with its surge impedance**: $V_{th}=2V$, $Z_{th}=Z_1$.
+- Then the voltage at any junction or termination is the ordinary voltage-divider answer, e.g. $V''=2V\dfrac{Z_L}{Z_1+Z_L}$.
+- For a capacitor or inductor in the load, the same source and a first-order circuit give the exponential forms above.
 :::
 
 **Overhead line meeting a cable.** $Z_1=400\ \Omega$ (overhead), $Z_2=40\ \Omega$ (cable): $\tau_v=\dfrac{2\times40}{440}=0.18$, $\Gamma_v=\dfrac{40-400}{440}=-0.82$. The voltage entering the cable is only 18 % of the incident value and the wave is less steep, which is why a short cable length in front of a transformer protects it. Going from the cable to the overhead line ($\tau_v=2\times400/440=1.82$) does the opposite.
@@ -992,7 +1026,9 @@ Only the first term changes with $\delta$. It is largest when $\cos(\theta_B-\de
 :::answer
 **Reference equations:**
 $$Z_c=\sqrt{\frac LC},\qquad\text{SIL}=\frac{V_L^2}{Z_c}$$
-$L$ and $C$ per unit length, $V_L$ line voltage. SIL is the load at which the reactive power produced by $C$ equals that absorbed by $L$ along the line, so voltage is flat.
+
+- $L$ and $C$ per unit length, $V_L$ line voltage.
+- SIL is the load at which the reactive power produced by $C$ equals that absorbed by $L$ along the line, so voltage is flat.
 
 1. $Z_c=\sqrt{\dfrac{1\times10^{-3}}{11.1\times10^{-9}}}=\sqrt{9.009\times10^4}=$ **300 Ω**.
 2. SIL $=\dfrac{(400\times10^3)^2}{300}=533\times10^6$ W $=$ **533 MW**.
@@ -1003,7 +1039,9 @@ $L$ and $C$ per unit length, $V_L$ line voltage. SIL is the load at which the re
 :::answer
 **Reference equations** (lossless line, no load so $I_r=0$):
 $$V_s=V_r\cos\beta l,\qquad\beta=\frac{\omega}{v}$$
-**Why.** The lossless line equations are $V_s=V_r\cos\beta l+jZ_cI_r\sin\beta l$. With $I_r=0$, only the first term remains, so $V_r=V_s/\cos\beta l$, a rise (the Ferranti effect).
+
+- **Why.** The lossless line equations are $V_s=V_r\cos\beta l+jZ_cI_r\sin\beta l$.
+- With $I_r=0$, only the first term remains, so $V_r=V_s/\cos\beta l$, a rise (the Ferranti effect).
 
 1. $\beta=\dfrac{2\pi\times50}{3\times10^5}=1.0472\times10^{-3}$ rad/km.
 2. $\beta l=1.0472\times10^{-3}\times300=0.3142$ rad $=18^\circ$.
@@ -1016,7 +1054,10 @@ $$V_s=V_r\cos\beta l,\qquad\beta=\frac{\omega}{v}$$
 :::answer
 **Reference equation** (a surge going from impedance $Z_1$ into $Z_2$):
 $$\tau_v=\frac{V_t}{V_i}=\frac{2Z_2}{Z_1+Z_2},\qquad\rho_v=\frac{Z_2-Z_1}{Z_2+Z_1}=\tau_v-1$$
-**Why.** At the junction the voltage and current must be continuous. With incident $V_i$, reflected $V_r$, transmitted $V_t$: $V_i+V_r=V_t$ and $(V_i-V_r)/Z_1=V_t/Z_2$. Eliminating $V_r$ gives $\tau_v$.
+
+- **Why.** At the junction the voltage and current must be continuous.
+- With incident $V_i$, reflected $V_r$, transmitted $V_t$: $V_i+V_r=V_t$ and $(V_i-V_r)/Z_1=V_t/Z_2$.
+- Eliminating $V_r$ gives $\tau_v$.
 
 1. $Z_1=400$ Ω, $Z_2=50$ Ω.
 2. $\tau_v=\dfrac{2\times50}{400+50}=0.222$.
@@ -1066,7 +1107,9 @@ The SVC supplies the reactive power of both halves: $Q_c=2Q_{half}=\dfrac{4V^2}{
 :::answer
 **Reference equations** (lossless short line, $Z=jX$):
 $$P_s=\frac{V_sV_r}{X}\sin\delta,\qquad Q_s=\frac{V_s^2-V_sV_r\cos\delta}{X}$$
-**Derivation.** $I=\dfrac{V_s\angle\delta-V_r}{jX}$, so $I^*=\dfrac{V_s\angle-\delta-V_r}{-jX}=\dfrac{j\,(V_s\angle-\delta-V_r)}{X}$. Then $S_s=(V_s\angle\delta)\,I^*=\dfrac{j\,(V_s^2-V_sV_r\angle\delta)}{X}=\dfrac{V_sV_r\sin\delta}{X}+j\,\dfrac{V_s^2-V_sV_r\cos\delta}{X}$.
+
+- **Derivation.** $I=\dfrac{V_s\angle\delta-V_r}{jX}$, so $I^*=\dfrac{V_s\angle-\delta-V_r}{-jX}=\dfrac{j\,(V_s\angle-\delta-V_r)}{X}$.
+- Then $S_s=(V_s\angle\delta)\,I^*=\dfrac{j\,(V_s^2-V_sV_r\angle\delta)}{X}=\dfrac{V_sV_r\sin\delta}{X}+j\,\dfrac{V_s^2-V_sV_r\cos\delta}{X}$.
 
 1. $P_s=\dfrac{1\times1\times\sin30^\circ}{0.5}=\dfrac{0.5}{0.5}=$ **1 pu**.
 2. $Q_s=\dfrac{1-\cos30^\circ}{0.5}=\dfrac{0.134}{0.5}=$ **+0.268 pu** (positive: reactive power flows out of the sending end, to be absorbed by the line reactance).
@@ -1105,7 +1148,11 @@ Note: some printed solutions show $10^{-19}$ F/km in the last line; that is a ty
 <span class="tag">ISRO 2014 · Q44</span> What is the tendency of current to flow more near the surface than the core called?
 
 :::answer
-**Definition.** At high frequency (or in a large conductor) the alternating flux inside the conductor induces eddy emfs that oppose current at the centre and assist it near the surface. So the current density falls with depth $x$ roughly as $e^{-x/\delta_s}$, with skin depth $\delta_s=\sqrt{\dfrac{2}{\omega\mu\sigma}}$. This is the **skin effect**. It raises the ac resistance above the dc value.
+
+- **Definition.** At high frequency (or in a large conductor) the alternating flux inside the conductor induces eddy emfs that oppose current at the centre and assist it near the surface.
+- So the current density falls with depth $x$ roughly as $e^{-x/\delta_s}$, with skin depth $\delta_s=\sqrt{\dfrac{2}{\omega\mu\sigma}}$.
+- This is the **skin effect**.
+- It raises the ac resistance above the dc value.
 :::
 
 <span class="tag">ISRO 2014 · Q58</span> The Ferranti effect appears on a long line when it is: lightly loaded, at full load unity pf, at full load 0.8 lag, or overloaded?
@@ -1184,7 +1231,9 @@ $$V_s=V_r+I(R+jX),\quad\text{Regulation}=\frac{\lvert V_s\rvert-\lvert V_r\rvert
 :::answer
 **Reference equations** (lossless line, no load, a shunt reactor $X_L$ at the receiving end, so $I_r=V_r/(jX_L)$):
 $$V_s=V_r\cos\beta l+jZ_c\sin\beta l\cdot I_r=V_r\Big(\cos\beta l+\frac{Z_c\sin\beta l}{X_L}\Big)$$
-For $V_r=V_s$: $X_L=\dfrac{Z_c\sin\beta l}{1-\cos\beta l}=Z_c\cot\dfrac{\beta l}2$. The reactor rating is $Q=\dfrac{V^2}{X_L}$.
+
+- For $V_r=V_s$: $X_L=\dfrac{Z_c\sin\beta l}{1-\cos\beta l}=Z_c\cot\dfrac{\beta l}2$.
+- The reactor rating is $Q=\dfrac{V^2}{X_L}$.
 
 1. $\beta l=0.002\times300=0.6$ rad.
 2. $X_L=400\cot(0.3)=\dfrac{400}{\tan0.3}=\dfrac{400}{0.3093}=1293$ Ω.

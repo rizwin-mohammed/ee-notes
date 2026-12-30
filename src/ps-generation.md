@@ -117,7 +117,12 @@ Head ranges overlap and differ between books. Specific speed: $N_s=N\sqrt P/H^{5
 :::
 
 :::answer
-**Reference equations:** annual energy $E=P_{max}\times LF\times8760$ (kWh), where $P_{max}$ is the maximum demand (kW) and $LF$ the load factor (average/maximum). Heat required $=\dfrac{E\times860}{\eta}$ kcal, because $1$ kWh $=860$ kcal and $\eta$ is the overall efficiency. Coal $=\dfrac{\text{heat}}{\text{calorific value}}$.
+
+**Reference equations:**
+
+- Annual energy $E=P_{max}\times LF\times8760$ (kWh), where $P_{max}$ is the maximum demand (kW) and $LF$ the load factor (average/maximum).
+- Heat required $=\dfrac{E\times860}{\eta}$ kcal, because $1$ kWh $=860$ kcal and $\eta$ is the overall efficiency.
+- Coal $=\dfrac{\text{heat}}{\text{calorific value}}$.
 
 Data: $P_{max}=100$ MW, $LF=0.5$, $\eta=0.30$, CV $=5000$ kcal/kg.
 
@@ -225,7 +230,9 @@ $$\text{Annual cost}=\underbrace{a}_{\text{fixed}}+\underbrace{b\cdot\text{kW}}_
 :::answer
 **Reference equation** (hydro power):
 $$P=\rho g\,Q\,H\,\eta\quad(\text{W})$$
-$\rho=1000$ kg/m³ water density, $g=9.81$ m/s², $Q$ flow (m³/s), $H$ net head (m), $\eta$ overall efficiency. **Why:** water of mass flow $\rho Q$ falling through $H$ loses potential energy at the rate $\rho QgH$; only the fraction $\eta$ becomes electrical power.
+
+- $\rho=1000$ kg/m³ water density, $g=9.81$ m/s², $Q$ flow (m³/s), $H$ net head (m), $\eta$ overall efficiency.
+- **Why:** water of mass flow $\rho Q$ falling through $H$ loses potential energy at the rate $\rho QgH$; only the fraction $\eta$ becomes electrical power.
 
 1. $P=1000\times9.81\times50\times100\times0.85$.
 2. $=4.17\times10^7$ W $=$ **41.7 MW**.
@@ -285,7 +292,9 @@ $$\text{LF}=\frac{\text{average demand}}{\text{maximum demand}},\qquad\text{CF}=
 :::answer
 **Reference equations** (wind power):
 $$P=\tfrac12\rho Av^3C_p,\qquad A=\frac{\pi D^2}4$$
-**Why.** Kinetic energy of the air mass $m=\rho Av\,t$ passing in time $t$ is $\tfrac12mv^2$; per second that is $\tfrac12\rho Av^3$. The rotor can extract only the fraction $C_p$ (the Betz limit is $16/27=0.593$).
+
+- **Why.** Kinetic energy of the air mass $m=\rho Av\,t$ passing in time $t$ is $\tfrac12mv^2$; per second that is $\tfrac12\rho Av^3$.
+- The rotor can extract only the fraction $C_p$ (the Betz limit is $16/27=0.593$).
 
 1. $A=\dfrac{\pi\times40^2}{4}=1256.6$ m².
 2. $v^3=10^3=1000$.
@@ -310,7 +319,9 @@ It is the speed of a geometrically similar turbine that gives 1 kW at 1 m head, 
 **Why can a thermal plant not reach 100% efficiency even with no friction?**
 
 :::answer
-**Reasoning with the equation.** The second law says a heat engine taking heat $Q_h$ at $T_h$ must reject some heat $Q_c$ at $T_c$ to a cold sink. The best possible (Carnot) efficiency is
+
+- **Reasoning with the equation.** The second law says a heat engine taking heat $Q_h$ at $T_h$ must reject some heat $Q_c$ at $T_c$ to a cold sink.
+- The best possible (Carnot) efficiency is
 $$\eta_{max}=1-\frac{T_c}{T_h}$$
 1. Example: steam at 540 °C ($T_h=813$ K) and condenser at 35 °C ($T_c=308$ K): $\eta_{max}=1-\dfrac{308}{813}=62\%$.
 2. $\eta=100\%$ would need $T_c=0$ K or $T_h=\infty$, both impossible. Real plants reach about 40 % because of this limit plus friction, boiler and other losses.
@@ -350,7 +361,10 @@ $$\eta_{max}=1-\frac{T_c}{T_h}$$
 **Why does combined cycle raise efficiency?**
 
 :::answer
-**Reasoning with the equation.** A gas turbine (Brayton cycle, efficiency $\eta_g$) exhausts gas at 500 to 600 °C, much heat that would be wasted. A heat-recovery boiler uses it to raise steam for a steam turbine (Rankine, $\eta_s$ on the recovered heat). The overall efficiency is
+
+- **Reasoning with the equation.** A gas turbine (Brayton cycle, efficiency $\eta_g$) exhausts gas at 500 to 600 °C, much heat that would be wasted.
+- A heat-recovery boiler uses it to raise steam for a steam turbine (Rankine, $\eta_s$ on the recovered heat).
+- The overall efficiency is
 $$\eta_{cc}=\eta_g+(1-\eta_g)\,\eta_s$$
 1. Example: $\eta_g=0.38$, $\eta_s=0.30$: $\eta_{cc}=0.38+0.62\times0.30=0.57$.
 2. Both cycles run across a wide temperature range (high $T_h$ of the gas turbine, low $T_c$ of the steam condenser), so the combined plant approaches the Carnot limit more closely than either one alone. Real plants reach 55 to 60 %.

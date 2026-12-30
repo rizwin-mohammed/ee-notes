@@ -23,7 +23,12 @@ A controlled rectifier turns AC into variable DC by firing thyristors late by a 
 :::
 
 :::answer
-**Reference equations:** form factor $FF=\dfrac{V_{rms}}{V_{dc}}$; ripple factor $RF=\sqrt{FF^2-1}$ (the ratio of the rms of the AC component to the dc value). Why: $V_{rms}^2=V_{dc}^2+V_{ac,rms}^2$, so $\dfrac{V_{ac,rms}}{V_{dc}}=\sqrt{FF^2-1}$.
+
+**Reference equations:**
+
+- Form factor $FF=\dfrac{V_{rms}}{V_{dc}}$
+- Ripple factor $RF=\sqrt{FF^2-1}$ (the ratio of the rms of the AC component to the dc value).
+- **Why:** $V_{rms}^2=V_{dc}^2+V_{ac,rms}^2$, so $\dfrac{V_{ac,rms}}{V_{dc}}=\sqrt{FF^2-1}$.
 
 **Half-wave ($\alpha=0$).** $V_{dc}=\dfrac{V_m}{\pi}$, $V_{rms}=\dfrac{V_m}{2}$.
 
@@ -73,7 +78,12 @@ A controlled rectifier turns AC into variable DC by firing thyristors late by a 
 :::
 
 :::answer
-**Reference equations** (steps 1–7 above): extinction angle $\beta$ from $\sin(\beta-\phi)=\sin(\alpha-\phi)\,e^{-(\beta-\alpha)/\tan\phi}$; $V_{dc}=\dfrac{V_m}{2\pi}(\cos\alpha-\cos\beta)$ for a half-wave controlled rectifier with R–L load. Symbols: $\alpha$ firing angle, $\beta$ extinction angle, $\phi=\tan^{-1}(\omega L/R)$ load angle, $V_m=\sqrt2V$.
+
+**Reference equations** (steps 1–7 above):
+
+- Extinction angle $\beta$ from $\sin(\beta-\phi)=\sin(\alpha-\phi)\,e^{-(\beta-\alpha)/\tan\phi}$
+- $V_{dc}=\dfrac{V_m}{2\pi}(\cos\alpha-\cos\beta)$ for a half-wave controlled rectifier with R–L load.
+- Symbols: $\alpha$ firing angle, $\beta$ extinction angle, $\phi=\tan^{-1}(\omega L/R)$ load angle, $V_m=\sqrt2V$.
 
 Data: $V=230$ V ($V_m=325.3$ V), $\phi=60^\circ$ (so $\tan\phi=1.732$), $\alpha=30^\circ$.
 
@@ -85,7 +95,11 @@ Data: $V=230$ V ($V_m=325.3$ V), $\phi=60^\circ$ (so $\tan\phi=1.732$), $\alpha=
 :::
 
 :::why Why add a freewheeling diode?
-The negative part of $v_o$ between $\pi$ and $\beta$ wastes output. A diode across the load turns on as soon as $v_o$ tries to go negative, clamping it to zero (panel c). The load current then circulates through the diode and the inductor, so the SCR turns off at $\pi$, and $V_{dc}=\dfrac{V_m}{2\pi}(1+\cos\alpha)$, the same as for the R load. The current ripple is smaller, and the supply current is only a short pulse.
+
+- The negative part of $v_o$ between $\pi$ and $\beta$ wastes output.
+- A diode across the load turns on as soon as $v_o$ tries to go negative, clamping it to zero (panel c).
+- The load current then circulates through the diode and the inductor, so the SCR turns off at $\pi$, and $V_{dc}=\dfrac{V_m}{2\pi}(1+\cos\alpha)$, the same as for the R load.
+- The current ripple is smaller, and the supply current is only a short pulse.
 :::
 
 **R–L–E load (battery or back-emf $E$).** The SCR can only conduct when $V_m\sin\omega t>E$, so the earliest firing is $\alpha_{min}=\sin^{-1}(E/V_m)$ and conduction stops when $\sin\omega t=E/V_m$ again. While the SCR is off, the output is $E$, not zero.
@@ -146,7 +160,12 @@ Two SCRs (for example 1 and 2) and two diodes (3 and 4), or a freewheeling diode
 | Asymmetrical semi | both SCRs in the upper (or lower) arm; freewheeling through the two diodes (or an extra diode) | same | one |
 
 :::answer
-**Reference equations:** semi-converter $V_{dc}=\dfrac{V_m}{\pi}(1+\cos\alpha)$; full converter (large $L$) $V_{dc}=\dfrac{2V_m}\pi\cos\alpha$. Why: in the semi-converter the freewheeling path clamps the output at zero between $\pi$ and $\pi+\alpha$, so the output never goes negative.
+
+**Reference equations:**
+
+- Semi-converter $V_{dc}=\dfrac{V_m}{\pi}(1+\cos\alpha)$
+- Full converter (large $L$) $V_{dc}=\dfrac{2V_m}\pi\cos\alpha$.
+- **Why:** in the semi-converter the freewheeling path clamps the output at zero between $\pi$ and $\pi+\alpha$, so the output never goes negative.
 
 Data: $V_m=325.3$ V, $\alpha=60^\circ$.
 
@@ -188,7 +207,11 @@ Its output ripple frequency is $3f$ and it never inverts (one quadrant).
 | 3-φ semi-converter | 3 | $3f$ | $\frac{3\sqrt3V_m}{2\pi}(1+\cos\alpha)$ |
 
 :::answer
-**Reference equations** (3-φ full converter, continuous current): $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha$, with $V_{ml}=\sqrt2V_L$ the peak line-to-line voltage. Why: each thyristor conducts $120^\circ$ and the output is the line voltage, whose peak $V_{ml}$ gives a mean $\dfrac{3V_{ml}}{\pi}\cos\alpha$ over a $60^\circ$ pulse.
+
+**Reference equations** (3-φ full converter, continuous current):
+
+- $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha$, with $V_{ml}=\sqrt2V_L$ the peak line-to-line voltage.
+- **Why:** each thyristor conducts $120^\circ$ and the output is the line voltage, whose peak $V_{ml}$ gives a mean $\dfrac{3V_{ml}}{\pi}\cos\alpha$ over a $60^\circ$ pulse.
 
 Data: $V_L=415$ V.
 
@@ -230,11 +253,20 @@ The supply has an inductance $L_s$ (transformer leakage plus line). The current 
 :::
 
 :::result Concept: source inductance acts like a resistance
-$\dfrac{2\omega L_s}{\pi}=\dfrac{2X_s}\pi$ appears as an equivalent resistance in series with the converter, but it dissipates no power. The output falls with load current, which is why the regulation of a converter depends on the source reactance. For the 3-φ full converter: $V_{dc}=\dfrac{3V_{ml}}\pi\cos\alpha-\dfrac{3\omega L_s}\pi I_o$ and $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\omega L_sI_o}{\sqrt2V_L}$.
+
+- $\dfrac{2\omega L_s}{\pi}=\dfrac{2X_s}\pi$ appears as an equivalent resistance in series with the converter, but it dissipates no power.
+- The output falls with load current, which is why the regulation of a converter depends on the source reactance.
+- For the 3-φ full converter: $V_{dc}=\dfrac{3V_{ml}}\pi\cos\alpha-\dfrac{3\omega L_s}\pi I_o$ and $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2\omega L_sI_o}{\sqrt2V_L}$.
 :::
 
 :::answer
-**Reference equations** (commutation overlap; source reactance $X_s=2\pi fL_s$, load current $I_o$ constant). 1-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_m}$ and $V_{dc}=\dfrac{2V_m}\pi\cos\alpha-\dfrac{2X_sI_o}{\pi}$. 3-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_{ml}}$ and $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha-\dfrac{3X_sI_o}{\pi}$. Why: during overlap two devices conduct and the source reactance absorbs voltage; the lost volt-seconds per period give the subtracted term (the **regulation** of the converter, a drop equivalent to a resistance $\dfrac{2X_s}\pi$ or $\dfrac{3X_s}\pi$).
+
+**Reference equations** (commutation overlap; source reactance $X_s=2\pi fL_s$, load current $I_o$ constant):
+
+- 1-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_m}$ and $V_{dc}=\dfrac{2V_m}\pi\cos\alpha-\dfrac{2X_sI_o}{\pi}$.
+- 3-φ full converter: $\cos\alpha-\cos(\alpha+\mu)=\dfrac{2X_sI_o}{V_{ml}}$ and $V_{dc}=\dfrac{3V_{ml}}{\pi}\cos\alpha-\dfrac{3X_sI_o}{\pi}$.
+- **Why:** during overlap two devices conduct and the source reactance absorbs voltage
+- The lost volt-seconds per period give the subtracted term (the **regulation** of the converter, a drop equivalent to a resistance $\dfrac{2X_s}\pi$ or $\dfrac{3X_s}\pi$).
 
 **1-φ.** Data: $230$ V ($V_m=325.3$ V), $L_s=2$ mH, $I_o=20$ A, $\alpha=30^\circ$.
 
@@ -414,7 +446,9 @@ The current is largest where $\dfrac{di}{d\theta}=0$, i.e. where $v_s=E$.
 :::answer
 **Reference equations** (single-phase full converter, highly inductive load so the current is constant at $I_d$):
 $$V_{dc}=\frac{2V_m}{\pi}\cos\alpha,\qquad P=V_{dc}I_d,\qquad\text{pf}=\frac{P}{V_{rms}I_{s,rms}}=\frac{2\sqrt2}{\pi}\cos\alpha$$
-**Why.** The output voltage is $V_m\sin\theta$ over $[\alpha,\pi+\alpha]$, so its average is $\dfrac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\dfrac{2V_m}{\pi}\cos\alpha$. The source current is a square wave of amplitude $I_d$ (rms $=I_d$), whose fundamental rms is $\dfrac{2\sqrt2}\pi I_d$ and lags the voltage by $\alpha$.
+
+- **Why.** The output voltage is $V_m\sin\theta$ over $[\alpha,\pi+\alpha]$, so its average is $\dfrac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\dfrac{2V_m}{\pi}\cos\alpha$.
+- The source current is a square wave of amplitude $I_d$ (rms $=I_d$), whose fundamental rms is $\dfrac{2\sqrt2}\pi I_d$ and lags the voltage by $\alpha$.
 
 1. $V_m=230\sqrt2=325.3$ V.
 2. $V_{dc}=\dfrac{2\times325.3\times\cos60^\circ}{\pi}=\dfrac{2\times325.3\times0.5}{\pi}=$ **103.5 V**.

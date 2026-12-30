@@ -209,7 +209,8 @@ $$R=\frac{\rho\,l}{A}$$
 |---|---|---|---|---|---|---|
 | Limit (°C) | 90 | 105 | 120 | 130 | 155 | 180 |
 
-**Why it matters.** Insulation life roughly halves for every 8 to 10 °C above the limit (the Montsinger rule). Typical materials: Y cotton, silk and paper (unimpregnated); A impregnated paper; B mica, glass fibre with resin; F, H silicone resins, glass and mica.
+- **Why it matters.** Insulation life roughly halves for every 8 to 10 °C above the limit (the Montsinger rule).
+- Typical materials: Y cotton, silk and paper (unimpregnated); A impregnated paper; B mica, glass fibre with resin; F, H silicone resins, glass and mica.
 :::
 
 **G.** <span class="tag">IES</span> Practice. $\varepsilon_r=5$. Polarisation at $E=10^6$ V/m.

@@ -109,7 +109,10 @@ A **PT** is an ordinary transformer with a small burden. At 132 kV and above a *
 
 :::result Universal torque equation
 $$T=K_1I^2+K_2V^2+K_3VI\cos(\theta-\tau)+K_4$$
-Operation occurs when $T>0$. Each relay type uses only some of the terms. Signs of $K_2$ and $K_4$ are made negative where they should oppose operation.
+
+- Operation occurs when $T>0$.
+- Each relay type uses only some of the terms.
+- Signs of $K_2$ and $K_4$ are made negative where they should oppose operation.
 :::
 
 :::derive Characteristics of each relay
@@ -174,7 +177,11 @@ Very inverse $13.5/(\text{PSM}-1)$; extremely inverse $80/(\text{PSM}^2-1)$.
 The relay **farthest** from the source is set fastest. Ring mains and parallel feeders also need **directional** overcurrent relays.
 
 :::answer
-**Reference equations** (IEC standard inverse relay): $t=\text{TMS}\times\dfrac{0.14}{\text{PSM}^{0.02}-1}$ s, where TMS is the time multiplier setting and $\text{PSM}=\dfrac{I_{fault}/K_n}{I_{pickup}}$ the plug setting multiplier. Grading: the upstream relay must be slower than the downstream relay by the discrimination margin.
+
+**Reference equations** (IEC standard inverse relay):
+
+- $t=\text{TMS}\times\dfrac{0.14}{\text{PSM}^{0.02}-1}$ s, where TMS is the time multiplier setting and $\text{PSM}=\dfrac{I_{fault}/K_n}{I_{pickup}}$ the plug setting multiplier.
+- Grading: the upstream relay must be slower than the downstream relay by the discrimination margin.
 
 Data: relay B downstream, PSM 10, TMS 0.1; margin 0.4 s; relay A upstream sees PSM 8.
 
@@ -196,7 +203,14 @@ A distance relay measures $Z=V/I$ at its location. For a fault on a uniform line
 :::
 
 :::answer
-**Reference equations:** line impedance $Z_p=z\,l$ (Ω); zone-1 setting $=0.8Z_p$; relay (secondary) impedance $Z_s=Z_p\dfrac{K_n}{K_{PT}}$, with $K_n=\dfrac{I_p}{I_s}$ the CT ratio and $K_{PT}=\dfrac{V_p}{V_s}$ the PT ratio. Why: $Z=\dfrac VI$; the relay sees $V_s=\dfrac{V_p}{K_{PT}}$ and $I_s=\dfrac{I_p}{K_n}$, so $Z_s=\dfrac{V_p/K_{PT}}{I_p/K_n}=Z_p\dfrac{K_n}{K_{PT}}$.
+
+**Reference equations:**
+
+- Line impedance $Z_p=z\,l$ (Ω)
+- Zone-1 setting $=0.8Z_p$
+- Relay (secondary) impedance $Z_s=Z_p\dfrac{K_n}{K_{PT}}$, with $K_n=\dfrac{I_p}{I_s}$ the CT ratio and $K_{PT}=\dfrac{V_p}{V_s}$ the PT ratio.
+- **Why:** $Z=\dfrac VI$
+- The relay sees $V_s=\dfrac{V_p}{K_{PT}}$ and $I_s=\dfrac{I_p}{K_n}$, so $Z_s=\dfrac{V_p/K_{PT}}{I_p/K_n}=Z_p\dfrac{K_n}{K_{PT}}$.
 
 Data: 100 km, $0.4$ Ω/km, CT $1000/5$, PT $132$ kV$/110$ V.
 
@@ -341,7 +355,10 @@ The arc is extinguished at a **current zero**. After that, the voltage across th
 {{fig:rrrv|Source voltage and current, and the expanded restriking voltage across the breaker after current zero.}}
 
 :::result
-Peak $=2V_m$ at $t=\pi\sqrt{LC}$. $f_n=\dfrac1{2\pi\sqrt{LC}}$. $\text{RRRV}_{max}=\dfrac{V_m}{\sqrt{LC}}$; average RRRV $=\dfrac{2V_m}{\pi\sqrt{LC}}$.
+
+- Peak $=2V_m$ at $t=\pi\sqrt{LC}$.
+- $f_n=\dfrac1{2\pi\sqrt{LC}}$.
+- $\text{RRRV}_{max}=\dfrac{V_m}{\sqrt{LC}}$; average RRRV $=\dfrac{2V_m}{\pi\sqrt{LC}}$.
 :::
 
 In practice resistance damps the oscillation so the peak is about $1.4$–$1.6\,V_m$. The first pole to clear a three-phase unearthed fault sees $1.5$ times the phase voltage. The **active recovery voltage** is $V_m\sin\phi$ at the instant of current zero ($\phi$ = angle of the fault current), so **low-power-factor faults** are the hardest to interrupt.
@@ -404,7 +421,11 @@ Two models explain it. **Slepian**: a race between dielectric recovery and recov
 :::
 
 :::answer
-**Reference equations:** symmetrical breaking current $I_{sym}=\dfrac{S_{rated}}{\sqrt3\,V_L}$ (A), from $S=\sqrt3V_LI$; making current (first-cycle peak) $\approx2.55\,I_{sym}$ (because the fully offset asymmetrical peak is $\sqrt2\times1.8=2.55$ times the rms value).
+
+**Reference equations:**
+
+- Symmetrical breaking current $I_{sym}=\dfrac{S_{rated}}{\sqrt3\,V_L}$ (A), from $S=\sqrt3V_LI$
+- Making current (first-cycle peak) $\approx2.55\,I_{sym}$ (because the fully offset asymmetrical peak is $\sqrt2\times1.8=2.55$ times the rms value).
 
 Data: 33 kV, 1500 MVA breaker.
 
@@ -467,7 +488,10 @@ $$t=\frac{0.14\times\text{TMS}}{\text{PSM}^{0.02}-1}\quad(\text{standard inverse
 :::answer
 **Reference equations.** After current interruption the system $L$ and $C$ ring, so the recovery voltage across the breaker is
 $$v(t)=V_m(1-\cos\omega_nt),\qquad\omega_n=\frac1{\sqrt{LC}},\qquad f_n=\frac{1}{2\pi\sqrt{LC}}$$
-Here $V_m$ is the peak of the phase voltage at the instant of current zero. The peak value is $2V_m$ (at $\omega_nt=\pi$). The steepest slope, the RRRV, is $\dfrac{dv}{dt}\Big|_{max}=V_m\omega_n$ (at $\omega_nt=\pi/2$).
+
+- Here $V_m$ is the peak of the phase voltage at the instant of current zero.
+- The peak value is $2V_m$ (at $\omega_nt=\pi$).
+- The steepest slope, the RRRV, is $\dfrac{dv}{dt}\Big|_{max}=V_m\omega_n$ (at $\omega_nt=\pi/2$).
 
 1. $V_m=\dfrac{132\sqrt2}{\sqrt3}=107.8$ kV.
 2. **Peak restriking voltage** $=2V_m=$ **215.6 kV**.
@@ -480,9 +504,14 @@ Here $V_m$ is the peak of the phase voltage at the instant of current zero. The 
 **3.** An 11 kV generator, neutral resistance 10 Ω, differential pick-up 1.0 A with CT 1000/5 (primary pick-up 200 A). What fraction of the winding is unprotected?
 
 :::answer
-**Reference equations** (restricted/differential protection of a star winding earthed through a resistor $R$). A fault at a fraction $x$ of the winding **from the neutral** drives an earth-fault current
+
+**Reference equations** (restricted/differential protection of a star winding earthed through a resistor $R$):
+
+- A fault at a fraction $x$ of the winding **from the neutral** drives an earth-fault current
 $$I_f=\frac{x\,V_{ph}}{R}$$
-because only that fraction of the phase voltage drives the neutral resistor. The relay trips only when $I_f\ge I_{pickup,primary}$.
+
+- because only that fraction of the phase voltage drives the neutral resistor.
+- The relay trips only when $I_f\ge I_{pickup,primary}$.
 
 1. $V_{ph}=\dfrac{11000}{\sqrt3}=6351$ V.
 2. Primary pick-up $=\dfrac{1000}{5}\times1.0=200$ A.
@@ -493,7 +522,13 @@ because only that fraction of the phase voltage drives the neutral resistor. The
 **4.** A relay sees apparent impedance $40\ \Omega$ for a fault whose true impedance is $30\ \Omega$ because of infeed. Find $I_2/I_1$ if $Z_2=20\ \Omega$.
 
 :::answer
-**Reference equations.** Let the relay be at one end of a line. The line is made of two sections: $Z_a$ from the relay to the point where an extra source feeds in (the junction), and $Z_b$ from the junction to the fault. The relay carries $I_1$, the infeed adds $I_2$ at the junction, so the current in $Z_b$ is $I_1+I_2$. Then the voltage seen by the relay is
+
+**Reference equations:**
+
+- Let the relay be at one end of a line.
+- The line is made of two sections: $Z_a$ from the relay to the point where an extra source feeds in (the junction), and $Z_b$ from the junction to the fault.
+- The relay carries $I_1$, the infeed adds $I_2$ at the junction, so the current in $Z_b$ is $I_1+I_2$.
+- Then the voltage seen by the relay is
 $$V=I_1Z_a+(I_1+I_2)Z_b\ \Rightarrow\ Z_{app}=\frac VI_1=Z_a+Z_b+\frac{I_2}{I_1}Z_b$$
 (the true impedance is $Z_a+Z_b$).
 
@@ -577,7 +612,14 @@ $$S=\sqrt3\,V\,I_{break}\ \Rightarrow\ I_{break}=\frac{S}{\sqrt3V},\qquad I_{mak
 **D.** <span class="tag">IES</span> Practice. A 30 MVA 132/33 kV Y–Δ transformer: CT ratios if the LV CT is 600/5?
 
 :::answer
-**Reference equations** (differential protection of a Y–Δ transformer). The line currents on the two sides are out of phase by 30°. To compensate, the CTs on the **delta** side are connected in **star**, and the CTs on the **star** side are connected in **delta**. Here the HV winding is star and the LV is delta, so the HV CTs are connected in delta and the LV CTs in star. A delta-connected CT group delivers $\sqrt3$ times its secondary phase current to the relay. The relay currents from both sides must be equal at load.
+
+**Reference equations** (differential protection of a Y–Δ transformer):
+
+- The line currents on the two sides are out of phase by 30°.
+- To compensate, the CTs on the **delta** side are connected in **star**, and the CTs on the **star** side are connected in **delta**.
+- Here the HV winding is star and the LV is delta, so the HV CTs are connected in delta and the LV CTs in star.
+- A delta-connected CT group delivers $\sqrt3$ times its secondary phase current to the relay.
+- The relay currents from both sides must be equal at load.
 
 1. LV line current $=\dfrac{30\times10^6}{\sqrt3\times33\times10^3}=525$ A. LV CT 600/5 (ratio 120): relay current $=\dfrac{525}{120}=$ **4.37 A**.
 2. HV line current $=\dfrac{30\times10^6}{\sqrt3\times132\times10^3}=131.2$ A.

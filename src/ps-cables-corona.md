@@ -45,10 +45,18 @@ $b$ is pressure in cm Hg, $t$ in °C; $m_0=1$ for smooth polished wire and about
 | $P_c$ | fair-weather corona loss ($f$ in Hz) | kW/km/phase |
 
 :::why Why is V_v higher than V_d?
-Ionisation needs some distance to build up. It is not enough for the air just touching the conductor to reach $g_0$: the gradient must reach $g_0$ a little way out, at about $0.3\sqrt{r/\delta}$ cm from the surface. So the surface gradient, and the voltage, must be higher by the factor $1+0.3/\sqrt{\delta r}$.
+
+- Ionisation needs some distance to build up.
+- It is not enough for the air just touching the conductor to reach $g_0$: the gradient must reach $g_0$ a little way out, at about $0.3\sqrt{r/\delta}$ cm from the surface.
+- So the surface gradient, and the voltage, must be higher by the factor $1+0.3/\sqrt{\delta r}$.
 
 :::answer
-**Reference equations:** $V_d=21.1\,m_0\,\delta\,r\ln\dfrac Dr$ kV (rms, phase to neutral) and $V_v=21.1\,m_v\,\delta\,r\left(1+\dfrac{0.3}{\sqrt{\delta r}}\right)\ln\dfrac Dr$ kV; symbols as in the table above ($r$, $D$ in cm). The constant $21.1$ kV/cm is the rms breakdown gradient of air ($30$ kV/cm peak, divided by $\sqrt2$).
+
+**Reference equations:**
+
+- $V_d=21.1\,m_0\,\delta\,r\ln\dfrac Dr$ kV (rms, phase to neutral) and $V_v=21.1\,m_v\,\delta\,r\left(1+\dfrac{0.3}{\sqrt{\delta r}}\right)\ln\dfrac Dr$ kV
+- Symbols as in the table above ($r$, $D$ in cm).
+- The constant $21.1$ kV/cm is the rms breakdown gradient of air ($30$ kV/cm peak, divided by $\sqrt2$).
 
 Data: $r=1$ cm, $D=400$ cm, $\delta=1$, $m_0=0.85$, $m_v=0.72$.
 
@@ -75,7 +83,13 @@ Types: pin (up to 33 kV), suspension (higher voltages, discs added as needed), s
 Discs would share voltage equally if there were no capacitance to the tower. The charging current of $KC$ must also pass through the lower discs, so the disc next to the **line** takes the most voltage.
 
 :::why Why the disc next to the line takes the most voltage
-Each metal link between discs forms a small capacitor $KC$ with the earthed tower. Charging current leaks to earth through it. The current enters the string at the line end. At every node some of it leaks to earth, so less and less is left to continue down the string. The disc next to the line carries the full current and the disc next to the tower carries the least. A capacitor with more current through it has more voltage across it, so $V_1<V_2<\dots<V_n$.
+
+- Each metal link between discs forms a small capacitor $KC$ with the earthed tower.
+- Charging current leaks to earth through it.
+- The current enters the string at the line end.
+- At every node some of it leaks to earth, so less and less is left to continue down the string.
+- The disc next to the line carries the full current and the disc next to the tower carries the least.
+- A capacitor with more current through it has more voltage across it, so $V_1<V_2<\dots<V_n$.
 
 If there were no capacitance to earth ($K=0$), the same current would flow in every disc and all would share the voltage equally.
 :::
@@ -112,11 +126,22 @@ For 3 discs: $\eta=\dfrac{3+4K+K^2}{3\,(1+3K+K^2)}$. For 2 discs: $\eta=\dfrac{2
 :::
 
 :::why What string efficiency means
-The worst disc takes $V_n$. If the voltage were shared equally, every disc would take $V/n$, and the string would be rated by its weakest disc. The disc rating is set by $V_n$ but the string total is only $V$, so the string uses only $V/(nV_n)$ of what $n$ discs could withstand. A higher efficiency means fewer wasted discs. $\eta=100\%$ only when $K=0$.
+
+- The worst disc takes $V_n$.
+- If the voltage were shared equally, every disc would take $V/n$, and the string would be rated by its weakest disc.
+- The disc rating is set by $V_n$ but the string total is only $V$, so the string uses only $V/(nV_n)$ of what $n$ discs could withstand.
+- A higher efficiency means fewer wasted discs.
+- $\eta=100\%$ only when $K=0$.
 :::
 
 :::answer
-**Reference equations** (3-disc string; $K=\dfrac{C_{shunt}}{C_{disc}}$, shunt capacitance from each junction to the tower): KCL at each junction. Junction 1: current in disc 2 = current in disc 1 + shunt current, so $V_2=V_1+KV_1=V_1(1+K)$. Junction 2: $V_3=V_2+K(V_1+V_2)=V_1(1+3K+K^2)$. String efficiency $\eta=\dfrac{V_{string}}{n\times V_{max}}$, where $V_{max}$ is the voltage on the disc nearest the line.
+
+**Reference equations** (3-disc string; $K=\dfrac{C_{shunt}}{C_{disc}}$, shunt capacitance from each junction to the tower):
+
+- KCL at each junction.
+- Junction 1: current in disc 2 = current in disc 1 + shunt current, so $V_2=V_1+KV_1=V_1(1+K)$.
+- Junction 2: $V_3=V_2+K(V_1+V_2)=V_1(1+3K+K^2)$.
+- String efficiency $\eta=\dfrac{V_{string}}{n\times V_{max}}$, where $V_{max}$ is the voltage on the disc nearest the line.
 
 Data: $n=3$ discs, $K=0.2$, $V=33$ kV.
 
@@ -137,7 +162,11 @@ It falls as the number of discs rises. Improve it by: longer cross-arms (smaller
 A **guard ring** is a metal ring round the line end of the string, connected to the line conductor. It forms a capacitor $C_p$ between the ring and each metal link $p$. That capacitor feeds current straight from the line into the link, in place of the current the link would otherwise draw from the discs nearer the line.
 
 :::why Why a ring evens out the voltages
-Unequal voltages come from the leak to earth at each link. The discs nearer the line carry the leak current of the links beyond them. If the ring supplies exactly that leak current to each link, no extra current has to flow through the discs. Then every disc carries the same current $I$, so every disc has the same voltage $V/n$.
+
+- Unequal voltages come from the leak to earth at each link.
+- The discs nearer the line carry the leak current of the links beyond them.
+- If the ring supplies exactly that leak current to each link, no extra current has to flow through the discs.
+- Then every disc carries the same current $I$, so every disc has the same voltage $V/n$.
 :::
 
 {{fig:guardring|Four discs, three links. The ring feeds each link the same current that leaks to earth through KC.}}
@@ -208,7 +237,8 @@ The weight is spread along the piece from O to P. It is not hanging from one poi
 - A weight spread evenly along a length acts at the **midpoint** of that length, like a ruler balancing at its middle. The midpoint is $x/2$ from P.
 - If the whole weight hung at P, it would have no lever arm about P, and the moment equation would give zero.
 
-**Check by adding small pieces.** A piece $dx'$ at distance $x'$ from O weighs $w\,dx'$. Its lever arm about P is $(x-x')$.
+- **Check by adding small pieces.** A piece $dx'$ at distance $x'$ from O weighs $w\,dx'$.
+- Its lever arm about P is $(x-x')$.
 
 1. Total moment about P: $\displaystyle\int_0^x w\,(x-x')\,dx'$
 2. $=w\left[xx'-\dfrac{x'^2}{2}\right]_0^x$
@@ -255,11 +285,20 @@ Both supports lie on the same parabola, with its lowest point O somewhere betwee
 :::
 
 :::why Why the lowest point shifts towards the lower support
-The sag grows as the square of the distance from O ($S\propto x^2$). The higher support is farther above O, so it must be farther from O sideways. The lower support is closer to O. For level supports $h=0$, and both distances equal $L/2$.
+
+- The sag grows as the square of the distance from O ($S\propto x^2$).
+- The higher support is farther above O, so it must be farther from O sideways.
+- The lower support is closer to O. For level supports $h=0$, and both distances equal $L/2$.
 :::
 
 :::answer
-**Reference equations** (supports at different levels, difference $h$): the lowest point is at distances $x_{1,2}=\dfrac L2\mp\dfrac{Th}{wL}$ from the lower and higher supports, and the sag below each support is $S=\dfrac{wx^2}{2T}$; $T$ horizontal tension (N), $w$ weight per metre (N/m), $L$ span (m). Why: for a parabola $y=\dfrac{wx^2}{2T}$ measured from the lowest point, each support sits at $y=S_1$, $S_2$ with $S_2-S_1=h$ and $x_1+x_2=L$; eliminating gives $x_2-x_1=\dfrac{2Th}{wL}$.
+
+**Reference equations** (supports at different levels, difference $h$):
+
+- The lowest point is at distances $x_{1,2}=\dfrac L2\mp\dfrac{Th}{wL}$ from the lower and higher supports, and the sag below each support is $S=\dfrac{wx^2}{2T}$
+- $T$ horizontal tension (N), $w$ weight per metre (N/m), $L$ span (m).
+- **Why:** for a parabola $y=\dfrac{wx^2}{2T}$ measured from the lowest point, each support sits at $y=S_1$, $S_2$ with $S_2-S_1=h$ and $x_1+x_2=L$
+- Eliminating gives $x_2-x_1=\dfrac{2Th}{wL}$.
 
 Data: $L=250$ m, $h=6$ m, $w=15$ N/m, $T=20\,000$ N.
 
@@ -492,7 +531,10 @@ It is the **electric field strength**, in V/m (or kV/cm). It is not the voltage.
 :::
 
 :::why What Gauss's law says
-The charge $q$ sends out a fixed number of field lines. Put a closed surface round it. The number of lines going out is the same however big the surface is.
+
+- The charge $q$ sends out a fixed number of field lines.
+- Put a closed surface round it.
+- The number of lines going out is the same however big the surface is.
 
 - For a cable, use a cylinder of radius $x$ and length 1 m round the conductor.
 - All lines leave through its curved surface, of area $2\pi x$.
@@ -520,7 +562,10 @@ From (2): $\dfrac{q}{2\pi\varepsilon}=\dfrac{V}{\ln(R/r)}$. Put that into (1): $
 
 This is only substitution. The unknown $q$ is replaced by the known $V$.
 
-**Numbers:** $V=33$ kV, $r=1$ cm, $R=3$ cm. Then $q/2\pi\varepsilon=33/\ln3=30.04$ kV, so $g=30.04/x$ kV/cm. At $x=1$ cm, $g=30.04$ kV/cm. Area under it from 1 to 3 cm: $30.04\times\ln3=33$ kV ✓.
+- **Numbers:** $V=33$ kV, $r=1$ cm, $R=3$ cm.
+- Then $q/2\pi\varepsilon=33/\ln3=30.04$ kV, so $g=30.04/x$ kV/cm.
+- At $x=1$ cm, $g=30.04$ kV/cm.
+- Area under it from 1 to 3 cm: $30.04\times\ln3=33$ kV ✓.
 :::
 
 **Symbols and units**
@@ -577,7 +622,10 @@ This is only substitution. The unknown $q$ is replaced by the known $V$.
 :::
 
 :::why Why a thicker conductor does not always help
-Making $r$ larger lowers the stress at the surface, but it also leaves less insulation to take the voltage, because the sheath is fixed at $R$. These two effects balance when $R/r=e$. Beyond that point, the thinner insulation wins and the stress rises again.
+
+- Making $r$ larger lowers the stress at the surface, but it also leaves less insulation to take the voltage, because the sheath is fixed at $R$.
+- These two effects balance when $R/r=e$.
+- Beyond that point, the thinner insulation wins and the stress rises again.
 :::
 
 :::result
@@ -585,7 +633,13 @@ $$g(x)=\frac{V}{x\ln(R/r)},\quad g_{max}=\frac{V}{r\ln(R/r)},\quad\frac Rr=e\ \t
 :::
 
 :::answer
-**Reference equations:** $g_{max}=\dfrac V{r\ln(R/r)}$ at the conductor; $g_{min}=\dfrac V{R\ln(R/r)}$ at the sheath; capacitance per metre $C=\dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}$ with $\varepsilon_0=8.854\times10^{-12}$ F/m. Why: the field at radius $x$ is $g=\dfrac{V}{x\ln(R/r)}$, from $g=\dfrac{q}{2\pi\varepsilon x}$ integrated from $r$ to $R$ to give $V$.
+
+**Reference equations:**
+
+- $g_{max}=\dfrac V{r\ln(R/r)}$ at the conductor
+- $g_{min}=\dfrac V{R\ln(R/r)}$ at the sheath
+- Capacitance per metre $C=\dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(R/r)}$ with $\varepsilon_0=8.854\times10^{-12}$ F/m.
+- **Why:** the field at radius $x$ is $g=\dfrac{V}{x\ln(R/r)}$, from $g=\dfrac{q}{2\pi\varepsilon x}$ integrated from $r$ to $R$ to give $V$.
 
 Data: $V=33$ kV peak, $r=1$ cm, $R=3$ cm, $\varepsilon_r=3.5$.
 
@@ -619,7 +673,11 @@ $$r=\frac{V}{g_{max}},\qquad R=e\,r$$
 :::
 
 :::answer
-**Reference equations:** maximum gradient in a single-core cable $g_{max}=\dfrac{V}{r\ln(R/r)}$ ($V$ peak voltage, $r$ conductor radius, $R$ sheath radius). For fixed $V$ and $R$, $g_{max}$ is least when $r\ln(R/r)$ is greatest: $\dfrac{d}{dr}\big[r\ln(R/r)\big]=\ln\dfrac Rr-1=0$, so $\dfrac Rr=e$ and $g_{max}=\dfrac Vr$.
+
+**Reference equations:**
+
+- Maximum gradient in a single-core cable $g_{max}=\dfrac{V}{r\ln(R/r)}$ ($V$ peak voltage, $r$ conductor radius, $R$ sheath radius).
+- For fixed $V$ and $R$, $g_{max}$ is least when $r\ln(R/r)$ is greatest: $\dfrac{d}{dr}\big[r\ln(R/r)\big]=\ln\dfrac Rr-1=0$, so $\dfrac Rr=e$ and $g_{max}=\dfrac Vr$.
 
 Data: $V=60$ kV peak, $g_{max}=4$ kV/mm (the dielectric's limit).
 
@@ -663,7 +721,9 @@ Work from the far end. Add section currents as phasors referred to **one referen
 :::answer
 **Reference equations** (single-phase feeder; all voltages and currents are phasors, the loop impedance counts both go and return conductors):
 $$V_{send}=V_{recv}+I\,Z,\qquad\text{section impedance}=\text{(loop impedance per length)}\times\text{length}$$
-The total loop impedance is $0.3+j0.4$ Ω for the whole length, so each half (source to M, and M to the far end) has $z=0.15+j0.2$ Ω. The current in the section nearer the source is the sum of both loads.
+
+- The total loop impedance is $0.3+j0.4$ Ω for the whole length, so each half (source to M, and M to the far end) has $z=0.15+j0.2$ Ω.
+- The current in the section nearer the source is the sum of both loads.
 
 1. **Far-end load** (reference voltage $220\angle0^\circ$ V, 0.8 lag): $I_1=80(0.8-j0.6)=64-j48$ A.
 2. **Voltage at M.**
@@ -737,7 +797,11 @@ A system is **effectively earthed** when $X_0/X_1\le3$ and $R_0/X_1\le1$.
 **1.** A 3-disc string has $K=0.11$. Find the string efficiency.
 
 :::answer
-**Reference equations.** Let $K=\dfrac{C_{earth}}{C_{disc}}$ (shunt capacitance of a junction to the tower divided by the capacitance of one disc). Number the discs from the cross-arm: $V_1$ (nearest the tower), $V_2$, $V_3$.
+
+**Reference equations:**
+
+- Let $K=\dfrac{C_{earth}}{C_{disc}}$ (shunt capacitance of a junction to the tower divided by the capacitance of one disc).
+- Number the discs from the cross-arm: $V_1$ (nearest the tower), $V_2$, $V_3$.
 
 *Derivation.* At the junction between disc 1 and disc 2 (at potential $V_1$ above earth), the current through disc 2 equals the current through disc 1 plus the leakage to earth:
 $$\omega CV_2=\omega CV_1+\omega KC\,V_1\ \Rightarrow\ V_2=V_1(1+K)$$
@@ -760,7 +824,9 @@ $$\text{String efficiency}\ \eta=\frac{V_{string}}{n\times V_{max}}=\frac{V_1+V_
 $$S=\frac{wl^2}{8T}$$
 $S$ sag (m), $w$ weight per metre (N/m), $l$ span (m), $T$ horizontal tension (N).
 
-**Derivation.** Take the lowest point as origin. Half the conductor, of length $l/2$, is held by the tension $T$ at the support and its weight $wl/2$ at the middle of that half span. Moments about the support: $T\,S=\dfrac{wl}{2}\cdot\dfrac l4$, so $S=\dfrac{wl^2}{8T}$.
+- **Derivation.** Take the lowest point as origin.
+- Half the conductor, of length $l/2$, is held by the tension $T$ at the support and its weight $wl/2$ at the middle of that half span.
+- Moments about the support: $T\,S=\dfrac{wl}{2}\cdot\dfrac l4$, so $S=\dfrac{wl^2}{8T}$.
 
 1. $l=300$ m, $w=8$ N/m, $T=15\,000$ N.
 2. $S=\dfrac{8\times300^2}{8\times15000}=\dfrac{720000}{120000}=$ **6 m**.
@@ -867,7 +933,10 @@ $$C_{ph}=C_s+3C_c,\qquad I_c=\omega C_{ph}V_{ph}$$
 <span class="tag">IES 2010 · style</span> Why is a coaxial line's breakdown voltage highest when $\ln(b/a)=1$?
 
 :::answer
-**Reference equations.** For a coaxial line (inner radius $a$, outer radius $b$, voltage $V$), Gauss's law gives the field at radius $x$: $E_x=\dfrac{V}{x\ln(b/a)}$, maximum at the inner conductor: $E_{max}=\dfrac{V}{a\ln(b/a)}$.
+
+**Reference equations:**
+
+- For a coaxial line (inner radius $a$, outer radius $b$, voltage $V$), Gauss's law gives the field at radius $x$: $E_x=\dfrac{V}{x\ln(b/a)}$, maximum at the inner conductor: $E_{max}=\dfrac{V}{a\ln(b/a)}$.
 
 1. Breakdown occurs when $E_{max}=E_{bd}$, so $V_{bd}=E_{bd}\,a\ln\dfrac ba$.
 2. With $b$ fixed and $a$ varied, maximise $f(a)=a\ln\dfrac ba$: $\dfrac{df}{da}=\ln\dfrac ba+a\left(-\dfrac1a\right)=\ln\dfrac ba-1=0$.

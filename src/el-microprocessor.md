@@ -351,7 +351,9 @@ $$T=N\,T_{DCR}+(N-1)T_{JNZ,taken}+T_{JNZ,not}$$
 **Why does the stack grow downward?**
 
 :::answer
-**Reasoning with the memory map.** The program counter and data tables start at low addresses and grow upward. The stack pointer is loaded with a high address (e.g. FFFFH) and PUSH decrements it before writing.
+
+- **Reasoning with the memory map.** The program counter and data tables start at low addresses and grow upward.
+- The stack pointer is loaded with a high address (e.g. FFFFH) and PUSH decrements it before writing.
 
 1. The two regions then grow towards each other from opposite ends, and collide only if the memory is almost completely full.
 2. If both grew upward, the user would have to guess a safe fixed gap.

@@ -175,7 +175,9 @@ The same relations hold for the voltages $V_a,V_b,V_c\leftrightarrow V_0,V_1,V_2
 $$I_f=\frac{3E}{Z_1+Z_2+Z_0+3Z_f}\qquad\text{(older form, with the generator's own }Z_0\text{ and the neutral impedance shown separately: }Z_0\to Z_0+3Z_n\text{)}$$
 
 :::why Why does the zero-sequence network come in series with the other two?
-Because the three sequence currents are equal ($I_0=I_1=I_2$), the same current flows through all three networks, and the three terminal voltages add up to the fault drop $3Z_fI_1$. Elements that carry the same current and whose voltages add are in series.
+
+- Because the three sequence currents are equal ($I_0=I_1=I_2$), the same current flows through all three networks, and the three terminal voltages add up to the fault drop $3Z_fI_1$.
+- Elements that carry the same current and whose voltages add are in series.
 :::
 
 ### 3. Line to line fault (between b and c, through $Z_f$)
@@ -212,7 +214,10 @@ Because the three sequence currents are equal ($I_0=I_1=I_2$), the same current 
 {{fig:seqll|LL fault: positive and negative networks connected back to back, with $Z_f$ in the loop.}}
 
 :::why Why "in parallel" and "in a loop" are the same thing here
-The usual diagram joins the terminals of the positive and negative networks (with $Z_f$ between them). Only the positive network contains a source, so the current drives round the loop $E\to Z_1\to Z_f\to Z_2\to$ back. The loop equation is $E=I_1(Z_1+Z_f+Z_2)$, which is the formula derived above. "Parallel" refers to how the terminals are joined; the current path is a single loop.
+
+- The usual diagram joins the terminals of the positive and negative networks (with $Z_f$ between them).
+- Only the positive network contains a source, so the current drives round the loop $E\to Z_1\to Z_f\to Z_2\to$ back.
+- The loop equation is $E=I_1(Z_1+Z_f+Z_2)$, which is the formula derived above. "Parallel" refers to how the terminals are joined; the current path is a single loop.
 :::
 
 ### 4. Double line to ground fault (b and c joined, then to ground through $Z_f$)
@@ -310,7 +315,14 @@ Every phasor comes from one rule, the synthesis equations, applied to the three 
 with $Z_0'=Z_0+3Z_f$ and $V=E\dfrac{Z_2Z_0'}{Z_1Z_2+Z_1Z_0'+Z_2Z_0'}$.
 
 :::answer
-**Reference equations** (sequence networks, solid faults, pre-fault $E=1$ pu): 3-phase $I_a=\dfrac{E}{Z_1}$; LG on a $I_1=I_2=I_0=\dfrac{E}{Z_1+Z_2+Z_0}$, $I_a=3I_1$; LL on b–c $I_1=-I_2=\dfrac{E}{Z_1+Z_2}$, $|I_b|=\sqrt3|I_1|$; LLG $I_1=\dfrac{E}{Z_1+Z_2\parallel Z_0}$, with $V_1=V_2=V_0=E-I_1Z_1$ and $I_2=-\dfrac{V_2}{Z_2}$, $I_0=-\dfrac{V_0}{Z_0}$. Phase quantities from $x_b=x_0+a^2x_1+ax_2$, $x_c=x_0+ax_1+a^2x_2$, $a=1\angle120^\circ$.
+
+**Reference equations** (sequence networks, solid faults, pre-fault $E=1$ pu):
+
+- 3-phase $I_a=\dfrac{E}{Z_1}$
+- LG on a $I_1=I_2=I_0=\dfrac{E}{Z_1+Z_2+Z_0}$, $I_a=3I_1$
+- LL on b–c $I_1=-I_2=\dfrac{E}{Z_1+Z_2}$, $|I_b|=\sqrt3|I_1|$
+- LLG $I_1=\dfrac{E}{Z_1+Z_2\parallel Z_0}$, with $V_1=V_2=V_0=E-I_1Z_1$ and $I_2=-\dfrac{V_2}{Z_2}$, $I_0=-\dfrac{V_0}{Z_0}$.
+- Phase quantities from $x_b=x_0+a^2x_1+ax_2$, $x_c=x_0+ax_1+a^2x_2$, $a=1\angle120^\circ$.
 
 Data: $E=1$, $Z_1=j0.20$, $Z_2=j0.15$, $Z_0=j0.08$ pu.
 
@@ -518,7 +530,12 @@ $$X_n=\frac{2X_1-X_2-X_0}{3}\ \ \xrightarrow{X_1=X_2}\ \ X_n=\frac{X_1-X_0}{3}$$
 :::
 
 :::answer
-**Reference equations:** three-phase fault current $I_{3\phi}=\dfrac{E}{X_1}$; line-to-ground fault current with a neutral reactor $I_{LG}=\dfrac{3E}{X_1+X_2+X_0+3X_n}$ ($E$ the pre-fault phase voltage, $X_1,X_2,X_0$ sequence reactances, $X_n$ the neutral reactance, which appears as $3X_n$ in the zero-sequence network because $3I_0$ flows through it). Setting them equal gives $X_n=\dfrac{2X_1-X_2-X_0}{3}$.
+
+**Reference equations:**
+
+- Three-phase fault current $I_{3\phi}=\dfrac{E}{X_1}$
+- Line-to-ground fault current with a neutral reactor $I_{LG}=\dfrac{3E}{X_1+X_2+X_0+3X_n}$ ($E$ the pre-fault phase voltage, $X_1,X_2,X_0$ sequence reactances, $X_n$ the neutral reactance, which appears as $3X_n$ in the zero-sequence network because $3I_0$ flows through it).
+- Setting them equal gives $X_n=\dfrac{2X_1-X_2-X_0}{3}$.
 
 Data: $X_1=X_2=0.1$ pu, $X_0=0.05$ pu.
 
@@ -622,9 +639,14 @@ with $I_{base}=\dfrac{100}{\sqrt3\times25}=2.309$ kA (from the previous question
 **3.** $Z_{12}=j0.061$, $Z_{22}=j0.093$ pu. Fault at bus 2 through $j0.007$. Find bus 1 voltage.
 
 :::answer
-**Reference equations** (bus-impedance method). A fault at bus $k$ through $Z_f$ draws
+
+**Reference equations** (bus-impedance method):
+
+- A fault at bus $k$ through $Z_f$ draws
 $$I_f=\frac{V_{k}^{(0)}}{Z_{kk}+Z_f},\qquad V_n=V_n^{(0)}-Z_{nk}I_f$$
-where $V^{(0)}=1$ pu is the prefault voltage, $Z_{kk}$ is the driving-point impedance at the fault bus and $Z_{nk}$ the transfer impedance to bus $n$. The reason: injecting $-I_f$ at bus $k$ changes every bus voltage by $-Z_{nk}I_f$.
+
+- where $V^{(0)}=1$ pu is the prefault voltage, $Z_{kk}$ is the driving-point impedance at the fault bus and $Z_{nk}$ the transfer impedance to bus $n$.
+- The reason: injecting $-I_f$ at bus $k$ changes every bus voltage by $-Z_{nk}I_f$.
 
 1. Fault at bus 2, so $k=2$: $I_f=\dfrac{1}{j0.093+j0.007}=\dfrac{1}{j0.1}=-j10$ pu.
 2. $V_1=1-Z_{12}I_f=1-(j0.061)(-j10)$.
@@ -737,7 +759,11 @@ $S$ in MVA, $V_L$ line voltage in kV, $I_{sc}$ in kA.
 **Why does $3Z_n$ appear?**
 
 :::answer
-**Derivation.** See the previous answer on $3Z_n$: the neutral carries $I_n=3I_0$, so the drop is $3I_0Z_n$. In a network drawn per phase with current $I_0$, the equivalent impedance is $3Z_n$. The generator's own zero-sequence reactance $Z_{g0}$ is not multiplied by 3. Total: $Z_0=Z_{g0}+3Z_n$.
+
+- **Derivation.** See the previous answer on $3Z_n$: the neutral carries $I_n=3I_0$, so the drop is $3I_0Z_n$.
+- In a network drawn per phase with current $I_0$, the equivalent impedance is $3Z_n$.
+- The generator's own zero-sequence reactance $Z_{g0}$ is not multiplied by 3.
+- Total: $Z_0=Z_{g0}+3Z_n$.
 :::
 
 **Why can a line-to-ground fault exceed a three-phase fault?**

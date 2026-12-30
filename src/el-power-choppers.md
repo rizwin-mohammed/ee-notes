@@ -14,7 +14,9 @@ A chopper turns a fixed DC voltage into a variable DC voltage by switching it on
 :::
 
 :::why Why is $R_{eq}=R/D$ useful?
-Changing $D$ changes the apparent load resistance seen by the source without a lossy rheostat. This is how a DC motor in a traction drive is controlled with no resistor losses, and how a solar panel is held at its maximum-power point.
+
+- Changing $D$ changes the apparent load resistance seen by the source without a lossy rheostat.
+- This is how a DC motor in a traction drive is controlled with no resistor losses, and how a solar panel is held at its maximum-power point.
 :::
 
 :::derive R–L–E load, continuous current
@@ -95,7 +97,16 @@ All of these are analysed with one idea: in steady state the average voltage acr
 In discontinuous conduction the gain depends on the load as well as on $D$, so the output regulation is poor; controllers prefer continuous mode.
 
 :::answer
-**Reference equations** (buck converter): $V_o=DV_s$; $I_o=\dfrac{V_o}R$; inductor ripple $\Delta I=\dfrac{V_sD(1-D)}{fL}$; $I_{max,min}=I_o\pm\dfrac{\Delta I}2$; capacitor ripple $\Delta V_c=\dfrac{\Delta I}{8fC}$; boundary inductance $L_c=\dfrac{(1-D)R}{2f}$ (continuous conduction if $L>L_c$). Symbols: $D$ duty ratio, $f$ switching frequency, $L$, $C$ filter elements, $R$ load.
+
+**Reference equations** (buck converter):
+
+- $V_o=DV_s$
+- $I_o=\dfrac{V_o}R$
+- Inductor ripple $\Delta I=\dfrac{V_sD(1-D)}{fL}$
+- $I_{max,min}=I_o\pm\dfrac{\Delta I}2$
+- Capacitor ripple $\Delta V_c=\dfrac{\Delta I}{8fC}$
+- Boundary inductance $L_c=\dfrac{(1-D)R}{2f}$ (continuous conduction if $L>L_c$).
+- Symbols: $D$ duty ratio, $f$ switching frequency, $L$, $C$ filter elements, $R$ load.
 
 Data: $V_s=100$ V, $D=0.4$, $f=10$ kHz, $L=1$ mH, $C=100$ µF, $R=5$ Ω.
 
@@ -107,7 +118,15 @@ Data: $V_s=100$ V, $D=0.4$, $f=10$ kHz, $L=1$ mH, $C=100$ µF, $R=5$ Ω.
 :::
 
 :::answer
-**Reference equations:** boost $V_o=\dfrac{V_s}{1-D}$; buck-boost $V_o=-\dfrac{D}{1-D}V_s$ (inverting). Why: the average inductor voltage is zero over a period. Boost: $V_sDT+(V_s-V_o)(1-D)T=0$. Buck-boost: $V_sDT+V_o(1-D)T=0$ ($V_o$ negative). Solving gives the formulas.
+
+**Reference equations:**
+
+- Boost $V_o=\dfrac{V_s}{1-D}$
+- Buck-boost $V_o=-\dfrac{D}{1-D}V_s$ (inverting).
+- **Why:** the average inductor voltage is zero over a period.
+- Boost: $V_sDT+(V_s-V_o)(1-D)T=0$.
+- Buck-boost: $V_sDT+V_o(1-D)T=0$ ($V_o$ negative).
+- Solving gives the formulas.
 
 Data: boost $V_s=12$ V, $D=0.5$; buck-boost $V_s=24$ V, $D=0.4$.
 
@@ -213,7 +232,10 @@ The $2t_c$ term is there because the output ramps from $2V_s$ to zero while the 
 :::answer
 **Reference equations** (class A step-down chopper, resistive load):
 $$V_o=DV_s,\qquad V_{rms}=\sqrt D\,V_s,\qquad R_{eq}=\frac RD$$
-**Why.** $V_o$ is the mean of the pulse $V_s$ for a fraction $D$ of the period. The mean square is $DV_s^2$. The source current averages $DV_s/R$ for the supply voltage $V_s$, giving $R_{eq}=V_s/I_{s,av}=R/D$.
+
+- **Why.** $V_o$ is the mean of the pulse $V_s$ for a fraction $D$ of the period.
+- The mean square is $DV_s^2$.
+- The source current averages $DV_s/R$ for the supply voltage $V_s$, giving $R_{eq}=V_s/I_{s,av}=R/D$.
 
 1. $V_o=0.25\times220=$ **55 V**.
 2. $V_{rms}=\sqrt{0.25}\times220=0.5\times220=$ **110 V**.
@@ -278,7 +300,10 @@ $$t_c=\frac{CV_s}{I_0},\qquad t_{on,min}=\pi\sqrt{LC},\qquad V_{o,min}=V_sf\left
 :::answer
 **Reference equations** (first-quadrant chopper, RL load, no back emf; $\tau=L/R$, $T=1/f$, $t_{on}=DT$):
 $$I_{max}=\frac{V_s}{R}\cdot\frac{1-e^{-t_{on}/\tau}}{1-e^{-T/\tau}},\qquad I_{min}=\frac{V_s}{R}\cdot\frac{e^{t_{on}/\tau}-1}{e^{T/\tau}-1}$$
-**Derivation.** During on-time $i(t)=\dfrac{V_s}R(1-e^{-t/\tau})+I_{min}e^{-t/\tau}$. During off-time $i(t')=I_{max}e^{-t'/\tau}$. Matching $I_{max}$ at $t=t_{on}$ and $I_{min}$ at $t'=T-t_{on}$ gives the two equations; solve.
+
+- **Derivation.** During on-time $i(t)=\dfrac{V_s}R(1-e^{-t/\tau})+I_{min}e^{-t/\tau}$.
+- During off-time $i(t')=I_{max}e^{-t'/\tau}$.
+- Matching $I_{max}$ at $t=t_{on}$ and $I_{min}$ at $t'=T-t_{on}$ gives the two equations; solve.
 
 1. $\tau=\dfrac{15\times10^{-3}}{10}=1.5$ ms, $T=\dfrac1{500}=2$ ms, $t_{on}=0.5\times2=1$ ms, $\dfrac{V_s}R=11$ A.
 2. $I_{max}=11\times\dfrac{1-e^{-0.6667}}{1-e^{-1.3333}}=11\times\dfrac{0.4866}{0.7364}=$ **7.27 A**.
@@ -293,7 +318,9 @@ $$I_{max}=\frac{V_s}{R}\cdot\frac{1-e^{-t_{on}/\tau}}{1-e^{-T/\tau}},\qquad I_{m
 :::answer
 **Reference equations** (boost converter, continuous conduction):
 $$V_o=\frac{V_s}{1-D},\qquad L_{crit}=\frac{D(1-D)^2R}{2f}$$
-**Why.** In steady state the inductor volt-seconds balance: $V_sDT=(V_o-V_s)(1-D)T$. Continuous conduction needs the inductor current ripple $\dfrac{V_sDT}{L}$ to be at most twice the average inductor current $\dfrac{V_o^2}{V_sR}$.
+
+- **Why.** In steady state the inductor volt-seconds balance: $V_sDT=(V_o-V_s)(1-D)T$.
+- Continuous conduction needs the inductor current ripple $\dfrac{V_sDT}{L}$ to be at most twice the average inductor current $\dfrac{V_o^2}{V_sR}$.
 
 1. $D=1-\dfrac{V_s}{V_o}=1-\dfrac{12}{48}=$ **0.75**.
 2. $L_{crit}=\dfrac{0.75\times(0.25)^2\times50}{2\times10^5}=\dfrac{0.75\times0.0625\times50}{2\times10^5}=\dfrac{2.344}{2\times10^5}=$ **11.7 μH**.

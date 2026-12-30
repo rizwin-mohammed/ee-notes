@@ -155,7 +155,9 @@ $$\omega_0=\frac1{\sqrt{LC}},\qquad Q=\frac{\omega_0L}{R}=\frac1{\omega_0CR}=\fr
 :::answer
 **Reference equations** (series RLC, half-power frequencies where the current falls to $\dfrac1{\sqrt2}$ of its peak):
 $$\omega_{1,2}=\omega_0\left[\sqrt{1+\frac1{4Q^2}}\mp\frac1{2Q}\right],\qquad\omega_2-\omega_1=\frac{\omega_0}{Q}$$
-**Why.** The magnitude of the impedance is $\sqrt2R$ when $\omega L-\dfrac1{\omega C}=\pm R$. Solving the quadratic gives these roots, whose product is $\omega_0^2$.
+
+- **Why.** The magnitude of the impedance is $\sqrt2R$ when $\omega L-\dfrac1{\omega C}=\pm R$.
+- Solving the quadratic gives these roots, whose product is $\omega_0^2$.
 
 1. $\dfrac1{4Q^2}=\dfrac1{400}=0.0025$ and $\dfrac1{2Q}=0.05$.
 2. $\sqrt{1.0025}=1.00125$.
@@ -169,7 +171,10 @@ $$\omega_{1,2}=\omega_0\left[\sqrt{1+\frac1{4Q^2}}\mp\frac1{2Q}\right],\qquad\om
 :::answer
 **Reference equations** (a coil $R$–$L$ in parallel with $C$, "tank"):
 $$\omega_0=\sqrt{\frac1{LC}-\frac{R^2}{L^2}},\qquad Z_d=\frac{L}{CR}\ \ (\text{for }Q\gg1)$$
-**Why.** The admittance is $Y=j\omega C+\dfrac1{R+j\omega L}=j\omega C+\dfrac{R-j\omega L}{R^2+\omega^2L^2}$. Setting the imaginary part to zero: $\omega C=\dfrac{\omega L}{R^2+\omega^2L^2}$, which gives $\omega_0$. At resonance $Y=\dfrac{R}{R^2+\omega_0^2L^2}\approx\dfrac{CR}{L}$.
+
+- **Why.** The admittance is $Y=j\omega C+\dfrac1{R+j\omega L}=j\omega C+\dfrac{R-j\omega L}{R^2+\omega^2L^2}$.
+- Setting the imaginary part to zero: $\omega C=\dfrac{\omega L}{R^2+\omega^2L^2}$, which gives $\omega_0$.
+- At resonance $Y=\dfrac{R}{R^2+\omega_0^2L^2}\approx\dfrac{CR}{L}$.
 
 1. $\dfrac1{LC}=\dfrac{1}{0.1\times10\times10^{-6}}=10^6$ and $\dfrac{R^2}{L^2}=\dfrac{100}{0.01}=10^4$.
 2. $\omega_0=\sqrt{10^6-10^4}=\sqrt{990\,000}=$ **995 rad/s**.
@@ -204,7 +209,10 @@ $$\omega_0=\frac1{\sqrt{LC}}\Rightarrow L=\frac1{\omega_0^2C},\qquad R=\frac{\om
 :::answer
 **Reference equations** (coupled coils):
 $$M=k\sqrt{L_1L_2},\quad L_{series}=L_1+L_2\pm2M,\quad L_{parallel}=\frac{L_1L_2-M^2}{L_1+L_2\mp2M}$$
-(upper sign: aiding; lower: opposing). **Why:** in series aiding, the flux of each coil adds to the other's, giving $+2M$. In parallel aiding the currents share the same direction at the dots; the algebra of the two loop equations yields the $\mp$ in the denominator.
+
+- (upper sign: aiding; lower: opposing).
+- **Why:** in series aiding, the flux of each coil adds to the other's, giving $+2M$.
+- In parallel aiding the currents share the same direction at the dots; the algebra of the two loop equations yields the $\mp$ in the denominator.
 
 1. $M=0.5\sqrt{4\times9}=0.5\times6=$ **3 H**.
 2. Series aiding: $4+9+6=$ **19 H**. Series opposing: $4+9-6=$ **7 H**.
@@ -241,7 +249,8 @@ $$Z_{in}=j\omega L_1+\frac{(\omega M)^2}{Z_{22}},\qquad Z_{22}=R_L+j\omega L_2$$
 :::answer
 **Reference equations** (Foster I form: express $Z(s)$ as a sum of terms $\dfrac{k_0}{s}$, $k_\infty s$, $\dfrac{2k_is}{s^2+\omega_i^2}$, i.e. series elements and tanks).
 
-An LC driving-point function has poles and zeros that alternate on the $j\omega$ axis. Here they are at $0,\ \sqrt6\ (\text{pole}),\ 2,\ 3\ (\text{zeros}),\ \infty$: ordering $0$ (pole), 2 (zero), $\sqrt6=2.449$ (pole), 3 (zero), $\infty$ (pole) alternate ✓.
+- An LC driving-point function has poles and zeros that alternate on the $j\omega$ axis.
+- Here they are at $0,\ \sqrt6\ (\text{pole}),\ 2,\ 3\ (\text{zeros}),\ \infty$: ordering $0$ (pole), 2 (zero), $\sqrt6=2.449$ (pole), 3 (zero), $\infty$ (pole) alternate ✓.
 
 1. Divide, since the numerator's degree (4) exceeds the denominator's (3): $s^4+13s^2+36=s\,(s^3+6s)+7s^2+36$. So $Z=s+\dfrac{7s^2+36}{s(s^2+6)}$.
 2. Partial fractions: $\dfrac{7s^2+36}{s(s^2+6)}=\dfrac{A}{s}+\dfrac{Bs}{s^2+6}$. At $s\to0$: $A=\dfrac{36}{6}=6$. Then $7s^2+36=6(s^2+6)+Bs^2\Rightarrow B=1$.
@@ -257,7 +266,9 @@ An LC driving-point function has poles and zeros that alternate on the $j\omega$
 **Why can a capacitor voltage exceed the supply?**
 
 :::answer
-**Reasoning with the phasors.** In series resonance $X_L=X_C$, so the voltages $V_L=jIX_L$ and $V_C=-jIX_C$ are equal and opposite and cancel in the loop. The supply voltage appears across $R$ only: $I=\dfrac VR$.
+
+- **Reasoning with the phasors.** In series resonance $X_L=X_C$, so the voltages $V_L=jIX_L$ and $V_C=-jIX_C$ are equal and opposite and cancel in the loop.
+- The supply voltage appears across $R$ only: $I=\dfrac VR$.
 
 1. $V_C=\dfrac{I}{\omega_0C}=\dfrac{V}{R\omega_0C}=QV$.
 2. If $Q=50$ and $V=8.5$ V, then $V_C=425$ V: a large voltage that is not "created" by the source: it is energy exchanged between $L$ and $C$ and supplied by the source only to cover $I^2R$ loss.
@@ -286,7 +297,9 @@ $$Q=2\pi\frac{\text{energy stored}}{\text{energy dissipated per cycle}}$$
 **Why are both dots needed to fix the sign of M?**
 
 :::answer
-**Reasoning with the equations.** The mutual voltage is $v_2=\pm M\dfrac{di_1}{dt}$. The sign depends on whether the current entering coil 1 and the voltage across coil 2 produce flux that **adds** or **opposes**.
+
+- **Reasoning with the equations.** The mutual voltage is $v_2=\pm M\dfrac{di_1}{dt}$.
+- The sign depends on whether the current entering coil 1 and the voltage across coil 2 produce flux that **adds** or **opposes**.
 
 1. The direction of the flux depends on how each coil is wound (clockwise or anticlockwise), which the circuit symbol (two inductors) does not show.
 2. The **dot** marks the terminals that are positive at the same time: a current entering the dotted terminal of one coil induces a voltage that is positive at the dotted terminal of the other.

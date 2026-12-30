@@ -94,7 +94,10 @@ Both lines pass through $(\bar x,\bar y)$; $r$ takes the sign of the slopes.
 :::
 
 :::trap Exam trigger
-$r=0$ means no **linear** relation. With $x$ symmetric about 0 and $y=x^2$, $r=0$ although $y$ is fully decided by $x$. Correlation also does not prove cause.
+
+- $r=0$ means no **linear** relation.
+- With $x$ symmetric about 0 and $y=x^2$, $r=0$ although $y$ is fully decided by $x$.
+- Correlation also does not prove cause.
 :::
 
 ## Formulas for combined variables <span class="tag">GATE</span>

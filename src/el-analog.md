@@ -26,7 +26,9 @@ A transistor is a valve: a small control signal shapes a large current drawn fro
 - Mass action: $np=n_i^2$.
 
 :::result
-**Mass action:** $np=n_i^2$ (in equilibrium, any doping). **Einstein:** $\dfrac{D_n}{\mu_n}=\dfrac{D_p}{\mu_p}=V_T=\dfrac{kT}q\approx\dfrac{T}{11600}$ V
+
+- **Mass action:** $np=n_i^2$ (in equilibrium, any doping).
+- **Einstein:** $\dfrac{D_n}{\mu_n}=\dfrac{D_p}{\mu_p}=V_T=\dfrac{kT}q\approx\dfrac{T}{11600}$ V
 **Built-in potential:** $V_0=V_T\ln\dfrac{N_AN_D}{n_i^2}$ **Charge balance:** $N_Ax_p=N_Dx_n$
 **Depletion width:** $W=\sqrt{\dfrac{2\varepsilon(V_0+V_R)}{q}\left(\dfrac1{N_A}+\dfrac1{N_D}\right)}$, capacitance $C_j=\varepsilon A/W$
 **Diode resistance:** static $V/I$; dynamic $r_d=\eta V_T/I$
@@ -128,7 +130,9 @@ Active: EB forward, CB reverse. Saturation: both forward. Cut-off: both reverse.
 
 :::result
 $$I_C=\frac{\beta(V_{th}-V_{BE})}{R_{th}+(\beta+1)R_E}$$
-Stable against β when $(\beta+1)R_E\gg R_{th}$. Stability factor $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.
+
+- Stable against β when $(\beta+1)R_E\gg R_{th}$.
+- Stability factor $S=\dfrac{(1+\beta)(1+R_{th}/R_E)}{1+\beta+R_{th}/R_E}$.
 :::
 
 ### Small-signal model and the three stages

@@ -350,7 +350,9 @@ $$t_{conv}=n\,T_{clk}=\frac{n}{f_{clk}}$$
 <span class="tag">IES 2014</span> Show that two open-collector TTL inverters wired together give NOR.
 
 :::answer
-**Reasoning (wired logic).** An open-collector output can only pull the line low; it has no pull-up transistor of its own. The line goes high only through the external pull-up resistor when **every** output is off.
+
+- **Reasoning (wired logic).** An open-collector output can only pull the line low; it has no pull-up transistor of its own.
+- The line goes high only through the external pull-up resistor when **every** output is off.
 
 1. Each inverter's output transistor is on when its input is 1, so $Y_1=\bar A$ in the logic sense (pulled low when $A=1$).
 2. The common line is high only when both are off (both outputs "high"): $Y=Y_1\cdot Y_2$, which is the **wired-AND**.
@@ -444,7 +446,9 @@ $$N=\min\left(\frac{I_{OL}}{I_{IL}},\ \frac{I_{OH}}{I_{IH}}\right)$$
 **Why are NAND gates preferred to NOR in CMOS?**
 
 :::answer
-**Reasoning with the mobility.** A NAND gate has its n-MOS transistors in **series** and the p-MOS in parallel. A NOR gate has p-MOS in series.
+
+- **Reasoning with the mobility.** A NAND gate has its n-MOS transistors in **series** and the p-MOS in parallel.
+- A NOR gate has p-MOS in series.
 
 1. The electron mobility is about 2 to 3 times the hole mobility, so an n-MOS conducts better than a p-MOS of the same size.
 2. Series transistors add resistance. In a NAND the weaker p-MOS are in parallel, with only the stronger n-MOS in series; in a NOR the weak p-MOS must be put in series and must be made wider to match.

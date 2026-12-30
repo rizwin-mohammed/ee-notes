@@ -296,7 +296,9 @@ $$\Delta v=\frac{1}{C}\int i\,dt=\frac qC$$
 **Why does switching at the voltage peak suit an inductive load?**
 
 :::answer
-**Reasoning with the transient equation.** For $v=V_m\sin(\omega t+\theta)$ on $R$–$L$: $i=I_m\left[\sin(\omega t+\theta-\phi)-\sin(\theta-\phi)e^{-t/\tau}\right]$. The dc offset is zero when $\theta=\phi$.
+
+- **Reasoning with the transient equation.** For $v=V_m\sin(\omega t+\theta)$ on $R$–$L$: $i=I_m\left[\sin(\omega t+\theta-\phi)-\sin(\theta-\phi)e^{-t/\tau}\right]$.
+- The dc offset is zero when $\theta=\phi$.
 
 1. For a nearly pure inductor, $\phi\to90^\circ$, so the offset is zero when $\theta=90^\circ$: switching **at the voltage peak**.
 2. At that instant the steady-state current, $I_m\sin(\omega t+\theta-\phi)=I_m\sin0=0$, is zero, and the current starts from zero without needing a decaying dc term.

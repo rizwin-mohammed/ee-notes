@@ -199,7 +199,10 @@ A **graph** keeps only nodes and branches. A **tree** connects all nodes with no
 **1.** <span class="tag">GATE</span> Practice (NAT). 3 A enters node 1. Node 1 has 2 Ω to ground and 4 Ω to node 2; node 2 has 4 Ω to ground. Find the node voltages.
 
 :::answer
-**Reference equations** (nodal analysis): KCL at each node, with branch current $=\dfrac{V_{node}-V_{other}}{R}$ and all currents leaving the node summing to the injected current.
+
+**Reference equations** (nodal analysis):
+
+- KCL at each node, with branch current $=\dfrac{V_{node}-V_{other}}{R}$ and all currents leaving the node summing to the injected current.
 $$\sum\frac{V_k-V_j}{R_{kj}}=I_{injected,k}$$
 1. **Node 2** (no source): current into node 2 from node 1 equals current to ground: $\dfrac{V_1-V_2}{4}=\dfrac{V_2}{4}\Rightarrow V_1=2V_2$, i.e. $V_2=\dfrac{V_1}2$.
 2. **Node 1:** $\dfrac{V_1}{2}+\dfrac{V_1-V_2}{4}=3$.
@@ -283,7 +286,10 @@ $$\Delta I=\frac{-V_c}{Z_{loop,new}}=\frac{-I\,\Delta Z}{Z_{loop}+\Delta Z}$$
 **8.** <span class="tag">PSC / KSEB</span> Practice. Delta $R_{ab}=30$, $R_{bc}=60$, $R_{ca}=90$ Ω. Equivalent star?
 
 :::answer
-**Reference equations** (delta to star): each star resistor $=\dfrac{\text{product of the two delta resistors meeting at that node}}{\text{sum of the three delta resistors}}$.
+
+**Reference equations** (delta to star):
+
+- Each star resistor $=\dfrac{\text{product of the two delta resistors meeting at that node}}{\text{sum of the three delta resistors}}$.
 $$R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}},\quad R_b=\frac{R_{ab}R_{bc}}{\Sigma},\quad R_c=\frac{R_{bc}R_{ca}}{\Sigma}$$
 1. $\Sigma=30+60+90=180$ Ω.
 2. $R_a=\dfrac{30\times90}{180}=$ **15 Ω**.

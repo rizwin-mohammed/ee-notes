@@ -52,7 +52,10 @@ $$I_{rms}=\sqrt{I_{dc}^2+I_1^2+I_2^2+\dots}$$
 with $I_k$ the RMS of each. For $1+4\sin\omega t$: $\sqrt{1+8}=3$.
 
 :::trap Exam trigger: which value does the meter read?
-Moving iron and electrodynamometer: true RMS. PMMC: average, **including** DC and zero for pure AC. Rectifier-type: average of the rectified wave, scaled by 1.11, so wrong on non-sinusoids.
+
+- Moving iron and electrodynamometer: true RMS.
+- PMMC: average, **including** DC and zero for pure AC.
+- Rectifier-type: average of the rectified wave, scaled by 1.11, so wrong on non-sinusoids.
 :::
 
 ## Phasors and single elements
@@ -164,7 +167,9 @@ $$P=\sum_h\frac{V_{h,m}I_{h,m}}{2}\cos\phi_h,\qquad\phi_h=\theta_{v,h}-\theta_{i
 :::answer
 **Reference equations** (half-wave rectified sine, peak $I_m$):
 $$I_{avg}=\frac{I_m}{\pi},\qquad I_{rms}=\frac{I_m}{2}$$
-**Why.** $I_{avg}=\dfrac1{2\pi}\int_0^\pi I_m\sin\theta\,d\theta=\dfrac{2I_m}{2\pi}$. $I_{rms}^2=\dfrac1{2\pi}\int_0^\pi I_m^2\sin^2\theta\,d\theta=\dfrac{I_m^2}{4}$.
+
+- **Why.** $I_{avg}=\dfrac1{2\pi}\int_0^\pi I_m\sin\theta\,d\theta=\dfrac{2I_m}{2\pi}$.
+- $I_{rms}^2=\dfrac1{2\pi}\int_0^\pi I_m^2\sin^2\theta\,d\theta=\dfrac{I_m^2}{4}$.
 
 1. A PMMC meter responds to the **average** value: $\dfrac{10}\pi=$ **3.18 A**.
 2. A moving-iron meter responds to the **rms** value (deflection $\propto i^2$): $\dfrac{10}{2}=$ **5 A**.
@@ -205,7 +210,9 @@ $$I_{rms}^2R\,T=\int_0^Ti^2R\,dt\ \Rightarrow\ I_{rms}=\sqrt{\frac1T\int_0^Ti^2\
 **Why is a pure inductor's average power zero?**
 
 :::answer
-**Reasoning with the equation.** For an ideal inductor, $v=L\dfrac{di}{dt}$. With $i=I_m\sin\omega t$, $v=\omega LI_m\cos\omega t$, so the instantaneous power is
+
+- **Reasoning with the equation.** For an ideal inductor, $v=L\dfrac{di}{dt}$.
+- With $i=I_m\sin\omega t$, $v=\omega LI_m\cos\omega t$, so the instantaneous power is
 $$p=vi=\omega LI_m^2\cos\omega t\sin\omega t=\frac{\omega LI_m^2}{2}\sin2\omega t$$
 1. The average of $\sin2\omega t$ over a cycle is zero, so $P=0$.
 2. Physically: in the first quarter-cycle the current rises and energy $\tfrac12Li^2$ is stored in the field; in the next quarter the current falls and the same energy returns to the source. The power oscillates at twice the supply frequency with amplitude $\dfrac{VI}{1}\sin\phi$ (the reactive power), and no net energy is used.

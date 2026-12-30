@@ -154,7 +154,10 @@ Minimum insulation resistance of an installation: $50/(\text{number of outlets})
 ## 8. Indian Electricity Rules, 1956
 
 :::trap Old rules, still asked
-The 1956 Rules were replaced by the CEA safety regulations of 2010, which were in turn superseded by the **CEA (Measures relating to Safety and Electric Supply) Regulations, 2023**. Question papers still quote the old rule numbers. The figures below are the 1956 ones; check the 2023 text when a question names it.
+
+- The 1956 Rules were replaced by the CEA safety regulations of 2010, which were in turn superseded by the **CEA (Measures relating to Safety and Electric Supply) Regulations, 2023**.
+- Question papers still quote the old rule numbers.
+- The figures below are the 1956 ones; check the 2023 text when a question names it.
 :::
 
 | Rule 54: voltage at the consumer | Allowed variation |
@@ -263,7 +266,9 @@ $$V_{avg}=\frac{D}{t_{run}},\qquad V_{sched}=\frac{D}{t_{run}+t_{stop}}$$
 :::answer
 **Reference equations** (train acceleration, level track, no resistance):
 $$F_t=m\,a\times(1+\text{rotational inertia fraction})=277.8\,W_e\,\alpha\ \text{N},$$
-($W_e$ the effective weight in tonnes, $\alpha$ in km/h/s). **Why.** $1$ km/h/s $=\dfrac{1000}{3600}=0.2778$ m/s²; mass $=W\times1000$ kg, so $F=1000W\times0.2778\alpha=277.8W\alpha$.
+
+- ($W_e$ the effective weight in tonnes, $\alpha$ in km/h/s).
+- **Why.** $1$ km/h/s $=\dfrac{1000}{3600}=0.2778$ m/s²; mass $=W\times1000$ kg, so $F=1000W\times0.2778\alpha=277.8W\alpha$.
 
 1. $W_e=200\times1.1=220$ t (the accelerating mass, including rotating parts).
 2. $F_t=277.8\times220\times2=122\,232$ N $=$ **122.2 kN**.

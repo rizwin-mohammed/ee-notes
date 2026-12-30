@@ -107,7 +107,9 @@ $$E_{t1}=E_{t2},\quad D_{n1}-D_{n2}=\rho_s,\quad B_{n1}=B_{n2},\quad H_{t1}-H_{t
 With no surface charge the field lines refract as $\tan\theta_1/\tan\theta_2=\varepsilon_1/\varepsilon_2$, angles measured from the normal. At a perfect conductor: $E_t=0$, $D_n=\rho_s$.
 
 :::trap Exam trigger: air gap in a dielectric
-$D_n$ is the same, so the field is $\varepsilon_r$ times **larger** in the air void. That is why voids discharge first in cables.
+
+- $D_n$ is the same, so the field is $\varepsilon_r$ times **larger** in the air void.
+- That is why voids discharge first in cables.
 :::
 
 In a charge-free dielectric boundary $\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$. The magnetic case: $B_{n1}=B_{n2}$, and with $K=0$, $\tan\theta_1/\tan\theta_2=\mu_1/\mu_2$.
@@ -331,7 +333,9 @@ $$\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta,\qquad Z_0=\sqrt{\frac{
 :::answer
 **Reference equation** (skin depth in a good conductor):
 $$\delta_s=\sqrt{\frac{2}{\omega\mu\sigma}}=\frac{1}{\sqrt{\pi f\mu\sigma}}$$
-$f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity. **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
+
+- $f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity.
+- **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
 
 1. $\pi f\mu\sigma=\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7=157.08\times1.2566\times10^{-6}\times5.8\times10^7=11\,449$.
 2. $\sqrt{11449}=107.0$.
@@ -377,7 +381,9 @@ $N$ dipoles per m³, $p$ the dipole moment (C·m).
 :::answer
 **Reference equation** (skin depth in a good conductor):
 $$\delta_s=\sqrt{\frac{2}{\omega\mu\sigma}}=\frac{1}{\sqrt{\pi f\mu\sigma}}$$
-$f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity. **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
+
+- $f$ frequency, $\mu=\mu_0=4\pi\times10^{-7}$ H/m, $\sigma$ conductivity.
+- **Why:** the field decays as $e^{-x/\delta_s}$ into the conductor; $\delta_s$ is the depth at which it has fallen to $1/e$.
 
 1. $\pi f\mu\sigma=\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7=157.08\times1.2566\times10^{-6}\times5.8\times10^7=11\,449$.
 2. $\sqrt{11449}=107.0$.

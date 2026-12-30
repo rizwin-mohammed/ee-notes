@@ -43,7 +43,14 @@ Distribution carries power from the substation to the consumer. This page covers
 :::
 
 :::answer
-**Reference equations:** section current = sum of the loads beyond it; section resistance $R=r\,l$ ($r$ loop resistance per metre, $l$ length); drop $=IR$; total drop to the end $=\sum I_{section}R_{section}$, which equals $r\sum I_kx_k$ (moment of the loads about the feeding point; why: each load $I_k$ at distance $x_k$ flows through all the length $x_k$).
+
+**Reference equations:**
+
+- Section current = sum of the loads beyond it
+- Section resistance $R=r\,l$ ($r$ loop resistance per metre, $l$ length)
+- Drop $=IR$
+- Total drop to the end $=\sum I_{section}R_{section}$, which equals $r\sum I_kx_k$ (moment of the loads about the feeding point
+- Why: each load $I_k$ at distance $x_k$ flows through all the length $x_k$).
 
 Data: fed at A; loads 30 A at 100 m, 40 A at 250 m, 20 A at 400 m; $r=0.4$ mΩ/m.
 
@@ -102,7 +109,12 @@ This is the same as taking moments about A for a loaded beam.
 :::
 
 :::answer
-**Reference equations** (distributor fed at both ends at equal voltage): take moments about A. $I_B=\dfrac{\sum I_kx_k}{L}$ (B must supply the moment of all loads about A), then $I_A=\sum I_k-I_B$; section drop $=I_{section}\times r\,l_{section}$ with $r$ the loop resistance per metre. The minimum voltage is at the load where the section currents change sign.
+
+**Reference equations** (distributor fed at both ends at equal voltage):
+
+- Take moments about A. $I_B=\dfrac{\sum I_kx_k}{L}$ (B must supply the moment of all loads about A), then $I_A=\sum I_k-I_B$
+- Section drop $=I_{section}\times r\,l_{section}$ with $r$ the loop resistance per metre.
+- The minimum voltage is at the load where the section currents change sign.
 
 Data: $L=400$ m, both ends $250$ V; 40 A at 100 m and 60 A at 300 m; $r=0.5$ mΩ/m.
 
@@ -126,7 +138,13 @@ Data: $L=400$ m, both ends $250$ V; 40 A at 100 m and 60 A at 300 m; $r=0.5$ mΩ
 :::
 
 :::answer
-**Reference equations:** circulating current $I_c=\dfrac{V_A-V_B}{R}$, where $R$ is the total resistance of the whole distributor (A to B); it is added to $I_A$ and subtracted from $I_B$. (Why: superposition. The extra voltage alone drives $I_c$ round the path A–B through the resistance $R$.)
+
+**Reference equations:**
+
+- Circulating current $I_c=\dfrac{V_A-V_B}{R}$, where $R$ is the total resistance of the whole distributor (A to B)
+- It is added to $I_A$ and subtracted from $I_B$.
+- (Why: superposition.
+- The extra voltage alone drives $I_c$ round the path A–B through the resistance $R$.)
 
 Data: same distributor as above ($I_{A0}=45$ A, $I_{B0}=55$ A, loop $0.5$ mΩ/m, 400 m, so $R=0.5\times10^{-3}\times400=0.2$ Ω), now $V_A=255$ V, $V_B=250$ V.
 
@@ -156,7 +174,13 @@ This is one quarter of the single-fed drop $IR/2$.
 :::
 
 :::answer
-**Reference equations** (uniform load $i$ A/m, loop resistance $r$ Ω/m, length $L$, ends at $V_A\ne V_B$): the minimum point is at $x=\dfrac L2+\dfrac{V_A-V_B}{i\,r\,L}$ from A; the voltage there $V_{min}=V_A-\dfrac{i\,r\,x^2}{2}$. Why: at the minimum no current crosses, so A's drop $\dfrac{irx^2}2$ and B's drop $\dfrac{ir(L-x)^2}2$ differ by $V_A-V_B$; solving for $x$ gives the first formula.
+
+**Reference equations** (uniform load $i$ A/m, loop resistance $r$ Ω/m, length $L$, ends at $V_A\ne V_B$):
+
+- The minimum point is at $x=\dfrac L2+\dfrac{V_A-V_B}{i\,r\,L}$ from A
+- The voltage there $V_{min}=V_A-\dfrac{i\,r\,x^2}{2}$.
+- **Why:** at the minimum no current crosses, so A's drop $\dfrac{irx^2}2$ and B's drop $\dfrac{ir(L-x)^2}2$ differ by $V_A-V_B$
+- Solving for $x$ gives the first formula.
 
 Data: $L=500$ m, $i=1$ A/m, $r=0.2$ mΩ/m $=0.0002$ Ω/m, $V_A=245$ V, $V_B=240$ V.
 
@@ -178,7 +202,11 @@ Data: $L=500$ m, $i=1$ A/m, $r=0.2$ mΩ/m $=0.0002$ Ω/m, $V_A=245$ V, $V_B=240$
 :::
 
 :::answer
-**Reference equations** (ring main fed at A, assumed current $I$ in AB): currents in the other sections follow from KCL: $I_{BC}=I-I_B$, $I_{CD}=I-I_B-I_C$, $I_{DA}=I-I_B-I_C-I_D$. Kirchhoff's voltage law round the whole ring (the ends are the same point A, so the total drop is zero): $\sum I_kR_k=0$.
+
+**Reference equations** (ring main fed at A, assumed current $I$ in AB):
+
+- Currents in the other sections follow from KCL: $I_{BC}=I-I_B$, $I_{CD}=I-I_B-I_C$, $I_{DA}=I-I_B-I_C-I_D$.
+- Kirchhoff's voltage law round the whole ring (the ends are the same point A, so the total drop is zero): $\sum I_kR_k=0$.
 
 Data: loads B 20 A, C 30 A, D 50 A (total 100 A); $R_{AB}=R_{BC}=0.1$ Ω, $R_{CD}=R_{DA}=0.05$ Ω.
 
@@ -206,11 +234,18 @@ An **interconnector** across the ring is solved with Thevenin: open-circuit volt
 Add the currents as **phasors**. State whether each load's power factor is referred to the **sending-end voltage** or to the **voltage at its own point**. In the second case rotate that current by the angle of that point's voltage.
 
 :::answer
-**Reference equations:** drop in a section $\Delta V=I\,Z_{loop}\,l$ (complex), with section current found by adding the load currents beyond it (KCL); $I=|I|(\cos\phi-j\sin\phi)$ for a lagging load. Approximate scalar drop $|I|(R\cos\phi+X\sin\phi)$.
+
+**Reference equations:**
+
+- Drop in a section $\Delta V=I\,Z_{loop}\,l$ (complex), with section current found by adding the load currents beyond it (KCL)
+- $I=|I|(\cos\phi-j\sin\phi)$ for a lagging load.
+- Approximate scalar drop $|I|(R\cos\phi+X\sin\phi)$.
 
 Data: loop impedance $0.2+j0.1$ mΩ/m, so $0.04+j0.02$ Ω per 200 m; load 1: 100 A at 0.8 lagging at 200 m; load 2: 50 A at unity pf at 400 m.
 
-*Do not double the impedance.* The figure given is the **loop** impedance, which already counts both the outgoing and the return conductor. If the data gave the impedance of **one** conductor ($0.1+j0.05$ mΩ/m), you would double it to get the loop value used here. For a three-phase balanced load there is no return current, so you use the per-phase (single-conductor) impedance and no doubling.
+- *Do not double the impedance.* The figure given is the **loop** impedance, which already counts both the outgoing and the return conductor.
+- If the data gave the impedance of **one** conductor ($0.1+j0.05$ mΩ/m), you would double it to get the loop value used here.
+- For a three-phase balanced load there is no return current, so you use the per-phase (single-conductor) impedance and no doubling.
 
 1. $I_1=100(0.8-j0.6)=80-j60$ A, $I_2=50$ A.
 2. **Section 1 (0–200 m)** carries $I_1+I_2=130-j60$ A.
@@ -257,7 +292,11 @@ Loads of voltage $V$ (lamps) connect between an outer and the neutral. Motors of
 | percentage loss (or percentage drop) | $1/n$ | $1/n^2$ |
 
 :::answer
-**Reference equations:** for the same power $P$ and the same percentage loss, line current $I=\dfrac{P}{\sqrt3V\cos\phi}\propto\dfrac1V$. The percentage loss $=\dfrac{3I^2R}{P}\propto\dfrac{I^2\rho l}{A}$, so for a fixed percentage $A\propto I^2\propto\dfrac1{V^2}$, and the conductor volume $\propto A\propto\dfrac1{V^2}$.
+
+**Reference equations:**
+
+- For the same power $P$ and the same percentage loss, line current $I=\dfrac{P}{\sqrt3V\cos\phi}\propto\dfrac1V$.
+- The percentage loss $=\dfrac{3I^2R}{P}\propto\dfrac{I^2\rho l}{A}$, so for a fixed percentage $A\propto I^2\propto\dfrac1{V^2}$, and the conductor volume $\propto A\propto\dfrac1{V^2}$.
 
 Data: $11$ kV to $33$ kV, $n=\dfrac{33}{11}=3$.
 
@@ -379,7 +418,9 @@ The load current must never be interrupted (an open circuit would cause arcing a
 
 - Fed at one end: $\Delta V=\dfrac{IR}{2}$. Fed at both ends with equal voltages: $\Delta V_{max}=\dfrac{IR}{8}$.
 
-**Derivation.** At distance $x$ from the feeding end the current is $i(l-x)$ and the drop in a length $dx$ is $i(l-x)\,r\,dx$. Integrating from 0 to $l$: $\Delta V=ir\dfrac{l^2}{2}=\dfrac{IR}{2}$. For two ends, each half of length $l/2$ carries half the load, $I/2$ with $R/2$: $\Delta V=\dfrac{(I/2)(R/2)}{2}=\dfrac{IR}{8}$.
+- **Derivation.** At distance $x$ from the feeding end the current is $i(l-x)$ and the drop in a length $dx$ is $i(l-x)\,r\,dx$.
+- Integrating from 0 to $l$: $\Delta V=ir\dfrac{l^2}{2}=\dfrac{IR}{2}$.
+- For two ends, each half of length $l/2$ carries half the load, $I/2$ with $R/2$: $\Delta V=\dfrac{(I/2)(R/2)}{2}=\dfrac{IR}{8}$.
 
 1. $I=0.5\times400=200$ A. $R=0.2\times10^{-3}\times400=0.08$ Ω.
 2. One end: $\dfrac{200\times0.08}{2}=$ **8 V**.
@@ -405,7 +446,10 @@ Total drop $=3.6+3.6+1.2=$ **8.4 V**.
 **3.** <span class="tag">GATE</span> Practice. 400 m fed at both ends at 250 V; 40 A at 100 m, 60 A at 300 m; loop 0.5 mΩ/m. Currents and lowest voltage.
 
 :::answer
-**Reference equations** (two ends fed at equal voltage). Take moments of the load currents about end A. With equal end voltages the total drop from A and from B to any point must match, which gives
+
+**Reference equations** (two ends fed at equal voltage):
+
+- Take moments of the load currents about end A. With equal end voltages the total drop from A and from B to any point must match, which gives
 $$I_B=\frac{\sum I_kx_k}{l},\qquad I_A=I_{total}-I_B$$
 where $x_k$ is the distance of load $k$ from A. The point of minimum voltage is where the feeding currents meet.
 
@@ -466,7 +510,9 @@ $$\sum I_kR_k=0$$
 :::answer
 **Reference equations** (uniform load, fed at one end, total current $I$, total loop resistance $R$):
 $$\Delta V=\frac{IR}{2},\qquad P_{loss}=\frac{I^2R}{3}$$
-**Derivation of the loss.** Current at distance $x$ from the far end is $i=\dfrac{Ix}{l}$. Loss $=\int_0^l i^2\,r\,dx=\dfrac{I^2r}{l^2}\cdot\dfrac{l^3}{3}=\dfrac{I^2(rl)}{3}=\dfrac{I^2R}{3}$.
+
+- **Derivation of the loss.** Current at distance $x$ from the far end is $i=\dfrac{Ix}{l}$.
+- Loss $=\int_0^l i^2\,r\,dx=\dfrac{I^2r}{l^2}\cdot\dfrac{l^3}{3}=\dfrac{I^2(rl)}{3}=\dfrac{I^2R}{3}$.
 
 1. $\Delta V=\dfrac{150\times0.06}{2}=$ **4.5 V**.
 2. $P_{loss}=\dfrac{150^2\times0.06}{3}=\dfrac{1350}{3}=$ **450 W**.

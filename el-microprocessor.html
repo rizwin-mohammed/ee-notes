@@ -685,7 +685,10 @@ RST 6.5: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.
 <p><strong>Why does the stack grow downward?</strong></p>
 
 <details class="answer"><summary>Show answer</summary>
-<p><strong>Reasoning with the memory map.</strong> The program counter and data tables start at low addresses and grow upward. The stack pointer is loaded with a high address (e.g. FFFFH) and PUSH decrements it before writing.</p>
+<ul>
+<li><strong>Reasoning with the memory map.</strong> The program counter and data tables start at low addresses and grow upward.</li>
+<li>The stack pointer is loaded with a high address (e.g. FFFFH) and PUSH decrements it before writing.</li>
+</ul>
 <ol>
 <li>The two regions then grow towards each other from opposite ends, and collide only if the memory is almost completely full.</li>
 <li>If both grew upward, the user would have to guess a safe fixed gap.</li>

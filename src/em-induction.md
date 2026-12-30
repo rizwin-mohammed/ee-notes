@@ -50,7 +50,10 @@ Slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$. The rotor conductors see 
 | speed of rotor field relative to stator | $N_s$ | $N_s$ (always) |
 
 :::why Why must the rotor field be stationary relative to the stator field?
-The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the rotor, and the rotor itself turns at $(1-s)N_s$, so the rotor field turns at $N_s$ in space: the same as the stator field. Two fields that are stationary relative to each other produce a steady torque. If the rotor ran at $N_s$ (slip zero) there would be no relative motion, no rotor EMF, no current and no torque: the motor can never reach synchronous speed.
+
+- The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the rotor, and the rotor itself turns at $(1-s)N_s$, so the rotor field turns at $N_s$ in space: the same as the stator field.
+- Two fields that are stationary relative to each other produce a steady torque.
+- If the rotor ran at $N_s$ (slip zero) there would be no relative motion, no rotor EMF, no current and no torque: the motor can never reach synchronous speed.
 :::
 
 The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignoring stator drop).
@@ -58,7 +61,11 @@ The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignorin
 **Rotor-fed operation.** Supply the rotor and short the stator. The rotor field turns at $N_s$ relative to the rotor, so the rotor turns **opposite** to its own field, at $N$. In space the field then moves at $N_s-N=sN_s$, opposite to the rotor's rotation. Stator currents have frequency $sf$, and both fields are still stationary relative to each other.
 
 :::answer
-**Reference equations:** synchronous speed $N_s=\dfrac{120f}{P}$ (rpm), slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$, rotor frequency $f_2=sf$. Why: the rotor conductors are cut by the field at the relative speed $sN_s$, so the induced frequency is $s$ times the supply frequency.
+
+**Reference equations:**
+
+- Synchronous speed $N_s=\dfrac{120f}{P}$ (rpm), slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$, rotor frequency $f_2=sf$.
+- **Why:** the rotor conductors are cut by the field at the relative speed $sN_s$, so the induced frequency is $s$ times the supply frequency.
 
 Data: 6 poles, $f=50$ Hz, $s=0.04$.
 
@@ -98,7 +105,11 @@ If stator losses are taken equal to rotor copper loss $sP_g$ and other losses ig
 $$\eta\approx\frac{1-s}{1+s}$$
 
 :::answer
-**Reference equations:** air-gap (rotor input) power $P_g$ splits as $P_{cu2}=s\,P_g$ and $P_m=(1-s)P_g$, so $P_g:P_{cu2}:P_m=1:s:(1-s)$. Why: the rotor current at slip frequency carries the slip fraction of the air-gap power as heat, and the rest becomes mechanical power at rotor speed $(1-s)N_s$.
+
+**Reference equations:**
+
+- Air-gap (rotor input) power $P_g$ splits as $P_{cu2}=s\,P_g$ and $P_m=(1-s)P_g$, so $P_g:P_{cu2}:P_m=1:s:(1-s)$.
+- **Why:** the rotor current at slip frequency carries the slip fraction of the air-gap power as heat, and the rest becomes mechanical power at rotor speed $(1-s)N_s$.
 
 Data: $P_g=10$ kW, $s=0.04$.
 
@@ -181,7 +192,12 @@ An operating point is stable if just above that speed $T_L>T_M$ and just below i
 - Direct on line is used for small motors (often quoted as below about 5 HP). Star–delta needs a motor designed to run in delta.
 
 :::answer
-**Reference equations:** starting torque to full-load torque $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$ (because $T\propto I_2^2R_2/s$ and the rotor $I_2\propto I$ supply, at start $s=1$, at full load $s=s_{fl}$). With an autotransformer tap $x$ (voltage ratio): motor current $=xI_{sc}$, supply current $=x^2I_{sc}$, torque $\times x^2$. Star–delta start: phase voltage $\dfrac1{\sqrt3}$, line current $\dfrac13$, torque $\dfrac13$ of the direct-on-line values.
+
+**Reference equations:**
+
+- Starting torque to full-load torque $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$ (because $T\propto I_2^2R_2/s$ and the rotor $I_2\propto I$ supply, at start $s=1$, at full load $s=s_{fl}$).
+- With an autotransformer tap $x$ (voltage ratio): motor current $=xI_{sc}$, supply current $=x^2I_{sc}$, torque $\times x^2$.
+- Star–delta start: phase voltage $\dfrac1{\sqrt3}$, line current $\dfrac13$, torque $\dfrac13$ of the direct-on-line values.
 
 Data: $I_{sc}=6I_{fl}$, $s_{fl}=0.04$.
 
@@ -348,7 +364,9 @@ The tip of $\bar I_2$ moves on a circle of diameter $E_2/x_2$.
 :::answer
 **Reference equations** (induction motor, $f$ supply frequency, $P$ poles):
 $$N_s=\frac{120f}{P},\quad s=\frac{N_s-N}{N_s},\quad P_{cu,rotor}=sP_g,\quad P_{mech}=(1-s)P_g,\quad T=\frac{P_g}{\omega_s},\ \omega_s=\frac{2\pi N_s}{60}$$
-$P_g$ is the air-gap power crossing from stator to rotor. **Why $sP_g$:** the rotor receives $P_g$; a fraction $s$ of it is lost as $I^2R$ heat and the rest becomes mechanical.
+
+- $P_g$ is the air-gap power crossing from stator to rotor.
+- **Why $sP_g$:** the rotor receives $P_g$; a fraction $s$ of it is lost as $I^2R$ heat and the rest becomes mechanical.
 
 1. $N_s=\dfrac{120\times50}{4}=1500$ rpm.
 2. $s=\dfrac{1500-1440}{1500}=$ **0.04**.
@@ -376,7 +394,9 @@ $$\frac{T}{T_{max}}=\frac{2}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$$
 :::answer
 **Reference equation** (torque is proportional to the square of the rotor current, and to slip at low slip):
 $$\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}$$
-**Why.** $T\propto I_2^2R_2/s$, and at starting $s=1$, at full load $s=s_{fl}$. So $\dfrac{T_{st}}{T_{fl}}=\dfrac{I_{2,st}^2}{I_{2,fl}^2}\cdot s_{fl}$.
+
+- **Why.** $T\propto I_2^2R_2/s$, and at starting $s=1$, at full load $s=s_{fl}$.
+- So $\dfrac{T_{st}}{T_{fl}}=\dfrac{I_{2,st}^2}{I_{2,fl}^2}\cdot s_{fl}$.
 
 1. DOL: $\dfrac{T_{st}}{T_{fl}}=6^2\times0.04=1.44$.
 2. Star–delta starting applies $1/\sqrt3$ of the voltage per phase, so the phase current and the line current fall to $1/3$ of the DOL values, and torque falls to $\left(\dfrac1{\sqrt3}\right)^2=\dfrac13$.
@@ -448,7 +468,9 @@ $$s_m=\frac{R_2'}{X_2'},\qquad\frac T{T_{max}}=\frac{2}{\dfrac s{s_m}+\dfrac{s_m
 :::answer
 **Reference equations** (frequencies and speeds):
 $$N_s=\frac{120f}{P},\quad s=\frac{N_s-N}{N_s},\quad f_{other\ winding}=sf$$
-**Reasoning.** With the supply on the rotor, the rotor field rotates at $N_s=1500$ rpm *relative to the rotor*, in a direction opposite to the rotor's own rotation (motor action). The stator is shorted and sees this field moving at the difference of the speeds.
+
+- **Reasoning.** With the supply on the rotor, the rotor field rotates at $N_s=1500$ rpm *relative to the rotor*, in a direction opposite to the rotor's own rotation (motor action).
+- The stator is shorted and sees this field moving at the difference of the speeds.
 
 1. $N_s=\dfrac{120\times50}{4}=1500$ rpm.
 2. The rotor turns at 1440 rpm. The field relative to the stator turns at $1500-1440=60$ rpm in the direction **opposite** to the rotor.

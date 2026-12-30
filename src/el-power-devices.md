@@ -38,7 +38,9 @@ A real device allows only some of these four modes. The classification below say
 | latching | stays on after a short pulse | SCR, GTO, TRIAC |
 
 :::result Concept: current-controlled and voltage-controlled
-BJT and thyristors are **current**-controlled (the gate or base must supply current). MOSFET and IGBT are **voltage**-controlled (the gate is insulated by SiO₂, so it draws current only to charge its capacitance), and so need very little drive power.
+
+- BJT and thyristors are **current**-controlled (the gate or base must supply current).
+- MOSFET and IGBT are **voltage**-controlled (the gate is insulated by SiO₂, so it draws current only to charge its capacitance), and so need very little drive power.
 :::
 
 ## 2. Power loss in a switch
@@ -64,11 +66,20 @@ Special cases: if $v=V$ is constant, $P_{av}=V\,I_{av}$; if $i=I$ is constant, $
 :::
 
 :::result Concept: why high frequency costs efficiency
-Switching loss $\propto f\,(t_{on}+t_{off})$. Doubling the switching frequency doubles it. A device with short transitions (MOSFET) can switch fast; a slow one (thyristor, GTO) must switch at low frequency.
+
+- Switching loss $\propto f\,(t_{on}+t_{off})$.
+- Doubling the switching frequency doubles it.
+- A device with short transitions (MOSFET) can switch fast; a slow one (thyristor, GTO) must switch at low frequency.
 :::
 
 :::answer
-**Reference equations** (linear voltage and current overlap): energy per transition $E=\dfrac{V\,I\,t}{6}$; peak instantaneous power $\dfrac{VI}4$ at the mid-point of the transition; switching power $P_{sw}=f\,(E_{on}+E_{off})$. Why: with $v$ falling and $i$ rising linearly, $p=VI\,\tau(1-\tau)$ with $\tau=t/t_{on}$ whose peak is $VI/4$ and whose integral is $VIt_{on}/6$.
+
+**Reference equations** (linear voltage and current overlap):
+
+- Energy per transition $E=\dfrac{V\,I\,t}{6}$
+- Peak instantaneous power $\dfrac{VI}4$ at the mid-point of the transition
+- Switching power $P_{sw}=f\,(E_{on}+E_{off})$.
+- **Why:** with $v$ falling and $i$ rising linearly, $p=VI\,\tau(1-\tau)$ with $\tau=t/t_{on}$ whose peak is $VI/4$ and whose integral is $VIt_{on}/6$.
 
 Data: $V=400$ V, $I=20$ A, $t_{on}=t_{off}=1$ µs, $f=20$ kHz.
 
@@ -85,7 +96,11 @@ A signal diode is a thin p–n junction. A power diode has a thick, lightly dope
 {{fig:pe_diodestruct|A power diode: the n⁻ drift layer blocks the voltage; during conduction it is flooded with carriers.}}
 
 :::why Why does the thick drift layer not cause a high on-state drop?
-When the diode conducts, holes from the p⁺ side and electrons from the n⁺ side enter the n⁻ layer in large numbers. The layer then holds many more carriers than its doping provides, which cuts its resistance by a large factor. This is **conductivity modulation**. The price is that all this stored charge must be removed again before the diode can block: that causes reverse recovery.
+
+- When the diode conducts, holes from the p⁺ side and electrons from the n⁺ side enter the n⁻ layer in large numbers.
+- The layer then holds many more carriers than its doping provides, which cuts its resistance by a large factor.
+- This is **conductivity modulation**.
+- The price is that all this stored charge must be removed again before the diode can block: that causes reverse recovery.
 :::
 
 ### Reverse recovery
@@ -103,7 +118,10 @@ When the current is forced to fall through zero, the stored charge keeps the dio
 :::
 
 :::answer
-**Reference equations** (snappy recovery): $Q_{rr}=\tfrac12I_{RM}t_{rr}$ and $I_{RM}=\dfrac{di}{dt}\,t_{rr}$ (the current falls at the rate $di/dt$ for the whole $t_{rr}$), so $t_{rr}=\sqrt{\dfrac{2Q_{rr}}{di/dt}}$ and $I_{RM}=\sqrt{2Q_{rr}\dfrac{di}{dt}}$.
+
+**Reference equations** (snappy recovery):
+
+- $Q_{rr}=\tfrac12I_{RM}t_{rr}$ and $I_{RM}=\dfrac{di}{dt}\,t_{rr}$ (the current falls at the rate $di/dt$ for the whole $t_{rr}$), so $t_{rr}=\sqrt{\dfrac{2Q_{rr}}{di/dt}}$ and $I_{RM}=\sqrt{2Q_{rr}\dfrac{di}{dt}}$.
 
 Data: $Q_{rr}=12$ µC, $\dfrac{di}{dt}=50$ A/µs $=5\times10^7$ A/s.
 
@@ -158,7 +176,11 @@ OFF if the gate voltage is below the threshold ($v_{GS(th)}$ or $v_{GE(th)}$); O
 {{fig:pe_igbt|IGBT structure: a MOSFET channel on top of a p⁺ injector.}}
 
 :::why Why use an IGBT at high voltage?
-A MOSFET that blocks a high voltage needs a thick n⁻ layer, and that layer's resistance is large (it cannot be conductivity modulated, because there is no minority-carrier injection). An IGBT adds a p⁺ layer at the collector that injects holes into the drift layer, which reduces its resistance. So at high voltage the IGBT has a lower on-state drop than a MOSFET of the same size. The cost is the tail current at turn-off, from the stored holes.
+
+- A MOSFET that blocks a high voltage needs a thick n⁻ layer, and that layer's resistance is large (it cannot be conductivity modulated, because there is no minority-carrier injection).
+- An IGBT adds a p⁺ layer at the collector that injects holes into the drift layer, which reduces its resistance.
+- So at high voltage the IGBT has a lower on-state drop than a MOSFET of the same size.
+- The cost is the tail current at turn-off, from the stored holes.
 :::
 
 An IGBT can be viewed as a MOSFET driving a PNP transistor (1 IGBT ≈ 1 MOSFET + 2 BJTs in the usual equivalent circuit), or as a MOSFET plus an SCR-type pair, which also explains **latch-up** if the current becomes too large.
@@ -207,7 +229,11 @@ Forward voltage above $V_{BO}$ (destructive, not used), **gate current** (normal
 :::
 
 :::answer
-**Reference equations:** current in an $R$–$L$ load after a step: $i(t)=\dfrac VR\left(1-e^{-t/\tau}\right)$ with $\tau=\dfrac LR$; the SCR latches only if the anode current reaches the latching current $I_L$ before the gate pulse ends, so the minimum pulse width is $t=-\tau\ln\left(1-\dfrac{I_LR}V\right)$.
+
+**Reference equations:**
+
+- Current in an $R$–$L$ load after a step: $i(t)=\dfrac VR\left(1-e^{-t/\tau}\right)$ with $\tau=\dfrac LR$
+- The SCR latches only if the anode current reaches the latching current $I_L$ before the gate pulse ends, so the minimum pulse width is $t=-\tau\ln\left(1-\dfrac{I_LR}V\right)$.
 
 Data: $V=100$ V, $R=50$ Ω, $L=0.5$ H, $I_L=40$ mA.
 
@@ -234,7 +260,9 @@ Data: $V=100$ V, $R=50$ Ω, $L=0.5$ H, $I_L=40$ mA.
 $t_{ON}=t_d+t_r+t_s$, $t_q=t_{rr}+t_{gr}$. Converter-grade SCRs have $t_q$ about 50–100 µs; inverter-grade 3–50 µs.
 
 :::result Concept: successful commutation
-The circuit must hold the SCR reverse biased for a time $t_c$ with $t_c\ge t_q$ (usually $t_c=$ factor of safety $\times\,t_q$). If $t_c<t_q$, forward voltage reappears too soon and the SCR conducts again: **commutation failure**.
+
+- The circuit must hold the SCR reverse biased for a time $t_c$ with $t_c\ge t_q$ (usually $t_c=$ factor of safety $\times\,t_q$).
+- If $t_c<t_q$, forward voltage reappears too soon and the SCR conducts again: **commutation failure**.
 :::
 
 ### Gate characteristic and trigger circuit
@@ -249,7 +277,11 @@ Manufacturers give a region on the $(I_g,V_g)$ plane bounded by a minimum curve 
 :::
 
 :::answer
-**Reference equations:** gate source resistance $R_s=\dfrac{E_s-V_g}{I_g}$ (Ohm's law across the series resistor at the operating point $(V_g,I_g)$); gate power $P_g=V_gI_g$.
+
+**Reference equations:**
+
+- Gate source resistance $R_s=\dfrac{E_s-V_g}{I_g}$ (Ohm's law across the series resistor at the operating point $(V_g,I_g)$)
+- Gate power $P_g=V_gI_g$.
 
 Data: $E_s=12$ V, operating point $V_g=0.8$ V, $I_g=40$ mA.
 
@@ -272,7 +304,11 @@ Data: $E_s=12$ V, operating point $V_g=0.8$ V, $I_g=40$ mA.
 :::
 
 :::answer
-**Reference equations:** the rms rating fixes the usable average current: $I_{av}=\dfrac{I_{rms}}{FF}$, with form factor $FF=\dfrac{I_{rms}}{I_{av}}$ of the actual current waveform. For a sinusoidal pulse of peak $I_m$ between $\theta_1$ and $\theta_2$: $I_{av}=\dfrac{I_m}{2\pi}(\cos\theta_1-\cos\theta_2)$ and $I_{rms}^2=\dfrac{I_m^2}{2\pi}\left[\dfrac{\theta_2-\theta_1}2-\dfrac{\sin2\theta_2-\sin2\theta_1}4\right]$.
+
+**Reference equations:**
+
+- The rms rating fixes the usable average current: $I_{av}=\dfrac{I_{rms}}{FF}$, with form factor $FF=\dfrac{I_{rms}}{I_{av}}$ of the actual current waveform.
+- For a sinusoidal pulse of peak $I_m$ between $\theta_1$ and $\theta_2$: $I_{av}=\dfrac{I_m}{2\pi}(\cos\theta_1-\cos\theta_2)$ and $I_{rms}^2=\dfrac{I_m^2}{2\pi}\left[\dfrac{\theta_2-\theta_1}2-\dfrac{\sin2\theta_2-\sin2\theta_1}4\right]$.
 
 Data: SCR rating $I_{rms}=35$ A.
 
@@ -303,7 +339,16 @@ Data: SCR rating $I_{rms}=35$ A.
 :::
 
 :::answer
-**Reference equations** (SCR protection): $C_s=\dfrac{V_m}{R\,(dv/dt)}$; $L=\dfrac{V_m}{(di/dt)}$; damping $R_s=2\zeta\sqrt{\dfrac{L}{C_s}}$ with $\zeta=1$ (critical); peak discharge current $\dfrac{V_m}{R_s}$. Why: the snubber capacitor must charge no faster than $dv/dt$ through the load $R$; the series inductor limits $di/dt$ at turn-on; $R_s$ damps the $L$–$C_s$ resonance.
+
+**Reference equations** (SCR protection):
+
+- $C_s=\dfrac{V_m}{R\,(dv/dt)}$
+- $L=\dfrac{V_m}{(di/dt)}$
+- Damping $R_s=2\zeta\sqrt{\dfrac{L}{C_s}}$ with $\zeta=1$ (critical)
+- Peak discharge current $\dfrac{V_m}{R_s}$.
+- **Why:** the snubber capacitor must charge no faster than $dv/dt$ through the load $R$
+- The series inductor limits $di/dt$ at turn-on
+- $R_s$ damps the $L$–$C_s$ resonance.
 
 Data: $230$ V rms so $V_m=\sqrt2\times230=325$ V; $R=10$ Ω; $(dv/dt)_{max}=50$ V/µs $=5\times10^7$ V/s; $(di/dt)_{rated}=50$ A/µs $=5\times10^7$ A/s.
 
@@ -330,7 +375,11 @@ Data: $230$ V rms so $V_m=\sqrt2\times230=325$ V; $R=10$ Ω; $(dv/dt)_{max}=50$ 
 :::
 
 :::answer
-**Reference equations** (thermal circuit, steady state): $P=\dfrac{T_j-T_a}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$, and each node temperature falls by $P\theta$ across each thermal resistance. Analogy: $P\leftrightarrow I$, $\Delta T\leftrightarrow V$, $\theta$ (°C/W) $\leftrightarrow R$.
+
+**Reference equations** (thermal circuit, steady state):
+
+- $P=\dfrac{T_j-T_a}{\theta_{jc}+\theta_{cs}+\theta_{sa}}$, and each node temperature falls by $P\theta$ across each thermal resistance.
+- Analogy: $P\leftrightarrow I$, $\Delta T\leftrightarrow V$, $\theta$ (°C/W) $\leftrightarrow R$.
 
 Data: $T_j=125$ °C, $T_a=40$ °C, $\theta_{jc}=0.5$, $\theta_{cs}=0.2$, $\theta_{sa}=1.3$ °C/W.
 
@@ -367,7 +416,14 @@ SCRs are put in **series** to block a higher voltage and in **parallel** to carr
 **String efficiency** $=\dfrac{V_s}{nV_{bm}}$ (or the same ratio for current in parallel strings); the **derating factor** is $DRF=1-\text{string efficiency}$. If the computed $n$ is fractional, round up (for example 6.25 → 7).
 
 :::answer
-**Reference equations** (series-connected devices): equalising resistor $R=\dfrac{nV_{bm}-V_s}{(n-1)\Delta I_b}$; equalising capacitor $C=\dfrac{(n-1)\Delta Q}{nV_{bm}-V_s}$; string efficiency $\eta=\dfrac{V_s}{nV_{bm}}$; derating factor $DRF=1-\eta$. Symbols: $V_s$ string voltage, $V_{bm}$ rating of each device, $n$ number in series, $\Delta I_b$ spread in leakage currents, $\Delta Q$ spread in recovered charge.
+
+**Reference equations** (series-connected devices):
+
+- Equalising resistor $R=\dfrac{nV_{bm}-V_s}{(n-1)\Delta I_b}$
+- Equalising capacitor $C=\dfrac{(n-1)\Delta Q}{nV_{bm}-V_s}$
+- String efficiency $\eta=\dfrac{V_s}{nV_{bm}}$
+- Derating factor $DRF=1-\eta$.
+- Symbols: $V_s$ string voltage, $V_{bm}$ rating of each device, $n$ number in series, $\Delta I_b$ spread in leakage currents, $\Delta Q$ spread in recovered charge.
 
 Data: $V_s=3$ kV, $V_{bm}=1$ kV, $n=4$, $\Delta I_b=10$ mA, $\Delta Q=20$ µC.
 
@@ -452,7 +508,11 @@ GTO turn-off time: $t_{off}=t_s+t_f+t_t$. During $t_s$ the excess charge is remo
 :::
 
 :::answer
-**Reference equations** (UJT relaxation oscillator): period $T=RC\ln\dfrac1{1-\eta}$ and $f=\dfrac1T$, where $\eta$ is the intrinsic stand-off ratio. Why: the capacitor charges from $0$ towards $V_{BB}$ and the UJT fires when $v_C=\eta V_{BB}$: $\eta V_{BB}=V_{BB}(1-e^{-T/RC})$.
+
+**Reference equations** (UJT relaxation oscillator):
+
+- Period $T=RC\ln\dfrac1{1-\eta}$ and $f=\dfrac1T$, where $\eta$ is the intrinsic stand-off ratio.
+- **Why:** the capacitor charges from $0$ towards $V_{BB}$ and the UJT fires when $v_C=\eta V_{BB}$: $\eta V_{BB}=V_{BB}(1-e^{-T/RC})$.
 
 Data: $\eta=0.6$, $R=10$ kΩ, $C=0.1$ µF.
 
@@ -487,7 +547,12 @@ With series inductance $L$: $di/dt_{max}=V_s/L$.
 **Worked example for the snubber.**
 
 :::answer
-**Reference equations:** $C_s=\dfrac{V_s}{R\,(dv/dt)}$, $R_s\ge\dfrac{V_s}{I_{pk}-V_s/R}$ (derived above); energy lost in $R_s$ per switching $=\tfrac12C_sV_s^2$, so power $=\tfrac12C_sV_s^2f$. Symbols: $V_s$ step voltage, $R$ load resistance, $dv/dt$ allowed rate (V/s), $I_{pk}$ allowed SCR turn-on current, $f$ switching frequency.
+
+**Reference equations:**
+
+- $C_s=\dfrac{V_s}{R\,(dv/dt)}$, $R_s\ge\dfrac{V_s}{I_{pk}-V_s/R}$ (derived above)
+- Energy lost in $R_s$ per switching $=\tfrac12C_sV_s^2$, so power $=\tfrac12C_sV_s^2f$.
+- Symbols: $V_s$ step voltage, $R$ load resistance, $dv/dt$ allowed rate (V/s), $I_{pk}$ allowed SCR turn-on current, $f$ switching frequency.
 
 Data: $V_s=400$ V, $R=10$ Ω, $dv/dt=200$ V/µs $=2\times10^8$ V/s, $I_{pk}=100$ A.
 
@@ -582,7 +647,9 @@ $$I_{av,max}=\frac{I_{rms,rated}}{FF},\qquad FF_{half\ sine}=\frac{I_m/2}{I_m/\p
 :::answer
 **Reference equations** (series–parallel string of thyristors):
 $$n_s=\frac{V_s}{\eta\,V_{dm}},\qquad n_p=\frac{I_s}{\eta\,I_{dm}},\qquad R=\frac{n_sV_{dm}-V_s}{(n_s-1)\Delta I_b},\qquad C=\frac{(n_s-1)\Delta Q}{n_sV_{dm}-V_s}$$
-$\eta$ string efficiency, $V_{dm}$ and $I_{dm}$ the device ratings, $\Delta I_b$ the spread of the blocking current (for the static equalising resistor) and $\Delta Q$ the spread of recovered charge (for the dynamic equalising capacitor). **Why:** $R$ is chosen so that the string withstands the full voltage when the thyristor with the lowest leakage takes up the unequal sharing.
+
+- $\eta$ string efficiency, $V_{dm}$ and $I_{dm}$ the device ratings, $\Delta I_b$ the spread of the blocking current (for the static equalising resistor) and $\Delta Q$ the spread of recovered charge (for the dynamic equalising capacitor).
+- **Why:** $R$ is chosen so that the string withstands the full voltage when the thyristor with the lowest leakage takes up the unequal sharing.
 
 1. $n_s=\dfrac{11}{1.7\times0.9}=7.19\to$ **8** in series.
 2. $n_p=\dfrac{4}{1\times0.9}=4.44\to$ **5** in parallel.

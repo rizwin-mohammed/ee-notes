@@ -75,7 +75,13 @@ $$Q_c=P(\tan\phi_1-\tan\phi_2),\qquad C_{ph}=\frac{Q_{c,ph}}{\omega V_{ph}^2}$$
 :::
 
 :::answer
-**Reference equations:** capacitor needed $Q_c=P(\tan\phi_1-\tan\phi_2)$ with $\phi=\cos^{-1}(\text{pf})$; apparent power $S=\dfrac P{\cos\phi}$; line current $I\propto\dfrac1{\cos\phi}$ at fixed $P$ and $V$; line loss $\propto I^2$.
+
+**Reference equations:**
+
+- Capacitor needed $Q_c=P(\tan\phi_1-\tan\phi_2)$ with $\phi=\cos^{-1}(\text{pf})$
+- Apparent power $S=\dfrac P{\cos\phi}$
+- Line current $I\propto\dfrac1{\cos\phi}$ at fixed $P$ and $V$
+- Line loss $\propto I^2$.
 
 Data: $P=500$ kW, pf from $0.6$ to $0.9$ lagging.
 
@@ -169,7 +175,12 @@ $$Z_p=\tfrac12(Z_{ps}+Z_{pt}-Z_{st}),\quad Z_s=\tfrac12(Z_{ps}+Z_{st}-Z_{pt}),\q
 **Memory rule:** add the two tests that contain the winding, subtract the one that does not, halve.
 
 :::answer
-**Reference equations** (star equivalent of a three-winding transformer, impedances on one base): $Z_p=\dfrac{Z_{ps}+Z_{pt}-Z_{st}}2$, $Z_s=\dfrac{Z_{ps}+Z_{st}-Z_{pt}}2$, $Z_t=\dfrac{Z_{pt}+Z_{st}-Z_{ps}}2$. Why: $Z_{ps}=Z_p+Z_s$, $Z_{pt}=Z_p+Z_t$, $Z_{st}=Z_s+Z_t$ (short-circuit one pair of windings with the third open); solving the three equations gives the formulas.
+
+**Reference equations** (star equivalent of a three-winding transformer, impedances on one base):
+
+- $Z_p=\dfrac{Z_{ps}+Z_{pt}-Z_{st}}2$, $Z_s=\dfrac{Z_{ps}+Z_{st}-Z_{pt}}2$, $Z_t=\dfrac{Z_{pt}+Z_{st}-Z_{ps}}2$.
+- **Why:** $Z_{ps}=Z_p+Z_s$, $Z_{pt}=Z_p+Z_t$, $Z_{st}=Z_s+Z_t$ (short-circuit one pair of windings with the third open)
+- Solving the three equations gives the formulas.
 
 Data: $Z_{ps}=0.10$, $Z_{pt}=0.14$, $Z_{st}=0.06$ pu.
 
@@ -211,7 +222,12 @@ $$Y_{pp}=\frac{y}{a^2},\quad Y_{qq}=y,\quad Y_{pq}=Y_{qp}=-\frac ya$$
 - Tap changing moves **reactive power** and voltage magnitude. A phase-shifting transformer moves real power and makes $Y_{bus}$ unsymmetrical.
 
 :::answer
-**Reference equations** (off-nominal tap $a$ on the p side, branch admittance $y$): series branch $\dfrac ya$; shunt at p $=y\dfrac{1-a}{a^2}$; shunt at q $=y\dfrac{a-1}{a}$ (derived above).
+
+**Reference equations** (off-nominal tap $a$ on the p side, branch admittance $y$):
+
+- Series branch $\dfrac ya$
+- Shunt at p $=y\dfrac{1-a}{a^2}$
+- Shunt at q $=y\dfrac{a-1}{a}$ (derived above).
 
 Data: $y=-j10$, $a=1.05$.
 
@@ -322,7 +338,9 @@ Reactive power has the same form with its own three coefficients.
 :::answer
 **Reference equation:**
 $$Z_{base}=\frac{V_{base}^2}{S_{base}}\quad(\text{kV}^2/\text{MVA}=\Omega)$$
-**Why.** $S_{base}=\sqrt3V_{base}I_{base}$ and $Z_{base}=\dfrac{V_{base}/\sqrt3}{I_{base}}$. Eliminating $I_{base}$ gives the formula (line voltage, three-phase MVA).
+
+- **Why.** $S_{base}=\sqrt3V_{base}I_{base}$ and $Z_{base}=\dfrac{V_{base}/\sqrt3}{I_{base}}$.
+- Eliminating $I_{base}$ gives the formula (line voltage, three-phase MVA).
 
 1. $Z_{base}=\dfrac{11^2}{100}=\dfrac{121}{100}=$ **1.21 Ω**.
 :::
@@ -332,7 +350,9 @@ $$Z_{base}=\frac{V_{base}^2}{S_{base}}\quad(\text{kV}^2/\text{MVA}=\Omega)$$
 :::answer
 **Reference equation** (changing base for a per-unit impedance):
 $$Z_{pu,new}=Z_{pu,old}\times\frac{S_{new}}{S_{old}}\times\Big(\frac{V_{old}}{V_{new}}\Big)^2$$
-**Why.** Ohms are unchanged: $Z_\Omega=Z_{pu,old}\dfrac{V_{old}^2}{S_{old}}=Z_{pu,new}\dfrac{V_{new}^2}{S_{new}}$. Solve for $Z_{pu,new}$.
+
+- **Why.** Ohms are unchanged: $Z_\Omega=Z_{pu,old}\dfrac{V_{old}^2}{S_{old}}=Z_{pu,new}\dfrac{V_{new}^2}{S_{new}}$.
+- Solve for $Z_{pu,new}$.
 
 1. $\dfrac{S_{new}}{S_{old}}=\dfrac{100}{50}=2$.
 2. $\left(\dfrac{V_{old}}{V_{new}}\right)^2=\left(\dfrac{11}{10}\right)^2=1.21$.

@@ -45,7 +45,9 @@ For $f$ continuous on $[a,b]$ and differentiable on $(a,b)$:
 Integral mean value: for continuous $f$, $\int_a^bf\,dx=f(c)(b-a)$.
 
 :::trap Exam trigger: check the conditions
-On $[-1,1]$, $f=\lvert x\rvert$ has $f(-1)=f(1)$ but no point with $f'=0$. Rolle does not apply: not differentiable at 0.
+
+- On $[-1,1]$, $f=\lvert x\rvert$ has $f(-1)=f(1)$ but no point with $f'=0$.
+- Rolle does not apply: not differentiable at 0.
 :::
 
 ## Taylor and Maclaurin series
@@ -136,7 +138,10 @@ Identities: $\nabla\times\nabla\phi=0$; $\nabla\cdot(\nabla\times\mathbf F)=0$; 
 :::
 
 :::trap Exam trigger: open or closed
-Gauss needs a **closed** surface. Stokes needs a surface **bounded by** the curve; any such surface gives the same answer. A field with a singularity inside (such as $\hat r/r^2$) breaks the simple form.
+
+- Gauss needs a **closed** surface.
+- Stokes needs a surface **bounded by** the curve; any such surface gives the same answer.
+- A field with a singularity inside (such as $\hat r/r^2$) breaks the simple form.
 :::
 
 ## Diagrams

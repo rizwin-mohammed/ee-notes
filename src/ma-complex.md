@@ -50,7 +50,9 @@ Curves $u=$ const and $v=$ const cross at right angles where $f'\ne0$: field lin
 **Milne–Thomson:** $f'(z)=u_x(z,0)-ju_y(z,0)$, then integrate.
 
 :::trap Exam trigger
-$f=\bar z$ and $f=\lvert z\rvert^2$ are not analytic. $\lvert z\rvert^2$ satisfies Cauchy–Riemann only at $z=0$, so it is differentiable there but analytic nowhere.
+
+- $f=\bar z$ and $f=\lvert z\rvert^2$ are not analytic.
+- $\lvert z\rvert^2$ satisfies Cauchy–Riemann only at $z=0$, so it is differentiable there but analytic nowhere.
 :::
 
 ## Cauchy's theorem and integral formula <span class="tag">GATE</span>

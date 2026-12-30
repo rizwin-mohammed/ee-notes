@@ -87,7 +87,10 @@ A high rotor resistance ($s_m>1$) gives a falling torque–speed line, which is 
 :::
 
 :::result
-**Equivalent torque (or current) method:** $T_{rms}=\sqrt{\dfrac{\sum T_k^2t_k}{\sum t_k}}$. **Short-time rating:** ignoring constant losses, $\dfrac{P_{short}}{P_{cont}}=\dfrac1{\sqrt{1-e^{-t/\tau_h}}}$. **Duty ratio** $=t_{on}/(t_{on}+t_{off})$.
+
+- **Equivalent torque (or current) method:** $T_{rms}=\sqrt{\dfrac{\sum T_k^2t_k}{\sum t_k}}$.
+- **Short-time rating:** ignoring constant losses, $\dfrac{P_{short}}{P_{cont}}=\dfrac1{\sqrt{1-e^{-t/\tau_h}}}$.
+- **Duty ratio** $=t_{on}/(t_{on}+t_{off})$.
 :::
 
 A **flywheel** (load equalisation) with a drooping-speed motor evens out peaks, as in rolling mills.
@@ -129,7 +132,9 @@ A **flywheel** (load equalisation) with a drooping-speed motor evens out peaks, 
 :::answer
 **Reference equation** (stepper motor):
 $$\beta=\frac{360^\circ}{m\,N_r}$$
-$m$ number of phases (stator excitation states per rotor-tooth pitch), $N_r$ rotor teeth. **Why:** the rotor tooth pitch is $\dfrac{360^\circ}{N_r}$; each phase switching moves the rotor by $\dfrac1m$ of that.
+
+- $m$ number of phases (stator excitation states per rotor-tooth pitch), $N_r$ rotor teeth.
+- **Why:** the rotor tooth pitch is $\dfrac{360^\circ}{N_r}$; each phase switching moves the rotor by $\dfrac1m$ of that.
 
 1. $\beta=\dfrac{360}{4\times50}=\dfrac{360}{200}=$ **1.8°**.
 :::
@@ -151,7 +156,9 @@ where $f_{step}$ is the pulse rate (steps per second).
 :::answer
 **Reference equation** (variable-reluctance stepper):
 $$\beta=\frac{N_s-N_r}{N_sN_r}\times360^\circ$$
-**Why.** The stator tooth pitch is $\dfrac{360}{N_s}$ and the rotor tooth pitch $\dfrac{360}{N_r}$. Each step aligns the next rotor tooth to the next stator tooth, and the rotor moves by the difference of the two pitches.
+
+- **Why.** The stator tooth pitch is $\dfrac{360}{N_s}$ and the rotor tooth pitch $\dfrac{360}{N_r}$.
+- Each step aligns the next rotor tooth to the next stator tooth, and the rotor moves by the difference of the two pitches.
 
 1. $\dfrac{360}{6}-\dfrac{360}{8}=60-45=15^\circ$.
 2. Using the formula: $\dfrac{8-6}{8\times6}\times360=\dfrac{2}{48}\times360=$ **15°**.

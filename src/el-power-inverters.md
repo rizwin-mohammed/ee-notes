@@ -18,7 +18,12 @@ An inverter produces AC from a DC source. The output amplitude comes from the DC
 :::
 
 :::answer
-**Reference equations** (single-phase full-bridge, square wave $\pm V_s$): rms fundamental $V_1=\dfrac{4V_s}{\pi\sqrt2}=0.9V_s$; harmonic $n$ (odd only) $V_n=\dfrac{V_1}{n}$. Why: the Fourier series of a square wave of amplitude $V_s$ is $\dfrac{4V_s}{\pi}\sum\dfrac{\sin n\omega t}{n}$ ($n$ odd).
+
+**Reference equations** (single-phase full-bridge, square wave $\pm V_s$):
+
+- Rms fundamental $V_1=\dfrac{4V_s}{\pi\sqrt2}=0.9V_s$
+- Harmonic $n$ (odd only) $V_n=\dfrac{V_1}{n}$.
+- **Why:** the Fourier series of a square wave of amplitude $V_s$ is $\dfrac{4V_s}{\pi}\sum\dfrac{\sin n\omega t}{n}$ ($n$ odd).
 
 Data: $V_s=230$ V, $f=50$ Hz.
 
@@ -75,7 +80,13 @@ Six switches $S_1\ldots S_6$ in three legs. Each leg's two switches are never on
 :::
 
 :::answer
-**Reference equations** (3-φ bridge, 180° conduction, supply $V_s$): rms line voltage $V_L=\sqrt{\dfrac23}\,V_s=0.8165V_s$; phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}=\dfrac{\sqrt2}{3}V_s=0.4714V_s$; fundamental rms line voltage $V_{L1}=\dfrac{\sqrt6}{\pi}V_s=0.78V_s$. Why: each phase voltage is a six-step waveform whose rms is $V_s\sqrt{\dfrac29}$, and the Fourier fundamental has amplitude $\dfrac{2}{\pi}V_s$ (phase) $\to\dfrac{2\sqrt3}{\pi}V_s$ peak (line).
+
+**Reference equations** (3-φ bridge, 180° conduction, supply $V_s$):
+
+- Rms line voltage $V_L=\sqrt{\dfrac23}\,V_s=0.8165V_s$
+- Phase voltage $V_{ph}=\dfrac{V_L}{\sqrt3}=\dfrac{\sqrt2}{3}V_s=0.4714V_s$
+- Fundamental rms line voltage $V_{L1}=\dfrac{\sqrt6}{\pi}V_s=0.78V_s$.
+- **Why:** each phase voltage is a six-step waveform whose rms is $V_s\sqrt{\dfrac29}$, and the Fourier fundamental has amplitude $\dfrac{2}{\pi}V_s$ (phase) $\to\dfrac{2\sqrt3}{\pi}V_s$ peak (line).
 
 Data: $V_s=400$ V.
 
@@ -234,7 +245,10 @@ $$V_o=V\sqrt{\frac1\pi\left(\pi-\alpha+\frac{\sin2\alpha}{2}\right)},\qquad P=\f
 <span class="tag">IES 2015</span> A 220 V, 50 Hz AC regulator with 100 Ω heater at α = 90°. Find current, power and pf.
 
 :::answer
-**Reference equations** (same as the previous question): $V_o=V\sqrt{\dfrac1\pi\left(\pi-\alpha+\dfrac{\sin2\alpha}2\right)}$, $I=\dfrac{V_o}{R}$, $P=I^2R$, $\text{pf}=\dfrac{V_o}V$.
+
+**Reference equations** (same as the previous question):
+
+- $V_o=V\sqrt{\dfrac1\pi\left(\pi-\alpha+\dfrac{\sin2\alpha}2\right)}$, $I=\dfrac{V_o}{R}$, $P=I^2R$, $\text{pf}=\dfrac{V_o}V$.
 
 1. $\alpha=90^\circ$: $\pi-\alpha=\dfrac\pi2$, $\sin180^\circ=0$. $V_o=V\sqrt{\dfrac{1}{\pi}\cdot\dfrac\pi2}=\dfrac{V}{\sqrt2}=\dfrac{220}{1.414}=$ **155.6 V**.
 2. $I=\dfrac{155.6}{100}=$ **1.556 A**.

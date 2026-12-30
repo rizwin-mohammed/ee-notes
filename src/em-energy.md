@@ -136,7 +136,9 @@ $$T=\frac{\pi}{2}\left(\frac P2\right)^2\phi_{res}F_r\sin\delta_r$$
 :::answer
 **Reference equations** (magnetic circuit with a gap; reluctance of the iron neglected):
 $$\mathcal R_{gap}=\frac{g}{\mu_0A},\qquad\Phi=\frac{NI}{\mathcal R},\qquad L=\frac{N^2}{\mathcal R}$$
-$g$ gap length (m), $A$ area (m²), $\mu_0=4\pi\times10^{-7}$ H/m. **Why:** the magnetic Ohm's law, mmf $=\Phi\mathcal R$; and $L=\dfrac{N\Phi}I=\dfrac{N^2}{\mathcal R}$.
+
+- $g$ gap length (m), $A$ area (m²), $\mu_0=4\pi\times10^{-7}$ H/m.
+- **Why:** the magnetic Ohm's law, mmf $=\Phi\mathcal R$; and $L=\dfrac{N\Phi}I=\dfrac{N^2}{\mathcal R}$.
 
 1. $A=10\ \text{cm}^2=10^{-3}$ m², $g=10^{-3}$ m.
 2. $\mathcal R=\dfrac{10^{-3}}{4\pi\times10^{-7}\times10^{-3}}=7.96\times10^5$ A/Wb.
@@ -150,7 +152,9 @@ $g$ gap length (m), $A$ area (m²), $\mu_0=4\pi\times10^{-7}$ H/m. **Why:** the 
 :::answer
 **Reference equations** (force on a pole face):
 $$F=\frac{B^2A}{2\mu_0},\qquad B=\frac\Phi A$$
-**Why.** The energy density of the field is $\dfrac{B^2}{2\mu_0}$. Closing the gap by $dx$ removes the energy $\dfrac{B^2}{2\mu_0}A\,dx$, which is the work $F\,dx$ done by the force.
+
+- **Why.** The energy density of the field is $\dfrac{B^2}{2\mu_0}$.
+- Closing the gap by $dx$ removes the energy $\dfrac{B^2}{2\mu_0}A\,dx$, which is the work $F\,dx$ done by the force.
 
 1. $B=\dfrac{1.257\times10^{-3}}{10^{-3}}=$ **1.257 T**.
 2. $F=\dfrac{1.257^2\times10^{-3}}{2\times4\pi\times10^{-7}}=\dfrac{1.580\times10^{-3}}{2.513\times10^{-6}}=$ **628 N** (towards closing the gap).

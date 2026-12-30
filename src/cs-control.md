@@ -68,7 +68,12 @@ Symbols: $M$ mass, $B$ damper, $K$ spring; $x$ displacement; $f$ force; $L,R,C$ 
 :::
 
 :::answer
-**Reference equations:** natural frequency $\omega_n=\sqrt{K/M}\leftrightarrow\dfrac1{\sqrt{LC}}$; $\zeta=\dfrac{B}{2\sqrt{KM}}\leftrightarrow\dfrac R2\sqrt{\dfrac CL}$. A mass $M=2$ kg, damper $B=4$ N·s/m, spring $K=8$ N/m.
+
+**Reference equations:**
+
+- Natural frequency $\omega_n=\sqrt{K/M}\leftrightarrow\dfrac1{\sqrt{LC}}$
+- $\zeta=\dfrac{B}{2\sqrt{KM}}\leftrightarrow\dfrac R2\sqrt{\dfrac CL}$.
+- A mass $M=2$ kg, damper $B=4$ N·s/m, spring $K=8$ N/m.
 
 1. $\omega_n=\sqrt{8/2}=2$ rad/s; $\zeta=\dfrac{4}{2\sqrt{8\times2}}=\dfrac4{8}=0.5$.
 2. Force–voltage analogue: $L=2$ H, $R=4$ Ω, $C=\dfrac1K=0.125$ F.
@@ -105,7 +110,12 @@ Symbols: $N_1,N_2$ teeth; $r_1,r_2$ pitch radii (m); $\theta,\omega$ shaft angle
 :::
 
 :::answer
-**Reference equations:** $f(n)=nJ_m+\dfrac{J_L}{n}$; $n_{opt}=\sqrt{J_L/J_m}$; $\ddot\theta_L=\dfrac{T_m}{f(n)}$.
+
+**Reference equations:**
+
+- $f(n)=nJ_m+\dfrac{J_L}{n}$
+- $n_{opt}=\sqrt{J_L/J_m}$
+- $\ddot\theta_L=\dfrac{T_m}{f(n)}$.
 
 **Problem.** $J_m=0.01$ kg m$^2$, $J_L=1$ kg m$^2$. Find the best ratio and compare with $n=5$ and $n=20$.
 
@@ -249,7 +259,12 @@ Read this one symbol at a time. Nothing is left undefined.
 {{fig:cd_mas1|One loop and one forward path. The loop touches the path at both x₁ and x₂.}}
 
 :::answer
-**Reference equations:** $T=\dfrac{P_1\Delta_1}{\Delta}$, $\Delta=1-L_1$ (one loop only, so no products), $\Delta_1$ equals $\Delta$ with the loops touching path 1 removed. Branch gains: $R\to x_1$ is $1$, $x_1\to x_2$ is $G$, $x_2\to C$ is $1$, and the feedback branch $x_2\to x_1$ is $-H$. Numbers: $G=4$, $H=0.5$.
+
+**Reference equations:**
+
+- $T=\dfrac{P_1\Delta_1}{\Delta}$, $\Delta=1-L_1$ (one loop only, so no products), $\Delta_1$ equals $\Delta$ with the loops touching path 1 removed.
+- Branch gains: $R\to x_1$ is $1$, $x_1\to x_2$ is $G$, $x_2\to C$ is $1$, and the feedback branch $x_2\to x_1$ is $-H$.
+- Numbers: $G=4$, $H=0.5$.
 
 1. **Forward paths.** Only one: $R\to x_1\to x_2\to C$. $P_1=1\times G\times1=G=4$.
 2. **Loops.** One loop, $x_1\to x_2\to x_1$. $L_1=G\times(-H)=-GH=-4\times0.5=-2$.
@@ -265,7 +280,13 @@ Read this one symbol at a time. Nothing is left undefined.
 {{fig:cd_mas2|Two loops on different pairs of nodes: they share no node.}}
 
 :::answer
-**Reference equations:** $\Delta=1-(L_1+L_2)+L_1L_2$ because $L_1$ and $L_2$ do not touch; $T=\dfrac{P_1\Delta_1}{\Delta}$. Gains: $G_1=2$, $G_2=3$, $G_3=4$, $H_1=0.5$, $H_2=0.25$; the first and last branches have gain $1$.
+
+**Reference equations:**
+
+- $\Delta=1-(L_1+L_2)+L_1L_2$ because $L_1$ and $L_2$ do not touch
+- $T=\dfrac{P_1\Delta_1}{\Delta}$.
+- Gains: $G_1=2$, $G_2=3$, $G_3=4$, $H_1=0.5$, $H_2=0.25$
+- The first and last branches have gain $1$.
 
 1. **Forward path.** $R\to x_1\to x_2\to x_3\to x_4\to C$: $P_1=1\times G_1\times G_2\times G_3\times1=2\times3\times4=24$.
 2. **Loops.**
@@ -284,7 +305,18 @@ Read this one symbol at a time. Nothing is left undefined.
 {{fig:cd_mas3|Two forward paths. L₁ touches both. The self-loop L₂ at x₂ touches P₁ but not P₂.}}
 
 :::answer
-**Reference equations:** $T=\dfrac{P_1\Delta_1+P_2\Delta_2}{\Delta}$; $\Delta_k$ is $\Delta$ with every loop touching path $k$ removed. Gains: $R\to x_1$ is $1$; $G_1=1$ ($x_1\to x_2$); $G_2=2$ ($x_2\to x_3$); $G_3=1$ ($x_3\to C$); $G_4=3$ ($x_1\to x_3$); feedback $x_2\to x_1$ is $-H_1=-1$; self-loop at $x_2$ has gain $-0.5$.
+
+**Reference equations:**
+
+- $T=\dfrac{P_1\Delta_1+P_2\Delta_2}{\Delta}$
+- $\Delta_k$ is $\Delta$ with every loop touching path $k$ removed.
+- Gains: $R\to x_1$ is $1$
+- $G_1=1$ ($x_1\to x_2$)
+- $G_2=2$ ($x_2\to x_3$)
+- $G_3=1$ ($x_3\to C$)
+- $G_4=3$ ($x_1\to x_3$)
+- Feedback $x_2\to x_1$ is $-H_1=-1$
+- Self-loop at $x_2$ has gain $-0.5$.
 
 1. **Forward paths** (there are two).
    - $P_1$: $R\to x_1\to x_2\to x_3\to C$. $P_1=1\times G_1\times G_2\times G_3=1\times1\times2\times1=2$.
@@ -308,7 +340,12 @@ Read this one symbol at a time. Nothing is left undefined.
 {{fig:cd_mas4|Neighbouring loops touch; the two outer loops L₁ and L₃ do not touch each other.}}
 
 :::answer
-**Reference equations:** $\Delta=1-(L_1+L_2+L_3)+(\text{non-touching pairs})$, $T=\dfrac{P_1\Delta_1}{\Delta}$. Gains: $G_1=1$, $G_2=2$, $G_3=3$, $G_4=1$, $H_1=1$, $H_2=0.5$, $H_3=\tfrac13$; the first branch is $1$.
+
+**Reference equations:**
+
+- $\Delta=1-(L_1+L_2+L_3)+(\text{non-touching pairs})$, $T=\dfrac{P_1\Delta_1}{\Delta}$.
+- Gains: $G_1=1$, $G_2=2$, $G_3=3$, $G_4=1$, $H_1=1$, $H_2=0.5$, $H_3=\tfrac13$
+- The first branch is $1$.
 
 1. **Forward path.** $P_1=1\times G_1G_2G_3G_4=1\times1\times2\times3\times1=6$.
 2. **Loops.**
@@ -335,7 +372,13 @@ This is the graph of the earlier figure in this section: every loop touches ever
 Mason's formula works for **any** node as the output, as long as the input is the source node. In Example 4 take the output at $x_2$ instead of $C$.
 
 :::answer
-**Reference equations:** same $\Delta$ (it depends only on the loops); the forward path now ends at $x_2$; the loop cofactor is recomputed for the new path. Use the gains of Example 4.
+
+**Reference equations:**
+
+- Same $\Delta$ (it depends only on the loops)
+- The forward path now ends at $x_2$
+- The loop cofactor is recomputed for the new path.
+- Use the gains of Example 4.
 
 1. **Forward path to $x_2$.** $R\to x_1\to x_2$: $P_1=1\times G_1=1$.
 2. $\Delta=5$ (unchanged, as it comes only from the loops).
@@ -682,7 +725,11 @@ The error depends on the **shape** of the input, not on a shift of it in time. I
 
 
 :::answer
-**Reference equations:** $K_p=\lim G$, $K_v=\lim sG$, $K_a=\lim s^2G$ and $e_{ss}$ for an input of several parts is the **sum** of the errors for each part (superposition). $G(s)=\dfrac{20(s+2)}{s^2(s+4)}$ with unity feedback, $r(t)=1+4t+2t^2$.
+
+**Reference equations:**
+
+- $K_p=\lim G$, $K_v=\lim sG$, $K_a=\lim s^2G$ and $e_{ss}$ for an input of several parts is the **sum** of the errors for each part (superposition).
+- $G(s)=\dfrac{20(s+2)}{s^2(s+4)}$ with unity feedback, $r(t)=1+4t+2t^2$.
 
 1. The system is type 2: $K_p=\infty$, $K_v=\lim sG=\infty$, $K_a=\lim s^2G=\dfrac{20\times2}{4}=10$.
 2. Step part (1): $e=0$. Ramp part ($4t$): $e=0$.
@@ -709,7 +756,12 @@ With $H(s)\ne1$ there are three common definitions:
 :::
 
 :::answer
-**Reference equations:** $T=\dfrac{G}{1+GH}$; $e_1=\dfrac{r}{1+GH}$, $e_2=r-c$, $e_3=\dfrac r{K_H}-c$. $G=\dfrac{20}{s+2}$, $H=0.5$, unit step $r=1$.
+
+**Reference equations:**
+
+- $T=\dfrac{G}{1+GH}$
+- $e_1=\dfrac{r}{1+GH}$, $e_2=r-c$, $e_3=\dfrac r{K_H}-c$.
+- $G=\dfrac{20}{s+2}$, $H=0.5$, unit step $r=1$.
 
 1. $GH(0)=\dfrac{20}{2}\times0.5=5$.
 2. $T(0)=\dfrac{G(0)}{1+GH(0)}=\dfrac{10}{6}=1.667$, so the output settles at $c=1.667$.
@@ -758,7 +810,12 @@ $$e_{ss}(t)=k_0r(t)+k_1\dot r(t)+\frac{k_2}{2!}\ddot r(t)+\dots$$
 :::
 
 :::answer
-**Reference equations:** $\dfrac ER=\dfrac1{1+G}$; expansion $k_0+k_1s+\dfrac{k_2}{2!}s^2$; $e(t)=k_0r+k_1\dot r+\dfrac{k_2}{2!}\ddot r$.
+
+**Reference equations:**
+
+- $\dfrac ER=\dfrac1{1+G}$
+- Expansion $k_0+k_1s+\dfrac{k_2}{2!}s^2$
+- $e(t)=k_0r+k_1\dot r+\dfrac{k_2}{2!}\ddot r$.
 
 **Problem.** $G=\dfrac{10}{s(s+2)}$. Find $k_0,k_1,k_2$ and the error for $r=t$.
 
@@ -929,7 +986,12 @@ $$b_1=\frac{a_{n-1}a_{n-2}-a_na_{n-3}}{a_{n-1}},\qquad c_1=\frac{b_1a_{n-3}-a_{n
 :::
 
 :::answer
-**Reference equations:** Routh array; first-column sign changes = RHP roots. $D(s)=s^3+6s^2+8s+K$ — the closed loop of $G=\dfrac K{s(s+2)(s+4)}$ with unity feedback.
+
+**Reference equations:**
+
+- Routh array
+- First-column sign changes = RHP roots.
+- $D(s)=s^3+6s^2+8s+K$ — the closed loop of $G=\dfrac K{s(s+2)(s+4)}$ with unity feedback.
 
 1. Rows: $s^3$: $1,\ 8$; $s^2$: $6,\ K$.
 2. $s^1$: $\dfrac{6\cdot8-1\cdot K}{6}=\dfrac{48-K}{6}$. $s^0$: $K$.
@@ -947,7 +1009,11 @@ $$b_1=\frac{a_{n-1}a_{n-2}-a_na_{n-3}}{a_{n-1}},\qquad c_1=\frac{b_1a_{n-3}-a_{n
 3. **Relative stability** (all roots to the left of $s=-\sigma_0$): substitute $s=z-\sigma_0$ and apply Routh to the polynomial in $z$.
 
 :::answer
-**Reference equations:** Routh array with the auxiliary polynomial. $D(s)=s^5+2s^4+24s^3+48s^2-25s-50$.
+
+**Reference equations:**
+
+- Routh array with the auxiliary polynomial.
+- $D(s)=s^5+2s^4+24s^3+48s^2-25s-50$.
 
 1. Rows: $s^5$: $1,\ 24,\ -25$; $s^4$: $2,\ 48,\ -50$.
 2. $s^3$: $\dfrac{2\cdot24-1\cdot48}{2}=0$ and $\dfrac{2(-25)-1(-50)}{2}=0$. The whole row is zero.
@@ -959,7 +1025,11 @@ $$b_1=\frac{a_{n-1}a_{n-2}-a_na_{n-3}}{a_{n-1}},\qquad c_1=\frac{b_1a_{n-3}-a_{n
 :::
 
 :::answer
-**Reference equations:** substitute $s=z-\sigma_0$, then Routh in $z$. Question: can the loop $D(s)=s^3+6s^2+8s+K$ have all poles to the left of $s=-1$?
+
+**Reference equations:**
+
+- Substitute $s=z-\sigma_0$, then Routh in $z$.
+- Question: can the loop $D(s)=s^3+6s^2+8s+K$ have all poles to the left of $s=-1$?
 
 1. $s=z-1$: $(z-1)^3+6(z-1)^2+8(z-1)+K=z^3-3z^2+3z-1+6z^2-12z+6+8z-8+K$.
 2. $D(z)=z^3+3z^2-z+(K-3)$.
@@ -1218,7 +1288,15 @@ Symbols: $G(s)H(s)=\dfrac{N(s)}{D(s)}$, $D$ of degree $P$ (poles), $N$ of degree
 {{fig:cd_rl_asym|Root locus of K/[s(s+2)(s+4)] with its asymptotes, centroid and the jω crossing.}}
 
 :::answer
-**Reference equations:** $P=3,\ Z=0$. Centroid $\sigma_c=\dfrac{\sum p-\sum z}{P-Z}$; asymptote angles $\dfrac{180^\circ(2q+1)}{P-Z}$; $K=-s(s+2)(s+4)$ on the real axis; Routh for the axis crossing. $G(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$.
+
+**Reference equations:**
+
+- $P=3,\ Z=0$.
+- Centroid $\sigma_c=\dfrac{\sum p-\sum z}{P-Z}$
+- Asymptote angles $\dfrac{180^\circ(2q+1)}{P-Z}$
+- $K=-s(s+2)(s+4)$ on the real axis
+- Routh for the axis crossing.
+- $G(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$.
 
 1. Poles at $0,\ -2,\ -4$; no zeros; three branches.
 2. Real-axis segments: odd count to the right gives $[-2,0]$ and $(-\infty,-4]$.
@@ -1298,7 +1376,8 @@ Symbols: $G(s)H(s)=\dfrac{N(s)}{D(s)}$, $D$ of degree $P$ (poles), $N$ of degree
 :::answer
 **Case 1: a full locus sketch with three poles.** Equations: asymptote angles $\dfrac{(2q+1)180^\circ}{P-Z}$; centroid $\dfrac{\sum p-\sum z}{P-Z}$; break-away from $\dfrac{dK}{ds}=0$; crossing from Routh.
 
-**Problem.** $G(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$. Sketch the locus and find the break-away point and the $K$ for instability.
+- **Problem.** $G(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$.
+- Sketch the locus and find the break-away point and the $K$ for instability.
 
 1. Poles $0,\ -2,\ -4$; no zeros: $P=3$, $Z=0$, three branches, all going to infinity.
 2. Real-axis rule: odd count of poles to the right: the segments $[-2,0]$ (one pole to the right) and $(-\infty,-4]$ (three poles to the right) are on the locus.
@@ -1436,7 +1515,12 @@ For $G=\dfrac1{1+j\omega/\omega_c}$: $20\log|G|=-10\log\left(1+\dfrac{\omega^2}{
 **Construction steps.** (i) Write $G$ in time-constant form. (ii) Mark the corner frequencies. (iii) Start at low frequency with slope $-20N$ passing through $20\log K$ at $\omega=1$ rad/s (extended if needed). (iv) Add the slope change at each corner. (v) Add phases.
 
 :::answer
-**Reference equations:** a straight line of slope $m$ dB/decade changes by $m\log_{10}(\omega_2/\omega_1)$ dB; $20\log_{10}(\omega_2/\omega_1)$ per decade per integrator. $G(s)=\dfrac{100(s+1)}{s(s+10)(s+100)}$.
+
+**Reference equations:**
+
+- A straight line of slope $m$ dB/decade changes by $m\log_{10}(\omega_2/\omega_1)$ dB
+- $20\log_{10}(\omega_2/\omega_1)$ per decade per integrator.
+- $G(s)=\dfrac{100(s+1)}{s(s+10)(s+100)}$.
 
 1. Time-constant form: $G=\dfrac{100\cdot1}{10\cdot100}\cdot\dfrac{(1+s)}{s(1+s/10)(1+s/100)}=\dfrac{0.1(1+s)}{s(1+0.1s)(1+0.01s)}$. So $K=0.1$ (that is $-20$ dB), one integrator.
 2. Corners: $1$ (zero), $10$ (pole), $100$ (pole).
@@ -1484,7 +1568,12 @@ Symbols: type $k$ = number of poles at the origin; $n$ poles, $m$ zeros ($n>m$).
 {{fig:cd_nyqclose|G = 2/[s(1+s)]: the plot for ω from 0⁺ to ∞, its mirror image, and the large closing arc.}}
 
 :::answer
-**Reference equations:** $Z=N+P$ (with $N$ counted positive clockwise); at the origin each pole adds a clockwise half-turn of infinite radius. $G(s)H(s)=\dfrac{2}{s(1+s)}$, unity feedback.
+
+**Reference equations:**
+
+- $Z=N+P$ (with $N$ counted positive clockwise)
+- At the origin each pole adds a clockwise half-turn of infinite radius.
+- $G(s)H(s)=\dfrac{2}{s(1+s)}$, unity feedback.
 
 1. $P=0$ (open-loop poles at $0$ and $-1$: none in the RHP).
 2. At $\omega\to0^+$: $G\to\dfrac{2}{j\omega}$, magnitude $\infty$ at angle $-90^\circ$ with real part $\to-2$ (from $G=\dfrac{2}{j\omega(1+j\omega)}=\dfrac{-2-j\,2/\omega}{1+\omega^2}$, real part $=\dfrac{-2}{1+\omega^2}\to-2$).
@@ -1530,7 +1619,12 @@ Symbols: $\omega_{pc}$ phase-crossover frequency ($\angle GH=-180^\circ$); $\ome
 :::
 
 :::answer
-**Reference equations:** $GM=\dfrac1{|G(j\omega_{pc})|}$; $PM=180^\circ+\angle G(j\omega_{gc})$. $G(s)=\dfrac{2}{s(s+1)(s+2)}$, unity feedback.
+
+**Reference equations:**
+
+- $GM=\dfrac1{|G(j\omega_{pc})|}$
+- $PM=180^\circ+\angle G(j\omega_{gc})$.
+- $G(s)=\dfrac{2}{s(s+1)(s+2)}$, unity feedback.
 
 1. Phase: $\angle G=-90^\circ-\tan^{-1}\omega-\tan^{-1}\dfrac\omega2$. Set $=-180^\circ$: $\tan^{-1}\omega+\tan^{-1}\dfrac\omega2=90^\circ$, so $\omega\cdot\dfrac\omega2=1$, $\omega_{pc}=\sqrt2=1.414$ rad/s.
 2. $|G(j\sqrt2)|=\dfrac{2}{\sqrt2\cdot\sqrt{1+2}\cdot\sqrt{2+4}}=\dfrac2{\sqrt{36}}=\dfrac13$. $GM=\mathbf3$ ($9.54$ dB).
@@ -1594,7 +1688,11 @@ Symbols: $u=\omega/\omega_n$ (no unit); $M_r$ resonant peak; $\omega_r$ resonant
 :::
 
 :::answer
-**Reference equations:** $M_r=\dfrac1{2\zeta\sqrt{1-\zeta^2}}$, $\omega_r=\omega_n\sqrt{1-2\zeta^2}$, $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$. Take $\zeta=0.4$, $\omega_n=10$ rad/s.
+
+**Reference equations:**
+
+- $M_r=\dfrac1{2\zeta\sqrt{1-\zeta^2}}$, $\omega_r=\omega_n\sqrt{1-2\zeta^2}$, $M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$.
+- Take $\zeta=0.4$, $\omega_n=10$ rad/s.
 
 1. $1-\zeta^2=0.84$, so $\sqrt{0.84}=0.9165$.
 2. $M_r=\dfrac{1}{2\times0.4\times0.9165}=1.364$ (that is $2.7$ dB).
@@ -1680,7 +1778,11 @@ Symbols: $T$ delay (s); $\omega_{gc}$ gain-crossover frequency (rad/s); $PM$ in 
 :::
 
 :::answer
-**Reference equations:** $PM=180^\circ+\angle G(j\omega_{gc})$; $T_{max}=\dfrac{PM\ (\text{rad})}{\omega_{gc}}$.
+
+**Reference equations:**
+
+- $PM=180^\circ+\angle G(j\omega_{gc})$
+- $T_{max}=\dfrac{PM\ (\text{rad})}{\omega_{gc}}$.
 
 **Problem.** $G=\dfrac{2}{s(s+1)}$ in a unity loop. Find the largest delay that keeps the loop stable.
 
@@ -1700,7 +1802,8 @@ How to read a Bode plot: the magnitude is $20\log_{10}\lvert G(j\omega)\rvert$ i
 :::answer
 **Case 1: asymptotic sketch, then exact margins.**
 
-**Problem.** $G=\dfrac{10}{s(1+0.1s)(1+0.01s)}$. Sketch the Bode magnitude and find $\omega_{gc}$, $PM$, $\omega_{pc}$, $GM$.
+- **Problem.** $G=\dfrac{10}{s(1+0.1s)(1+0.01s)}$.
+- Sketch the Bode magnitude and find $\omega_{gc}$, $PM$, $\omega_{pc}$, $GM$.
 
 1. Factors: gain $K=10$ ($20\log10=20$ dB), one integrator, corners at $\dfrac1{0.1}=10$ and $\dfrac1{0.01}=100$ rad/s.
 2. Asymptotes: slope $-20$ dB/dec from low frequency, passing $20$ dB at $\omega=1$. At $\omega=10$: $20-20=0$ dB. Slope becomes $-40$ after 10 and $-60$ after 100.
@@ -1752,7 +1855,9 @@ How to read a Bode plot: the magnitude is $20\log_{10}\lvert G(j\omega)\rvert$ i
 :::answer
 **Case 4: read a transfer function from an asymptotic Bode plot.**
 
-**Problem.** A magnitude plot has slope $-20$ dB/dec at low frequency and equals 40 dB at $\omega=1$. The slope changes to $-40$ at $\omega=10$ and to $-60$ at $\omega=100$. Find $G(s)$.
+- **Problem.** A magnitude plot has slope $-20$ dB/dec at low frequency and equals 40 dB at $\omega=1$.
+- The slope changes to $-40$ at $\omega=10$ and to $-60$ at $\omega=100$.
+- Find $G(s)$.
 
 1. Low-frequency slope $-20$ dB/dec: one integrator, $G\to\dfrac Ks$.
 2. At $\omega=1$: $20\log K=40\Rightarrow K=100$.
@@ -1899,7 +2004,12 @@ $$A=\begin{bmatrix}0&1&\cdots&0\\\vdots&&\ddots&\\0&0&\cdots&1\\-a_0&-a_1&\cdots
 The **observable** form is its transpose duality ($A^T,\ C^T,\ B^T$). The **diagonal** (Jordan) form has the eigenvalues on the diagonal.
 
 :::answer
-**Reference equations:** controllable canonical form; $\Phi(t)=\mathcal L^{-1}\{(sI-A)^{-1}\}$. $\dfrac YU=\dfrac{s+3}{s^2+3s+2}$.
+
+**Reference equations:**
+
+- Controllable canonical form
+- $\Phi(t)=\mathcal L^{-1}\{(sI-A)^{-1}\}$.
+- $\dfrac YU=\dfrac{s+3}{s^2+3s+2}$.
 
 1. Denominator $s^2+3s+2$: $a_1=3,\ a_0=2$. Numerator $s+3$: $b_1=1,\ b_0=3$.
 2. $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=\begin{bmatrix}3&1\end{bmatrix}$, $D=0$.
@@ -2014,7 +2124,12 @@ Observability matrix in the other usual form: $Q_o=[C^T\ A^TC^T\ \dots\ (A^T)^{n
 :::
 
 :::answer
-**Reference equations:** $\mathcal C=[B\ \ AB]$, $\mathcal O=\begin{bmatrix}C\\CA\end{bmatrix}$, full rank $=2$. (a) $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[3\ \ 1]$. (b) $A=\mathrm{diag}(-1,-2)$, $B=\begin{bmatrix}1\\0\end{bmatrix}$, $C=[1\ \ 1]$.
+
+**Reference equations:**
+
+- $\mathcal C=[B\ \ AB]$, $\mathcal O=\begin{bmatrix}C\\CA\end{bmatrix}$, full rank $=2$.
+- (a) $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[3\ \ 1]$.
+- (b) $A=\mathrm{diag}(-1,-2)$, $B=\begin{bmatrix}1\\0\end{bmatrix}$, $C=[1\ \ 1]$.
 
 1. (a) $AB=\begin{bmatrix}1\\-3\end{bmatrix}$; $\mathcal C=\begin{bmatrix}0&1\\1&-3\end{bmatrix}$, $\det=-1\ne0$: **controllable**.
 2. (a) $CA=[3\ \ 1]\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=[-2\ \ 0]$; $\mathcal O=\begin{bmatrix}3&1\\-2&0\end{bmatrix}$, $\det=2\ne0$: **observable**.
@@ -2061,9 +2176,14 @@ Symbols: $K$ feedback gain row; $\alpha_i$ coefficients of the desired polynomia
 :::
 
 :::answer
-**Reference equations:** $\lvert sI-A+BK\rvert=\phi_d(s)$; Ackermann $K=[0\ 1]M_c^{-1}\phi_d(A)$.
 
-**Problem.** Plant $\dfrac1{s(s+2)}$: $A=\begin{bmatrix}0&1\\0&-2\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$. Place the poles at $-3\pm j4$.
+**Reference equations:**
+
+- $\lvert sI-A+BK\rvert=\phi_d(s)$
+- Ackermann $K=[0\ 1]M_c^{-1}\phi_d(A)$.
+
+- **Problem.** Plant $\dfrac1{s(s+2)}$: $A=\begin{bmatrix}0&1\\0&-2\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$.
+- Place the poles at $-3\pm j4$.
 
 1. Desired polynomial: $(s+3)^2+16=s^2+6s+25$.
 2. $A-BK=\begin{bmatrix}0&1\\-k_1&-2-k_2\end{bmatrix}$.
@@ -2090,7 +2210,8 @@ Symbols: $K$ feedback gain row; $\alpha_i$ coefficients of the desired polynomia
 :::answer
 **Case 2: state model to transfer function and poles.**
 
-**Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 0]$. Find $G(s)$ and the poles.
+- **Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 0]$.
+- Find $G(s)$ and the poles.
 
 1. $sI-A=\begin{bmatrix}s&-1\\2&s+3\end{bmatrix}$, $\lvert sI-A\rvert=s(s+3)+2=s^2+3s+2$.
 2. $(sI-A)^{-1}=\dfrac1{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s\end{bmatrix}$.
@@ -2128,7 +2249,8 @@ Symbols: $K$ feedback gain row; $\alpha_i$ coefficients of the desired polynomia
 :::answer
 **Case 5: observability and a hidden pole-zero cancellation.**
 
-**Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 1]$. Is it observable?
+- **Problem.** $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[1\ \ 1]$.
+- Is it observable?
 
 1. $CA=[1\ \ 1]\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=[-2\ \ -2]$.
 2. $O=\begin{bmatrix}C\\CA\end{bmatrix}=\begin{bmatrix}1&1\\-2&-2\end{bmatrix}$, $\det=-2+2=0$: rank 1, **not observable**.
@@ -2192,7 +2314,14 @@ Symbols: $R_1,R_2$ resistances ($\Omega$); $C_1$ capacitance (F); $T=R_1C_1$ (s)
 :::
 
 :::answer
-**Reference equations:** $\alpha=\dfrac{1-\sin\phi_m}{1+\sin\phi_m}$; at $\omega_m$ the compensator gain is $\dfrac1{\sqrt\alpha}$, so the new gain crossover is where $|G|=\sqrt\alpha$; $\omega_m=\dfrac1{T\sqrt\alpha}$. $G(s)=\dfrac{10}{s(s+1)}$; want $PM\ge45^\circ$ with $K_v=10$ kept.
+
+**Reference equations:**
+
+- $\alpha=\dfrac{1-\sin\phi_m}{1+\sin\phi_m}$
+- At $\omega_m$ the compensator gain is $\dfrac1{\sqrt\alpha}$, so the new gain crossover is where $|G|=\sqrt\alpha$
+- $\omega_m=\dfrac1{T\sqrt\alpha}$.
+- $G(s)=\dfrac{10}{s(s+1)}$
+- Want $PM\ge45^\circ$ with $K_v=10$ kept.
 
 1. Uncompensated crossover: $\dfrac{10}{\omega\sqrt{1+\omega^2}}=1\Rightarrow\omega^4+\omega^2-100=0$, $\omega^2=9.51$, $\omega_{gc}=3.08$ rad/s. $PM=90^\circ-\tan^{-1}3.08=18.0^\circ$.
 2. Lead needed: $45^\circ-18^\circ=27^\circ$, plus $5^\circ$ for the crossover shift: $\phi_m=32^\circ$.
@@ -2223,7 +2352,14 @@ Symbols: $R_1,R_2,C$; $T=R_2C$; $\beta=\dfrac{R_1+R_2}{R_2}>1$.
 :::
 
 :::answer
-**Reference equations:** $|G(j\omega_c)|=\beta$ at the new crossover $\omega_c$; zero at $\dfrac{\omega_c}{10}$ so $T=\dfrac{10}{\omega_c}$; pole at $\dfrac1{\beta T}$. $G(s)=\dfrac{K}{s(1+s)(1+0.5s)}$ with $K_v=K=5$; want $PM\ge40^\circ$.
+
+**Reference equations:**
+
+- $|G(j\omega_c)|=\beta$ at the new crossover $\omega_c$
+- Zero at $\dfrac{\omega_c}{10}$ so $T=\dfrac{10}{\omega_c}$
+- Pole at $\dfrac1{\beta T}$.
+- $G(s)=\dfrac{K}{s(1+s)(1+0.5s)}$ with $K_v=K=5$
+- Want $PM\ge40^\circ$.
 
 1. With $K=5$ the crossover is $\omega=1.80$ rad/s and $PM=90^\circ-\tan^{-1}1.80-\tan^{-1}0.90=-13^\circ$ (unstable).
 2. Pick the new crossover where the phase of $G$ is $-180^\circ+40^\circ+5^\circ=-135^\circ$: $\tan^{-1}\omega+\tan^{-1}\dfrac\omega2=45^\circ\Rightarrow\dfrac{1.5\omega}{1-0.5\omega^2}=1\Rightarrow0.5\omega^2+1.5\omega-1=0$, $\omega_c=0.562$ rad/s.
@@ -2277,7 +2413,14 @@ PI adds a pole at the origin (removes steady error, less margin). PD adds dampin
 :::
 
 :::answer
-**Reference equations:** characteristic equation $1+G_cG=0$; $2\zeta\omega_n$ is the coefficient of $s$. Plant $G=\dfrac1{s(s+2)}$, unity feedback. (a) $G_c=K_p$; (b) PD: $G_c=K_p(1+T_ds)$ with $K_p=16$ and $T_d=0.25$ s.
+
+**Reference equations:**
+
+- Characteristic equation $1+G_cG=0$
+- $2\zeta\omega_n$ is the coefficient of $s$.
+- Plant $G=\dfrac1{s(s+2)}$, unity feedback.
+- (a) $G_c=K_p$
+- (b) PD: $G_c=K_p(1+T_ds)$ with $K_p=16$ and $T_d=0.25$ s.
 
 1. (a) Closed loop $s^2+2s+K_p=0$, with $\omega_n^2=K_p=16$ and $\zeta=\dfrac{2}{2\times4}=0.25$.
 2. $M_p=e^{-\pi(0.25)/\sqrt{1-0.0625}}=e^{-0.811}=0.444$ (44 %).
@@ -2523,7 +2666,10 @@ $$\text{closed loop: }s^2+2\zeta\omega_ns+\omega_n^2=0,\qquad M_p=e^{-\pi\zeta/\
 **B.** <span class="tag">GATE</span> Practice. $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=[0,1]^T$. Find $K$ to place poles at $-4,-5$.
 
 :::answer
-**Reference equations** (state feedback $u=-Kx$, with $K=[k_1,\ k_2]$): the closed-loop matrix is $A-BK$, and its characteristic polynomial must equal the desired one.
+
+**Reference equations** (state feedback $u=-Kx$, with $K=[k_1,\ k_2]$):
+
+- The closed-loop matrix is $A-BK$, and its characteristic polynomial must equal the desired one.
 
 1. $A-BK=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}-\begin{bmatrix}0\\1\end{bmatrix}[k_1\ k_2]=\begin{bmatrix}0&1\\-2-k_1&-3-k_2\end{bmatrix}$.
 2. $\det(sI-(A-BK))=s^2+(3+k_2)s+(2+k_1)$.
@@ -2537,7 +2683,9 @@ $$\text{closed loop: }s^2+2\zeta\omega_ns+\omega_n^2=0,\qquad M_p=e^{-\pi\zeta/\
 :::answer
 **Reference equations** (lead network $\dfrac{1+sT}{1+\alpha sT}$, $\alpha<1$):
 $$\sin\phi_m=\frac{1-\alpha}{1+\alpha},\qquad\omega_m=\frac{1}{T\sqrt\alpha}$$
-**Why.** $\phi(\omega)=\tan^{-1}\omega T-\tan^{-1}\alpha\omega T$. Setting $\dfrac{d\phi}{d\omega}=0$ gives $\omega_m^2=\dfrac1{\alpha T^2}$.
+
+- **Why.** $\phi(\omega)=\tan^{-1}\omega T-\tan^{-1}\alpha\omega T$.
+- Setting $\dfrac{d\phi}{d\omega}=0$ gives $\omega_m^2=\dfrac1{\alpha T^2}$.
 
 1. $T=1$, $\alpha=0.2$.
 2. $\sin\phi_m=\dfrac{1-0.2}{1+0.2}=\dfrac{0.8}{1.2}=0.667$, so $\phi_m=$ **41.8°**.

@@ -245,7 +245,9 @@ $$x=\frac{9-y}4,\qquad y=\frac{5-x}3$$
 **Why is Simpson's rule exact for cubics though it fits a parabola?**
 
 :::answer
-**Reasoning with the error term.** Simpson's rule integrates a parabola through three points exactly. Its error is $-\dfrac{h^5}{90}f^{(4)}(\xi)$ per pair of strips.
+
+- **Reasoning with the error term.** Simpson's rule integrates a parabola through three points exactly.
+- Its error is $-\dfrac{h^5}{90}f^{(4)}(\xi)$ per pair of strips.
 
 1. For a cubic, the fourth derivative is zero, so the error is zero.
 2. Directly: write $f=p(x)+c(x-x_1)^3$ about the middle point $x_1$. The cubic term is odd about $x_1$, so $\int_{x_0}^{x_2}c(x-x_1)^3dx=0$, and the rule's weights, which are symmetric, also give zero for it.

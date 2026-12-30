@@ -37,7 +37,12 @@ $$E=\frac{P\phi ZN}{60A}=K_a\phi\,\omega,\qquad T=K_a\phi I_a,\qquad K_a=\frac{P
 :::
 
 :::answer
-**Reference equations:** generated EMF $E_a=\dfrac{P\,\Phi\,Z\,N}{60\,A}$ (V) and torque $T=\dfrac{P\,\Phi\,Z\,I_a}{2\pi A}$ (N·m), with $P$ poles, $\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $A$ parallel paths ($A=P$ for lap), $I_a$ armature current (A). Why: each conductor cuts $P\Phi$ weber per revolution, i.e. $P\Phi N/60$ volts, and $Z/A$ of them are in series; the torque follows from $E_aI_a=T\omega$.
+
+**Reference equations:**
+
+- Generated EMF $E_a=\dfrac{P\,\Phi\,Z\,N}{60\,A}$ (V) and torque $T=\dfrac{P\,\Phi\,Z\,I_a}{2\pi A}$ (N·m), with $P$ poles, $\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $A$ parallel paths ($A=P$ for lap), $I_a$ armature current (A).
+- **Why:** each conductor cuts $P\Phi$ weber per revolution, i.e. $P\Phi N/60$ volts, and $Z/A$ of them are in series
+- The torque follows from $E_aI_a=T\omega$.
 
 Data: 4-pole lap ($A=4$), $Z=400$, $\Phi=0.02$ Wb, $N=1500$ rpm, $I_a=50$ A.
 
@@ -75,7 +80,12 @@ Lap winding $A=mP$ (high current); wave winding $A=2m$ (high voltage).
 - $y_b>y_f$ progressive, $y_b<y_f$ retrogressive (lap).
 
 :::answer
-**Reference equations:** number of parallel paths $A=P$ (lap) or $A=2$ (wave); conductors in series per path $=\dfrac ZA$; current per path $=\dfrac{I_a}{A}$.
+
+**Reference equations:**
+
+- Number of parallel paths $A=P$ (lap) or $A=2$ (wave)
+- Conductors in series per path $=\dfrac ZA$
+- Current per path $=\dfrac{I_a}{A}$.
 
 Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
 
@@ -199,7 +209,14 @@ Rule: the field current must produce flux in the same direction as the residual.
 A motor–generator set feeds the armature of the working motor from a generator whose field is varied and reversed. It gives smooth speed control from near zero in both directions at full torque, with regeneration. The thyristor converter is the static version.
 
 :::answer
-**Reference equations:** motor armature loop $E_a=V-I_aR_{total}$; $E_a\propto\Phi N$; at constant flux $\dfrac{N_2}{N_1}=\dfrac{E_{a2}}{E_{a1}}$. At constant torque and constant flux ($T\propto\Phi I_a$) the armature current is unchanged. Symbols: $V$ supply, $R_a$ armature resistance, $R_{ext}$ added resistance.
+
+**Reference equations:**
+
+- Motor armature loop $E_a=V-I_aR_{total}$
+- $E_a\propto\Phi N$
+- At constant flux $\dfrac{N_2}{N_1}=\dfrac{E_{a2}}{E_{a1}}$.
+- At constant torque and constant flux ($T\propto\Phi I_a$) the armature current is unchanged.
+- Symbols: $V$ supply, $R_a$ armature resistance, $R_{ext}$ added resistance.
 
 Data: 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm; add 1 Ω in the armature circuit, $I_a$ unchanged.
 
@@ -394,7 +411,9 @@ $$I_a^2R_a=P_k\ \Rightarrow\ I_a=\sqrt{\frac{P_k}{R_a}}$$
 :::answer
 **Reference equation** (total armature ampere-turns per pole, from the conductors under one pole):
 $$AT_a=\frac{Z}{2P}\times\frac{I_a}{A}$$
-**Why.** $\dfrac ZP$ conductors lie under each pole pitch, and two conductors make one turn, giving $\dfrac{Z}{2P}$ turns per pole. Each carries the conductor current $\dfrac{I_a}A$.
+
+- **Why.** $\dfrac ZP$ conductors lie under each pole pitch, and two conductors make one turn, giving $\dfrac{Z}{2P}$ turns per pole.
+- Each carries the conductor current $\dfrac{I_a}A$.
 
 1. Lap winding: $A=P=4$, so $I_{cond}=\dfrac{40}{4}=10$ A.
 2. Turns per pole $=\dfrac{500}{2\times4}=62.5$.
@@ -406,7 +425,12 @@ $$AT_a=\frac{Z}{2P}\times\frac{I_a}{A}$$
 <span class="tag">IES 2013</span> A 220 V shunt motor takes 20 A at 2500 rpm; $R_a=0.4$ Ω, $R_{sh}=176$ Ω. A 0.1 Ω series winding makes it long-shunt differential compound, changing flux by 11% at the same torque. Find the new speed.
 
 :::answer
-**Reference equations:** $E_b=V-I_aR$, $T\propto\Phi I_a$, $N\propto E_b/\Phi$. A *differential* compound field has the series winding opposing the shunt field, so it **weakens** the flux (here by 11 %). For a long-shunt connection the shunt winding sees the full supply voltage, so $I_{sh}$ is unchanged.
+
+**Reference equations:**
+
+- $E_b=V-I_aR$, $T\propto\Phi I_a$, $N\propto E_b/\Phi$.
+- A *differential* compound field has the series winding opposing the shunt field, so it **weakens** the flux (here by 11 %).
+- For a long-shunt connection the shunt winding sees the full supply voltage, so $I_{sh}$ is unchanged.
 
 1. $I_{sh}=\dfrac{220}{176}=1.25$ A, so $I_{a1}=20-1.25=18.75$ A.
 2. $E_1=220-18.75\times0.4=212.5$ V at 2500 rpm.
@@ -418,7 +442,11 @@ $$AT_a=\frac{Z}{2P}\times\frac{I_a}{A}$$
 <span class="tag">IES 2013</span> Two series motors, total resistance 0.36 Ω each, run at 700 and 750 rpm taking 50 A at 500 V. Coupled and connected in series on 500 V, drawing 50 A, find the speed.
 
 :::answer
-**Reference equations** (series motors, unsaturated): at the same current $I$ the flux is the same, so $E\propto N$. When coupled, both turn at the same speed $N$ and carry the same current.
+
+**Reference equations** (series motors, unsaturated):
+
+- At the same current $I$ the flux is the same, so $E\propto N$.
+- When coupled, both turn at the same speed $N$ and carry the same current.
 
 1. Each motor on its own: $E=500-50\times0.36=482$ V. So at 50 A, $E_1=482$ V at 700 rpm and $E_2=482$ V at 750 rpm. Hence $E_1=\dfrac{482}{700}N$ and $E_2=\dfrac{482}{750}N$ at speed $N$.
 2. In series on 500 V with 50 A: $E_1+E_2=500-50\times(0.36+0.36)=464$ V.
@@ -440,7 +468,12 @@ $$R_{total}=\frac{V-E_b}{I},\qquad R_{added}=R_{total}-R_a,\qquad E_b\propto N\ 
 <span class="tag">IES 2016</span> A 220 V series motor driving a fan takes 25 A at 300 rpm; $R_a=0.6$ Ω, $R_{se}=0.4$ Ω. Find fan power, torque, and the resistance for 200 rpm.
 
 :::answer
-**Reference equations** (series motor driving a fan). Fan torque $T\propto N^2$ and power $\propto N^3$. For a series motor (unsaturated) $T\propto I^2$ and $E\propto N\,I$. So $I\propto N$.
+
+**Reference equations** (series motor driving a fan):
+
+- Fan torque $T\propto N^2$ and power $\propto N^3$.
+- For a series motor (unsaturated) $T\propto I^2$ and $E\propto N\,I$.
+- So $I\propto N$.
 
 1. $E=220-25\times(0.6+0.4)=195$ V.
 2. **Fan power** $=EI=195\times25=$ **4875 W**.

@@ -46,7 +46,12 @@ For a lossless line the sending-end power is $P=\dfrac{V_1V_2}{Z_c\sin\beta l}\s
 :::
 
 :::answer
-**Reference equations:** AC cable charging current per km $I_c=\omega C V_{ph}=2\pi f\,C\,\dfrac{V_L}{\sqrt3}$ (A/km), with $C$ in F/km, $V_L$ the line voltage. Why: a capacitor carries $C\,dv/dt$, which for a sinusoid is $\omega CV$. Limit in length $=\dfrac{I_{rated}}{I_c}$, because the cable's current capacity is used up by charging current at that length.
+
+**Reference equations:**
+
+- AC cable charging current per km $I_c=\omega C V_{ph}=2\pi f\,C\,\dfrac{V_L}{\sqrt3}$ (A/km), with $C$ in F/km, $V_L$ the line voltage.
+- **Why:** a capacitor carries $C\,dv/dt$, which for a sinusoid is $\omega CV$.
+- Limit in length $=\dfrac{I_{rated}}{I_c}$, because the cable's current capacity is used up by charging current at that length.
 
 Data: 400 kV, $C=0.2\ \mu$F/km, $f=50$ Hz, $I_{rated}=1500$ A.
 
@@ -106,7 +111,12 @@ $$V_d=\frac{3V_m}{\pi}\cdot2\cos\alpha\cdot\sin\frac\pi6=\frac{3V_m}{\pi}\cos\al
 :::
 
 :::why Why is $\alpha>90^\circ$ an inverter?
-At $\alpha=90^\circ$ the positive and negative areas of each segment are equal and the average is zero. Beyond $90^\circ$ the average is negative. The DC current cannot reverse (valves conduct one way), so the **voltage** reverses and power $V_dI_d$ becomes negative: power flows from DC to AC. That is inversion. It needs an AC source to commutate against (a "line-commutated" converter).
+
+- At $\alpha=90^\circ$ the positive and negative areas of each segment are equal and the average is zero.
+- Beyond $90^\circ$ the average is negative.
+- The DC current cannot reverse (valves conduct one way), so the **voltage** reverses and power $V_dI_d$ becomes negative: power flows from DC to AC.
+- That is inversion.
+- It needs an AC source to commutate against (a "line-commutated" converter).
 :::
 
 ### Overlap and the voltage drop (derived)
@@ -147,7 +157,10 @@ $$V_{di}=1.35V_L\cos\gamma-\frac{3X_c}{\pi}I_d\qquad I_d=\frac{V_{dr}-V_{di}}{R_
 Check: the DC current flows from the higher voltage ($V_{dr}$) to the lower ($V_{di}$), so $P_r=V_{dr}I_d$ leaves the rectifier and $P_i=V_{di}I_d$ arrives; the difference $R_{line}I_d^2$ is the line loss.
 
 :::result Why γ is the critical inverter angle
-Rearranging, $\cos\gamma-\cos(\gamma+\mu)=\sqrt2X_cI_d/V_L$. If the AC voltage $V_L$ **falls** (a fault) or $I_d$ **rises**, the right side grows, so $\mu$ grows and $\gamma$ shrinks. If $\gamma$ drops below the thyristor turn-off time (about $15^\circ$, which is $0.83$ ms at 50 Hz), the valve fires again by itself: **commutation failure**.
+
+- Rearranging, $\cos\gamma-\cos(\gamma+\mu)=\sqrt2X_cI_d/V_L$.
+- If the AC voltage $V_L$ **falls** (a fault) or $I_d$ **rises**, the right side grows, so $\mu$ grows and $\gamma$ shrinks.
+- If $\gamma$ drops below the thyristor turn-off time (about $15^\circ$, which is $0.83$ ms at 50 Hz), the valve fires again by itself: **commutation failure**.
 :::
 
 ### Reactive power absorbed by the converter (derived)
@@ -364,7 +377,11 @@ The wind power rises as the **cube** of speed: doubling $v$ gives 8 times the po
 Real turbines reach $C_p\approx0.40$–$0.48$. The **tip-speed ratio** $\lambda=\omega_rR/v$ sets the operating $C_p$, so variable-speed turbines vary $\omega_r$ with $v$ to hold the best $\lambda$.
 
 :::answer
-**Reference equations:** wind power through the rotor disc $P_0=\tfrac12\rho A v^3$ and shaft power $P=C_pP_0$, with $\rho$ the air density (kg/m³), $A=\pi D^2/4$ the swept area (m²), $v$ the wind speed (m/s) and $C_p$ the power coefficient ($\le0.593$, the Betz limit). Why: the kinetic energy per second of a column of air of area $A$ moving at $v$ is $\tfrac12(\rho Av)v^2$.
+
+**Reference equations:**
+
+- Wind power through the rotor disc $P_0=\tfrac12\rho A v^3$ and shaft power $P=C_pP_0$, with $\rho$ the air density (kg/m³), $A=\pi D^2/4$ the swept area (m²), $v$ the wind speed (m/s) and $C_p$ the power coefficient ($\le0.593$, the Betz limit).
+- **Why:** the kinetic energy per second of a column of air of area $A$ moving at $v$ is $\tfrac12(\rho Av)v^2$.
 
 Data: $D=100$ m, $v=12$ m/s, $\rho=1.225$ kg/m³, $C_p=0.45$.
 
@@ -396,7 +413,13 @@ Data: $D=100$ m, $v=12$ m/s, $\rho=1.225$ kg/m³, $C_p=0.45$.
 :::
 
 :::answer
-**Reference equations** (doubly-fed induction generator): rotor power $P_r=-s\,P_s$ and total power to the grid $P_{grid}=P_s+P_r=(1-s)P_s$, where $P_s$ is the stator power (pu), $s=\dfrac{N_s-N_r}{N_s}$ the slip. Why: the air-gap power is $P_s$; a fraction $s$ of it appears at slip frequency in the rotor, and it flows **out** of the rotor when $s<0$ (above synchronous speed). The mechanical input is the sum of both (losses neglected).
+
+**Reference equations** (doubly-fed induction generator):
+
+- Rotor power $P_r=-s\,P_s$ and total power to the grid $P_{grid}=P_s+P_r=(1-s)P_s$, where $P_s$ is the stator power (pu), $s=\dfrac{N_s-N_r}{N_s}$ the slip.
+- **Why:** the air-gap power is $P_s$
+- A fraction $s$ of it appears at slip frequency in the rotor, and it flows **out** of the rotor when $s<0$ (above synchronous speed).
+- The mechanical input is the sum of both (losses neglected).
 
 Data: $s=-0.2$, $P_s=1.0$ pu.
 
@@ -423,7 +446,14 @@ $$I=I_{ph}-I_0\Big(e^{\frac{V+IR_s}{nV_T}}-1\Big)-\frac{V+IR_s}{R_{sh}}$$
 :::
 
 :::answer
-**Reference equations:** open-circuit voltage of a PV cell $V_{oc}=\dfrac{nkT}{q}\ln\!\left(\dfrac{I_{ph}}{I_0}+1\right)\approx V_T\ln\dfrac{I_{ph}}{I_0}$, where $V_T=\dfrac{kT}{q}=0.0257$ V at 25 °C is the thermal voltage, $n$ the ideality factor, $I_{ph}$ the photocurrent and $I_0$ the diode saturation current. Why: at open circuit the diode current equals the photocurrent, $I_0(e^{V/nV_T}-1)=I_{ph}$, and solving for $V$ gives the log. Series cells add voltage: $V_{oc,module}=N_s V_{oc}$. Fill factor $\text{FF}=\dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ (typically 0.7–0.8; the curve drawn gives 0.73).
+
+**Reference equations:**
+
+- Open-circuit voltage of a PV cell $V_{oc}=\dfrac{nkT}{q}\ln\!\left(\dfrac{I_{ph}}{I_0}+1\right)\approx V_T\ln\dfrac{I_{ph}}{I_0}$, where $V_T=\dfrac{kT}{q}=0.0257$ V at 25 °C is the thermal voltage, $n$ the ideality factor, $I_{ph}$ the photocurrent and $I_0$ the diode saturation current.
+- **Why:** at open circuit the diode current equals the photocurrent, $I_0(e^{V/nV_T}-1)=I_{ph}$, and solving for $V$ gives the log.
+- Series cells add voltage: $V_{oc,module}=N_s V_{oc}$.
+- Fill factor $\text{FF}=\dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ (typically 0.7–0.8
+- The curve drawn gives 0.73).
 
 Data: $I_{ph}=5$ A, $I_0=10^{-9}$ A, $n=1$, $N_s=36$.
 
@@ -518,7 +548,9 @@ $$\text{THD}=\frac{\sqrt{\sum_{h\ge2}I_h^2}}{I_1},\qquad I_{rms}=\sqrt{\sum_hI_h
 :::answer
 **Reference equation** (TCR with firing delay $\alpha$ measured from the voltage zero, $\alpha\in[90^\circ,180^\circ]$). The fundamental of the thyristor-controlled current gives an effective susceptance:
 $$B_{TCR}(\alpha)=\frac{1}{X_L}\cdot\frac{2(\pi-\alpha)+\sin2\alpha}{\pi}$$
-At $\alpha=90^\circ$ (full conduction): $\dfrac{2(\pi/2)+0}{\pi}=1$, so $B=1/X_L$. At $\alpha=180^\circ$ (no conduction): $0$.
+
+- At $\alpha=90^\circ$ (full conduction): $\dfrac{2(\pi/2)+0}{\pi}=1$, so $B=1/X_L$.
+- At $\alpha=180^\circ$ (no conduction): $0$.
 
 1. $\alpha=120^\circ=2.0944$ rad, so $2(\pi-\alpha)=2(3.1416-2.0944)=2.0944$.
 2. $\sin2\alpha=\sin240^\circ=-0.8660$.
@@ -531,7 +563,9 @@ At $\alpha=90^\circ$ (full conduction): $\dfrac{2(\pi/2)+0}{\pi}=1$, so $B=1/X_L
 :::answer
 **Reference equation** (parallel resonance between the system inductance and the capacitor bank):
 $$h_r=\sqrt{\frac{S_{sc}}{Q_c}}$$
-**Why.** The system source reactance is $X_s=\dfrac{V^2}{S_{sc}}$ and the capacitor reactance is $X_c=\dfrac{V^2}{Q_c}$ at the fundamental. At harmonic $h$ they are $hX_s$ and $X_c/h$; they are equal when $h^2=X_c/X_s=S_{sc}/Q_c$.
+
+- **Why.** The system source reactance is $X_s=\dfrac{V^2}{S_{sc}}$ and the capacitor reactance is $X_c=\dfrac{V^2}{Q_c}$ at the fundamental.
+- At harmonic $h$ they are $hX_s$ and $X_c/h$; they are equal when $h^2=X_c/X_s=S_{sc}/Q_c$.
 
 1. $h_r=\sqrt{\dfrac{500}{20}}=\sqrt{25}=$ **5**.
 2. So the **fifth harmonic** resonates, which is a typical rectifier harmonic: a dangerous coincidence.
@@ -554,7 +588,9 @@ $$h_r=\sqrt{\frac{S_{sc}}{Q_c}}$$
 :::answer
 **Reference equations** (series compensation):
 $$f_r=f_0\sqrt{\frac{X_C}{X_L}},\qquad f_{torsional}=f_0-f_r$$
-The electrical resonance frequency $f_r$ is below 50 Hz. A current at $f_r$ produces, in the machine, a stator field that beats against the rotor at $f_0-f_r$ (sub-synchronous resonance).
+
+- The electrical resonance frequency $f_r$ is below 50 Hz.
+- A current at $f_r$ produces, in the machine, a stator field that beats against the rotor at $f_0-f_r$ (sub-synchronous resonance).
 
 1. $f_r=50\sqrt{\dfrac{36}{100}}=50\times0.6=$ **30 Hz**.
 2. Torque pulsation frequency $=50-30=$ **20 Hz**. If this coincides with a torsional mode of the turbine-generator shaft, the shaft can be damaged (SSR).
@@ -652,7 +688,8 @@ $$\cos\phi\approx\tfrac12\big[\cos\alpha+\cos(\alpha+\mu)\big]\quad(\text{rectif
 - SVC: a fixed capacitor bank (plus TCR) with $Q=B\,V^2$, so the capacitive output at a fixed susceptance falls with the *square* of voltage. At 0.7 pu voltage it gives only 49 % of its rating.
 - STATCOM: a voltage-source converter that behaves as a controlled **current** source, with maximum current $I_{max}$ independent of voltage, so $Q=VI_{max}$ is proportional to $V$ (70 % at 0.7 pu).
 
-So at low voltage, when reactive support is most needed, the STATCOM supplies more. It can also keep supplying full current down to very low voltages, and responds faster.
+- So at low voltage, when reactive support is most needed, the STATCOM supplies more.
+- It can also keep supplying full current down to very low voltages, and responds faster.
 :::
 
 **What is commutation failure and what causes it?**
@@ -669,7 +706,9 @@ $$\gamma=\beta-\mu=180^\circ-\alpha-\mu,\qquad\cos\alpha-\cos(\alpha+\mu)=\frac{
 **Why do 5th and 7th harmonics cancel in a 12-pulse converter?**
 
 :::answer
-**Reasoning with phase shifts.** The 12-pulse converter has two six-pulse bridges. One is fed from a Y–Y transformer and the other from a Y–Δ transformer, whose secondary voltage is shifted by $30^\circ$.
+
+- **Reasoning with phase shifts.** The 12-pulse converter has two six-pulse bridges.
+- One is fed from a Y–Y transformer and the other from a Y–Δ transformer, whose secondary voltage is shifted by $30^\circ$.
 
 1. A $30^\circ$ shift at the fundamental is a time shift of $\Delta t=\dfrac{30^\circ}{\omega}$. A harmonic of order $h$ is shifted by $h\times30^\circ$ in the same time.
 2. The Y–Δ transformer corrects the fundamental by $-30^\circ$ referred to the primary, but not the harmonics. The net shift between the two bridges' harmonic currents is $h\times30^\circ\mp30^\circ$, which for $h=6k\pm1$ equals $180^\circ\times k$.

@@ -34,7 +34,10 @@ $$E=4.44\,f\,N\,\phi_m\qquad\Rightarrow\qquad B_m\propto V/f$$
 :::
 
 :::result Concept: what is fixed and what changes
-The flux amplitude is set by the **applied voltage and frequency**: $\Phi_m=\dfrac{V_1}{4.44fN_1}$. It does not depend on the load, so the flux (and the core loss) is almost the same from no load to full load. The load only changes the ampere-turns on the secondary, and the primary current rises to cancel them.
+
+- The flux amplitude is set by the **applied voltage and frequency**: $\Phi_m=\dfrac{V_1}{4.44fN_1}$.
+- It does not depend on the load, so the flux (and the core loss) is almost the same from no load to full load.
+- The load only changes the ampere-turns on the secondary, and the primary current rises to cancel them.
 :::
 
 ## 2. The practical transformer and its equivalent circuit
@@ -138,7 +141,12 @@ $$\text{VR}\approx\epsilon_r\cos\phi\pm\epsilon_x\sin\phi$$
 | most negative | zero pf leading | $-X_{pu}$ |
 
 :::answer
-**Reference equations:** approximate voltage regulation $VR\approx R_{pu}\cos\phi\pm X_{pu}\sin\phi$ ($+$ lagging, $-$ leading), with $Z_{pu}=\sqrt{R_{pu}^2+X_{pu}^2}$. It is zero when $R\cos\phi=X\sin\phi$, i.e. $\tan\phi=\dfrac RX$ (leading), and maximum, $VR_{max}=Z_{pu}$, when $\tan\phi=\dfrac XR$ (lagging, $\cos\phi=\dfrac{R}{Z}$). Why: $\dfrac{d}{d\phi}(R\cos\phi+X\sin\phi)=0$ gives $\tan\phi=\dfrac XR$, and the maximum value is $\sqrt{R^2+X^2}$.
+
+**Reference equations:**
+
+- Approximate voltage regulation $VR\approx R_{pu}\cos\phi\pm X_{pu}\sin\phi$ ($+$ lagging, $-$ leading), with $Z_{pu}=\sqrt{R_{pu}^2+X_{pu}^2}$.
+- It is zero when $R\cos\phi=X\sin\phi$, i.e. $\tan\phi=\dfrac RX$ (leading), and maximum, $VR_{max}=Z_{pu}$, when $\tan\phi=\dfrac XR$ (lagging, $\cos\phi=\dfrac{R}{Z}$).
+- **Why:** $\dfrac{d}{d\phi}(R\cos\phi+X\sin\phi)=0$ gives $\tan\phi=\dfrac XR$, and the maximum value is $\sqrt{R^2+X^2}$.
 
 Data: $R_{pu}=0.012$, $X_{pu}=0.05$.
 
@@ -166,7 +174,11 @@ Data: $R_{pu}=0.012$, $X_{pu}=0.05$.
 $$\eta_{all\ day}=\frac{\text{kWh output in 24 h}}{\text{kWh output}+24P_i+\sum P_{cu}t}$$
 
 :::answer
-**Reference equations:** maximum efficiency when variable (copper) loss equals constant (iron) loss: $x^2P_{cu}=P_i$, so the load fraction is $x=\sqrt{\dfrac{P_i}{P_{cu}}}$ ($P_{cu}$ = full-load copper loss, $P_i$ = iron loss). Then $\eta_{max}=\dfrac{xS\cos\phi}{xS\cos\phi+2P_i}$, because at that point total loss $=2P_i$.
+
+**Reference equations:**
+
+- Maximum efficiency when variable (copper) loss equals constant (iron) loss: $x^2P_{cu}=P_i$, so the load fraction is $x=\sqrt{\dfrac{P_i}{P_{cu}}}$ ($P_{cu}$ = full-load copper loss, $P_i$ = iron loss).
+- Then $\eta_{max}=\dfrac{xS\cos\phi}{xS\cos\phi+2P_i}$, because at that point total loss $=2P_i$.
 
 Data: 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW (full load), unity pf.
 
@@ -193,13 +205,24 @@ Data: 100 kVA, $P_i=1$ kW, $P_{cu}=1.5$ kW (full load), unity pf.
 :::
 
 :::result
-Step-down ($a=V_L/V_H<1$): rating as auto $=\dfrac{\text{two-winding rating}}{1-a}$. Conductor material $=(1-a)\times$ that of a two-winding unit. Per-unit impedance is $(1-a)$ times. Conductive part $aS_{auto}$, inductive part $(1-a)S_{auto}$.
+
+- Step-down ($a=V_L/V_H<1$): rating as auto $=\dfrac{\text{two-winding rating}}{1-a}$.
+- Conductor material $=(1-a)\times$ that of a two-winding unit.
+- Per-unit impedance is $(1-a)$ times.
+- Conductive part $aS_{auto}$, inductive part $(1-a)S_{auto}$.
 :::
 
 Drawbacks: no isolation between the two sides, and a higher fault current.
 
 :::answer
-**Reference equations:** autotransformer ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_{low}}{V_{high}}<1$ (step-down); apparent power $S_{auto}=\dfrac{S_{tw}}{1-a}$, where $S_{tw}$ is the rating of the two-winding unit; conductively transferred part $S_{cond}=aS_{auto}=S_{auto}-S_{tw}$; inductively (transformer-action) transferred part $=S_{tw}$. Why: the series winding carries the rated current at $V_h-V_l$ volts, $S_{tw}=(V_h-V_l)I_h$, while $S_{auto}=V_hI_h$, so $\dfrac{S_{auto}}{S_{tw}}=\dfrac{V_h}{V_h-V_l}=\dfrac1{1-a}$.
+
+**Reference equations:**
+
+- Autotransformer ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_{low}}{V_{high}}<1$ (step-down)
+- Apparent power $S_{auto}=\dfrac{S_{tw}}{1-a}$, where $S_{tw}$ is the rating of the two-winding unit
+- Conductively transferred part $S_{cond}=aS_{auto}=S_{auto}-S_{tw}$
+- Inductively (transformer-action) transferred part $=S_{tw}$.
+- **Why:** the series winding carries the rated current at $V_h-V_l$ volts, $S_{tw}=(V_h-V_l)I_h$, while $S_{auto}=V_hI_h$, so $\dfrac{S_{auto}}{S_{tw}}=\dfrac{V_h}{V_h-V_l}=\dfrac1{1-a}$.
 
 Data: 10 kVA, 220/110 V two-winding unit connected as a 330/220 V step-down auto.
 
@@ -293,7 +316,12 @@ Star is preferred on the HV side (insulation and neutral earthing); delta on the
 {{fig:tr_third|A sinusoidal flux needs a peaky magnetising current, which contains a third harmonic.}}
 
 :::why Why third harmonics matter in the connection
-Saturation makes the magnetising current non-sinusoidal for a sinusoidal flux. Its third-harmonic part is in phase in all three phases (zero-sequence), so it can only flow if there is a path: a delta winding (it circulates inside) or a grounded star neutral. If there is none (isolated Yy), the flux becomes flat-topped and the phase EMF is **peaky** with a third-harmonic voltage; the neutral oscillates at three times the line frequency and induces interference in nearby telephone lines. The third harmonic appears in the phase voltage but not in the line voltage, because $v_{ab}=v_a-v_b$ and the third-harmonic parts are equal and cancel. A **tertiary delta** (a stabilising winding) fixes this for Yy.
+
+- Saturation makes the magnetising current non-sinusoidal for a sinusoidal flux.
+- Its third-harmonic part is in phase in all three phases (zero-sequence), so it can only flow if there is a path: a delta winding (it circulates inside) or a grounded star neutral.
+- If there is none (isolated Yy), the flux becomes flat-topped and the phase EMF is **peaky** with a third-harmonic voltage; the neutral oscillates at three times the line frequency and induces interference in nearby telephone lines.
+- The third harmonic appears in the phase voltage but not in the line voltage, because $v_{ab}=v_a-v_b$ and the third-harmonic parts are equal and cancel.
+- A **tertiary delta** (a stabilising winding) fixes this for Yy.
 :::
 It is worst in shell-type units and in banks of single-phase transformers; a delta winding (or tertiary) cures it.
 
@@ -334,7 +362,12 @@ $$S_A=S_L\frac{Z_B}{Z_A+Z_B}\qquad(\text{impedances in ohms, or on a common base
 :::
 
 :::answer
-**Reference equations** (parallel operation, same voltage ratio): the load divides in inverse proportion to the per-unit impedances on a common base, $S_A:S_B=\dfrac1{Z_A}:\dfrac1{Z_B}$, i.e. $S_A=S\dfrac{Z_B}{Z_A+Z_B}$. Convert percentage impedances to a common base: $Z_{new}=Z_{old}\dfrac{S_{base,new}}{S_{base,old}}$. Why: the two secondaries are connected in parallel, so they carry the same voltage drop $S\,Z$ (in pu on a common base), hence the current shares are inversely proportional to the impedances.
+
+**Reference equations** (parallel operation, same voltage ratio):
+
+- The load divides in inverse proportion to the per-unit impedances on a common base, $S_A:S_B=\dfrac1{Z_A}:\dfrac1{Z_B}$, i.e. $S_A=S\dfrac{Z_B}{Z_A+Z_B}$.
+- Convert percentage impedances to a common base: $Z_{new}=Z_{old}\dfrac{S_{base,new}}{S_{base,old}}$.
+- **Why:** the two secondaries are connected in parallel, so they carry the same voltage drop $S\,Z$ (in pu on a common base), hence the current shares are inversely proportional to the impedances.
 
 Data: A 500 kVA, 4 %; B 250 kVA, 5 %; total load 600 kVA.
 
@@ -406,7 +439,9 @@ Same materials and densities, all linear dimensions $\times k$:
 :::answer
 **Reference equations** (transformer efficiency; $x$ = fraction of full load, $P_i$ iron loss, $P_{cu,fl}$ full-load copper loss, both in kW):
 $$\eta=\frac{xS\cos\phi}{xS\cos\phi+P_i+x^2P_{cu,fl}},\qquad x_{\eta max}=\sqrt{\frac{P_i}{P_{cu,fl}}}$$
-**Why.** Output rises as $x$, copper loss as $x^2$, iron loss is constant. Setting $\dfrac{d\eta}{dx}=0$ gives the iron loss equal to the copper loss at that load: $P_i=x^2P_{cu,fl}$.
+
+- **Why.** Output rises as $x$, copper loss as $x^2$, iron loss is constant.
+- Setting $\dfrac{d\eta}{dx}=0$ gives the iron loss equal to the copper loss at that load: $P_i=x^2P_{cu,fl}$.
 
 1. $x=\sqrt{\dfrac{1}{1.5625}}=0.8$. Load for maximum efficiency $=0.8\times100=$ **80 kVA**.
 2. At that load: copper loss $=0.8^2\times1.5625=1$ kW $=P_i$. Total loss $=2$ kW.
@@ -431,7 +466,10 @@ $$\text{Reg}\approx\epsilon_r\cos\phi\pm\epsilon_x\sin\phi\quad(+\text{ for lagg
 :::answer
 **Reference equations** (autotransformer): with ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_{low}}{V_{high}}$,
 $$S_{auto}=\frac{S_{2w}}{1-a}$$
-**Derivation.** The series winding carries the input current $I_1$ and has voltage $V_1-V_2$. Its rating is $(V_1-V_2)I_1=S_{2w}$. So $S_{auto}=V_1I_1=\dfrac{S_{2w}}{1-V_2/V_1}$.
+
+- **Derivation.** The series winding carries the input current $I_1$ and has voltage $V_1-V_2$.
+- Its rating is $(V_1-V_2)I_1=S_{2w}$.
+- So $S_{auto}=V_1I_1=\dfrac{S_{2w}}{1-V_2/V_1}$.
 
 1. Connect the 100 V winding in series with the 200 V winding: input $200+100=300$ V, output across the 200 V winding. So $a=\dfrac{200}{300}=\dfrac23$.
 2. $S_{auto}=\dfrac{10}{1-2/3}=$ **30 kVA**.
@@ -470,7 +508,10 @@ $$x=\sqrt{\frac{P_i}{P_{cu,fl}}}$$
 **7.** An auto with $V_H=400$ V, $V_L=300$ V, $S=20$ kVA (auto rating). Conductive and inductive kVA?
 
 :::answer
-**Reference equations** (step-down autotransformer with ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_L}{V_H}<1$): of the rating $S_{auto}$, the part transferred by conduction is $aS_{auto}$ and by transformer action (induction) $(1-a)S_{auto}$.
+
+**Reference equations** (step-down autotransformer with ratio $a=\dfrac{V_s}{V_p}=\dfrac{V_L}{V_H}<1$):
+
+- Of the rating $S_{auto}$, the part transferred by conduction is $aS_{auto}$ and by transformer action (induction) $(1-a)S_{auto}$.
 
 1. $a=\dfrac{300}{400}=0.75$.
 2. Conductive: $20\times0.75=$ **15 kVA**.
@@ -485,7 +526,9 @@ $$x=\sqrt{\frac{P_i}{P_{cu,fl}}}$$
 :::answer
 **Reference equations:**
 $$\mathcal R=\frac{l}{\mu_0\mu_rA},\qquad L_1=\frac{N_1^2}{\mathcal R},\qquad L_2=\frac{N_2^2}{\mathcal R},\qquad M=\frac{N_1N_2}{\mathcal R}\ (\text{no leakage})$$
-**Why.** Flux $\Phi=\dfrac{NI}{\mathcal R}$ and flux linkage $N\Phi=\dfrac{N^2}{\mathcal R}I$ gives $L=N^2/\mathcal R$. The flux of coil 1 links all $N_2$ turns of coil 2, so $M=N_2\Phi_1/I_1=N_1N_2/\mathcal R$.
+
+- **Why.** Flux $\Phi=\dfrac{NI}{\mathcal R}$ and flux linkage $N\Phi=\dfrac{N^2}{\mathcal R}I$ gives $L=N^2/\mathcal R$.
+- The flux of coil 1 links all $N_2$ turns of coil 2, so $M=N_2\Phi_1/I_1=N_1N_2/\mathcal R$.
 
 1. $l=0.5$ m, $A=12\times10^{-4}$ m², $\mu_0=4\pi\times10^{-7}$.
 2. $\mathcal R=\dfrac{0.5}{4\pi\times10^{-7}\times20000\times12\times10^{-4}}=\dfrac{0.5}{3.016\times10^{-5}}=1.66\times10^{4}$ A/Wb.

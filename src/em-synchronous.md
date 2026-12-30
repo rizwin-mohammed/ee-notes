@@ -100,7 +100,13 @@ $$k_p=\cos\frac{\gamma}{2},\qquad k_d=\frac{\sin(m\gamma/2)}{m\sin(\gamma/2)}$$
 The $n$th harmonic EMF is $4.44\,(nf)\,\phi_nT\,k_{pn}k_{dn}$. Even harmonics are absent when the positive and negative half-poles are identical. Triplens are co-phasal: absent from the line voltage of a star connection, circulating inside a delta.
 
 :::answer
-**Reference equations:** pitch factor $K_c=\cos\dfrac\gamma2$ with $\gamma=180^\circ-$ coil span (electrical degrees), the short-pitch angle. Distribution factor $K_d=\dfrac{\sin(m\alpha/2)}{m\sin(\alpha/2)}$, with $m$ slots per pole per phase and slot angle $\alpha=\dfrac{180^\circ}{\text{slots per pole}}$. Winding factor $K_w=K_cK_d$ (the EMF is reduced by this factor compared with a full-pitch concentrated winding). Why: $K_c$ is the vector sum of two coil-side EMFs displaced by $\gamma$ divided by their arithmetic sum, $K_d$ the same for $m$ coils displaced by $\alpha$.
+
+**Reference equations:**
+
+- Pitch factor $K_c=\cos\dfrac\gamma2$ with $\gamma=180^\circ-$ coil span (electrical degrees), the short-pitch angle.
+- Distribution factor $K_d=\dfrac{\sin(m\alpha/2)}{m\sin(\alpha/2)}$, with $m$ slots per pole per phase and slot angle $\alpha=\dfrac{180^\circ}{\text{slots per pole}}$.
+- Winding factor $K_w=K_cK_d$ (the EMF is reduced by this factor compared with a full-pitch concentrated winding).
+- **Why:** $K_c$ is the vector sum of two coil-side EMFs displaced by $\gamma$ divided by their arithmetic sum, $K_d$ the same for $m$ coils displaced by $\alpha$.
 
 Data: coil span $150^\circ$, $m=3$, $\alpha=20^\circ$ (so 9 slots per pole).
 
@@ -169,7 +175,13 @@ For a motor the effects at lagging and leading are reversed (lagging current is 
 :::
 
 :::answer
-**Reference equations** (cylindrical-rotor alternator, per unit): $\overline E_f=\overline V+(R_a+jX_s)\overline I_a$; voltage regulation $VR=\dfrac{E_f-V}{V}$ (the rise in terminal voltage when the load is thrown off with excitation unchanged); load angle $\delta=\arg\overline E_f$. For a lagging load $\overline I_a=I(\cos\phi-j\sin\phi)$, for a leading load $\overline I_a=I(\cos\phi+j\sin\phi)$.
+
+**Reference equations** (cylindrical-rotor alternator, per unit):
+
+- $\overline E_f=\overline V+(R_a+jX_s)\overline I_a$
+- Voltage regulation $VR=\dfrac{E_f-V}{V}$ (the rise in terminal voltage when the load is thrown off with excitation unchanged)
+- Load angle $\delta=\arg\overline E_f$.
+- For a lagging load $\overline I_a=I(\cos\phi-j\sin\phi)$, for a leading load $\overline I_a=I(\cos\phi+j\sin\phi)$.
 
 Data: $V=1$, $I_a=1$ at $0.8$ lagging, $X_s=1.2$, $R_a=0$.
 
@@ -221,7 +233,14 @@ A high SCR means a longer air gap, smaller $X_s$, better stability and regulatio
 :::
 
 :::answer
-**Reference equations** (salient-pole generator, per unit): $\overline E_q=\overline V+jX_q\overline I_a$ gives the quadrature axis and the angle $\delta$ (the phase of $E_q$); $I_d=I_a\sin(\delta+\phi)$; $E_f=|E_q|+(X_d-X_q)I_d$. Symbols: $X_d$, $X_q$ direct- and quadrature-axis reactances, $\phi$ the pf angle (lagging), $E_f$ the excitation EMF. Why: only the direct-axis current component produces the extra reaction voltage $(X_d-X_q)I_d$ along $E_q$.
+
+**Reference equations** (salient-pole generator, per unit):
+
+- $\overline E_q=\overline V+jX_q\overline I_a$ gives the quadrature axis and the angle $\delta$ (the phase of $E_q$)
+- $I_d=I_a\sin(\delta+\phi)$
+- $E_f=|E_q|+(X_d-X_q)I_d$.
+- Symbols: $X_d$, $X_q$ direct- and quadrature-axis reactances, $\phi$ the pf angle (lagging), $E_f$ the excitation EMF.
+- **Why:** only the direct-axis current component produces the extra reaction voltage $(X_d-X_q)I_d$ along $E_q$.
 
 Data: $X_d=1$, $X_q=0.6$, $V=1$, $I_a=1$ at 0.8 lagging ($\overline I_a=0.8-j0.6$).
 
@@ -264,7 +283,13 @@ A synchronous motor is not self-starting: the stator field rotates at $N_s$ and 
 {{fig:sy_vcurve|V-curves: armature current against field current for several loads.}}
 
 :::why Why V-curves?
-At fixed load (constant power $P=VI_a\cos\phi$ per phase, $V$ constant) the in-phase component of the current is fixed. Increasing $I_f$ raises $E_f$ and changes the reactive component. $I_a$ is minimum when the current is purely in-phase (unity pf). Under-excited: lagging current (the motor behaves as an inductor); over-excited: leading current (a capacitor). An over-excited synchronous motor on no load is a **synchronous condenser**, used for power-factor correction and voltage control (see [load flow](ps-load-flow.html)). The inverted-V curve plots pf against $I_f$.
+
+- At fixed load (constant power $P=VI_a\cos\phi$ per phase, $V$ constant) the in-phase component of the current is fixed.
+- Increasing $I_f$ raises $E_f$ and changes the reactive component.
+- $I_a$ is minimum when the current is purely in-phase (unity pf).
+- Under-excited: lagging current (the motor behaves as an inductor); over-excited: leading current (a capacitor).
+- An over-excited synchronous motor on no load is a **synchronous condenser**, used for power-factor correction and voltage control (see [load flow](ps-load-flow.html)).
+- The inverted-V curve plots pf against $I_f$.
 :::
 
 Armature current against field current is a V; its minimum is unity pf (**normal excitation**). Over-excited, the motor must draw a leading current whose armature reaction demagnetises, keeping the air-gap flux matched to the applied voltage.
@@ -337,7 +362,9 @@ Taking $\vec V=1\angle0$ as reference and $\vec I=1\angle-\phi$ (lagging), $\vec
 :::answer
 **Reference equations:**
 $$k_d=\frac{\sin(m\beta/2)}{m\sin(\beta/2)},\qquad k_p=\cos\frac{\alpha}{2}$$
-$m$ slots per pole per phase, $\beta$ slot angle (electrical), $\alpha$ the angle by which the coil span falls short of $180^\circ$ (the short-pitch angle). **Why:** $k_d$ is the ratio of the phasor sum of the $m$ coil emfs to their arithmetic sum; $k_p$ is the cosine of half the angle by which the two coil sides' emfs are out of phase.
+
+- $m$ slots per pole per phase, $\beta$ slot angle (electrical), $\alpha$ the angle by which the coil span falls short of $180^\circ$ (the short-pitch angle).
+- **Why:** $k_d$ is the ratio of the phasor sum of the $m$ coil emfs to their arithmetic sum; $k_p$ is the cosine of half the angle by which the two coil sides' emfs are out of phase.
 
 1. $k_d=\dfrac{\sin(3\times20^\circ/2)}{3\sin(20^\circ/2)}=\dfrac{\sin30^\circ}{3\sin10^\circ}=\dfrac{0.5}{3\times0.1736}=$ **0.960**.
 2. Short-pitch angle $\alpha=180^\circ-160^\circ=20^\circ$. $k_p=\cos10^\circ=$ **0.985**.
@@ -422,7 +449,10 @@ $$I=\frac{\lvert E\angle\delta-V\rvert}{X_s}=\frac{2V\sin(\delta/2)}{X_s},\qquad
 :::answer
 **Reference equations** (salient pole, lagging $\phi$; per phase $V=\dfrac{10500}{\sqrt3}=6062$ V):
 $$\tan\delta=\frac{IX_q\cos\phi}{V+IX_q\sin\phi},\qquad I_d=I\sin(\delta+\phi),\qquad E=V\cos\delta+I_dX_d$$
-**Why.** Draw the phasor $E'=V+jIX_q$ (the emf behind $X_q$). It lies along the quadrature axis, which fixes the power angle $\delta$. The $d$-axis component of the current $I_d$ flows through $X_d$, so the field emf (also on the $q$-axis) is $E=V\cos\delta+I_dX_d$.
+
+- **Why.** Draw the phasor $E'=V+jIX_q$ (the emf behind $X_q$).
+- It lies along the quadrature axis, which fixes the power angle $\delta$.
+- The $d$-axis component of the current $I_d$ flows through $X_d$, so the field emf (also on the $q$-axis) is $E=V\cos\delta+I_dX_d$.
 
 1. $I=\dfrac{44\times10^6}{\sqrt3\times10500}=2419$ A. $\cos\phi=0.8$, $\sin\phi=0.6$.
 2. $IX_q=2419\times1.21=2927$ V.
@@ -465,7 +495,11 @@ $$P=\frac{E_fV}{X_d}\sin\delta+\frac{V^2}{2}\left(\frac{1}{X_q}-\frac1{X_d}\righ
 **C.** <span class="tag">PSC / KSEB</span> Practice. Pitch and distribution factors: coil span 150°, 2 slots per pole per phase, slot angle 30°.
 
 :::answer
-**Reference equations:** $k_p=\cos\dfrac\alpha2$ with $\alpha=180^\circ-$ coil span; $k_d=\dfrac{\sin(m\beta/2)}{m\sin(\beta/2)}$.
+
+**Reference equations:**
+
+- $k_p=\cos\dfrac\alpha2$ with $\alpha=180^\circ-$ coil span
+- $k_d=\dfrac{\sin(m\beta/2)}{m\sin(\beta/2)}$.
 
 1. Short-pitch angle $\alpha=180^\circ-150^\circ=30^\circ$. $k_p=\cos15^\circ=$ **0.966**.
 2. $m=2$, $\beta=30^\circ$: $k_d=\dfrac{\sin(2\times15^\circ)}{2\sin15^\circ}=\dfrac{0.5}{2\times0.2588}=$ **0.966**.

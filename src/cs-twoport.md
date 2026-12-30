@@ -74,7 +74,10 @@ $g$ is the inverse matrix of $h$, and $y$ of $z$.
 Series: $[z]=[z_1]+[z_2]$. Parallel: $[y]=[y_1]+[y_2]$. Series–parallel: $h$ adds. Parallel–series: $g$ adds. Cascade: $[T]=[T_1][T_2]$ in order.
 
 :::trap Exam trigger: validity of adding
-Series or parallel addition holds only if each network still obeys the port condition (current into one terminal equals current out of its partner). An ideal 1:1 transformer at one port enforces it. Cascade needs no such check.
+
+- Series or parallel addition holds only if each network still obeys the port condition (current into one terminal equals current out of its partner).
+- An ideal 1:1 transformer at one port enforces it.
+- Cascade needs no such check.
 :::
 
 ## Terminated two-port

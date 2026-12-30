@@ -96,7 +96,9 @@ $$\sum\lambda_i=\operatorname{tr}A,\qquad\prod\lambda_i=\lvert A\rvert$$
 $$A=PDP^{-1}\ \Rightarrow\ A^k=PD^kP^{-1},\qquad e^{At}=Pe^{Dt}P^{-1}$$
 
 :::trap Exam trigger: repeated eigenvalue
-$\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has $\lambda=2,2$ but only **one** independent eigenvector. A repeated root does not by itself give two eigenvectors.
+
+- $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has $\lambda=2,2$ but only **one** independent eigenvector.
+- A repeated root does not by itself give two eigenvectors.
 :::
 
 ## Cayley–Hamilton theorem <span class="tag">GATE</span> <span class="tag">IES</span>
@@ -170,7 +172,11 @@ Every square matrix satisfies its own characteristic equation: if $p(\lambda)=\l
 **2.** <span class="tag">GATE</span> Practice (NAT). Find the eigenvalues and eigenvectors of $\begin{bmatrix}4&1\\2&3\end{bmatrix}$.
 
 :::answer
-**Reference equations:** eigenvalues satisfy $\det(A-\lambda I)=0$, i.e. $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$; each eigenvector solves $(A-\lambda I)\mathbf v=0$.
+
+**Reference equations:**
+
+- Eigenvalues satisfy $\det(A-\lambda I)=0$, i.e. $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$
+- Each eigenvector solves $(A-\lambda I)\mathbf v=0$.
 
 1. $\operatorname{tr}A=4+3=7$, $\det A=12-2=10$.
 2. $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\Rightarrow\lambda=$ **2, 5**.

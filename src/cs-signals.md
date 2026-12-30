@@ -60,7 +60,12 @@ $x_e=\tfrac12[x(t)+x(-t)]$, $x_o=\tfrac12[x(t)-x(-t)]$.
 **Sum of periodic signals:** periodic if every ratio $T_1/T_2$, $T_1/T_3$… is rational. Then $T=\text{LCM of the denominators}\times T_1$. Equivalently $\omega_0=$ HCF of the angular frequencies.
 
 :::answer
-**Reference equations:** a sum $x_1+x_2$ with periods $T_1=\dfrac{2\pi}{\omega_1}$, $T_2=\dfrac{2\pi}{\omega_2}$ is periodic iff $\dfrac{T_1}{T_2}=\dfrac{\omega_2}{\omega_1}$ is rational; the fundamental frequency is $\omega_0=\mathrm{HCF}(\omega_1,\omega_2)$ and $T=\dfrac{2\pi}{\omega_0}$. Why: $T$ must be a whole number of periods of each signal, $T=mT_1=nT_2$, and the smallest such $T$ corresponds to the highest common factor of the frequencies.
+
+**Reference equations:**
+
+- A sum $x_1+x_2$ with periods $T_1=\dfrac{2\pi}{\omega_1}$, $T_2=\dfrac{2\pi}{\omega_2}$ is periodic iff $\dfrac{T_1}{T_2}=\dfrac{\omega_2}{\omega_1}$ is rational
+- The fundamental frequency is $\omega_0=\mathrm{HCF}(\omega_1,\omega_2)$ and $T=\dfrac{2\pi}{\omega_0}$.
+- **Why:** $T$ must be a whole number of periods of each signal, $T=mT_1=nT_2$, and the smallest such $T$ corresponds to the highest common factor of the frequencies.
 
 Data: $\omega_1=18\pi$ and $\omega_2=12\pi$ rad/s.
 
@@ -373,7 +378,9 @@ The Nyquist condition is $f_s>2f$; here $2f=14>10$ kHz, so aliasing occurs.
 :::answer
 **Reference equations** (complex multiplications):
 $$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
-**Why.** The DFT $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$ has $N$ terms for each of $N$ outputs. The FFT splits it into $\log_2N$ stages, each with $N/2$ butterflies of one multiplication.
+
+- **Why.** The DFT $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$ has $N$ terms for each of $N$ outputs.
+- The FFT splits it into $\log_2N$ stages, each with $N/2$ butterflies of one multiplication.
 
 1. $N=1024=2^{10}$.
 2. DFT: $1024^2=$ **1 048 576**.
@@ -409,7 +416,11 @@ $$H(z)=\frac1{1-az^{-1}}\ \Rightarrow\ h[n]=a^nu[n],\qquad\text{DC gain}=H(z)\bi
 **B.** <span class="tag">GATE</span> Practice. Linear convolution of $\{1,2,3\}$ and $\{1,1\}$; then 3-point circular convolution of $\{1,2,3\}$ and $\{1,1,0\}$.
 
 :::answer
-**Reference equations:** linear convolution as in question 3; circular convolution of length $N=3$: wrap the part of the linear result beyond index $N-1$ back to the start: $y_c[n]=\sum_{m}y[n+mN]$.
+
+**Reference equations:**
+
+- Linear convolution as in question 3
+- Circular convolution of length $N=3$: wrap the part of the linear result beyond index $N-1$ back to the start: $y_c[n]=\sum_{m}y[n+mN]$.
 
 1. **Linear convolution:** $\{1,2,3\}*\{1,1\}=\{1,3,5,3\}$ (as before).
 2. **3-point circular convolution** of $\{1,2,3\}$ and $\{1,1,0\}$: the same arithmetic, but the 4th term (index 3) wraps to index 0.
@@ -466,7 +477,9 @@ $$E=\int_{-\infty}^{\infty}\lvert x(t)\rvert^2dt$$
 **Why is a causal ideal low-pass filter impossible?**
 
 :::answer
-**Reasoning with the impulse response.** An ideal low-pass filter has $H(j\omega)=1$ for $\lvert\omega\rvert<\omega_c$ and $0$ otherwise. Its inverse transform is
+
+- **Reasoning with the impulse response.** An ideal low-pass filter has $H(j\omega)=1$ for $\lvert\omega\rvert<\omega_c$ and $0$ otherwise.
+- Its inverse transform is
 $$h(t)=\frac{\sin\omega_ct}{\pi t}$$
 1. $h(t)$ is non-zero for $t<0$ (it extends to $-\infty$, with the main lobe at $t=0$).
 2. A causal system needs $h(t)=0$ for $t<0$: the output cannot start before the input.

@@ -175,6 +175,14 @@ So all three discs take exactly one third and $\eta=100\%$. Without the ring, th
 - The result ignores the ring's own capacitance to earth and to the other links. It is the **static** (ideal) cancellation condition.
 :::
 
+## Guard ring and string with extra capacitances
+
+When a problem gives capacitances to **both** earth and line, do not use memorised formulas. Call the metal-link potentials $u_1,u_2$ (tower $=0$, line $=1$) and write KCL at each link: the currents into the self, earth and line capacitances must balance.
+
+$$C(u_1-0)+C_eu_1+C_{l1}(u_1-1)=C(u_2-u_1)$$
+
+The disc voltages are $u_1$, $u_2-u_1$, $1-u_2$, and $\eta=1/(3\times\text{largest})$.
+
 ## Sag and tension
 
 {{fig:sagxy|Level supports. Origin O at the lowest point; x is measured along the span and y upward, to a point P on the conductor.}}
@@ -781,14 +789,6 @@ $$\Delta V\approx I\,(R\cos\phi+X\sin\phi)$$
 3. $\cos\phi=$ **0.981 lagging**.
 4. The maximum drop is $I\sqrt{R^2+X^2}$ (here $\Delta V=I\cdot1.02R$): the drop is maximum when the load current is in phase with the line impedance angle.
 :::
-
-## Guard ring and string with extra capacitances
-
-When a problem gives capacitances to **both** earth and line, do not use memorised formulas. Call the metal-link potentials $u_1,u_2$ (tower $=0$, line $=1$) and write KCL at each link: the currents into the self, earth and line capacitances must balance.
-
-$$C(u_1-0)+C_eu_1+C_{l1}(u_1-1)=C(u_2-u_1)$$
-
-The disc voltages are $u_1$, $u_2-u_1$, $1-u_2$, and $\eta=1/(3\times\text{largest})$.
 
 ## Past exam questions (worked)
 

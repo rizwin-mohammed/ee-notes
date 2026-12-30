@@ -136,6 +136,10 @@ $$Z_{new}=Z_{old}\,\frac{S_{B,new}}{S_{B,old}}\left(\frac{V_{B,old}}{V_{B,new}}\
 
 **Why a transformer disappears.** Take base voltages in the turns ratio $n$. Then $Z_{B2}=Z_{B1}/n^2$ and the impedance itself refers as $Z_2=Z_1/n^2$, so $Z_2/Z_{B2}=Z_1/Z_{B1}$.
 
+## Choosing bases across transformers
+
+Pick $S_B$ once for the whole system and one $V_B$ in one zone. Every other zone's $V_B$ follows from transformer **rated** voltage ratios, not from the equipment rating there. Then convert every reactance with the change-of-base formula. A line in ohms becomes $X_{pu}=X_\Omega S_B/V_B^2$.
+
 ## Three-winding transformer
 
 Primary P, secondary S and tertiary T on one core. Each pair has its own leakage impedance, so it is drawn as a **star of three impedances**.
@@ -358,25 +362,6 @@ $$\text{Average demand}=\frac{\text{energy generated}}{\text{hours}}$$
 3. Capacity factor $=\dfrac{20}{60}=$ **0.333**.
 4. Note: capacity factor $\le$ load factor always, since maximum demand $\le$ installed capacity.
 :::
-
-## Symmetrical component power
-
-:::derive Three-phase power from sequence quantities
-1. $S=V_{abc}^T\,I_{abc}^*$
-2. Put $V_{abc}=AV_{012}$ and $I_{abc}=AI_{012}$
-3. Transpose rule: $(AV)^T=V^TA^T$
-4. $S=V_{012}^T\,(A^TA^*)\,I_{012}^*$
-5. $A^TA^*=3U$, where $U$ is the identity matrix
-6. So $S=3(V_0I_0^*+V_1I_1^*+V_2I_2^*)$
-:::
-
-:::result
-$$S_{3\phi}=3\,(V_0I_0^*+V_1I_1^*+V_2I_2^*)$$
-:::
-
-## Choosing bases across transformers
-
-Pick $S_B$ once for the whole system and one $V_B$ in one zone. Every other zone's $V_B$ follows from transformer **rated** voltage ratios, not from the equipment rating there. Then convert every reactance with the change-of-base formula. A line in ohms becomes $X_{pu}=X_\Omega S_B/V_B^2$.
 
 ## Past exam questions (worked)
 

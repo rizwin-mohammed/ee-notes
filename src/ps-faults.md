@@ -78,6 +78,21 @@ $U$ is the **identity (unit) matrix**, not a voltage.
 12. Hence also $A^{-1}=\tfrac13A^*$
 :::
 
+## Symmetrical component power
+
+:::derive Three-phase power from sequence quantities
+1. $S=V_{abc}^T\,I_{abc}^*$
+2. Put $V_{abc}=AV_{012}$ and $I_{abc}=AI_{012}$
+3. Transpose rule: $(AV)^T=V^TA^T$
+4. $S=V_{012}^T\,(A^TA^*)\,I_{012}^*$
+5. $A^TA^*=3U$, where $U$ is the identity matrix
+6. So $S=3(V_0I_0^*+V_1I_1^*+V_2I_2^*)$
+:::
+
+:::result
+$$S_{3\phi}=3\,(V_0I_0^*+V_1I_1^*+V_2I_2^*)$$
+:::
+
 ## Sequence impedances
 
 | Element | Positive | Negative | Zero |
@@ -544,6 +559,16 @@ A **shunt** fault (short circuit) joins phases to each other or to earth: curren
 4. Equal currents and voltages that add to zero mean the three sequence networks are in **series**: $I_{a1}=\dfrac{E}{Z_1+Z_2+Z_0}$.
 :::
 
+## Short-circuit kVA method
+
+1. Choose one MVA base and convert all reactances (percent) to it.
+2. Reduce to a single $\%X$ between source and fault.
+3. Fault MVA $=\dfrac{100}{\%X}\times$ base MVA.
+
+Lines given in ohms: $\%X=X_\Omega\,\text{MVA}_B\times100/\text{kV}^2$. Keep $R$ and combine as $|R+jX|$ when it is significant.
+
+**Motors as sources:** synchronous and large induction motors feed subtransient current into a fault, so include their $X''$ in parallel with the supply. The breaker current is the total fault current minus the contribution of the motor behind that breaker.
+
 ## Key points
 
 | Fault | Sequence networks | Sequences present |
@@ -626,16 +651,6 @@ $$I_0=\tfrac13(I_a+I_b+I_c),\quad I_1=\tfrac13(I_a+aI_b+a^2I_c),\quad I_2=\tfrac
    - $I_2=\dfrac{10\sqrt3}{3}\angle30^\circ=$ **5.77∠+30° A**.
 5. Check: $I_1+I_2+I_0=5.77(\cos30^\circ-j\sin30^\circ+\cos30^\circ+j\sin30^\circ)=5.77\times1.732=10=I_a$ ✓.
 :::
-
-## Short-circuit kVA method
-
-1. Choose one MVA base and convert all reactances (percent) to it.
-2. Reduce to a single $\%X$ between source and fault.
-3. Fault MVA $=\dfrac{100}{\%X}\times$ base MVA.
-
-Lines given in ohms: $\%X=X_\Omega\,\text{MVA}_B\times100/\text{kV}^2$. Keep $R$ and combine as $|R+jX|$ when it is significant.
-
-**Motors as sources:** synchronous and large induction motors feed subtransient current into a fault, so include their $X''$ in parallel with the supply. The breaker current is the total fault current minus the contribution of the motor behind that breaker.
 
 ## Past exam questions (worked)
 

@@ -78,6 +78,14 @@ Everything starts from one equation: $\dfrac{2H}{\omega_s}\ddot\delta=P_a=P_m-P_
 - Machines in one station that swing together (coherent): their kinetic energies add, $H_{eq}=\dfrac{\sum H_iG_i}{G_{base}}$.
 - Two groups swinging **against** each other: only the relative motion matters, so $M_{eq}=\dfrac{M_1M_2}{M_1+M_2}$ (like two resistors in parallel).
 
+## Change of speed and angle during a fault
+
+With $P_e=0$ the acceleration is constant: $\alpha=P_m\omega_s/2H$ (elec rad/s²), so
+
+$$\Delta\delta=\tfrac12\alpha t^2,\qquad\Delta\omega=\alpha t,\qquad N=N_s+\frac{60\,\Delta\omega}{2\pi\,(P/2)}$$
+
+Causes of hunting: sudden load or excitation changes, pulsating prime-mover or load torque. Effects: current and power swings, mechanical stress, possible loss of synchronism. Cure: damper windings (induction-motor action), flywheels, PSS.
+
 ## 2. Power–angle curve
 
 ### Why $P_e$ depends on $\delta$
@@ -544,14 +552,6 @@ $H$ is in seconds (MJ per MVA of its own rating), so $H_iG_i$ is the stored ener
 3. Total energy $=1300$ MJ.
 4. $H_{eq}=\dfrac{1300}{100}=$ **13 s** on a 100 MVA base. (On a 400 MVA base it would be $1300/400=3.25$ s: the energy is the same, the base changes.)
 :::
-
-## Change of speed and angle during a fault
-
-With $P_e=0$ the acceleration is constant: $\alpha=P_m\omega_s/2H$ (elec rad/s²), so
-
-$$\Delta\delta=\tfrac12\alpha t^2,\qquad\Delta\omega=\alpha t,\qquad N=N_s+\frac{60\,\Delta\omega}{2\pi\,(P/2)}$$
-
-Causes of hunting: sudden load or excitation changes, pulsating prime-mover or load torque. Effects: current and power swings, mechanical stress, possible loss of synchronism. Cure: damper windings (induction-motor action), flywheels, PSS.
 
 ## Past exam questions (worked)
 

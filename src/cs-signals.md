@@ -1,5 +1,7 @@
 # Signals and digital signal processing
 
+One chapter, in the order a course follows: signals, transformations, energy and power, symmetry and periodicity, systems and their properties, convolution, Fourier representations, Laplace and Z transforms, sampling, DFT and FFT, digital filters, then key points and worked questions.
+
 ## Conventions and symbols
 
 | Symbol | Meaning |
@@ -16,86 +18,7 @@
 
 Any signal can be built from simple pieces: shifted impulses or complex exponentials. A linear time-invariant system treats each piece the same way, so knowing its response to one impulse, or to every frequency, tells you its response to anything.
 
-## Signals and systems
-
-Energy signal: finite energy. Power signal: finite average power. $x(at+b)$: shift first, then scale. $\delta(at)=\delta(t)/|a|$, $\int x(t)\delta(t-t_0)dt=x(t_0)$.
-
-An **LTI system** is fully described by $h(t)$:
-
-$$y=x*h,\qquad\text{causal: }h(t)=0\ (t<0),\qquad\text{BIBO stable: }\int|h|\,dt<\infty$$
-
-## Fourier series and transform
-
-Continuous-time Fourier series (CTFS) and transform (CTFT).
-
-$$x(t)=\sum c_ke^{jk\omega_0t},\qquad c_k=\frac1T\int_Tx(t)e^{-jk\omega_0t}dt$$
-
-Even signal: cosines only. Odd: sines only. Half-wave symmetry: odd harmonics only.
-
-| Property | Time | Frequency |
-|---|---|---|
-| Shift | $x(t-t_0)$ | $e^{-j\omega t_0}X$ |
-| Modulation | $x\,e^{j\omega_0t}$ | $X(\omega-\omega_0)$ |
-| Convolution | $x*h$ | $XH$ |
-| Differentiation | $dx/dt$ | $j\omega X$ |
-| Scaling | $x(at)$ | $X(\omega/a)/\lvert a\rvert$ |
-
-Rectangular pulse ↔ sinc.
-
-## Sampling
-
-:::derive
-1. Sampling multiplies $x(t)$ by an impulse train
-2. The spectrum then repeats every $f_s$
-3. The copy at $f_s$ reaches down to $f_s-f_{max}$
-4. No overlap needs $f_s-f_{max}>f_{max}$
-5. So $f_s>2f_{max}$
-:::
-
-:::result
-$f_s>2f_{max}$ (Nyquist). Below this, frequency $f$ appears at $|f-kf_s|$ (aliasing).
-:::
-
-Anti-alias filter before sampling. Quantisation SNR for a full-scale sine $=6.02n+1.76$ dB.
-
-## Z-transform
-
-Causal signals: ROC outside the outermost pole. LTI system stable when the ROC contains the unit circle; causal and stable when all poles are inside it.
-
-## DFT and FFT
-
-$$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad W_N=e^{-j2\pi/N}$$
-
-Resolution $f_s/N$. Product of DFTs gives **circular** convolution; zero-pad to $N\ge L+M-1$ for linear.
-
-:::derive Radix-2 decimation in time
-1. Split $x[n]$ into even and odd samples
-2. Take $N/2$-point DFTs $E[k]$ and $O[k]$
-3. $X[k]=E[k]+W_N^kO[k]$
-4. $X[k+N/2]=E[k]-W_N^kO[k]$
-5. Repeat on each half
-:::
-
-:::result
-Complex multiplications: DFT $N^2$, FFT $\tfrac N2\log_2N$.
-:::
-
-## Digital filters
-
-| | FIR | IIR |
-|---|---|---|
-| Feedback | none | yes |
-| Stability | always | must check poles |
-| Linear phase | possible (symmetric coefficients) | not exactly |
-| Order for sharp cut-off | high | low |
-
-**FIR design:** windows (rectangular, Hanning, Hamming, Blackman, Kaiser): smoother window means lower side lobes but wider transition. **IIR design:** from analog Butterworth or Chebyshev by impulse invariance ($z=e^{sT}$, aliases) or **bilinear transform**
-
-$$s=\frac2T\frac{1-z^{-1}}{1+z^{-1}},\qquad\Omega=\frac2T\tan\frac\omega2$$
-
-No aliasing, but frequency is warped, so pre-warp the cut-off.
-
-## Basic signals
+## 1. Basic signals
 
 {{fig:signals|Step, ramp, impulse and gate.}}
 
@@ -111,11 +34,17 @@ No aliasing, but frequency is warped, so pre-warp the cut-off.
 
 **Impulse properties:** even, $\delta(-t)=\delta(t)$; scaling $\delta(at)=\delta(t)/\lvert a\rvert$; product $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$; sifting $\int_{t_1}^{t_2}x(t)\delta(t-t_0)dt=x(t_0)$ if $t_0$ lies inside, else 0.
 
-## Transformations
+## 2. Transformations of the independent variable
 
 Shift $x(t-t_0)$, scale $x(at)$, reverse $x(-t)$. For $x(at-b)$: **shift first, then scale** (and reverse). The same order works for sequences, where scaling can discard samples.
 
-## Energy and power signals
+### Time scaling in discrete time <span class="tag">GATE</span>
+
+- $x[Mn]$ (decimation) keeps every $M$th sample: information is **lost**, unlike continuous-time compression.
+- $x[n/L]$ (expansion) inserts $L-1$ zeros between samples: nothing is lost.
+- With a shift and a scale together, **shift first, then scale**.
+
+## 3. Energy and power signals
 
 $$E=\int_{-\infty}^{\infty}\lvert x\rvert^2dt,\qquad P=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}\lvert x\rvert^2dt$$
 
@@ -124,7 +53,7 @@ $$E=\int_{-\infty}^{\infty}\lvert x\rvert^2dt,\qquad P=\lim_{T\to\infty}\frac1{2
 - Unbounded growth: neither. $\delta(t)$ is neither; $\delta[n]$ is an energy signal.
 - Dying to zero is not enough on its own: $u(t-1)/\sqrt t$ has infinite energy and zero power.
 
-## Even, odd, periodic, causal
+## 4. Even, odd, periodic and causal signals
 
 $x_e=\tfrac12[x(t)+x(-t)]$, $x_o=\tfrac12[x(t)-x(-t)]$.
 
@@ -145,7 +74,17 @@ Data: $\omega_1=18\pi$ and $\omega_2=12\pi$ rad/s.
 
 A causal signal is zero for $t<0$.
 
-## Testing a system
+## 5. Systems and their properties
+
+An **LTI system** is fully described by $h(t)$:
+
+$$y=x*h,\qquad\text{causal: }h(t)=0\ (t<0),\qquad\text{BIBO stable: }\int|h|\,dt<\infty$$
+
+- **Memoryless** LTI system: $h(t)=k\,\delta(t)$, or $h[n]=k\,\delta[n]$.
+- Discrete causal: $h[n]=0$ for $n<0$. Discrete BIBO stable: $\sum|h[n]|<\infty$.
+- Duration of $x*h$: $L_1+L_2$ (continuous), $L_1+L_2-1$ samples (discrete).
+
+### Testing a system
 
 | Property | Test |
 |---|---|
@@ -157,7 +96,26 @@ A causal signal is zero for $t<0$.
 
 Operations on the input that break linearity: log, exponential, products or ratios of signals, square root, added constants. Real part, imaginary part and conjugation are additive but not homogeneous for complex scalars.
 
-## Convolution
+| System | Linear | Time-invariant | Causal |
+|---|---|---|---|
+| $y=t\,x(t)$ | yes | no | yes |
+| $y=x(2t)$ | yes | no | no |
+| $y=x^2(t)$ | no | yes | yes |
+| $y=x(t)+3$ | no | yes | yes |
+| $y=x(-t)$ | yes | no | no |
+
+### Distortionless transmission <span class="tag">GATE</span> <span class="tag">IES</span>
+
+The output must be a scaled, delayed copy: $y(t)=kx(t-t_0)$.
+
+:::result
+$$H(j\omega)=ke^{-j\omega t_0}$$
+Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$), over the band the signal occupies.
+:::
+
+**Why both:** unequal gains change the mix of the frequency components (amplitude distortion); unequal delays $-\angle H/\omega$ shift them against each other (phase distortion). Group delay is $-d\angle H/d\omega$.
+
+## 6. Convolution
 
 - $x(t)*\delta(t-t_0)=x(t-t_0)$
 - Derivative orders add: $x^{(m)}*h^{(n)}=y^{(m+n)}$
@@ -173,24 +131,31 @@ Operations on the input that break linearity: log, exponential, products or rati
 | $2\times$ | | $2a$ | $2b$ | $2c$ |
 | $y$ | $-a$ | $2a-b$ | $2b-c$ | $2c$ |
 
-## Region of convergence
-
-$z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is the set of $r$ for which $\sum\lvert x[n]r^{-n}\rvert$ is finite. It contains no poles.
-
-| Signal | ROC |
-|---|---|
-| finite length | whole plane, except possibly $z=0$ or $\infty$ |
-| right sided | outside the largest-magnitude pole |
-| left sided, e.g. $-a^nu[-n-1]$ | inside the smallest-magnitude pole |
-| two sided | a ring between poles |
-
-## Convolution, seen
+### Convolution, seen
 
 {{fig:convolve|Two rectangles of widths 1 and 2 convolve to a trapezium of width 3.}}
 
 Widths add, areas multiply, and start times add. Equal widths give a triangle.
 
-## The four Fourier representations
+## 7. Fourier representations
+
+Continuous-time Fourier series (CTFS) and transform (CTFT).
+
+$$x(t)=\sum c_ke^{jk\omega_0t},\qquad c_k=\frac1T\int_Tx(t)e^{-jk\omega_0t}dt$$
+
+Even signal: cosines only. Odd: sines only. Half-wave symmetry: odd harmonics only.
+
+| Property | Time | Frequency |
+|---|---|---|
+| Shift | $x(t-t_0)$ | $e^{-j\omega t_0}X$ |
+| Modulation | $x\,e^{j\omega_0t}$ | $X(\omega-\omega_0)$ |
+| Convolution | $x*h$ | $XH$ |
+| Differentiation | $dx/dt$ | $j\omega X$ |
+| Scaling | $x(at)$ | $X(\omega/a)/\lvert a\rvert$ |
+
+Rectangular pulse ↔ sinc.
+
+### The four Fourier representations
 
 | Signal | Tool | Spectrum |
 |---|---|---|
@@ -209,60 +174,7 @@ Widths add, areas multiply, and start times add. Equal widths give a triangle.
 3. $X=1/(1-ae^{-j\Omega})$
 :::
 
-## Inverse Z-transform and difference equations
-
-| Method | Use |
-|---|---|
-| partial fractions of $X(z)/z$ | standard; choose each term's side from the ROC |
-| long division | first few samples |
-| residues of $X(z)z^{n-1}$ | formal inversion |
-
-For a pole $a$: $\dfrac z{z-a}$ is $a^nu[n]$ if $\lvert z\rvert>\lvert a\rvert$, and $-a^nu[-n-1]$ if $\lvert z\rvert<\lvert a\rvert$. Causal and stable means all poles inside the unit circle.
-
-Difference equation $y[n]-ay[n-1]=x[n]$ gives $H(z)=1/(1-az^{-1})$.
-
-## Sampling and reconstruction
-
-{{fig:aliasing|Aliasing.}}
-
-Lowpass: $f_s>2f_{max}$. A tone $f$ appears at $\lvert f-kf_s\rvert$ folded into $0$ to $f_s/2$. Ideal reconstruction is a sinc interpolator; a zero-order hold multiplies the spectrum by $T_se^{-j\omega T_s/2}\,\mathrm{sinc}$, causing droop.
-
-## DFT, circular convolution and FFT
-
-The DFT samples the DTFT at $\Omega=2\pi k/N$. Multiplying two DFTs gives **circular** convolution. It equals linear convolution when $N\ge L+M-1$ (zero padding).
-
-:::derive Radix-2 decimation in time
-1. Split $x[n]$ into even and odd samples
-2. $X[k]=E[k]+W_N^kO[k]$, $W_N=e^{-j2\pi/N}$
-3. $X[k+N/2]=E[k]-W_N^kO[k]$
-4. Repeat until 2-point transforms
-:::
-
-{{fig:butterfly|4-point FFT, inputs in bit-reversed order.}}
-
-| $N$-point | Complex multiplications | Complex additions |
-|---|---|---|
-| direct DFT | $N^2$ | $N(N-1)$ |
-| radix-2 FFT | $\tfrac N2\log_2N$ | $N\log_2N$ |
-
-## Key points
-
-- Energy signal: finite energy, zero power. Power signal: finite power.
-- LTI causal: $h(t)=0$ for $t<0$. BIBO stable: $h$ absolutely integrable.
-- Causal and stable: all s-poles in left half; z-poles inside unit circle.
-- Even symmetry: cosine terms only; odd: sine only; half-wave: odd harmonics only.
-- Linear convolution length $N+M-1$. Circular equals linear if $N\ge N_1+N_2-1$.
-- DFT direct $N^2$ complex multiplications; radix-2 FFT $(N/2)\log_2N$, with $\log_2N$ stages.
-- FIR: always stable, can have exact linear phase. IIR: lower order, feedback.
-- Bilinear transform: no aliasing, frequency warping. Impulse invariance: aliasing.
-
-## Memory, convolution length and periodicity
-
-- **Memoryless** LTI system: $h(t)=k\,\delta(t)$, or $h[n]=k\,\delta[n]$.
-- Discrete causal: $h[n]=0$ for $n<0$. Discrete BIBO stable: $\sum|h[n]|<\infty$.
-- Duration of $x*h$: $L_1+L_2$ (continuous), $L_1+L_2-1$ samples (discrete).
-
-## Fourier: coefficients, Parseval and pairs
+### Coefficients, Parseval and common pairs
 
 | Signal | $c_k$ |
 |---|---|
@@ -282,7 +194,23 @@ The DFT samples the DTFT at $\Omega=2\pi k/N$. Multiplying two DFTs gives **circ
 
 **Modulation:** $x(t)\cos\omega_0t\leftrightarrow\tfrac12[X(\omega-\omega_0)+X(\omega+\omega_0)]$.
 
-## Laplace transform: ROC, stability and end values
+### Facts that questions are built on <span class="tag">GATE</span>
+
+| Fact | Statement |
+|---|---|
+| area in time | $\int x(t)dt=X(0)$ |
+| area in frequency | $\int X(\omega)d\omega=2\pi x(0)$ |
+| orthogonal signals | powers (or energies) simply add: sinusoids of different frequencies give $P=\sum A_k^2/2$ |
+| sum of sinusoids periodic? | every frequency ratio rational; $\omega_0=$ HCF of the frequencies, $T=2\pi/\omega_0$ |
+| sampling function $\text{Sa}(t)=\sin t/t$ | area $\pi$, energy $\pi$ |
+| $\text{sinc}(t)=\text{Sa}(\pi t)$ | area 1, energy 1 |
+| impulse scaling | $\delta(at-b)=\dfrac1{\lvert a\rvert}\delta(t-b/a)$ |
+| sifting | $\int_{t_1}^{t_2}x(t)\delta(t-t_0)dt=x(t_0)$ if $t_0$ is inside the limits, else 0 |
+| step response | $s(t)=\int h$, so $h=ds/dt$; for any LTI system, differentiating the input differentiates the output |
+
+A DC offset does not change which symmetry the **AC part** has: remove the average first, then test for even, odd or half-wave symmetry.
+
+## 8. Laplace transform: ROC, stability and end values
 
 $X(s)=\int_{-\infty}^{\infty}x(t)e^{-st}dt$. The ROC never contains a pole.
 
@@ -299,7 +227,22 @@ $$x(0^+)=\lim_{s\to\infty}sX(s)\ \ (X\text{ strictly proper}),\qquad x(\infty)=\
 
 The final value holds only if all poles of $sX(s)$ are in the left half plane.
 
-## Z pairs, final value and bandpass sampling
+## 9. Z-transform
+
+Causal signals: ROC outside the outermost pole. LTI system stable when the ROC contains the unit circle; causal and stable when all poles are inside it.
+
+### Region of convergence
+
+$z=re^{j\omega}$ and $X(re^{j\omega})=\mathcal F\{x[n]r^{-n}\}$, so the ROC is the set of $r$ for which $\sum\lvert x[n]r^{-n}\rvert$ is finite. It contains no poles.
+
+| Signal | ROC |
+|---|---|
+| finite length | whole plane, except possibly $z=0$ or $\infty$ |
+| right sided | outside the largest-magnitude pole |
+| left sided, e.g. $-a^nu[-n-1]$ | inside the smallest-magnitude pole |
+| two sided | a ring between poles |
+
+### Common pairs and final value
 
 | $x[n]$ | $X(z)$ | ROC |
 |---|---|---|
@@ -310,40 +253,96 @@ Same expression, different signals: the ROC is part of the answer.
 
 **Final value:** $x[\infty]=\lim_{z\to1}(1-z^{-1})X(z)$, if all poles of $(1-z^{-1})X(z)$ are inside the unit circle.
 
-**Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
+### Inverse Z-transform and difference equations
 
-## Properties that questions are built on <span class="tag">GATE</span>
-
-| Fact | Statement |
+| Method | Use |
 |---|---|
-| area in time | $\int x(t)dt=X(0)$ |
-| area in frequency | $\int X(\omega)d\omega=2\pi x(0)$ |
-| orthogonal signals | powers (or energies) simply add: sinusoids of different frequencies give $P=\sum A_k^2/2$ |
-| sum of sinusoids periodic? | every frequency ratio rational; $\omega_0=$ HCF of the frequencies, $T=2\pi/\omega_0$ |
-| sampling function $\text{Sa}(t)=\sin t/t$ | area $\pi$, energy $\pi$ |
-| $\text{sinc}(t)=\text{Sa}(\pi t)$ | area 1, energy 1 |
-| impulse scaling | $\delta(at-b)=\dfrac1{\lvert a\rvert}\delta(t-b/a)$ |
-| sifting | $\int_{t_1}^{t_2}x(t)\delta(t-t_0)dt=x(t_0)$ if $t_0$ is inside the limits, else 0 |
-| step response | $s(t)=\int h$, so $h=ds/dt$; for any LTI system, differentiating the input differentiates the output |
+| partial fractions of $X(z)/z$ | standard; choose each term's side from the ROC |
+| long division | first few samples |
+| residues of $X(z)z^{n-1}$ | formal inversion |
 
-A DC offset does not change which symmetry the **AC part** has: remove the average first, then test for even, odd or half-wave symmetry.
+For a pole $a$: $\dfrac z{z-a}$ is $a^nu[n]$ if $\lvert z\rvert>\lvert a\rvert$, and $-a^nu[-n-1]$ if $\lvert z\rvert<\lvert a\rvert$. Causal and stable means all poles inside the unit circle.
 
-## Distortionless transmission <span class="tag">GATE</span> <span class="tag">IES</span>
+Difference equation $y[n]-ay[n-1]=x[n]$ gives $H(z)=1/(1-az^{-1})$.
 
-The output must be a scaled, delayed copy: $y(t)=kx(t-t_0)$.
+## 10. Sampling and reconstruction
 
-:::result
-$$H(j\omega)=ke^{-j\omega t_0}$$
-Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$), over the band the signal occupies.
+
+:::derive
+1. Sampling multiplies $x(t)$ by an impulse train
+2. The spectrum then repeats every $f_s$
+3. The copy at $f_s$ reaches down to $f_s-f_{max}$
+4. No overlap needs $f_s-f_{max}>f_{max}$
+5. So $f_s>2f_{max}$
 :::
 
-**Why both:** unequal gains change the mix of the frequency components (amplitude distortion); unequal delays $-\angle H/\omega$ shift them against each other (phase distortion). Group delay is $-d\angle H/d\omega$.
+:::result
+$f_s>2f_{max}$ (Nyquist). Below this, frequency $f$ appears at $|f-kf_s|$ (aliasing).
+:::
 
-## Time scaling in discrete time <span class="tag">GATE</span>
+Anti-alias filter before sampling. Quantisation SNR for a full-scale sine $=6.02n+1.76$ dB.
 
-- $x[Mn]$ (decimation) keeps every $M$th sample: information is **lost**, unlike continuous-time compression.
-- $x[n/L]$ (expansion) inserts $L-1$ zeros between samples: nothing is lost.
-- With a shift and a scale together, **shift first, then scale**.
+{{fig:aliasing|Aliasing.}}
+
+Lowpass: $f_s>2f_{max}$. A tone $f$ appears at $\lvert f-kf_s\rvert$ folded into $0$ to $f_s/2$. Ideal reconstruction is a sinc interpolator; a zero-order hold multiplies the spectrum by $T_se^{-j\omega T_s/2}\,\mathrm{sinc}$, causing droop.
+
+**Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
+
+## 11. DFT, circular convolution and FFT
+
+$$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad W_N=e^{-j2\pi/N}$$
+
+Resolution $f_s/N$. Product of DFTs gives **circular** convolution; zero-pad to $N\ge L+M-1$ for linear.
+
+The DFT samples the DTFT at $\Omega=2\pi k/N$.
+
+{{fig:butterfly|4-point FFT, inputs in bit-reversed order.}}
+
+:::derive Radix-2 decimation in time
+1. Split $x[n]$ into even and odd samples
+2. Take $N/2$-point DFTs $E[k]$ and $O[k]$
+3. $X[k]=E[k]+W_N^kO[k]$
+4. $X[k+N/2]=E[k]-W_N^kO[k]$
+5. Repeat on each half
+:::
+
+:::result
+Complex multiplications: DFT $N^2$, FFT $\tfrac N2\log_2N$.
+:::
+
+| $N$-point | Complex multiplications | Complex additions |
+|---|---|---|
+| direct DFT | $N^2$ | $N(N-1)$ |
+| radix-2 FFT | $\tfrac N2\log_2N$ | $N\log_2N$ |
+
+## 12. Digital filters
+
+| | FIR | IIR |
+|---|---|---|
+| Feedback | none | yes |
+| Stability | always | must check poles |
+| Linear phase | possible (symmetric coefficients) | not exactly |
+| Order for sharp cut-off | high | low |
+
+**FIR design:** windows (rectangular, Hanning, Hamming, Blackman, Kaiser): smoother window means lower side lobes but wider transition. **IIR design:** from analog Butterworth or Chebyshev by impulse invariance ($z=e^{sT}$, aliases) or **bilinear transform**
+
+$$s=\frac2T\frac{1-z^{-1}}{1+z^{-1}},\qquad\Omega=\frac2T\tan\frac\omega2$$
+
+No aliasing, but frequency is warped, so pre-warp the cut-off.
+
+## Key points
+
+- Energy signal: finite energy, zero power. Power signal: finite power.
+- LTI causal: $h(t)=0$ for $t<0$. BIBO stable: $h$ absolutely integrable.
+- Causal and stable: all s-poles in left half; z-poles inside unit circle.
+- Even symmetry: cosine terms only; odd: sine only; half-wave: odd harmonics only.
+- Linear convolution length $N+M-1$. Circular equals linear if $N\ge N_1+N_2-1$.
+- DFT direct $N^2$ complex multiplications; radix-2 FFT $(N/2)\log_2N$, with $\log_2N$ stages.
+- FIR: always stable, can have exact linear phase. IIR: lower order, feedback.
+- Bilinear transform: no aliasing, frequency warping. Impulse invariance: aliasing.
+
+- Memoryless LTI: $h(t)=k\delta(t)$. Discrete BIBO stable: $\sum|h[n]|<\infty$.
+- Convolution length: $L_1+L_2$ (continuous), $L_1+L_2-1$ samples (discrete).
 
 ## Scaling and proportionality
 
@@ -382,17 +381,6 @@ $$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
 4. Ratio $\approx205$: the FFT is about 200 times faster.
 :::
 
-**3.** Convolve $\{1,2,3\}$ with $\{1,1\}$.
-
-:::answer
-**Reference equation** (linear convolution): $y[n]=\sum_kx[k]h[n-k]$, of length $L_x+L_h-1=3+2-1=4$.
-
-1. $y[0]=x[0]h[0]=1\times1=1$.
-2. $y[1]=x[0]h[1]+x[1]h[0]=1+2=3$.
-3. $y[2]=x[1]h[1]+x[2]h[0]=2+3=5$.
-4. $y[3]=x[2]h[1]=3\times1=3$.
-5. $y=$ **{1, 3, 5, 3}**. (Check: the sum of outputs $=12=(1+2+3)(1+1)$ ✓.)
-:::
 
 **4.** $H(z)=1/(1-0.5z^{-1})$: impulse response and DC gain?
 
@@ -404,31 +392,7 @@ $$H(z)=\frac1{1-az^{-1}}\ \Rightarrow\ h[n]=a^nu[n],\qquad\text{DC gain}=H(z)\bi
 3. The pole at $z=0.5$ is inside the unit circle, so the filter is stable.
 :::
 
-## Testing system properties
-
-| System | Linear | Time-invariant | Causal |
-|---|---|---|---|
-| $y=t\,x(t)$ | yes | no | yes |
-| $y=x(2t)$ | yes | no | no |
-| $y=x^2(t)$ | no | yes | yes |
-| $y=x(t)+3$ | no | yes | yes |
-| $y=x(-t)$ | yes | no | no |
-
-**Fourier symmetry:** even signal → cosine terms only; odd → sine only; half-wave symmetry $x(t\pm T/2)=-x(t)$ → odd harmonics only.
-
 ## More worked numericals
-
-**A.** <span class="tag">GATE</span> Practice (NAT). A 7 kHz tone is sampled at 10 kHz. Apparent frequency?
-
-:::answer
-**Reference equation** (aliasing): a tone of frequency $f$ sampled at $f_s$ appears at
-$$f_a=\lvert f-kf_s\rvert\ \ \text{for the integer }k\text{ that brings it into }\left[0,\tfrac{f_s}2\right]$$
-The Nyquist condition is $f_s>2f$; here $2f=14>10$ kHz, so aliasing occurs.
-
-1. $f=7$ kHz, $f_s=10$ kHz, so $\dfrac{f_s}2=5$ kHz.
-2. $7$ kHz is above 5 kHz. $k=1$: $\lvert7-10\rvert=$ **3 kHz**.
-3. The spectrum of the sampled signal repeats around multiples of $f_s$: the component at $7$ kHz and the one at $10-7=3$ kHz are indistinguishable once sampled.
-:::
 
 **B.** <span class="tag">GATE</span> Practice. Linear convolution of $\{1,2,3\}$ and $\{1,1\}$; then 3-point circular convolution of $\{1,2,3\}$ and $\{1,1,0\}$.
 
@@ -448,19 +412,6 @@ The Nyquist condition is $f_s>2f$; here $2f=14>10$ kHz, so aliasing occurs.
 $$E=\int_{-\infty}^{\infty}\lvert x(t)\rvert^2dt$$
 1. $x(t)=e^{-2t}u(t)$, so $\lvert x\rvert^2=e^{-4t}$ for $t\ge0$.
 2. $E=\int_0^\infty e^{-4t}dt=\left[-\dfrac{e^{-4t}}4\right]_0^\infty=\dfrac14=$ **0.25**.
-:::
-
-**D.** <span class="tag">GATE</span> Practice (NAT). Multiplications for a 1024-point DFT and FFT.
-
-:::answer
-**Reference equations** (complex multiplications):
-$$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
-**Why.** The DFT $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$ has $N$ terms for each of $N$ outputs. The FFT splits it into $\log_2N$ stages, each with $N/2$ butterflies of one multiplication.
-
-1. $N=1024=2^{10}$.
-2. DFT: $1024^2=$ **1 048 576**.
-3. FFT: $\dfrac{1024}{2}\times10=512\times10=$ **5120**.
-4. Ratio $\approx205$: the FFT is about 200 times faster.
 :::
 
 **E.** <span class="tag">GATE</span> Practice. $y[n]=0.5y[n-1]+x[n]$. DC gain and gain at $\Omega=\pi$.

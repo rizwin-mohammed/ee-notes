@@ -61,30 +61,65 @@ The **field MMF is stationary**. The armature conductors rotate, but the commuta
 
 ## 2. Armature windings
 
-Lap winding $A=mP$ (high current); wave winding $A=2m$ (high voltage).
+- The armature winding is a set of **coils**. Each coil has two sides (conductors) lying in slots under neighbouring poles, and its two ends are soldered to **commutator segments**.
+- The segments are joined one after another around the commutator, so the coils form one closed loop. The brushes tap that loop at the points where the coil EMF is zero (the neutral zones).
+- Between two brushes the coils that lie in between form one **parallel path**. The number of parallel paths is called $A$.
+- The two classical ways of connecting the coil ends to the segments are the **lap** winding and the **wave** winding. They differ in how far apart on the commutator the two ends of a coil are joined.
+
+### Lap and wave: what the pictures mean
+
+{{fig:lapwave_coil|Left: a lap coil ends on adjacent commutator segments. Right: a wave coil ends on segments about two pole pitches apart.}}
+
+- **Lap winding:** the end of one coil goes to the segment right next to where the coil began, so the next coil laps back over it. Neighbouring coils are in parallel groups under the same pole.
+- **Wave winding:** the coil end goes forward to a segment about two pole pitches further on, so the winding travels round the armature under every N and S pole in turn, like a wave.
+- **Why it matters:** a lap winding makes **many short parallel paths** (high current, low voltage). A wave winding makes **two long paths** (high voltage, low current).
+
+:::derive Number of parallel paths and brushes
+1. Each pole drives its own group of coils: the coils lying under one pole have EMFs in the same direction, and the group under the next pole has the opposite direction.
+2. **Lap:** the coils of one pole stay together between two brush positions, so $P$ poles give $P$ groups, one parallel path each. Brushes of equal polarity are tied together, so $A=P$ and the number of brushes is $P$ (alternately $+$ and $-$). For a plex-$m$ winding $A=mP$.
+3. **Wave:** after $P/2$ coils the winding has passed under every pole once and arrives next to where it started. The coils in series therefore have conductors under **all** poles, and the loop splits into only **two** halves between a $+$ brush and a $-$ brush. So $A=2$ (or $2m$ for plex $m$).
+4. Therefore **wave needs only 2 brush positions however many poles**, while lap needs $P$. For wave, extra brush sets are sometimes fitted only to shorten the commutator, because the extra sets collect current from segments that already have the same potential.
+5. Conductors per path $=\dfrac ZA$, so the EMF per path (the terminal EMF) is $E_a=\dfrac{P\phi ZN}{60A}$, and the current per path is $\dfrac{I_a}{A}$.
+:::
+
+{{fig:lapwave_paths|A four-pole machine: lap has four brushes and four parallel paths, wave has two brushes and two paths.}}
+
+### Relations to remember
 
 - A conductor is one coil side of one turn. A coil of $T$ turns has $2T$ conductors, so $Z=2CT$ ($C$ = coils = commutator segments).
-- Parallel paths: lap $A=mP$, wave $A=2m$ ($m$ = plex: simplex 1, duplex 2).
-- Conductors in series per path $=Z/A$. Terminal EMF is the EMF of **one path**.
-- Current per conductor $I_c=I_a/A$. Total armature current divides equally among the paths.
+- Parallel paths: lap $A=mP$, wave $A=2m$ ($m$ = plex: simplex 1, duplex 2). Lap: more paths, so **high current, low voltage**. Wave: two paths, so **high voltage, low current**.
+- Terminal EMF is the EMF of **one path**. Total armature current divides equally among the paths: $I_c=I_a/A$.
 - $E_a=\dfrac{P\phi ZN}{60A}=k_a\phi\omega$, $T=k_a\phi I_a$, $k_a=\dfrac{PZ}{2\pi A}$.
-- Lap: more paths, so **high current, low voltage**. Wave: two paths, so **high voltage, low current**.
-- Same armature reconnected lap → wave: voltage $\times P/2$, current rating $\times 2/P$, **power unchanged**, torque rating unchanged.
+- Same armature reconnected lap to wave: voltage $\times P/2$, current rating $\times 2/P$, **power unchanged**, torque rating unchanged.
 - Armature resistance $=R_{all}/A^2$ ($R_{all}$ = all conductors in series). So $R_{wave}=R_{lap}(P/2)^2$ (simplex).
-- Wave needs only 2 brush positions whatever $P$ is; lap needs $P$. More brush sets are often fitted to wave to shorten the commutator.
-- Wave advantage: each path has conductors under **all** poles, so unequal pole fluxes cause no circulating current. **No equalizer rings** needed.
-- Lap drawback: unequal flux (bearing wear, uneven gap) gives unequal path EMFs; equalizer rings carry the circulating current so the brushes do not.
-- Dummy coils: used in wave windings when slots × coil sides do not fit the pitch rule; they give mechanical balance only and carry no current.
-- Lap commutator pitch $y_c=\pm m$. Wave $y_c=\dfrac{C\pm m}{P/2}$, which must be an integer.
-- Back pitch $y_b$ and front pitch $y_f$ are odd. Lap: $y_b-y_f=\pm2m$. Wave: average pitch $(y_b+y_f)/2=(Z\pm2)/P$.
-- $y_b>y_f$ progressive, $y_b<y_f$ retrogressive (lap).
+
+
+:::derive Unequal pole fluxes: equalizer rings and why wave does not need them
+1. In a lap winding each path lies under one pole only, so its EMF is proportional to that pole's flux.
+2. If the pole fluxes differ (worn bearing, uneven air gap), the path EMFs differ even though the paths are connected in parallel by the brushes.
+3. The difference drives a **circulating current** through the brushes. The brushes carry it as well as the load, so they overheat and spark.
+4. **Equalizer rings** are low-resistance connections between points of the winding that should be at the same potential (points two pole pitches apart, i.e. every $C/(P/2)$ segments). The circulating current takes this easy route instead of passing through the brushes.
+5. In a wave winding every path has conductors under **all** poles. A weak pole lowers both paths equally, so the two path EMFs stay equal and there is no circulating current. Wave needs no equalizer rings.
+6. **Dummy coils:** the wave pitch rule needs $y_c=\dfrac{C\pm m}{P/2}$ to be a whole number. If the available number of slots and coil sides does not satisfy it, an extra coil is put in but not connected to the commutator. It carries no current and is there only for **mechanical balance**.
+:::
+
+{{fig:lapwave_coil|The pitches are counted in conductors along the armature and in commutator segments.}}
+
+:::derive Pitches: where the formulas come from
+1. **Back pitch $y_b$:** number of conductors between the two sides of one coil (counted at the back end, away from the commutator). **Front pitch $y_f$:** number of conductors from the bottom side of one coil to the top side of the next, at the commutator end. **Commutator pitch $y_c$:** number of segments between the two ends of a coil.
+2. Number the conductors $1,2,3,\dots$ around the armature. Coil tops get the odd numbers and bottoms the even numbers, so each step from a top to a bottom (and back) is an **odd** number of conductors: $y_b$ and $y_f$ are both **odd**.
+3. **Lap:** after one coil the winding moves forward $y_b-y_f$ conductors, and it must land on the next coil's top. For a simplex winding the next coil's top is two conductors further, so $y_b-y_f=\pm2$. For plex $m$: $y_b-y_f=\pm2m$. The commutator pitch is $y_c=\pm m$ (adjacent segment).
+4. $y_b>y_f$ moves the winding **forward** (progressive, $y_c=+m$). $y_b<y_f$ moves it backward (retrogressive, $y_c=-m$). Retrogressive lap crosses its connectors, so progressive is used.
+5. **Wave:** one coil moves the winding forward $y_b+y_f$ conductors. After $P/2$ coils it has gone once round the armature and must land next to the start: $\dfrac P2(y_b+y_f)=Z\pm2$. So the average pitch is $\dfrac{y_b+y_f}{2}=\dfrac{Z\pm2}{P}$. The $\pm2$ means it lands two conductors (one coil) ahead of or behind the start, which is what lets the winding close after going round in a single wave.
+6. The same argument in segments: after $P/2$ coils the winding has advanced $C\pm m$ segments, so $y_c=\dfrac{C\pm m}{P/2}$, which must be a whole number.
+:::
 
 :::answer
 
 **Reference equations:**
 
-- Number of parallel paths $A=P$ (lap) or $A=2$ (wave)
-- Conductors in series per path $=\dfrac ZA$
+- Number of parallel paths $A=P$ (lap) or $A=2$ (wave).
+- Conductors in series per path $=\dfrac ZA$.
 - Current per path $=\dfrac{I_a}{A}$.
 
 Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
@@ -92,6 +127,22 @@ Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
 1. **Lap:** $A=4$; conductors per path $=\dfrac{400}{4}=\mathbf{100}$; current per path $=\dfrac{80}4=\mathbf{20}$ A.
 2. **Wave:** $A=2$; conductors per path $=\dfrac{400}2=\mathbf{200}$; current per path $=\dfrac{80}{2}=\mathbf{40}$ A.
 3. Check: the product (paths) $\times$ (current per path) is $4\times20=2\times40=80$ A in both ✓. The wave winding has twice the series conductors, so twice the EMF per path, which is why it suits high voltage and low current.
+:::
+
+:::answer
+
+**Reference equations (pitches):**
+
+- Lap: $y_b-y_f=\pm2$, $y_c=\pm1$, with $y_b=\dfrac ZP\pm1$ (odd).
+- Wave: $\dfrac{y_b+y_f}2=\dfrac{Z\pm2}P$, $y_c=\dfrac{C\pm1}{P/2}$.
+
+Data: 4-pole armature. (a) Lap, $C=20$ coils of one turn. (b) Wave, $C=21$ coils of one turn.
+
+1. **(a) Lap:** $Z=2C=40$. $\dfrac ZP=10$, so $y_b=10+1=\mathbf{11}$ (odd ✓).
+2. $y_f=y_b-2=\mathbf9$ (odd ✓), $y_c=+1$ (progressive since $y_b>y_f$).
+3. **(b) Wave:** $Z=2\times21=42$. $\dfrac{y_b+y_f}{2}=\dfrac{42+2}{4}=11$, so $y_b=y_f=\mathbf{11}$ (odd ✓).
+4. $y_c=\dfrac{21+1}{4/2}=\mathbf{11}$ segments, a whole number ✓.
+5. Check the wave: after $P/2=2$ coils the winding has advanced $2\times11=22=C+1$ segments, i.e. one segment past the start ✓, so it closes.
 :::
 
 ## 3. Characteristics

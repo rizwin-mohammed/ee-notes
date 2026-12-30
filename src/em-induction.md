@@ -1,6 +1,6 @@
 # Induction machines
 
-> Step-by-step derivations with figures: [textbook detail page](em-induction-detail.html).
+One chapter: the idea, rotating field, slip and frequencies, equivalent circuit and power flow, torque–slip, starting, speed control and braking, cage types, harmonics, generator action, single-phase motors, tests and the circle diagram, then key points and worked questions.
 
 ## Conventions and symbols
 
@@ -17,95 +17,97 @@ Balanced supply, per-phase star equivalent, friction and windage separate from $
 
 Three-phase currents make a field that rotates. The rotor conductors are cut by it, carry induced current and are dragged along. The rotor can never quite catch up, because then nothing would be induced.
 
-## Rotating field and slip
+## 1. The rotating magnetic field
 
-Three windings spaced 120° with currents 120° apart give
+{{fig:im_rotfield|Three space-displaced coils with three time-displaced currents add to a field of constant size that rotates.}}
 
-:::derive
-1. Phase $k$ MMF: $F_m\cos(\omega t-k120^\circ)\cos(\theta-k120^\circ)$
-2. Use $\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$
-3. The $(a-b)$ terms are equal: they add
-4. The $(a+b)$ terms are $120^\circ$ apart: they cancel
-5. Sum $=\tfrac32F_m\cos(\omega t-\theta)$
+:::derive Magnitude and speed of the rotating field
+1. Three coils a, b, c are displaced $120^\circ$ in space. Each produces a pulsating field along its own axis: $B_a=B_m\cos\omega t\cos\theta$, $B_b=B_m\cos(\omega t-120^\circ)\cos(\theta-120^\circ)$, $B_c=B_m\cos(\omega t-240^\circ)\cos(\theta-240^\circ)$, where $\theta$ is the angle measured round the air gap.
+2. Use $\cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]$ on each:
+$B_a=\tfrac{B_m}2[\cos(\omega t-\theta)+\cos(\omega t+\theta)]$, $B_b=\tfrac{B_m}2[\cos(\omega t-\theta)+\cos(\omega t+\theta-240^\circ)]$, $B_c=\tfrac{B_m}2[\cos(\omega t-\theta)+\cos(\omega t+\theta-480^\circ)]$.
+3. The three terms $\cos(\omega t-\theta)$ are identical and add: $\tfrac{3B_m}2\cos(\omega t-\theta)$.
+4. The other three are $\cos(x)$, $\cos(x-240^\circ)$, $\cos(x-480^\circ)=\cos(x-120^\circ)$ with $x=\omega t+\theta$: three equal-size phasors $120^\circ$ apart that add to zero.
+5. Result: $B=\dfrac32B_m\cos(\omega t-\theta)$, a wave of constant amplitude $1.5B_m$ travelling round the gap with angular speed $\omega$ (electrical).
+6. For $P$ poles, one revolution of the field is $P/2$ electrical cycles, so the mechanical speed is $N_s=\dfrac{120f}{P}$ rpm.
 :::
 
 :::result
 $$F(\theta,t)=\tfrac32F_m\cos(\omega t-\theta),\qquad N_s=\frac{120f}{P},\qquad s=\frac{N_s-N}{N_s}$$
 :::
 
-Rotor frequency $=sf$, rotor emf $=sE_2$, rotor reactance $=sX_2$. Space harmonics: $5$th rotates backwards at $N_s/5$, $7$th forwards at $N_s/7$ (cause of **crawling**). Slot locking is **cogging**; skewed bars reduce both.
+Reversing any two supply lines reverses the phase sequence and so the direction of rotation.
 
-## Equivalent circuit and power flow
+## 2. Slip and the frequencies in the rotor
 
-{{fig:imeq|Core-loss resistance omitted.}}
+Slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$. The rotor conductors see the field moving past at $sN_s$, so the rotor EMF has frequency $f_2=sf_1$ and magnitude $E_{2s}=sE_2$ ($E_2$ is the standstill value), and the rotor reactance is $sX_2$.
 
-:::derive Splitting the rotor resistance
-1. $I_2=\dfrac{sE_2}{R_2+jsX_2}$
-2. Divide by $s$: $I_2=\dfrac{E_2}{R_2/s+jX_2}$
-3. Split: $\dfrac{R_2}{s}=R_2+R_2\dfrac{1-s}{s}$
-4. First part: rotor copper loss
-5. Second part: mechanical power
+| Quantity | Standstill ($s=1$) | At slip $s$ |
+|---|---|---|
+| rotor EMF | $E_2$ | $sE_2$ |
+| rotor frequency | $f_1$ | $sf_1$ |
+| rotor reactance | $X_2$ | $sX_2$ |
+| speed of rotor field relative to rotor | $N_s$ | $sN_s$ |
+| speed of rotor field relative to stator | $N_s$ | $N_s$ (always) |
+
+:::why Why must the rotor field be stationary relative to the stator field?
+The rotor field (made by the rotor currents) rotates at $sN_s$ relative to the rotor, and the rotor itself turns at $(1-s)N_s$, so the rotor field turns at $N_s$ in space: the same as the stator field. Two fields that are stationary relative to each other produce a steady torque. If the rotor ran at $N_s$ (slip zero) there would be no relative motion, no rotor EMF, no current and no torque: the motor can never reach synchronous speed.
 :::
 
-:::result
-$$P_{gap}:P_{cu,rotor}:P_{mech}=1:s:(1-s),\qquad T=\frac{P_{gap}}{\omega_s}$$
+The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignoring stator drop).
+
+**Rotor-fed operation.** Supply the rotor and short the stator. The rotor field turns at $N_s$ relative to the rotor, so the rotor turns **opposite** to its own field, at $N$. In space the field then moves at $N_s-N=sN_s$, opposite to the rotor's rotation. Stator currents have frequency $sf$, and both fields are still stationary relative to each other.
+
+:::answer
+**Reference equations:** synchronous speed $N_s=\dfrac{120f}{P}$ (rpm), slip $s=\dfrac{N_s-N}{N_s}$, rotor speed $N=(1-s)N_s$, rotor frequency $f_2=sf$. Why: the rotor conductors are cut by the field at the relative speed $sN_s$, so the induced frequency is $s$ times the supply frequency.
+
+Data: 6 poles, $f=50$ Hz, $s=0.04$.
+
+1. $N_s=\dfrac{120\times50}{6}=\mathbf{1000}$ rpm.
+2. $N=(1-0.04)\times1000=\mathbf{960}$ rpm.
+3. $f_2=0.04\times50=\mathbf2$ Hz.
+4. Check: relative speed $1000-960=40$ rpm $=\dfrac{6\times40}{120}=2$ Hz ✓.
+:::
+
+## 3. Equivalent circuit and power flow
+
+{{fig:im_circuit|Per-phase equivalent circuit referred to the stator. The load appears as the resistance R₂′(1−s)/s.}}
+
+:::derive Referring the rotor to the stator frequency
+1. Rotor current at slip $s$: $I_2=\dfrac{sE_2}{R_2+jsX_2}$.
+2. Divide numerator and denominator by $s$: $I_2=\dfrac{E_2}{R_2/s+jX_2}$. The current is the same, but the circuit now looks like one at supply frequency with a resistance $R_2/s$ and a reactance $X_2$.
+3. Refer to the stator with the effective turns ratio $a$: $R_2'=a^2R_2$, $X_2'=a^2X_2$.
+4. Split $\dfrac{R_2'}{s}=R_2'+R_2'\dfrac{1-s}{s}$. The first part is the rotor copper loss resistance; the second represents the mechanical load.
+:::
+
+{{fig:im_power|Power flow in a three-phase induction motor.}}
+
+:::derive Power flow and the ratio 1 : s : (1 − s)
+1. Air-gap power (power crossing from stator to rotor) $P_g=3I_2'^2\dfrac{R_2'}{s}$.
+2. Rotor copper loss $P_{cu}=3I_2'^2R_2'=sP_g$.
+3. Mechanical power developed $P_d=P_g-P_{cu}=(1-s)P_g=3I_2'^2R_2'\dfrac{1-s}s$.
+4. So $P_g:P_{cu}:P_d=1:s:(1-s)$.
+5. Torque: $T=\dfrac{P_d}{\omega_m}=\dfrac{(1-s)P_g}{(1-s)\omega_s}=\dfrac{P_g}{\omega_s}$ with $\omega_s=\dfrac{2\pi N_s}{60}$: the torque is the air-gap power divided by synchronous speed, which is why $P_g$ is also called the torque in "synchronous watts".
+6. Shaft torque is lower than $T$ by the friction and windage: $P_{out}=P_d-P_{fw}$.
 :::
 
 Rotor efficiency is $1-s$ (neglecting friction); overall efficiency is always lower.
 
-## Torque–slip
+### Efficiency estimate
 
-:::derive Derivation
-1. Thevenin the stator side: $V_{th},R_{th},X_{th}$
-2. $T=\dfrac{3}{\omega_s}\cdot\dfrac{V_{th}^2R_2/s}{(R_{th}+R_2/s)^2+(X_{th}+X_2)^2}$
-3. Set $dT/ds=0$
-4. Gives $\dfrac{R_2}{s_m}=\sqrt{R_{th}^2+(X_{th}+X_2)^2}$
+If stator losses are taken equal to rotor copper loss $sP_g$ and other losses ignored: input $=(1+s)P_g$, output $=(1-s)P_g$, so
+$$\eta\approx\frac{1-s}{1+s}$$
+
+:::answer
+**Reference equations:** air-gap (rotor input) power $P_g$ splits as $P_{cu2}=s\,P_g$ and $P_m=(1-s)P_g$, so $P_g:P_{cu2}:P_m=1:s:(1-s)$. Why: the rotor current at slip frequency carries the slip fraction of the air-gap power as heat, and the rest becomes mechanical power at rotor speed $(1-s)N_s$.
+
+Data: $P_g=10$ kW, $s=0.04$.
+
+1. $P_{cu2}=0.04\times10=\mathbf{0.4}$ kW.
+2. $P_m=(1-0.04)\times10=\mathbf{9.6}$ kW.
+3. Check: $0.4+9.6=10$ kW ✓.
 :::
 
-:::result
-$$s_{mT}=\frac{R_2}{\sqrt{R_{th}^2+(X_{th}+X_2)^2}},\qquad T_{max}=\frac{3}{2\omega_s}\cdot\frac{V_{th}^2}{R_{th}+\sqrt{R_{th}^2+(X_{th}+X_2)^2}}$$
-Neglecting stator impedance: $\dfrac{T}{T_{max}}=\dfrac{2}{s/s_m+s_m/s}$, $s_m=R_2/X_2$.
-:::
-
-{{fig:tslip|Stable operation is between no load and maximum torque.}}
-
-- $T_{max}$ does not depend on $R_2$; the slip at which it occurs does.
-- $T\propto V^2$.
-- Maximum starting torque when $R_2=X_2$ (stator neglected).
-
-## Tests
-
-**No-load** gives core plus friction loss and magnetising reactance. **Blocked rotor** (reduced voltage) gives $R_1+R_2'$ and $X_1+X_2'$. The **circle diagram** is built from the two.
-
-## Starting
-
-$$\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}$$
-
-| Method | Line current | Torque |
-|---|---|---|
-| Direct on line | $I_{sc}$ | $T_{sc}$ |
-| Star–delta | $1/3$ | $1/3$ |
-| Autotransformer, tap $x$ | $x^2$ | $x^2$ |
-| Stator resistance, voltage $x$ | $x$ | $x^2$ |
-| Rotor resistance (slip ring) | reduced | **increased** |
-
-## Speed control and braking
-
-$V/f$ control (constant flux, constant torque below base), field weakening above base, pole changing, rotor resistance, slip-power recovery (Kramer, Scherbius). Plugging reverses two phases: slip becomes $2-s$. **Induction generator:** $s<0$; needs reactive power from the grid or capacitors.
-
-## Single-phase motors
-
-A pulsating field equals two fields rotating oppositely (**double revolving field theory**), so starting torque is zero. Backward slip is $2-s$. Starting methods: split phase, capacitor start, capacitor run, shaded pole.
-
-## Fields in space: a picture to keep
-
-With the **stator fed** (usual case), the stator field turns at $N_s$. The rotor turns at $N_r$, its currents have frequency $sf$, so its field moves at $N_s-N_r$ relative to the rotor and therefore at $N_s$ relative to the stator. **Stator and rotor fields are always stationary relative to each other**, which is why there is steady torque at any speed.
-
-With the **rotor fed** and the stator shorted, the rotor field turns at $N_s$ relative to the rotor, the rotor runs the opposite way at $N_r$, and the field moves at $N_s-N_r$ relative to the stator. Stator frequency is $sf$.
-
-The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignoring stator drop).
-
-## Compared with a transformer
+### Compared with a transformer
 
 | | Transformer | Induction motor |
 |---|---|---|
@@ -117,53 +119,107 @@ The air-gap flux $\phi\propto V/f$ and does not depend on speed or slip (ignorin
 
 Full-load pf is typically about 0.85. Slots are semi-closed to reduce the effective gap (less magnetising current) while limiting leakage.
 
-## Applied voltage halved on no load
+Applied voltage halved on no load: Speed hardly changes (no-load slip is tiny either way), but flux and so magnetising current fall: **stator current decreases**. On load it would be different: the current rises to make up the torque.
 
-Speed hardly changes (no-load slip is tiny either way), but flux and so magnetising current fall: **stator current decreases**. On load it would be different: the current rises to make up the torque.
+## 4. Torque–slip characteristic
 
-## Stability of an operating point
+{{fig:im_torque|Torque against slip for three values of rotor resistance.}}
 
-Take the point where motor torque $T_M$ meets load torque $T_L$. It is **stable if, just above that speed, $T_L>T_M$** (and just below, $T_M>T_L$), that is $dT_L/dN>dT_M/dN$.
-
-## Torque ratios to remember
-
-:::derive
-1. $T\propto\dfrac{sR_2}{R_2^2+(sX_2)^2}$
-2. Maximum at $s_m=R_2/X_2$
-3. Divide $T$ by $T_{max}$
-4. Put $R_2=s_mX_2$
-5. $T/T_{max}=\dfrac{2ss_m}{s^2+s_m^2}$
+:::derive Torque, maximum torque and slip at maximum torque
+1. Neglect the stator impedance ($V_1$ is across the rotor branch): $I_2'=\dfrac{V_1}{\sqrt{(R_2'/s)^2+X_2'^2}}$.
+2. $T=\dfrac{3}{\omega_s}I_2'^2\dfrac{R_2'}s=\dfrac{3}{\omega_s}\dfrac{V_1^2\,R_2'/s}{(R_2'/s)^2+X_2'^2}$.
+3. This is maximum-power transfer to the resistance $R_2'/s$ from a source with series reactance $X_2'$: maximum when $\dfrac{R_2'}{s}=X_2'$, so $s_m=\dfrac{R_2'}{X_2'}$.
+4. Put it back: $T_{max}=\dfrac3{\omega_s}\dfrac{V_1^2X_2'}{2X_2'^2}=\dfrac{3V_1^2}{2\omega_sX_2'}$. It does not depend on $R_2$.
+5. Ratio to the maximum: $\dfrac{T}{T_{max}}=\dfrac{2(R_2'/s)X_2'}{(R_2'/s)^2+X_2'^2}=\dfrac2{\dfrac s{s_m}+\dfrac{s_m}s}$.
+6. At standstill ($s=1$): $\dfrac{T_{st}}{T_{max}}=\dfrac{2s_m}{1+s_m^2}$. For $s_m=1$ the starting torque equals the maximum.
+7. If the stator impedance is kept: $s_m=\dfrac{R_2'}{\sqrt{R_1^2+(X_1+X_2')^2}}$ and $T_{max}=\dfrac{3V_1^2}{2\omega_s[R_1+\sqrt{R_1^2+(X_1+X_2')^2}]}$.
+8. **Exact treatment with the Thevenin equivalent** of the stator side ($V_{th},R_{th},X_{th}$): $T=\dfrac3{\omega_s}\dfrac{V_{th}^2R_2'/s}{(R_{th}+R_2'/s)^2+(X_{th}+X_2')^2}$. Setting $dT/ds=0$ gives $\dfrac{R_2'}{s_m}=\sqrt{R_{th}^2+(X_{th}+X_2')^2}$, the same form as step 7.
+9. At full load: $\dfrac{T_{fl}}{T_{max}}=\dfrac2{\dfrac{s_m}{s_{fl}}+\dfrac{s_{fl}}{s_m}}$, and maximum starting torque needs $R_2'=X_2'$ (stator neglected).
 :::
 
-:::result
-$$\frac{T_{fl}}{T_{max}}=\frac{2}{\dfrac{s_m}{s_{fl}}+\dfrac{s_{fl}}{s_m}},\qquad\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}\ \ (\text{DOL})$$
+:::result Facts to remember
+- $T\propto V_1^2$ at any given slip; $T_{max}\propto V^2$; $s_m$ is independent of $V$.
+- Small slip (normal running): $T\approx\dfrac{3V_1^2}{\omega_sR_2'}s$, a straight line: $T\propto s$.
+- Large slip: $T\approx\dfrac{3V_1^2R_2'}{\omega_sX_2'^2}\dfrac1s$, a hyperbola.
+- $T_{max}$ does not depend on $R_2$; the slip at which it occurs does.
+- Adding rotor resistance moves the peak to a larger slip without changing its height (wound-rotor only).
 :::
 
-:::derive Where the second comes from
-1. $T=\dfrac{I_2^2R_2}{s\,\omega_s}$
-2. At start $s=1$
-3. Divide start by full load
-4. $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{2st}}{I_{2fl}}\right)^2s_{fl}$
+:::answer
+**Reference equation:** $\dfrac{T}{T_{max}}=\dfrac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$, where $s_m$ is the slip at maximum torque (Kloss form). Why: from $T=\dfrac{k\,s\,R_2}{R_2^2+s^2X_2^2}$ with $s_m=\dfrac{R_2}{X_2}$ and $T_{max}=\dfrac{k}{2X_2}$ (neglecting the stator impedance), dividing gives the expression above.
+
+Data: $s_m=0.2$; evaluate at $s=0.04$ (running) and at $s=1$ (start).
+
+1. At $s=0.04$: $\dfrac{0.04}{0.2}=0.2$ and $\dfrac{0.2}{0.04}=5$, so $\dfrac T{T_{max}}=\dfrac2{0.2+5}=\mathbf{0.385}$.
+2. At start $s=1$: $\dfrac{1}{0.2}=5$ and $\dfrac{0.2}{1}=0.2$, so $\dfrac{T_{st}}{T_{max}}=\dfrac2{5+0.2}=\dfrac{0.4}{1.04}=\mathbf{0.385}$ (using the equivalent form $\dfrac{2s_m}{s_m^2+1}$).
+3. Check: the torque is the same at $s$ and at $s_m^2/s$ ($0.04$ and $0.2^2/0.04=1$), because the formula is symmetric under $s\to s_m^2/s$ ✓.
 :::
 
-## Efficiency estimate
+**Stability.** An operating point is stable if a small drop in speed makes the motor torque exceed the load torque (so the motor speeds up again): $\dfrac{dT_m}{d\omega}<\dfrac{dT_L}{d\omega}$. On the falling part of the curve (between $s_m$ and 1) a constant-torque load is unstable.
 
-If stator losses are taken equal to rotor copper loss $sP_g$ and other losses ignored: input $=(1+s)P_g$, output $=(1-s)P_g$, so
-$$\eta\approx\frac{1-s}{1+s}$$
+An operating point is stable if just above that speed $T_L>T_M$ and just below it $T_M>T_L$, that is $\dfrac{dT_L}{dN}>\dfrac{dT_M}{dN}$.
 
-## Harmonics
+## 5. Starting
 
-**Space harmonics** come from the winding arrangement. The $n$th harmonic behaves like a machine with $nP$ poles, speed $N=\dfrac{120f}{nP}$. The 5th rotates backwards, the 7th forwards. The forward 7th can hold the motor near $N_s/7$: **crawling**.
+:::derive Starting current and torque
+1. Direct on line: $I_{st}=I_{sc}$ (5–7 times full-load current $I_{fl}$). Torque is proportional to the rotor current squared (and $R_2'/s$): $T\propto I_2^2R_2/s$, and at start $s=1$ while at full load $s=s_{fl}$, so $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$ (the rotor current is nearly the stator current).
+2. **Autotransformer** with tap ratio $x<1$: motor voltage $xV$, so motor current $xI_{sc}$, supply current $x^2I_{sc}$ (power balance across the transformer). Torque $\propto V^2$: $\dfrac{T_{st}}{T_{fl}}=x^2\left(\dfrac{I_{sc}}{I_{fl}}\right)^2s_{fl}$.
+3. **Star–delta:** at start each phase gets $V/\sqrt3$, so phase current $\dfrac{I_{sc\Delta,ph}}{\sqrt3}$; the line current in star is the phase current, whereas in delta the line current is $\sqrt3$ times the phase current: $\dfrac{I_{st(Y)}}{I_{st(\Delta)}}=\dfrac{1/\sqrt3}{\sqrt3}=\dfrac13$. The torque ratio is also $\dfrac13$ (torque $\propto V^2$).
+4. **Rotor-resistance starting** (wound rotor): adds $R_{ext}$ in each phase; the starting current falls and the starting torque rises (up to $T_{max}$ when $R_2'+R_{ext}'=X_2'$).
+:::
 
-**Time harmonics** come from a distorted supply (inverters). The $n$th order field rotates at $N=\dfrac{120nf}{P}$.
+| Method | Line current | Torque |
+|---|---|---|
+| Direct on line | $I_{sc}$ | $T_{sc}$ |
+| Star–delta | $1/3$ | $1/3$ |
+| Autotransformer, tap $x$ | $x^2$ | $x^2$ |
+| Stator resistance, voltage $x$ | $x$ | $x^2$ |
+| Rotor resistance (slip ring) | reduced | **increased** |
 
-**Skewing** the rotor bars reduces slot harmonics, noise and cogging, at the cost of higher leakage reactance.
+- Air-gap power $P_{ag}=3I_2'^2R_2'/s=T_e\omega_s$. Rotor MMF turns at $N_s$ relative to the stator, always.
+- Autotransformer starter, tap $x$: **motor** current is $x$ times the DOL value, **line** current $x^2$, torque $x^2$.
+- Direct on line is used for small motors (often quoted as below about 5 HP). Star–delta needs a motor designed to run in delta.
 
-## Cage rotor
+:::answer
+**Reference equations:** starting torque to full-load torque $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$ (because $T\propto I_2^2R_2/s$ and the rotor $I_2\propto I$ supply, at start $s=1$, at full load $s=s_{fl}$). With an autotransformer tap $x$ (voltage ratio): motor current $=xI_{sc}$, supply current $=x^2I_{sc}$, torque $\times x^2$. Star–delta start: phase voltage $\dfrac1{\sqrt3}$, line current $\dfrac13$, torque $\dfrac13$ of the direct-on-line values.
 
-Each bar carries its own phase of current. The winding behaves as one with as many phases as there are bars under a pole pair, $m_2=\text{bars}/(P/2)$, and adapts itself to any stator pole number.
+Data: $I_{sc}=6I_{fl}$, $s_{fl}=0.04$.
 
-## Induction generator
+1. **DOL:** $\dfrac{T_{st}}{T_{fl}}=6^2\times0.04=36\times0.04=\mathbf{1.44}$, $I_{st}=6I_{fl}$.
+2. **Autotransformer $x=0.7$:** supply current $=0.7^2\times6=0.49\times6=\mathbf{2.94}I_{fl}$.
+3. Torque: $0.49\times1.44=\mathbf{0.71}$ of full-load torque.
+4. **Star–delta:** $I_{st}=\dfrac{6}{3}=\mathbf{2}I_{fl}$; $\dfrac{T_{st}}{T_{fl}}=\dfrac{1.44}{3}=\mathbf{0.48}$.
+5. Check: the ratio torque/current is the same for autotransformer and star-delta: $\dfrac{0.71}{2.94}=0.24$ and $\dfrac{0.48}{2}=0.24$ ✓ (each cuts the torque in step with the supply current).
+:::
+
+## 6. Speed control and braking
+
+| Method | Idea | Effect |
+|---|---|---|
+| Stator voltage | at low slip $T\propto sV^2$, so for constant torque $s\propto1/V^2$ | narrow range, poor efficiency; used for fans |
+| Rotor resistance (wound) | $s\propto R_2'$ at constant torque | wide range, but rotor loss $=sP_g$ is wasted |
+| Pole changing | $N_s=120f/P$ | stepwise, cage motors |
+| V/f control | change $f$, keep $V/f$ constant | flux and $T_{max}$ constant, efficient, wide range |
+| Slip-power recovery (Kramer, Scherbius) | take the slip power back from the rotor | efficient, large drives |
+
+{{fig:im_vf|Torque–speed curves under constant V/f control.}}
+
+:::derive Why V/f is held constant
+1. $E_1\approx V_1=4.44f\Phi_mN_1k_w$, so $\Phi_m\propto\dfrac{V_1}{f}$.
+2. $T_{max}=\dfrac{3V_1^2}{2\omega_sX_2'}$ with $X_2'\propto f$ and $\omega_s\propto f$: $T_{max}\propto\dfrac{V_1^2}{f^2}$, constant when $V_1/f$ is constant.
+3. The slip at $T_{max}$: $s_m=\dfrac{R_2'}{X_2'}\propto\dfrac1f$. The speed drop $s_mN_s=\dfrac{R_2'}{X_2'}\dfrac{120f}P\propto$ constant: so the curves are parallel (figure).
+4. Above the base frequency $V$ stays at its rated value: the flux falls, $T_{max}\propto1/f^2$ (constant power region).
+5. At very low $f$ the stator resistance drop matters: apply a **voltage boost** to keep the flux.
+:::
+
+### Braking
+
+- **Regenerative:** speed above $N_s$, slip negative. Put $T<0$ in the torque equation and take the small-$\lvert s\rvert$ root (stable side).
+- **Plugging:** two supply leads swapped, slip becomes $2-s$. Current is limited by added rotor resistance $R'$: $I=V/\lvert R_1+R'/(2-s)+jX\rvert$.
+
+Regimes: $s>1$ plugging, $0<s<1$ motoring, $s<0$ generating.
+
+### Induction generator
 
 - Runs above $N_s$ ($s<0$) and feeds active power to the bus.
 - It cannot make its own excitation. It **draws lagging vars**, which is the same as delivering power at a leading power factor, much like an under-excited alternator. The only reactive power it can "supply" is leading.
@@ -171,11 +227,18 @@ Each bar carries its own phase of current. The winding behaves as one with as ma
 
 A delta-connected bank needs one third the capacitance per phase of a star bank for the same vars (but each capacitor sees line voltage).
 
-## Circle diagram
+## 7. Cage rotors: deep-bar and double-cage
 
-It is a graphical form of the equivalent circuit: the stator current locus is a circle. From no-load and blocked-rotor tests it gives current, pf, torque, slip, efficiency and maximum values without loading the machine.
+Each bar carries its own phase of current. The winding behaves as one with as many phases as there are bars under a pole pair, $m_2=\text{bars}/(P/2)$, and adapts itself to any stator pole number.
 
-## Deep-bar and double-cage rotors
+An outer cage of high-resistance, low-reactance bars (near the surface, little leakage flux) and an inner cage of low-resistance, high-reactance bars (deep in the iron, large leakage).
+
+:::derive Current sharing in the two cages
+1. Both cages see the same rotor EMF, so the currents share inversely as the impedances: $\dfrac{I_{outer}}{I_{inner}}=\dfrac{\sqrt{(R_i/s)^2+X_i^2}}{\sqrt{(R_o/s)^2+X_o^2}}$.
+2. At start ($s=1$, rotor frequency 50 Hz) the inner reactance is large, so most of the current flows in the outer cage: high resistance, **high starting torque, low starting current**.
+3. At running slip (rotor frequency of 1–3 Hz) the reactances are negligible: the current divides inversely as resistance and most of it flows in the low-resistance inner cage: **good running efficiency**.
+4. Torque ratio of the cages: $\dfrac{T_{outer}}{T_{inner}}=\dfrac{I_{o}^2R_o}{I_i^2R_i}$.
+:::
 
 At starting the rotor frequency equals $f$, so current is pushed towards the air-gap side of the slot, where leakage is low. Effective $R_2$ rises and starting torque improves. At running slip the frequency is tiny, current uses the whole bar and $R_2$ is low, so efficiency is good.
 
@@ -187,37 +250,76 @@ At starting the rotor frequency equals $f$, so current is pushed towards the air
 
 The price is higher leakage, so lower $T_{max}$ and power factor than a simple cage.
 
-## Key points
+## 8. Harmonics, cogging and crawling
 
-- $s=(N_s-N)/N_s$; rotor frequency $sf$; rotor field runs at $N_s$ in space, $sN_s$ relative to the rotor.
-- Air-gap power : rotor copper loss : mechanical power $=1:s:(1-s)$.
-- Rotor efficiency $\le1-s$.
-- $T\propto V^2$. $T_{max}$ is independent of $R_2$; the slip for $T_{max}$ is proportional to $R_2$.
-- Added rotor resistance: starting torque up (until $R_2=X_2$), starting current down, efficiency down.
-- Starting: $T_{st}/T_{fl}=(I_{st}/I_{fl})^2s_{fl}$. Star-delta: current and torque 1/3. Autotransformer tap $x$: line current $x^2$, torque $x^2$. Stator reactor $x$: current $x$, torque $x^2$.
-- No-load current is large (air gap): about 30–50% of full load.
-- Harmonics: 5th rotates backward at $N_s/5$; 7th forward at $N_s/7$ (causes crawling near $N_s/7$). Triplens give no rotating field.
-- Cogging: stator and rotor slots equal or integrally related. Cure: unequal slot numbers, skewed rotor.
-- Deep-bar and double-cage: high resistance at start, low when running.
-- $s>1$ plugging, $0<s<1$ motoring, $s<0$ generating.
-- V/f control keeps flux constant below base speed; above it, voltage fixed, flux falls.
-- Reverse rotation by interchanging any two supply leads.
+- **Space harmonics** come from the winding distribution, slotting, saturation and air-gap irregularities. The $n$th space harmonic field has $n$ times the poles, so it rotates at $\dfrac{N_s}{n}$: the 5th backward at $N_s/5$, the 7th forward at $N_s/7$. Triplens give no rotating field.
+- **Time harmonics** come from a distorted supply (inverters). The $n$th-order current in the same winding gives a field at $nN_s$, forward for $6m+1$ (7th, 13th) and backward for $6m-1$ (5th, 11th).
+- **Crawling:** the motor settles at about $N_s/7$ (the 7th space harmonic's synchronous speed), where the harmonic torque adds to the fundamental and the total torque curve has a dip below the load torque, so it cannot accelerate further.
+- **Cogging:** a motor may fail to start if the numbers of stator and rotor slots are equal or an integral multiple, because the teeth lock (reluctance torque). Avoided by skewing the rotor bars and choosing unequal slot numbers.
 
-## Starting and power formulas: finer points
+**Skewing** the rotor bars reduces slot harmonics, noise and cogging, at the cost of higher leakage reactance.
 
-- Air-gap power $P_{ag}=3I_2'^2R_2'/s=T_e\omega_s$. Rotor MMF turns at $N_s$ relative to the stator, always.
-- Autotransformer starter, tap $x$: **motor** current is $x$ times the DOL value, **line** current $x^2$, torque $x^2$.
-- Direct on line is used for small motors (often quoted as below about 5 HP). Star–delta needs a motor designed to run in delta.
+## 9. Single-phase induction motor
 
-## Single-phase motor: why it does not start
+A pulsating field equals two fields rotating oppositely (**double revolving field theory**), so starting torque is zero. Backward slip is $2-s$. Starting methods: split phase, capacitor start, capacitor run, shaded pole.
 
-Forward slip $s_f=s$, backward slip $s_b=2-s$. At standstill both equal 1, so the forward and backward torques are equal and cancel.
+{{fig:im_ddf|Double-revolving-field theory: forward and backward torques give zero net torque at standstill.}}
+
+:::derive Double-revolving-field theory
+1. A single winding carries $i=I_m\cos\omega t$ and produces a pulsating field $B=B_m\cos\omega t\cos\theta$.
+2. Use $\cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]$: $B=\tfrac{B_m}2\cos(\omega t-\theta)+\tfrac{B_m}2\cos(\omega t+\theta)$.
+3. That is two rotating fields of half the amplitude, one forward at $N_s$ and one backward at $N_s$.
+4. At standstill both give equal and opposite torque: net $T=0$. The motor does not self-start.
+5. If the rotor is turned forward, the forward field has slip $s$ and the backward one $2-s$; the forward torque is larger and the rotor accelerates. The net curve is $T=T_f-T_b$.
+6. The motor runs below synchronous speed; because of the backward field its efficiency and power output are lower than those of a three-phase motor of the same frame.
+:::
+
+**Making the motor start:** add an auxiliary winding displaced in space and carrying a current out of phase with the main winding, so that the two give a rotating field.
+
+{{fig:im_capstart|Capacitor-start motor: the capacitor makes the auxiliary current lead, giving about 90° between the two currents.}}
+
+| Type | Auxiliary circuit | Starting torque | Notes |
+|---|---|---|---|
+| Split-phase | high-resistance auxiliary winding | about 1.5 T_fl | phase angle only 30°–45°; low cost; centrifugal switch |
+| Capacitor-start | capacitor in series, switched out at 70–80 % speed | 3–4.5 T_fl | high starting torque |
+| Capacitor-start capacitor-run | two capacitors; the start one is removed | high | better power factor and torque ripple |
+| Permanent-capacitor | one capacitor always in circuit, no switch | low | quiet; fans |
+| Shaded-pole | copper ring on part of each pole | very low, low pf | direction from unshaded to shaded part; small fans |
+
+:::derive Capacitor-start condition
+1. The main winding current lags $V$ by $\phi_m=\tan^{-1}\dfrac{X_m}{R_m}$.
+2. The auxiliary winding with a series capacitor has current leading $V$ by $\phi_a=\tan^{-1}\dfrac{X_c-X_A}{R_A}$.
+3. The angle between the currents is $\phi_m+\phi_a$. The starting torque is $T_{st}\propto I_mI_a\sin(\phi_m+\phi_a)$: maximum when $\phi_m+\phi_a=90^\circ$.
+4. So $\tan^{-1}\dfrac{X_m}{R_m}+\tan^{-1}\dfrac{X_c-X_A}{R_A}=90^\circ$ fixes the starting capacitor.
+:::
 
 Starting torque, lowest to highest: **shaded pole < split phase (resistance start) < capacitor start < capacitor start, capacitor run**.
 
 The last place assumes the capacitor-start capacitor is also used at starting; a single-value (permanent) capacitor-run motor has low starting torque.
 
-## Scaling and proportionality
+## 10. Tests and the circle diagram
+
+| Test | Conditions | Gives |
+|---|---|---|
+| No-load | rated voltage, rotor free | core + friction loss; $R_c,X_m$ (same method as the transformer OC test); $P_0=V_{oc}I_0\cos\phi_0$ |
+| Blocked rotor | rotor locked, reduced voltage so that $I_{BR}$ is about rated | $R_1+R_2'=\dfrac{P_{BR}}{3I_{BR}^2}$, $Z_{BR}=\dfrac{V_{BR}}{I_{BR}}$, $X_1+X_2'=\sqrt{Z_{BR}^2-(R_1+R_2')^2}$ |
+
+Because the rotor frequency at standstill is the supply frequency, the blocked-rotor reactance is larger than at running slip; for accurate work the blocked-rotor test is done at about 25 % of the rated frequency. $R_1$ is measured separately with DC.
+
+It is a graphical form of the equivalent circuit: the stator current locus is a circle. From no-load and blocked-rotor tests it gives current, pf, torque, slip, efficiency and maximum values without loading the machine.
+
+:::derive Circle for the rotor current
+1. $I_2=\dfrac{E_2}{\sqrt{(R_2/s)^2+x_2^2}}$
+2. $\sin\theta_2=\dfrac{x_2}{\sqrt{(R_2/s)^2+x_2^2}}$
+3. Divide: $I_2=\dfrac{E_2}{x_2}\sin\theta_2$
+4. This is the polar equation of a circle
+:::
+
+:::result
+The tip of $\bar I_2$ moves on a circle of diameter $E_2/x_2$.
+:::
+
+## 11. Scaling and proportionality
 
 | Change | $T_{max}$ | $s_m$ | $T_{start}$ |
 |---|---|---|---|
@@ -225,6 +327,19 @@ The last place assumes the capacitor-start capacitor is also used at starting; a
 | $R_2'\times k$ | same | $\times k$ | rises while $s_m<1$ |
 | frequency up, $V/f$ fixed | about same | $\propto1/f$ | falls |
 | rotor copper loss | $=sP_g$ | | |
+
+## Key points
+
+- Rotating field: amplitude $1.5B_m$, speed $N_s=120f/P$. Reverse rotation by swapping any two supply leads.
+- $s=(N_s-N)/N_s$; rotor frequency $sf$; rotor EMF $sE_2$; rotor field runs at $N_s$ in space and $sN_s$ relative to the rotor. $\phi\propto V/f$.
+- $P_g:P_{cu}:P_d=1:s:(1-s)$; $T=P_g/\omega_s$; rotor efficiency $\le1-s$; $\eta\approx\dfrac{1-s}{1+s}$ if stator loss equals rotor loss.
+- $s_m=R_2'/X_2'$; $T_{max}=\dfrac{3V^2}{2\omega_sX_2'}$, independent of $R_2$; $\dfrac T{T_{max}}=\dfrac2{s/s_m+s_m/s}$; $T\propto V^2$. Added rotor resistance: starting torque up (until $R_2'=X_2'$), starting current down, efficiency down.
+- Starting: $T_{st}/T_{fl}=(I_{st}/I_{fl})^2s_{fl}$. Star–delta: current and torque $1/3$. Autotransformer tap $x$: line current $x^2$, torque $x^2$. Stator reactor $x$: current $x$, torque $x^2$.
+- No-load current is large (air gap): about 30–50% of full load, pf about 0.2.
+- Harmonics: 5th space harmonic backward at $N_s/5$; 7th forward at $N_s/7$ (crawling). Cogging when stator and rotor slots are equal or integrally related: cure with unequal slots and skewed bars.
+- Deep-bar and double-cage: high resistance at start, low when running; price is higher leakage.
+- V/f control keeps flux and $T_{max}$ constant below base speed; above it, voltage fixed and flux falls.
+- Single phase: two half-amplitude counter-rotating fields; capacitor start needs 90° between currents. Starting torque: shaded pole < split phase < capacitor start.
 
 ## Practice numericals
 
@@ -240,6 +355,7 @@ $P_g$ is the air-gap power crossing from stator to rotor. **Why $sP_g$:** the ro
 3. Rotor copper loss $=0.04\times10\,000=$ **400 W**.
 4. $\omega_s=\dfrac{2\pi\times1500}{60}=157.08$ rad/s.
 5. $T=\dfrac{10\,000}{157.08}=$ **63.7 N·m**.
+6. Developed (mechanical) power $=(1-0.04)\times10=$ **9.6 kW**; check $400+9600=10\,000$ W ✓.
 :::
 
 **2.** $s_m=0.2$, $T_{max}=2\,T_{fl}$. Find full-load slip.
@@ -267,27 +383,63 @@ $$\frac{T_{st}}{T_{fl}}=\left(\frac{I_{st}}{I_{fl}}\right)^2s_{fl}$$
 3. Star–delta torque $=\dfrac{1.44}{3}=$ **0.48 $T_{fl}$** (line current $2\times I_{fl}$).
 :::
 
-## Rotor-fed induction motor
+**4.** An 8-pole 50 Hz motor runs at 720 rpm. Slip and rotor frequency?
 
-Supply the rotor and short the stator. The rotor field turns at $N_s$ relative to the rotor, so the rotor turns **opposite** to its own field, at $N$. In space the field then moves at $N_s-N=sN_s$, opposite to the rotor's rotation. Stator currents have frequency $sf$, and both fields are still stationary relative to each other.
-
-## Rotor current locus
-
-:::derive Circle for the rotor current
-1. $I_2=\dfrac{E_2}{\sqrt{(R_2/s)^2+x_2^2}}$
-2. $\sin\theta_2=\dfrac{x_2}{\sqrt{(R_2/s)^2+x_2^2}}$
-3. Divide: $I_2=\dfrac{E_2}{x_2}\sin\theta_2$
-4. This is the polar equation of a circle
+:::answer
+**Reference equations:**
+$$N_s=\frac{120f}P,\qquad s=\frac{N_s-N}{N_s},\qquad f_2=sf$$
+1. $N_s=\dfrac{120\times50}8=750$ rpm.
+2. $s=\dfrac{750-720}{750}=$ **0.04**.
+3. $f_2=0.04\times50=$ **2 Hz**.
 :::
 
-:::result
-The tip of $\bar I_2$ moves on a circle of diameter $E_2/x_2$.
+**5.** Air-gap power 15 kW, slip 0.03. Rotor copper loss and mechanical power?
+
+:::answer
+**Reference equations** (air-gap power $P_g$ is split in the ratio $s:(1-s)$):
+$$P_{cu2}=sP_g,\qquad P_m=(1-s)P_g$$
+1. $P_{cu2}=0.03\times15=$ **0.45 kW**.
+2. $P_m=0.97\times15=$ **14.55 kW**.
 :::
 
-## Braking calculations
+**6.** $R_2'=0.3\ \Omega$, $X_2'=1.5\ \Omega$. Slip at maximum torque; starting torque as a fraction of the maximum?
 
-- **Regenerative:** speed above $N_s$, slip negative. Put $T<0$ in the torque equation and take the small-$\lvert s\rvert$ root (stable side).
-- **Plugging:** two supply leads swapped, slip becomes $2-s$. Current is limited by added rotor resistance $R'$: $I=V/\lvert R_1+R'/(2-s)+jX\rvert$.
+:::answer
+**Reference equations** (slip at maximum torque, and the torque ratio):
+$$s_m=\frac{R_2'}{X_2'},\qquad\frac T{T_{max}}=\frac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$$
+1. $s_m=\dfrac{0.3}{1.5}=$ **0.2**.
+2. At start $s=1$: $\dfrac{T_{st}}{T_{max}}=\dfrac2{\frac1{0.2}+\frac{0.2}1}=\dfrac2{5.2}=\dfrac{0.4}{1.04}=$ **0.385**.
+:::
+
+**7.** A motor has $T_{max}=2.5T_{fl}$ and $s_m=0.2$. Find the full-load slip.
+
+:::answer
+**Reference equation** (as in question 3): $\dfrac T{T_{max}}=\dfrac{2}{\dfrac s{s_m}+\dfrac{s_m}s}$.
+
+1. At full load $\dfrac{T_{fl}}{T_{max}}=\dfrac1{2.5}=0.4$.
+2. $0.4=\dfrac{2}{\frac s{0.2}+\frac{0.2}s}\Rightarrow\dfrac s{0.2}+\dfrac{0.2}s=5$.
+3. Multiply by $0.2s$: $s^2+0.04=s\Rightarrow s^2-s+0.04=0$.
+4. $s=\dfrac{1\pm\sqrt{1-0.16}}2=\dfrac{1\pm0.9165}{2}$: the small root $s=$ **0.0417** is the stable operating point (the other, 0.958, is on the unstable side of $s_m$).
+:::
+
+**8.** Voltage falls by 10 %. Maximum torque changes by?
+
+:::answer
+**Reference relation** ($T_{max}=\dfrac{3}{2\omega_s}\dfrac{V_1^2}{R_1+\sqrt{R_1^2+(X_1+X_2')^2}}$, so $T_{max}\propto V^2$; the slip $s_m$ does not depend on $V$).
+
+1. $\dfrac{T_{max,new}}{T_{max}}=(0.9)^2=0.81$.
+2. A fall of **19 %**. (The starting torque falls by the same factor.)
+:::
+
+**9.** <span class="tag">GATE</span> Practice. $s_m=0.2$, $T_{max}=200$ N·m, stator impedance neglected. Torque at $s=0.04$ and at start.
+
+:::answer
+**Reference equation:** $T=\dfrac{2T_{max}}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$.
+
+1. **At $s=0.04$:** $\dfrac{s}{s_m}=0.2$, $\dfrac{s_m}{s}=5$, sum $=5.2$. $T=\dfrac{2\times200}{5.2}=$ **76.9 N·m**.
+2. **At start ($s=1$):** $\dfrac{1}{0.2}=5$, $\dfrac{0.2}{1}=0.2$, sum $=5.2$. $T_{st}=\dfrac{400}{5.2}=$ **76.9 N·m**.
+3. They are equal because the torque expression is unchanged when $s\to s_m^2/s$, and $s_m^2=0.04$, which is exactly $0.04\times1$.
+:::
 
 ## Past exam questions (worked)
 
@@ -350,38 +502,6 @@ $$P_g=I^2R_2',\qquad T_{st}=\frac{P_g}{\omega_s},\qquad N_s=\frac{120f}{P}$$
 2. $P_g=I^2R_2'=$ **50 kW** (at $s=1$ all of it is rotor copper).
 3. $N_s=\dfrac{120\times50}{12}=500$ rpm, $\omega_s=\dfrac{2\pi\times500}{60}=52.36$ rad/s.
 4. $T_{st}=\dfrac{50\,000}{52.36}=$ **955 N·m** (at the test voltage; at rated voltage it would be larger by $(V_{rated}/V_{test})^2$).
-:::
-
-## More worked numericals
-
-**A.** <span class="tag">GATE</span> Practice (NAT). 4-pole, 50 Hz motor at 1440 rpm draws air-gap power 10 kW. Rotor copper loss and developed power.
-
-:::answer
-**Reference equations:** $s=\dfrac{N_s-N}{N_s}$, $P_{cu,rotor}=sP_g$, $P_{mech}=(1-s)P_g$.
-
-1. $N_s=1500$ rpm, $s=\dfrac{1500-1440}{1500}=0.04$.
-2. Rotor copper loss $=0.04\times10=$ **0.4 kW (400 W)**.
-3. Developed (mechanical) power $=(1-0.04)\times10=$ **9.6 kW**.
-4. Check: $400+9600=10\,000$ W ✓.
-:::
-
-**B.** <span class="tag">GATE</span> Practice. $s_m=0.2$, $T_{max}=200$ N·m, stator impedance neglected. Torque at $s=0.04$ and at start.
-
-:::answer
-**Reference equation:** $T=\dfrac{2T_{max}}{\dfrac{s}{s_m}+\dfrac{s_m}{s}}$.
-
-1. **At $s=0.04$:** $\dfrac{s}{s_m}=0.2$, $\dfrac{s_m}{s}=5$, sum $=5.2$. $T=\dfrac{2\times200}{5.2}=$ **76.9 N·m**.
-2. **At start ($s=1$):** $\dfrac{1}{0.2}=5$, $\dfrac{0.2}{1}=0.2$, sum $=5.2$. $T_{st}=\dfrac{400}{5.2}=$ **76.9 N·m**.
-3. They are equal because the torque expression is unchanged when $s\to s_m^2/s$, and $s_m^2=0.04$, which is exactly $0.04\times1$.
-:::
-
-**C.** <span class="tag">PSC / KSEB</span> Practice. Direct-on-line starting current is 6 times full-load and full-load slip 4%. Starting torque with DOL and with star–delta.
-
-:::answer
-**Reference equation:** $\dfrac{T_{st}}{T_{fl}}=\left(\dfrac{I_{st}}{I_{fl}}\right)^2s_{fl}$.
-
-1. DOL: $6^2\times0.04=$ **1.44** $T_{fl}$.
-2. Star–delta: line current falls to $\dfrac13$ and torque also to $\dfrac13$: $\dfrac{1.44}{3}=$ **0.48** $T_{fl}$.
 :::
 
 ## Interview questions

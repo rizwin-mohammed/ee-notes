@@ -14,7 +14,7 @@
 
 An instrument must disturb the quantity as little as possible and turn it into something readable. Three torques act on a pointer: deflecting, controlling and damping. Bridges avoid reading a deflection at all: they compare and wait for zero.
 
-## Errors and statistics
+## 1. Errors and statistics
 
 Gross, systematic and random errors. **Accuracy** is closeness to truth; **precision** is repeatability.
 
@@ -22,28 +22,135 @@ $$\text{Limiting error: }\frac{\delta X}{X}=\pm\sum|n_i|\frac{\delta x_i}{x_i}\q
 
 Standard deviation of a sum of independent errors adds in quadrature. Probable error $=0.6745\sigma$.
 
-## Indicating instruments
+**Combining limiting errors:** for $Y=X_1\pm X_2$ the **absolute** errors add; for $Y=X_1^aX_2^b/X_3^c$ the **percentage** errors add as $\lvert a\rvert\varepsilon_1+\lvert b\rvert\varepsilon_2+\lvert c\rvert\varepsilon_3$.
+
+**Full-scale accuracy trap:** $\pm x\%$ of FSD means an error of $\pm x\times\text{FSD}/M$ per cent at reading $M$. At quarter scale it is 4 times $x$.
+
+## 2. Indicating instruments
 
 Need deflecting, controlling and damping torques.
 
-| Type | Torque / scale | Measures |
-|---|---|---|
-| PMMC | $T=BINA$, uniform | DC (average) |
-| Moving iron | $\tfrac12I^2\,dL/d\theta$, non-uniform | AC and DC (rms) |
-| Electrodynamometer | $I_1I_2\,dM/d\theta$ | wattmeter, transfer standard |
-| Electrostatic | $\tfrac12V^2\,dC/d\theta$ | high voltage, no power on DC |
-| Induction | AC only | energy meter |
-| Rectifier | reads $1.11\times$ average | rms of sine only |
+| Type | Torque / scale | Damping | Measures |
+|---|---|---|---|
+| PMMC | $T=BINA$, uniform | eddy current | DC (average) |
+| Moving iron | $\tfrac12I^2\,dL/d\theta$, $\theta\propto I^2$, non-uniform | air | AC and DC (rms) |
+| Electrodynamometer | $I_1I_2\,dM/d\theta$; square law for V, I, uniform for power | air | wattmeter, transfer standard |
+| Electrostatic | $\tfrac12V^2\,dC/d\theta$, $\theta\propto V^2$ | air or fluid | high voltage, no power on DC |
+| Induction | counts energy | brake magnet (eddy) | AC only, energy meter |
+| Rectifier | reads $1.11\times$ average | | rms of sine only |
+
+Controlling torque by spring or gravity. Shunts and swamping resistors are made of **manganin** (near-zero temperature coefficient).
+
+### Moving iron torque
+
+:::derive Energy balance
+1. Current $I$, small movement $d\theta$, inductance change $dL$
+2. Electrical input $=I^2\,dL$
+3. Rise in stored energy $=\tfrac12I^2\,dL$
+4. Balance: $I^2dL=\tfrac12I^2dL+T_d\,d\theta$
+5. So $T_d=\tfrac12I^2\,dL/d\theta$
+:::
+
+:::result
+$$T_d=\frac12I^2\frac{dL}{d\theta},\qquad\theta=\frac{I^2}{2K}\frac{dL}{d\theta}$$
+:::
+
+It reads true rms on AC and DC; the scale is crowded at the low end.
+
+### Range extension
 
 **Range extension:** shunt $R_{sh}=\dfrac{R_m}{m-1}$; multiplier $R_s=(m-1)R_m$. Voltmeter sensitivity $=1/I_{fsd}$ Ω/V.
 
-## Power and energy
+### Voltmeter sensitivity and loading <span class="tag">PSC / KSEB</span>
+
+:::result
+$$S=\frac1{I_{fs}}\ \ (\Omega/\mathrm V),\qquad R_v=S\times\text{range}$$
+:::
+
+A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in series carry the same current, so the one with the **smallest** $I_{fs}$ (highest Ω/V) limits the total: $V_{max}=I_{lim}(R_1+R_2)$.
+
+:::derive Loading error
+1. Source seen at the points: $V_{th}$, $R_{th}$
+2. Reading $V_m=V_{th}\dfrac{R_v}{R_v+R_{th}}$
+3. Error $=-\dfrac{R_{th}}{R_v+R_{th}}$
+:::
+
+
+:::answer
+**Reference equations:** a voltmeter's resistance $R_V=S\times V_{range}$, where $S$ is the sensitivity in Ω/V; full-scale current $I_{fs}=\dfrac1S$. Meters in series carry the same current, so the string may carry at most the **smallest** full-scale current; the maximum total voltage is $I_{min}\sum R_V$.
+
+Data: meter A: 100 V range, $S=10$ kΩ/V; meter B: 100 V range, $S=20$ kΩ/V.
+
+1. $R_A=10\,000\times100=\mathbf{1}$ MΩ, $I_A=\dfrac1{10\,000}=100\ \mu$A.
+2. $R_B=20\,000\times100=\mathbf2$ MΩ, $I_B=\dfrac1{20\,000}=50\ \mu$A.
+3. The series current limit is the smaller one: $\mathbf{50}\ \mu$A.
+4. Maximum voltage $=50\times10^{-6}\times(1+2)\times10^6=\mathbf{150}$ V.
+5. Check: meter A then reads $50\times10^{-6}\times10^6=50$ V (half scale) and meter B reads $100$ V (full scale): $50+100=150$ V ✓.
+:::
+
+### Thermal instruments
+
+| Type | Principle | Features |
+|---|---|---|
+| hot wire | heated wire sags | true RMS, sluggish, zero drift |
+| thermocouple | heater plus junction driving a PMMC | true RMS up to radio frequencies, poor overload |
+
+Scale is square law. They read the same on DC and AC of any waveform.
+
+### Ohmmeters
+
+| Ohmmeter | Meter | Zero ohms reads | Scale |
+|---|---|---|---|
+| series | in series with the unknown | full scale | reversed, crowded at high $R$ |
+| shunt | across the unknown | zero | from left, for low $R$ |
+
+Half-scale reading of a series ohmmeter occurs when the unknown equals the meter's internal resistance.
+
+## 3. Power and energy
+
+### Wattmeter
+
+:::derive Wattmeter error from pressure-coil inductance
+1. Pressure-coil current lags $V$ by $\beta=\tan^{-1}(\omega L_p/R_p)$ and is smaller by $\cos\beta$
+2. Reading $\propto VI\cos\beta\cos(\phi-\beta)$
+3. True value $\propto VI\cos\phi$
+4. Correction factor $=\dfrac{\cos\phi}{\cos\beta\cos(\phi-\beta)}\approx\dfrac1{1+\tan\phi\tan\beta}$
+:::
+
+Error $\approx+\tan\phi\tan\beta$: zero at unity pf, large at low pf. With $\tan\beta=\omega L_p/R_p$ the meter reads **high** on lagging and **low** on leading loads.
+
+**Connection error.** The coil loss that gets included is either $I^2R_{cc}$ (pressure coil on the supply side of the current coil: use when the load current is small) or $V^2/R_p$ (pressure coil on the load side: use when the current is large).
 
 Wattmeter errors: pressure-coil inductance makes it read high on lagging loads, factor $\approx(1+\tan\phi\tan\beta)$; compensated connections handle coil power. **Low-pf wattmeter** adds a compensating coil and capacitor.
 
-**Energy meter:** disc speed ∝ power when flux of pressure coil lags voltage by exactly 90° (lag adjustment). Brake magnet sets speed; **creeping** is stopped by two holes in the disc.
+### Induction energy meter
 
-## Three-wattmeter method
+:::derive Speed proportional to power
+1. Series magnet flux $\Phi_c\propto I$, in phase with $I$
+2. Shunt magnet flux $\Phi_p\propto V$, made to lag $V$ by $\Delta=90^\circ$ with copper shading bands
+3. Driving torque $T_d\propto\Phi_p\Phi_c\sin(\Delta-\phi)$ (times frequency over disc impedance) $\propto VI\cos\phi$
+4. Brake magnet: $T_b\propto\Phi_m^2N\,d$
+5. $T_d=T_b$, so $N\propto VI\cos\phi$, and revolutions count energy
+:::
+
+| Adjustment | Cures |
+|---|---|
+| brake magnet position (radius $d$) | wrong speed at full load: farther from the centre gives more braking, slower disc |
+| lag adjustment | error at low power factor |
+| light-load (friction) compensation | slow running at small load |
+| holes in the disc | creeping |
+| overload compensation (magnetic shunt on brake) | self-braking by the current flux at heavy load |
+| saturable shunt | voltage variation |
+
+**Creeping** comes from over-compensating friction; two diametrically opposite holes in the disc stop it.
+
+### Phantom loading
+
+To test a high-current meter, the pressure coil is fed from rated voltage and the current coil from a separate low-voltage high-current source. The meter sees full "load" while the power drawn is only the losses.
+
+## 4. Three-phase power measurement
+
+### Three-wattmeter method
 
 Used for a **three-phase four-wire** system, or any unbalanced load where the neutral carries current.
 
@@ -115,9 +222,23 @@ Here $W_2$ is the **larger** reading for a lagging load.
 | below 0.5 | above 60° | one is negative: reverse its pressure coil and subtract |
 | 0 | 90° | equal and opposite |
 
+### Reactive power with one wattmeter
+
+Current coil in line a, pressure coil across b–c. The meter reads $V_{bc}I_a\cos(90^\circ-\phi)=\sqrt3V_{ph}I\sin\phi$, so $Q_{3\phi}=\sqrt3\times$ reading (balanced load).
+
+### Single-phase power without a wattmeter
+
 **Single-phase, without a wattmeter** (for comparison): three-voltmeter method uses a series resistor R, $P=(V_3^2-V_1^2-V_2^2)/2R$; three-ammeter method uses a parallel resistor, $P=R\,(I_3^2-I_1^2-I_2^2)/2$.
 
-## Bridges
+## 5. Instrument transformer errors
+
+$n$ = turns ratio, $I_m$ magnetising and $I_c$ core-loss components, $\delta$ = angle of the secondary burden.
+
+$$R\approx n+\frac{I_c\cos\delta+I_m\sin\delta}{I_s},\qquad\theta\approx\frac{180}{\pi}\cdot\frac{I_m\cos\delta-I_c\sin\delta}{nI_s}\ \text{degrees}$$
+
+With an open secondary the **whole** primary MMF magnetises the core: very high peak voltage and overheating.
+
+## 6. Bridges and resistance measurement
 
 {{fig:bridge|AC bridge; D is the detector.}}
 
@@ -133,193 +254,20 @@ Here $W_2$ is the **larger** reading for a lagging load.
 $$Z_1Z_4=Z_2Z_3\quad(\text{magnitudes and angles both})$$
 :::
 
-| Bridge | Measures |
-|---|---|
-| Wheatstone | medium R |
-| Kelvin double | low R |
-| Loss of charge, megger | high R |
-| Maxwell L–C | L of medium Q (1–10) |
-| Hay | L of high Q (>10) |
-| Anderson | L, accurate, wide range |
-| Owen | L over wide range |
-| Schering | C and tan δ, high voltage |
-| De Sauty | C |
-| Wien | frequency |
-
-## CRO and digital instruments
-
-Deflection $d=\dfrac{lLV_d}{2dV_a}$ (plate length $l$, separation $d$, screen distance $L$). **Lissajous:** $f_y/f_x=$ horizontal tangencies / vertical tangencies; phase $\sin\phi=Y_{intercept}/Y_{max}$. An $N$-digit DVM has resolution $10^{-N}$; a ½ digit can show only 0 or 1.
-
-## Transducers
-
-Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rho}{\epsilon}$. LVDT: displacement. Thermocouple (Seebeck), RTD (linear, platinum), thermistor (sensitive, non-linear, negative coefficient). Piezoelectric: dynamic force only. Hall effect: flux and contactless current.
-
-## Thermal instruments
-
-| Type | Principle | Features |
+| Bridge | Measures | Detail |
 |---|---|---|
-| hot wire | heated wire sags | true RMS, sluggish, zero drift |
-| thermocouple | heater plus junction driving a PMMC | true RMS up to radio frequencies, poor overload |
+| Wheatstone | medium R, about 1 Ω to 100 kΩ | products of opposite arms equal |
+| Kelvin double | low R, below 1 Ω | removes lead and contact resistance |
+| Loss of charge, megger | high R, insulation | megger: hand or motor driven DC generator, 500–2500 V |
+| Maxwell L–C | L of medium Q (1–10) | balance independent of frequency |
+| Hay | L of high Q (>10) | series R–C arm; balance depends slightly on frequency |
+| Anderson | L, accurate, wide range | modified Maxwell with a fixed capacitor |
+| Owen | L over wide range | |
+| Schering | C and tan δ, high voltage | $\tan\delta=\omega C_4R_4$ |
+| De Sauty | C | |
+| Wien | frequency | $f=1/2\pi RC$ for equal arms |
 
-Scale is square law. They read the same on DC and AC of any waveform.
-
-## Phantom loading
-
-To test a high-current meter, the pressure coil is fed from rated voltage and the current coil from a separate low-voltage high-current source. The meter sees full "load" while the power drawn is only the losses.
-
-## Potentiometers
-
-{{fig:potentiometer|A null method: at balance no current is drawn from the unknown.}}
-
-| Type | Use |
-|---|---|
-| DC (Crompton) | calibrate voltmeters, ammeters (with standard resistor), wattmeters; measure resistance |
-| AC polar (Drysdale) | magnitude and phase, using a phase shifter |
-| AC coordinate (Gall–Tinsley) | in-phase and quadrature components |
-
-Standardise first against a standard cell; then $E_x=E_s\,l_x/l_s$.
-
-## Time, frequency and phase measurement
-
-| Quantity | Method |
-|---|---|
-| frequency (digital) | count input cycles during a fixed gate time; error ±1 count |
-| period | count clock pulses during one input cycle; better at low frequency |
-| phase | Lissajous pattern, or time between zero crossings $360\,\Delta t/T$ |
-
-{{fig:dualslope|Dual-slope conversion: the result depends on a ratio of times.}}
-
-## Key points
-
-- PMMC: DC, average, uniform scale. Moving iron: AC and DC, rms, cramped scale. Dynamometer: transfer instrument, wattmeter. Induction: AC only, energy meter.
-- Controlling torque by spring or gravity; damping by air, fluid or eddy current.
-- Shunt $R_{sh}=R_m/(m-1)$; multiplier $R_s=(m-1)R_m$. Swamping resistor is manganin.
-- Voltmeter sensitivity (Ω/V) $=1/I_{fsd}$.
-- Bridges: Wheatstone (medium R), Kelvin (low), loss of charge and megger (high); Maxwell (L, medium Q), Hay (high Q), Anderson (L), Owen; Schering (C, loss angle); Wien (frequency).
-- Lissajous $f_y/f_x$ = horizontal tangencies/vertical tangencies.
-- LVDT: displacement; strain gauge factor $1+2\nu+$ piezoresistive term; thermocouple: active; RTD (Pt): positive coefficient; thermistor: negative.
-- Energy meter creeping stopped by holes in the disc.
-
-## Errors, meters and damping: exam details
-
-**Combining limiting errors:** for $Y=X_1\pm X_2$ the **absolute** errors add; for $Y=X_1^aX_2^b/X_3^c$ the **percentage** errors add as $\lvert a\rvert\varepsilon_1+\lvert b\rvert\varepsilon_2+\lvert c\rvert\varepsilon_3$.
-
-**Full-scale accuracy trap:** $\pm x\%$ of FSD means an error of $\pm x\times\text{FSD}/M$ per cent at reading $M$. At quarter scale it is 4 times $x$.
-
-| Instrument | Scale | Damping |
-|---|---|---|
-| PMMC | uniform | eddy current |
-| Moving iron | $\theta\propto I^2$ | air |
-| Electrodynamometer | square law for V, I; uniform for power | air |
-| Electrostatic | $\theta\propto V^2$ | air or fluid |
-| Induction energy meter | counts energy | brake magnet (eddy) |
-
-Shunts are made of **manganin** (near-zero temperature coefficient).
-
-**Wattmeter pressure coil:** error angle $\tan\beta=\omega L_p/R_p$; reads **high** on lagging and **low** on leading loads.
-
-**Energy meter creeping** comes from over-compensating friction; two diametrically opposite holes in the disc stop it.
-
-## Bridge conditions and ranges
-
-| Bridge | Detail |
-|---|---|
-| Wheatstone | about 1 Ω to 100 kΩ; balance: products of opposite arms equal |
-| Kelvin double | below 1 Ω; removes lead and contact resistance |
-| Megger | insulation resistance; hand or motor driven DC generator, 500–2500 V |
-| Maxwell L–C | balance independent of frequency |
-| Hay | series R–C arm; balance depends slightly on frequency |
-| Anderson | good for low-Q coils; modified Maxwell with a fixed capacitor |
-| Schering | loss angle $\tan\delta=\omega C_4R_4$ |
-| Wien | $f=1/2\pi RC$ for equal arms; frequency sensitive |
-
-## Instrument transformer errors
-
-$n$ = turns ratio, $I_m$ magnetising and $I_c$ core-loss components, $\delta$ = angle of the secondary burden.
-
-$$R\approx n+\frac{I_c\cos\delta+I_m\sin\delta}{I_s},\qquad\theta\approx\frac{180}{\pi}\cdot\frac{I_m\cos\delta-I_c\sin\delta}{nI_s}\ \text{degrees}$$
-
-With an open secondary the **whole** primary MMF magnetises the core: very high peak voltage and overheating.
-
-## Lissajous shapes, Q-meter and dual-slope DVM
-
-| Equal frequencies and amplitudes, phase | Figure |
-|---|---|
-| $0^\circ$, $360^\circ$ | straight line, 1st and 3rd quadrants |
-| $90^\circ$, $270^\circ$ | circle |
-| $180^\circ$ | straight line, 2nd and 4th quadrants |
-| other | tilted ellipse, $\sin\phi=y_1/y_2$ (axis crossing / maximum) |
-
-**Q-meter:** series resonance. The coil's self-capacitance $C_d$ makes it read low: $Q_{true}=Q_{meas}(1+C_d/C)$.
-
-**Dual-slope DVM:** integrating over a mains period rejects 50 Hz hum, and the result does not depend on the clock frequency or on R and C drift.
-
-## Voltmeter sensitivity and loading <span class="tag">PSC / KSEB</span>
-
-:::result
-$$S=\frac1{I_{fs}}\ \ (\Omega/\mathrm V),\qquad R_v=S\times\text{range}$$
-:::
-
-A 50 µA movement gives 20 kΩ/V; on the 10 V range $R_v=200$ kΩ. Voltmeters in series carry the same current, so the one with the **smallest** $I_{fs}$ (highest Ω/V) limits the total: $V_{max}=I_{lim}(R_1+R_2)$.
-
-:::derive Loading error
-1. Source seen at the points: $V_{th}$, $R_{th}$
-2. Reading $V_m=V_{th}\dfrac{R_v}{R_v+R_{th}}$
-3. Error $=-\dfrac{R_{th}}{R_v+R_{th}}$
-:::
-
-:::answer
-**Reference equations:** a voltmeter's resistance $R_V=S\times V_{range}$, where $S$ is the sensitivity in Ω/V; full-scale current $I_{fs}=\dfrac1S$. Meters in series carry the same current, so the string may carry at most the **smallest** full-scale current; the maximum total voltage is $I_{min}\sum R_V$.
-
-Data: meter A: 100 V range, $S=10$ kΩ/V; meter B: 100 V range, $S=20$ kΩ/V.
-
-1. $R_A=10\,000\times100=\mathbf{1}$ MΩ, $I_A=\dfrac1{10\,000}=100\ \mu$A.
-2. $R_B=20\,000\times100=\mathbf2$ MΩ, $I_B=\dfrac1{20\,000}=50\ \mu$A.
-3. The series current limit is the smaller one: $\mathbf{50}\ \mu$A.
-4. Maximum voltage $=50\times10^{-6}\times(1+2)\times10^6=\mathbf{150}$ V.
-5. Check: meter A then reads $50\times10^{-6}\times10^6=50$ V (half scale) and meter B reads $100$ V (full scale): $50+100=150$ V ✓.
-:::
-
-## Wattmeter and energy meter theory <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">PSC / KSEB</span>
-
-:::derive Wattmeter error from pressure-coil inductance
-1. Pressure-coil current lags $V$ by $\beta=\tan^{-1}(\omega L_p/R_p)$ and is smaller by $\cos\beta$
-2. Reading $\propto VI\cos\beta\cos(\phi-\beta)$
-3. True value $\propto VI\cos\phi$
-4. Correction factor $=\dfrac{\cos\phi}{\cos\beta\cos(\phi-\beta)}\approx\dfrac1{1+\tan\phi\tan\beta}$
-:::
-
-Error $\approx+\tan\phi\tan\beta$: zero at unity pf, large at low pf.
-
-**Connection error.** The coil loss that gets included is either $I^2R_{cc}$ (pressure coil on the supply side of the current coil: use when the load current is small) or $V^2/R_p$ (pressure coil on the load side: use when the current is large).
-
-**Induction energy meter.**
-
-:::derive Speed proportional to power
-1. Series magnet flux $\Phi_c\propto I$, in phase with $I$
-2. Shunt magnet flux $\Phi_p\propto V$, made to lag $V$ by $\Delta=90^\circ$ with copper shading bands
-3. Driving torque $T_d\propto\Phi_p\Phi_c\sin(\Delta-\phi)$ (times frequency over disc impedance) $\propto VI\cos\phi$
-4. Brake magnet: $T_b\propto\Phi_m^2N\,d$
-5. $T_d=T_b$, so $N\propto VI\cos\phi$, and revolutions count energy
-:::
-
-| Adjustment | Cures |
-|---|---|
-| brake magnet position (radius $d$) | wrong speed at full load: farther from the centre gives more braking, slower disc |
-| lag adjustment | error at low power factor |
-| light-load (friction) compensation | slow running at small load |
-| holes in the disc | creeping |
-| overload compensation (magnetic shunt on brake) | self-braking by the current flux at heavy load |
-| saturable shunt | voltage variation |
-
-## Ohmmeters, high resistance and the CRO tube
-
-| Ohmmeter | Meter | Zero ohms reads | Scale |
-|---|---|---|---|
-| series | in series with the unknown | full scale | reversed, crowded at high $R$ |
-| shunt | across the unknown | zero | from left, for low $R$ |
-
-Half-scale reading of a series ohmmeter occurs when the unknown equals the meter's internal resistance.
+### High resistance: loss of charge
 
 :::derive Loss of charge method
 1. A charged capacitor $C$ discharges through the unknown $R$: $v=Ve^{-t/RC}$
@@ -332,6 +280,22 @@ $$R=\frac{t}{C\ln(V/v)}=\frac{0.4343\,t}{C\log_{10}(V/v)}$$
 
 Three-terminal high resistances use a **guard** terminal so that surface leakage bypasses the meter. In the ammeter–voltmeter method put the voltmeter directly across $R$ when $R\ll R_v$ (error $\approx-R/R_v$), and before the ammeter when $R\gg R_a$ (error $+R_a/R$).
 
+## 7. Potentiometers
+
+{{fig:potentiometer|A null method: at balance no current is drawn from the unknown.}}
+
+| Type | Use |
+|---|---|
+| DC (Crompton) | calibrate voltmeters, ammeters (with standard resistor), wattmeters; measure resistance |
+| AC polar (Drysdale) | magnitude and phase, using a phase shifter |
+| AC coordinate (Gall–Tinsley) | in-phase and quadrature components |
+
+Standardise first against a standard cell; then $E_x=E_s\,l_x/l_s$.
+
+## 8. CRO, Lissajous and digital instruments
+
+### Cathode-ray tube
+
 **Cathode-ray tube.** Electron gun, pre-accelerating and focusing anodes, deflection plates, post-acceleration (high-frequency tubes), phosphor screen.
 
 :::result Electrostatic deflection
@@ -340,6 +304,46 @@ $L$: plate centre to screen; $l_d$: plate length; $d$: plate spacing; $V_a$: acc
 :::
 
 **Rise time and bandwidth:** $t_r\times BW=0.35$. A measured rise time is $\sqrt{t_{signal}^2+t_{scope}^2}$.
+
+Deflection $d=\dfrac{lLV_d}{2dV_a}$ (plate length $l$, separation $d$, screen distance $L$). **Lissajous:** $f_y/f_x=$ horizontal tangencies / vertical tangencies; phase $\sin\phi=Y_{intercept}/Y_{max}$. An $N$-digit DVM has resolution $10^{-N}$; a ½ digit can show only 0 or 1.
+
+### Lissajous shapes
+
+| Equal frequencies and amplitudes, phase | Figure |
+|---|---|
+| $0^\circ$, $360^\circ$ | straight line, 1st and 3rd quadrants |
+| $90^\circ$, $270^\circ$ | circle |
+| $180^\circ$ | straight line, 2nd and 4th quadrants |
+| other | tilted ellipse, $\sin\phi=y_1/y_2$ (axis crossing / maximum) |
+
+### Q-meter, DVM, time and frequency
+
+**Q-meter:** series resonance. The coil's self-capacitance $C_d$ makes it read low: $Q_{true}=Q_{meas}(1+C_d/C)$.
+
+**Dual-slope DVM:** integrating over a mains period rejects 50 Hz hum, and the result does not depend on the clock frequency or on R and C drift.
+
+| Quantity | Method |
+|---|---|
+| frequency (digital) | count input cycles during a fixed gate time; error ±1 count |
+| period | count clock pulses during one input cycle; better at low frequency |
+| phase | Lissajous pattern, or time between zero crossings $360\,\Delta t/T$ |
+
+{{fig:dualslope|Dual-slope conversion: the result depends on a ratio of times.}}
+
+## 9. Transducers
+
+Strain gauge factor $G=\dfrac{\Delta R/R}{\epsilon}=1+2\nu+\dfrac{\Delta\rho/\rho}{\epsilon}$. LVDT: displacement. Thermocouple (Seebeck), RTD (linear, platinum), thermistor (sensitive, non-linear, negative coefficient). Piezoelectric: dynamic force only. Hall effect: flux and contactless current.
+
+## Key points
+
+- PMMC: DC, average, uniform scale. Moving iron: AC and DC, rms, cramped scale. Dynamometer: transfer instrument, wattmeter. Induction: AC only, energy meter.
+- Controlling torque by spring or gravity; damping by air, fluid or eddy current.
+- Shunt $R_{sh}=R_m/(m-1)$; multiplier $R_s=(m-1)R_m$. Swamping resistor is manganin.
+- Voltmeter sensitivity (Ω/V) $=1/I_{fsd}$.
+- Bridges: Wheatstone (medium R), Kelvin (low), loss of charge and megger (high); Maxwell (L, medium Q), Hay (high Q), Anderson (L), Owen; Schering (C, loss angle); Wien (frequency).
+- Lissajous $f_y/f_x$ = horizontal tangencies/vertical tangencies.
+- LVDT: displacement; strain gauge factor $1+2\nu+$ piezoresistive term; thermocouple: active; RTD (Pt): positive coefficient; thermistor: negative.
+- Energy meter creeping stopped by holes in the disc.
 
 ## Scaling and proportionality
 
@@ -352,6 +356,8 @@ $L$: plate centre to screen; $l_d$: plate length; $d$: plate spacing; $V_a$: acc
 | ammeter range $\times m$ | shunt $R_m/(m-1)$ |
 
 ## Practice numericals
+
+**1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.
 
 **1.** A 1 mA, 100 Ω meter is to read 10 A and, separately, 100 V.
 
@@ -390,26 +396,6 @@ $$\delta=\pm\frac{\text{class}}{100}\times\text{full scale}$$
 2. At a reading of 50 V: $\dfrac{1.5}{50}\times100=$ **±3 %** of the reading.
 3. Lesson: use the upper part of the scale; at 150 V the same error is only 1 %.
 :::
-
-## Moving iron torque
-
-:::derive Energy balance
-1. Current $I$, small movement $d\theta$, inductance change $dL$
-2. Electrical input $=I^2\,dL$
-3. Rise in stored energy $=\tfrac12I^2\,dL$
-4. Balance: $I^2dL=\tfrac12I^2dL+T_d\,d\theta$
-5. So $T_d=\tfrac12I^2\,dL/d\theta$
-:::
-
-:::result
-$$T_d=\frac12I^2\frac{dL}{d\theta},\qquad\theta=\frac{I^2}{2K}\frac{dL}{d\theta}$$
-:::
-
-It reads true rms on AC and DC; the scale is crowded at the low end.
-
-## Reactive power with one wattmeter
-
-Current coil in line a, pressure coil across b–c. The meter reads $V_{bc}I_a\cos(90^\circ-\phi)=\sqrt3V_{ph}I\sin\phi$, so $Q_{3\phi}=\sqrt3\times$ reading (balanced load).
 
 ## Past exam questions (worked)
 

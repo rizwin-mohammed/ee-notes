@@ -1,6 +1,6 @@
 # DC machines
 
-> Step-by-step derivations with figures: [textbook detail page](em-dc-detail.html).
+One chapter: the idea, EMF and torque, armature windings, generator and motor characteristics, speed control, starting and braking, armature reaction, commutation, losses and tests, construction, then key points and worked questions.
 
 ## Conventions and symbols
 
@@ -17,160 +17,46 @@ Motor: $V=E_a+I_aR_a$ (+ brush drop). Generator: $E_a=V+I_aR_a$. Linear magnetis
 
 One machine, two roles. Conductors moving in a field generate an EMF; the same conductors carrying current feel a force. The commutator keeps the current under each pole in the same direction, turning AC in the coil into DC at the terminals.
 
-## EMF and torque
+## 1. EMF and torque
 
-:::derive Derivation
-1. One revolution: a conductor cuts $P\phi$ webers
-2. Time for one revolution $=60/N$ s
-3. EMF per conductor $=P\phi N/60$
-4. Conductors in series per path $=Z/A$
-5. $E=\dfrac{P\phi N}{60}\times\dfrac ZA$
+:::derive EMF equation
+1. Let $P$ be the number of poles, $\Phi$ the flux per pole (Wb), $Z$ the total armature conductors, $A$ the number of parallel paths ($A=P$ for lap, $A=2$ for wave) and $N$ the speed (rpm).
+2. One conductor cuts $P\Phi$ weber in one revolution. Revolutions per second $=\dfrac N{60}$, so it cuts $\dfrac{P\Phi N}{60}$ Wb/s: average EMF per conductor $=\dfrac{P\Phi N}{60}$ V.
+3. The EMF of the armature is that of the conductors in **one** parallel path: $\dfrac ZA$ of them in series.
+4. $E_a=\dfrac{P\Phi N}{60}\cdot\dfrac ZA=\dfrac{PZ\Phi N}{60A}$ V. With $\omega_m=\dfrac{2\pi N}{60}$: $E_a=\dfrac{PZ}{2\pi A}\Phi\omega_m=K_a\Phi\omega_m$ with $K_a=\dfrac{PZ}{2\pi A}$.
+:::
+
+:::derive Torque equation
+1. Electrical power converted: $E_aI_a=K_a\Phi\omega_mI_a$.
+2. Mechanical power $=T_e\omega_m$. Equate: $T_e=K_a\Phi I_a=\dfrac{PZ\Phi I_a}{2\pi A}$ N·m.
+3. Check from the force on a conductor: current per conductor $\dfrac{I_a}A$, force $B\ell\dfrac{I_a}A$, torque $\times r$, over $Z$ conductors; $B\ell\cdot2\pi r\cdot$ (poles) gives the flux $P\Phi$ per revolution: $T=\dfrac{Z}{2\pi}\cdot P\Phi\cdot\dfrac{I_a}{A}$ ✓.
 :::
 
 :::result
 $$E=\frac{P\phi ZN}{60A}=K_a\phi\,\omega,\qquad T=K_a\phi I_a,\qquad K_a=\frac{PZ}{2\pi A}$$
 :::
 
-Lap winding $A=mP$ (high current); wave winding $A=2m$ (high voltage).
+:::answer
+**Reference equations:** generated EMF $E_a=\dfrac{P\,\Phi\,Z\,N}{60\,A}$ (V) and torque $T=\dfrac{P\,\Phi\,Z\,I_a}{2\pi A}$ (N·m), with $P$ poles, $\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $A$ parallel paths ($A=P$ for lap), $I_a$ armature current (A). Why: each conductor cuts $P\Phi$ weber per revolution, i.e. $P\Phi N/60$ volts, and $Z/A$ of them are in series; the torque follows from $E_aI_a=T\omega$.
+
+Data: 4-pole lap ($A=4$), $Z=400$, $\Phi=0.02$ Wb, $N=1500$ rpm, $I_a=50$ A.
+
+1. $E_a=\dfrac{4\times0.02\times400\times1500}{60\times4}=\dfrac{48\,000}{240}=\mathbf{200}$ V.
+2. $T=\dfrac{4\times0.02\times400\times50}{2\pi\times4}=\dfrac{1600}{25.13}=\mathbf{63.7}$ N·m.
+3. Check with power: $\omega=\dfrac{2\pi\times1500}{60}=157.1$ rad/s, so $T=\dfrac{E_aI_a}{\omega}=\dfrac{200\times50}{157.1}=63.7$ N·m ✓.
+:::
+
+**Generator and motor equations:** generator $E_a=V+I_aR_a$; motor $E_a=V-I_aR_a$ (the "back-EMF" $E_a$ opposes the applied $V$). Shunt: $I_{sh}=\dfrac V{R_{sh}}$ and $I_L=I_a\mp I_{sh}$. Series: $I_a=I_{se}=I_L$ and $E_a=V\mp I_a(R_a+R_{se})$. Long-shunt compound has the series field in the armature path; short-shunt has it in the line.
 
 Generator: $E=V+I_aR_a+V_{br}$. Motor: $V=E+I_aR_a+V_{br}$.
 
-$$N\propto\frac{V-I_aR_a}{\phi}$$
-
-## Armature reaction and commutation
-
-Armature mmf is at right angles to the field (cross-magnetising): it distorts the flux, shifts the neutral plane, and with saturation reduces total flux. Brush shift adds a demagnetising part.
-
-With $\theta_m$ mechanical brush shift: demagnetising AT/pole $=ZI_c\theta_m/360$, cross AT/pole $=ZI_c\left(\dfrac1{2P}-\dfrac{\theta_m}{360}\right)$, where $I_c=I_a/A$.
-
-- **Compensating winding** (in pole faces, in series with armature) cancels armature mmf under the poles.
-- **Interpoles** (in series) cancel reactance voltage $L\,2I_c/T_c$ in the coil being commutated.
-
-## Generator characteristics
-
-**Self-excitation** of a shunt generator needs: residual flux, correct field connection, field resistance below the **critical resistance**, and speed above the critical speed.
-
-External characteristic: separately excited falls slightly; shunt falls more; series rises; cumulative compound can be flat, under or over.
-
-## Motor characteristics and speed control
-
-{{fig:dcchar|Shunt and series motors.}}
-
-| Motor | Behaviour | Use |
-|---|---|---|
-| Shunt | nearly constant speed | lathes, fans |
-| Series | high starting torque, $T\propto I_a^2$; **runs away on no load** | traction, cranes |
-| Compound | in between | presses, rolling mills |
-
-| Method | Speed range | Nature |
-|---|---|---|
-| Armature voltage / resistance | below base speed | constant torque |
-| Field weakening | above base speed | constant power |
-| Ward-Leonard or converter | both directions, smooth | four-quadrant |
-
-**Starting:** at rest $E=0$, so $I_a=V/R_a$ is very large; starters add resistance. **Braking:** regenerative ($E>V$), dynamic (supply removed, resistor across armature), plugging (supply reversed; current $(V+E)/R$).
-
-## Losses, efficiency and tests
-
-:::derive
-1. $\eta=\dfrac{VI}{VI+W_c+I^2R}$
-2. Minimise $W_c/I+IR$
-3. Derivative: $-W_c/I^2+R=0$
-4. So $I^2R=W_c$
-5. Maximum power: $P_m=VI_a-I_a^2R_a$
-6. $dP_m/dI_a=0$ gives $I_aR_a=V/2$
-:::
-
-:::result
-Maximum efficiency when variable loss = constant loss. Maximum mechanical power developed when $E=V/2$.
-:::
-
-- **Swinburne:** no-load test, only for constant-flux machines; ignores stray load loss.
-- **Hopkinson:** two identical machines back to back at full load.
-- **Retardation:** finds rotational loss from $J\omega\,d\omega/dt$. **Field's test:** series machines.
-
-## Construction, and why each part is made so
-
-| Part | Material and reason |
-|---|---|
-| Yoke | cast or fabricated steel: mechanical frame and return flux path |
-| Main poles | laminated, to limit pole-face eddy loss from armature slot ripple |
-| Interpoles | narrow poles between main poles, tapered to avoid saturation at the root |
-| Armature core | laminated silicon steel: it sees alternating flux |
-| Commutator | hard-drawn copper segments with mica between: wear resistance and insulation |
-| Brushes | carbon or electro-graphite: self-lubricating, contact resistance helps commutation |
-
-On load the field winding is simply a powerful electromagnet: it takes power only to supply its own copper loss. The armature does the energy conversion.
-
-## Which MMF moves relative to what
+### Which MMF moves relative to what
 
 The **field MMF is stationary**. The armature conductors rotate, but the commutator keeps the current pattern fixed in space, so the **armature MMF is also stationary with respect to the field** (and rotates backwards with respect to the armature). Two stationary fields at 90° electrical give steady torque.
 
-## Reactance voltage and interpoles
+## 2. Armature windings
 
-:::derive
-1. Coil current goes from $+I_c$ to $-I_c$
-2. Change $=2I_c$ in time $T_c$
-3. Average reactance voltage $=L\times 2I_c/T_c$
-:::
-
-:::result
-$$E_r=L\frac{2I_c}{T_c}$$
-:::
-
-It grows with armature current, speed (shorter $T_c$) and core length (larger $L$). Interpole MMF must exceed armature MMF in the interpolar zone: the excess creates the flux that generates an EMF opposing $E_r$. Interpoles are in series with the armature so that they track the load.
-
-## Shunt generator: conditions for build-up
-
-1. There must be residual magnetism.
-2. The field connection must aid it for the given direction of rotation.
-3. Field resistance below the **critical resistance** (or speed above critical speed).
-4. No open circuit in field or armature; good brush contact.
-
-Running in reverse makes the field current cancel the residual flux, so the machine fails to excite.
-
-## Compound machine that changes role
-
-A **cumulative compound generator** whose prime mover fails keeps turning, in the same direction, as a motor fed from the bus. Armature and series-field current reverse but shunt-field current does not, so it runs as a **differential compound motor**.
-
-## Starters
-
-Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resistance is inserted and cut out as speed rises.
-
-- **3-point starter:** the hold-on (no-volt) coil is in series with the shunt field. Weakening the field for high speed can release the handle. Suits shunt and compound motors.
-- **4-point starter:** the hold-on coil has its own path across the line, so field control does not affect it.
-- **2-point starter:** for series motors. A 3-point starter is not suitable, because there is no separate shunt field for the coil.
-
-## Open-field cases
-
-- Shunt motor, field opens while running lightly loaded: flux falls to the residual value and the speed rises dangerously.
-- Shunt field open in a **compound** motor: the series field remains, so it behaves as a series motor: it starts and runs under load but races at light load.
-- At start with an open shunt field on a plain shunt motor: very little torque, heavy current.
-
-## Choosing a motor for the load
-
-**Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
-
-## Ward-Leonard control and electric braking
-
-A motor–generator set feeds the armature of the working motor from a generator whose field is varied and reversed. It gives smooth speed control from near zero in both directions at full torque, with regeneration. The thyristor converter is the static version.
-
-| Braking | Method | Energy goes to | Note |
-|---|---|---|---|
-| regenerative | $E_a>V$ | supply | only above the no-load speed (or with reduced $V$) |
-| dynamic (rheostatic) | disconnect armature, close on $R$ | resistor | torque dies with speed |
-| plugging | reverse armature supply | resistor, plus supply input | $I=(V+E_a)/(R_a+R)$; disconnect at zero speed |
-
-Keep the field excited during braking. Series motors need the field or armature connections handled so that the field current keeps its direction.
-
-## Testing large machines
-
-| Test | Needs | Gives | Limitation |
-|---|---|---|---|
-| Swinburne | no-load run | efficiency at any load | ignores stray load loss and temperature rise; not for series motors |
-| Hopkinson | two identical coupled machines | full-load heating, commutation | needs a matched pair |
-
-## Key points: armature winding
+Lap winding $A=mP$ (high current); wave winding $A=2m$ (high voltage).
 
 - A conductor is one coil side of one turn. A coil of $T$ turns has $2T$ conductors, so $Z=2CT$ ($C$ = coils = commutator segments).
 - Parallel paths: lap $A=mP$, wave $A=2m$ ($m$ = plex: simplex 1, duplex 2).
@@ -198,27 +84,58 @@ Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
 3. Check: the product (paths) $\times$ (current per path) is $4\times20=2\times40=80$ A in both ✓. The wave winding has twice the series conductors, so twice the EMF per path, which is why it suits high voltage and low current.
 :::
 
-## Key points: armature reaction and commutation
+## 3. Characteristics
 
-- Total armature AT per pole $=\dfrac{ZI_c}{2P}$.
-- Brush shift $\theta_m$ mechanical degrees: demagnetising AT/pole $=ZI_c\dfrac{\theta_m}{360}$; cross-magnetising $=ZI_c\left(\dfrac1{2P}-\dfrac{\theta_m}{360}\right)$.
-- Generator: brushes shifted in the direction of rotation; motor: against it.
-- Cross magnetisation shifts the magnetic neutral axis and, through saturation, slightly reduces total flux.
-- Interpoles: in **series** with armature, on the neutral axis. Generator: same polarity as the next main pole ahead; motor: as the pole behind.
-- Compensating winding: in pole-face slots, series with armature; AT/pole $=\dfrac{ZI_c}{2P}\times\dfrac{\text{pole arc}}{\text{pole pitch}}$.
-- Commutation: linear is ideal; under-commutation sparks at the trailing brush edge; over-commutation at the leading edge.
+### Motor characteristics
 
-## Key points: characteristics and tests
+{{fig:dc_chars|Speed and torque against armature current for the shunt, series and compound motors.}}
 
-- Build-up needs residual flux, correct field polarity, $R_f<R_{critical}$ at that speed, speed above critical.
-- $R_{critical}$ is proportional to speed.
-- Series motor: $T\propto I_a^2$ unsaturated, $\propto I_a$ saturated; never run on no load.
-- Armature voltage control: below base speed, constant torque. Field weakening: above base speed, constant power.
-- Swinburne: shunt and compound only, no-load test. Hopkinson: two identical machines, full-load conditions at loss power only. Retardation: rotational losses. Field test: two series motors.
+:::derive Speed equation and the shape of each curve
+1. $E_a=V-I_aR_a=K_a\Phi\omega_m\Rightarrow\omega_m=\dfrac{V-I_aR_a}{K_a\Phi}$.
+2. **Shunt motor:** $\Phi$ is almost constant, so $\omega_m$ falls only by the drop $I_aR_a$ (a few percent): a nearly constant-speed drive. Armature reaction weakens $\Phi$ a little, which can flatten the curve.
+3. **Series motor:** $\Phi\propto I_a$ below saturation. Then $\omega_m\propto\dfrac{V-I_a(R_a+R_{se})}{I_a}\approx\dfrac1{I_a}$ and $T\propto\Phi I_a\propto I_a^2$. So at light load the speed is dangerously high: **never start a series motor without load**. At heavy load $T$ is high for a modest current: traction.
+4. **Compound:** cumulative (series field aids shunt): a falling speed curve and a high starting torque; differential (series opposes): speed may rise with load (unstable, avoided).
+5. Relation between two operating points of the same machine (constant flux): $\dfrac{N_2}{N_1}=\dfrac{E_{a2}}{E_{a1}}\cdot\dfrac{\Phi_1}{\Phi_2}=\dfrac{V_2-I_{a2}R_{a2}}{V_1-I_{a1}R_{a1}}\cdot\dfrac{\Phi_1}{\Phi_2}$.
+:::
 
-## Brush position, connections of compound machines and characteristics <span class="tag">GATE</span>
+| Motor | Behaviour | Use |
+|---|---|---|
+| Shunt | nearly constant speed | lathes, fans |
+| Series | high starting torque, $T\propto I_a^2$; **runs away on no load** | traction, cranes |
+| Compound | in between | presses, rolling mills |
 
-**EMF against brush position.** Each parallel path collects the EMF of the coils between brushes. It is greatest with brushes on the magnetic neutral axis; shifting them by $\theta$ electrical degrees gives about $E\cos\theta$, and zero at $90^\circ$. Across diametrically placed slip-rings the same winding gives an alternating voltage.
+The relation between two operating points of the same machine is step 5 above. For the speed–torque line itself:
+
+:::derive Speed–torque line of a separately excited or shunt motor
+1. $V=K\phi\,\omega+I_aR_a$
+2. $T=K\phi I_a$
+3. Eliminate $I_a$
+:::
+
+:::result
+$$\omega=\frac{V}{K\phi}-\frac{R_a}{(K\phi)^2}\,T$$
+Armature voltage shifts the line parallel (below base speed, constant torque); weaker field raises no-load speed and steepens it (above base speed, constant power); added armature resistance only steepens it.
+:::
+
+For a series motor with an unsaturated field $\omega=\dfrac{V}{\sqrt{K_sT}}-\dfrac{R_a+R_{se}}{K_s}$; once saturated it behaves like a shunt motor line. Never run a series motor without load or drive it through a belt.
+
+For a fan $T\propto N^2$. For an unsaturated series motor $T\propto I^2$, so $I\propto N$; then use $N\propto E/I$. For two machines on one shaft, write each back EMF as $E_k=c_kNI$ using its own test data, and add the EMFs of machines in series.
+
+### Open-field cases
+
+- Shunt motor, field opens while running lightly loaded: flux falls to the residual value and the speed rises dangerously.
+- Shunt field open in a **compound** motor: the series field remains, so it behaves as a series motor: it starts and runs under load but races at light load.
+- At start with an open shunt field on a plain shunt motor: very little torque, heavy current.
+
+### Choosing a motor for the load
+
+**Punch presses and shears** take an intermittent load with sharp peaks. A cumulative compound motor with a flywheel is used: the drooping speed lets the flywheel deliver the peak. Traction and cranes use series motors; lathes and fans use shunt motors; rolling mills use separately excited motors with converters.
+
+### Compound machine that changes role
+
+A **cumulative compound generator** whose prime mover fails keeps turning, in the same direction, as a motor fed from the bus. Armature and series-field current reverse but shunt-field current does not, so it runs as a **differential compound motor**.
+
+### Compound connections and generator characteristics
 
 | Compound connection | Shunt field is across | Series field carries |
 |---|---|---|
@@ -235,20 +152,149 @@ Data: $P=4$ poles, $I_a=80$ A, $Z=400$ conductors.
 | under-compound | falls a little |
 | differential compound | falls steeply: welding sets |
 
-:::derive Speed–torque line of a separately excited or shunt motor
-1. $V=K\phi\,\omega+I_aR_a$
-2. $T=K\phi I_a$
-3. Eliminate $I_a$
+External characteristic: separately excited falls slightly; shunt falls more; series rises; cumulative compound can be flat, under or over.
+
+### Generator build-up
+
+{{fig:dc_buildup|Voltage build-up of a shunt generator. The field-resistance line must cut the magnetisation curve.}}
+
+A shunt generator builds up from residual magnetism $\Phi_r$: the residual EMF drives a small field current, which (if it aids $\Phi_r$) increases the flux, which increases the EMF. The process stops where the field-resistance line $V=I_fR_f$ intersects the magnetisation curve. A line that is tangent to the straight part of the curve gives the **critical field resistance**; above it the generator does not build up.
+
+Conditions: (1) residual magnetism; (2) the field connection must aid it for the given direction of rotation; (3) field resistance below the **critical resistance** (or speed above the critical speed; $R_{critical}\propto$ speed); (4) no open circuit in field or armature and good brush contact.
+
+| Change from a working machine | Result |
+|---|---|
+| speed direction reversed only | EMF reverses, field current reverses: **no build-up** (opposes residual) |
+| field terminals reversed only | field current reverses: **no build-up** |
+| rotation and field both reversed | builds up with opposite brush polarity |
+| residual magnetism reversed only | builds up, opposite polarity |
+| rotation and residual both reversed | no build-up |
+| field and residual both reversed | no build-up |
+| all three reversed | builds up, same polarity |
+| field resistance above critical, or speed below critical | no build-up (only a small residual voltage) |
+
+Rule: the field current must produce flux in the same direction as the residual. If the field winding is connected wrongly with respect to the armature (negative feedback), the voltage cannot build up: reverse either the field connection or the direction of rotation.
+
+### Brush position and EMF
+
+**EMF against brush position.** Each parallel path collects the EMF of the coils between brushes. It is greatest with brushes on the magnetic neutral axis; shifting them by $\theta$ electrical degrees gives about $E\cos\theta$, and zero at $90^\circ$. Across diametrically placed slip-rings the same winding gives an alternating voltage.
+
+## 4. Speed control
+
+| Method | Effect | Features |
+|---|---|---|
+| Armature resistance | $E_a$ falls, $N$ falls below base; $T=K\Phi I_a$ unchanged | lossy, poor regulation |
+| Armature voltage (Ward–Leonard, chopper) | $N\propto V-I_aR_a$ | smooth, efficient, constant torque, from zero to base speed |
+| Field flux reduction (field rheostat) | $N\propto\dfrac1\Phi$ | above base speed, constant power, limited by commutation |
+| Series-parallel (traction) | motors in series then parallel | two voltage steps |
+
+**Procedure for speed problems:** first find $I_a$ from the torque condition (constant torque with constant flux means $I_a$ unchanged), then $E_a=V-I_aR_a$, then $N_2/N_1=E_{a2}/E_{a1}$.
+
+| Method | Speed range | Nature |
+|---|---|---|
+| Armature voltage / resistance | below base speed | constant torque |
+| Field weakening | above base speed | constant power |
+| Ward-Leonard or converter | both directions, smooth | four-quadrant |
+
+A motor–generator set feeds the armature of the working motor from a generator whose field is varied and reversed. It gives smooth speed control from near zero in both directions at full torque, with regeneration. The thyristor converter is the static version.
+
+:::answer
+**Reference equations:** motor armature loop $E_a=V-I_aR_{total}$; $E_a\propto\Phi N$; at constant flux $\dfrac{N_2}{N_1}=\dfrac{E_{a2}}{E_{a1}}$. At constant torque and constant flux ($T\propto\Phi I_a$) the armature current is unchanged. Symbols: $V$ supply, $R_a$ armature resistance, $R_{ext}$ added resistance.
+
+Data: 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm; add 1 Ω in the armature circuit, $I_a$ unchanged.
+
+1. $E_{a1}=220-20\times0.5=\mathbf{210}$ V.
+2. $E_{a2}=220-20\times(0.5+1)=220-30=\mathbf{190}$ V.
+3. $N_2=1000\times\dfrac{190}{210}=\mathbf{905}$ rpm.
+4. Check: the speed falls by $\dfrac{20\times1}{210}=9.5\,\%$, and $1000\times(1-0.095)=905$ ✓.
 :::
 
-:::result
-$$\omega=\frac{V}{K\phi}-\frac{R_a}{(K\phi)^2}\,T$$
-Armature voltage shifts the line parallel (below base speed, constant torque); weaker field raises no-load speed and steepens it (above base speed, constant power); added armature resistance only steepens it.
+## 5. Starting and braking
+
+Starting current is $V/R_a$ because $E=0$, often 10 to 20 times rated, so resistance is inserted and cut out as speed rises.
+
+- **3-point starter:** the hold-on (no-volt) coil is in series with the shunt field. Weakening the field for high speed can release the handle. Suits shunt and compound motors.
+- **4-point starter:** the hold-on coil has its own path across the line, so field control does not affect it.
+- **2-point starter:** for series motors. A 3-point starter is not suitable, because there is no separate shunt field for the coil.
+
+| Braking | Method | Energy goes to | Note |
+|---|---|---|---|
+| regenerative | $E_a>V$ | supply | only above the no-load speed (or with reduced $V$) |
+| dynamic (rheostatic) | disconnect armature, close on $R$ | resistor | torque dies with speed |
+| plugging | reverse armature supply | resistor, plus supply input | $I=(V+E_a)/(R_a+R)$; disconnect at zero speed |
+
+Keep the field excited during braking. Series motors need the field or armature connections handled so that the field current keeps its direction.
+
+## 6. Armature reaction
+
+{{fig:dc_ar|Air-gap flux density: main field, armature MMF and their resultant.}}
+
+The armature current creates its own MMF, fixed in space on the brush axis (the commutator keeps it stationary), at $90^\circ$ electrical to the main field. Effects: (i) the flux wave is **distorted**, (ii) the flux per pole falls slightly because of saturation (net demagnetising), (iii) the **magnetic neutral axis (MNA)** shifts: in the direction of rotation for a generator, against it for a motor, so the brushes (which sit on the MNA) must be moved, (iv) a flux appears in the interpolar zone and induces a voltage in the coil being commutated.
+
+Armature mmf is at right angles to the field (cross-magnetising): it distorts the flux, shifts the neutral plane, and with saturation reduces total flux. Brush shift adds a demagnetising part.
+
+:::derive Demagnetising and cross-magnetising ampere-turns
+1. Conductors per pole $=\dfrac ZP$, i.e. turns per pole $\dfrac Z{2P}$; each carries $\dfrac{I_a}A$. Total armature ampere-turns per pole $=\dfrac{Z}{2P}\cdot\dfrac{I_a}A$.
+2. Shift the brushes forward by $\theta_e$ electrical degrees (mechanical $\theta_m=\dfrac{2}{P}\theta_e$). The conductors within $\pm\theta_e$ of the **geometric** neutral axis (a belt of $2\theta_e$ out of $180^\circ$ per pole) now produce MMF directly opposing the field.
+3. Demagnetising: $AT_d=\dfrac{Z}{2P}\dfrac{I_a}{A}\cdot\dfrac{2\theta_e}{180^\circ}$ per pole.
+4. Cross-magnetising: $AT_c=\dfrac{Z}{2P}\dfrac{I_a}{A}\left(1-\dfrac{2\theta_e}{180^\circ}\right)$ per pole.
+5. With no brush shift ($\theta_e=0$) the whole armature MMF is cross-magnetising.
+6. In terms of mechanical brush shift $\theta_m$ ($I_c=I_a/A$): demagnetising AT/pole $=ZI_c\theta_m/360$, cross-magnetising $=ZI_c\left(\dfrac1{2P}-\dfrac{\theta_m}{360}\right)$, and the total is $\dfrac{ZI_c}{2P}$.
+7. Brushes are shifted in the direction of rotation for a generator and against it for a motor. The cross-magnetisation shifts the magnetic neutral axis and, through saturation, slightly reduces the total flux.
 :::
 
-For a series motor with an unsaturated field $\omega=\dfrac{V}{\sqrt{K_sT}}-\dfrac{R_a+R_{se}}{K_s}$; once saturated it behaves like a shunt motor line. Never run a series motor without load or drive it through a belt.
+**Remedies.** (a) High-reluctance pole tips reduce the cross-flux; (b) **compensating windings** in slots in the pole faces carry armature current opposite to the armature conductors under the pole: $AT_{cw}=\dfrac{Z}{2P}\dfrac{I_a}A\cdot\dfrac{\text{pole arc}}{\text{pole pitch}}$ per pole; they cancel the armature MMF under the pole; (c) **interpoles** in the interpolar zone, carrying armature current, produce a flux that cancels the armature MMF there and generates the commutating EMF.
 
-## Scaling and proportionality
+Compensating winding: in pole-face slots, in series with the armature, cancelling the armature MMF under the poles. Interpoles: in series with the armature, on the neutral axis (see Commutation).
+
+## 7. Commutation
+
+{{fig:dc_comm|Current in a coil while it is short-circuited by the brush, for linear, under- and over-commutation.}}
+
+:::derive Commutation period and reactance voltage
+1. A coil is short-circuited by the brush for the commutation time $t_c$ during which its current reverses from $+\dfrac{I_a}A$ to $-\dfrac{I_a}A$ (a change of $\dfrac{2I_a}A$).
+2. The brush of width $w_b$ covers one segment at a time moving at the commutator peripheral speed $v_c=\dfrac{\pi D_cN}{60}$: $t_c=\dfrac{w_b}{v_c}$ (ignoring the mica insulation thickness).
+3. Self-induced EMF in the coil: $e_r=L\dfrac{di}{dt}=L\dfrac{2I_a/A}{t_c}$ (the **reactance voltage**). It opposes the current reversal and causes **under-commutation** (current reverses late): sparking at the trailing edge of the brush.
+4. **Remedy:** an interpole (or shifting the brushes) generates a **commutating EMF** $e_c$ by cutting the flux of the interpole. Choose $e_c=e_r$: linear (ideal) commutation. The interpole polarity is the same as the next main pole for a generator and the previous one for a motor. Interpole winding is in series with the armature, so $e_c$ follows the load.
+5. Interpole ampere-turns per pole: $AT_{ip}=AT_{armature\ in\ the\ interpolar\ axis}+\dfrac{B_i\,\ell_g}{\mu_0}$, with $B_i$ the flux density needed for $e_c$ and $\ell_g$ the gap under the interpole. (Armature MMF cancelled plus the MMF for the flux needed.)
+:::
+
+**Reactance voltage, in short.** The coil current goes from $+I_c$ to $-I_c$, a change of $2I_c$ in time $T_c$, so $E_r=L\dfrac{2I_c}{T_c}$ (same as step 3). It grows with armature current, speed (shorter $T_c$) and core length (larger $L$). Interpole MMF must exceed armature MMF in the interpolar zone: the excess creates the flux that generates an EMF opposing $E_r$. Interpoles are in series with the armature so that they track the load.
+
+Linear commutation is ideal. Under-commutation sparks at the trailing brush edge; over-commutation at the leading edge.
+
+## 8. Losses, efficiency and tests
+
+:::derive Condition for maximum efficiency
+1. Output $=VI$ (generator) at constant $V$. Losses: constant $P_k$ (iron, friction, windage, field) and variable $I_a^2R_a$ (with $R_a$ including the series field, brush drop ignored).
+2. $\eta=\dfrac{VI}{VI+P_k+I^2R_a}$. Maximising $\eta$ means minimising $\dfrac{P_k+I^2R_a}{I}=\dfrac{P_k}I+IR_a$.
+3. $\dfrac d{dI}\left(\dfrac{P_k}I+IR_a\right)=-\dfrac{P_k}{I^2}+R_a=0$, so $I^2R_a=P_k$ and $I=\sqrt{\dfrac{P_k}{R_a}}$: **variable loss = constant loss**.
+4. Maximum mechanical power developed: $P_m=VI_a-I_a^2R_a$ (motor); $\dfrac{dP_m}{dI_a}=V-2I_aR_a=0$ gives $I_aR_a=V/2$, i.e. $E_a=V/2$ (this is not a working point: the efficiency would be below 50%).
+:::
+
+**Swinburne's test** (no-load running of a shunt machine as a motor): constant losses $=VI_0-I_0'^2R_a$, with $I_a=I_0-I_{sh}$; then the efficiency at any load follows. It cannot be used for a series motor (it would run away) and it assumes constant losses. **Hopkinson's** (back-to-back) test loads two identical machines and draws only the losses from the supply: good for large machines, includes the temperature rise.
+
+| Test | Needs | Gives | Limitation |
+|---|---|---|---|
+| Swinburne | no-load run | efficiency at any load | ignores stray load loss and temperature rise; not for series motors |
+| Hopkinson | two identical coupled machines | full-load heating, commutation | needs a matched pair |
+
+**Retardation test:** finds the rotational loss from $J\omega\,d\omega/dt$. **Field's test:** two coupled series machines.
+
+## 9. Construction, and why each part is made so
+
+| Part | Material and reason |
+|---|---|
+| Yoke | cast or fabricated steel: mechanical frame and return flux path |
+| Main poles | laminated, to limit pole-face eddy loss from armature slot ripple |
+| Interpoles | narrow poles between main poles, tapered to avoid saturation at the root |
+| Armature core | laminated silicon steel: it sees alternating flux |
+| Commutator | hard-drawn copper segments with mica between: wear resistance and insulation |
+| Brushes | carbon or electro-graphite: self-lubricating, contact resistance helps commutation |
+
+On load the field winding is simply a powerful electromagnet: it takes power only to supply its own copper loss. The armature does the energy conversion.
+
+## 10. Scaling and proportionality
 
 | Motor | Speed | Torque |
 |---|---|---|
@@ -256,6 +302,20 @@ For a series motor with an unsaturated field $\omega=\dfrac{V}{\sqrt{K_sT}}-\dfr
 | field weakening | $\propto1/\phi$ | $\propto\phi$: constant power |
 | series motor, unsaturated | $\propto1/I_a$ | $\propto I_a^2$ |
 | lap to wave ($A$ from $P$ to 2) | | EMF $\times P/2$, current rating $\times2/P$, power same |
+
+## Key points
+
+- $E_a=\dfrac{PZ\Phi N}{60A}=K_a\Phi\omega_m$, $T=K_a\Phi I_a$, $K_a=\dfrac{PZ}{2\pi A}$. Generator $E_a=V+I_aR_a$; motor $V=E_a+I_aR_a$.
+- Lap: $A=mP$, high current, low voltage. Wave: $A=2m$, high voltage. Reconnecting lap to wave: voltage $\times P/2$, current rating $\times2/P$, power unchanged. Wave needs no equalizer rings.
+- Shunt: nearly constant speed. Series: $N\propto1/I_a$, $T\propto I_a^2$ (unsaturated; $T\propto I_a$ once saturated), never run unloaded or with a belt. Compound: in between.
+- Speed: armature voltage or resistance below base (constant torque); field weakening above base (constant power); Ward–Leonard for four-quadrant.
+- Starting current $V/R_a$ because $E=0$; 3-point starter (hold-on coil in series with the field), 4-point (separate path), 2-point (series motors).
+- Braking: regenerative ($E_a>V$), dynamic, plugging ($I=(V+E_a)/(R_a+R)$).
+- Armature reaction: total AT per pole $=ZI_c/2P$; demagnetising $=ZI_c\theta_m/360$ after brush shift; remedies: interpoles, compensating windings (AT $=\dfrac{ZI_c}{2P}\times\dfrac{\text{pole arc}}{\text{pole pitch}}$).
+- Interpoles: in series with the armature; generator: polarity of the next main pole ahead; motor: the pole behind.
+- Build-up: residual flux, aiding field connection, $R_f<R_{critical}$, speed above critical. Reversing rotation or field alone: no build-up.
+- Maximum efficiency when variable loss = constant loss; maximum mechanical power when $E=V/2$.
+- Swinburne: shunt and compound, no-load, ignores stray load loss. Hopkinson: two identical machines back to back. Retardation: rotational losses. Field's test: series machines.
 
 ## Practice numericals
 
@@ -300,23 +360,46 @@ $\Phi$ flux per pole (Wb), $Z$ total armature conductors, $N$ speed (rpm), $P$ p
 2. $E=\dfrac{0.02\times720\times1000}{60}\times1=$ **240 V**.
 :::
 
-## Build-up of a shunt generator: what happens if…
+**4.** A 6-pole wave-wound armature with 600 conductors at 1000 rpm has flux 0.03 Wb. Find $E_a$.
 
-| Change | Builds up? |
-|---|---|
-| Rotation reversed | No: field current now opposes residual flux |
-| Field connections reversed | No |
-| Residual magnetism reversed | Yes, with reversed polarity |
-| Rotation **and** field connections reversed | Yes, with reversed polarity |
-| Field resistance above critical, or speed below critical | No (only a small residual voltage) |
+:::answer
+**Reference equation** (generated emf):
+$$E_a=\frac{P\,Z\,\Phi\,N}{60\,A}$$
+$P$ poles, $Z$ conductors, $\Phi$ flux per pole (Wb), $N$ rpm, $A$ parallel paths ($A=2$ for wave, $A=P$ for lap).
 
-**Why laminate the poles when the field is DC?** The rotating armature slots make the air-gap flux pulsate at the pole face, inducing eddy currents there.
+1. $A=2$ (wave winding).
+2. $E_a=\dfrac{6\times600\times0.03\times1000}{60\times2}=\dfrac{108\,000}{120}=$ **900 V**.
+:::
 
-## Fan loads and coupled series motors
+**5.** A series motor takes 20 A at 600 rpm. The current falls to 10 A at the same voltage (neglect resistance, unsaturated).
 
-For a fan $T\propto N^2$. For an unsaturated series motor $T\propto I^2$, so $I\propto N$. Then use $N\propto E/I$.
+:::answer
+**Reference equations** (series motor, unsaturated, $\Phi\propto I$; the resistance is neglected so $E\approx V$):
+$$N\propto\frac{E}{\Phi}\propto\frac1I,\qquad T\propto\Phi I\propto I^2$$
+1. $I_2=\dfrac{I_1}2$, so $\Phi_2=\dfrac{\Phi_1}2$.
+2. $N_2=N_1\times\dfrac{I_1}{I_2}=600\times2=$ **1200 rpm**.
+3. $T_2=\dfrac14T_1$ (the torque is $\propto I^2$).
+:::
 
-For two machines on one shaft, write each back EMF as $E_k=c_kNI$, using its own test data to find $c_kI$, and add the EMFs of machines in series.
+**6.** A generator has $P_k=1$ kW and $R_a=0.25\ \Omega$. Current at maximum efficiency?
+
+:::answer
+**Reference equation** (maximum efficiency of a generator: the variable copper loss equals the constant loss $P_k$):
+$$I_a^2R_a=P_k\ \Rightarrow\ I_a=\sqrt{\frac{P_k}{R_a}}$$
+1. $I_a=\sqrt{\dfrac{1000}{0.25}}=\sqrt{4000}=$ **63.2 A**.
+:::
+
+**7.** $Z=500$, $P=4$ (lap), $I_a=40$ A. Total armature ampere-turns per pole?
+
+:::answer
+**Reference equation** (total armature ampere-turns per pole, from the conductors under one pole):
+$$AT_a=\frac{Z}{2P}\times\frac{I_a}{A}$$
+**Why.** $\dfrac ZP$ conductors lie under each pole pitch, and two conductors make one turn, giving $\dfrac{Z}{2P}$ turns per pole. Each carries the conductor current $\dfrac{I_a}A$.
+
+1. Lap winding: $A=P=4$, so $I_{cond}=\dfrac{40}{4}=10$ A.
+2. Turns per pole $=\dfrac{500}{2\times4}=62.5$.
+3. $AT_a=62.5\times10=$ **625 AT per pole**..
+:::
 
 ## Past exam questions (worked)
 
@@ -370,17 +453,7 @@ $$R_{total}=\frac{V-E_b}{I},\qquad R_{added}=R_{total}-R_a,\qquad E_b\propto N\ 
 
 ## More worked numericals
 
-**A.** <span class="tag">GATE</span> Practice (NAT). 220 V shunt motor, $R_a=0.5$ Ω, $I_a=20$ A at 1000 rpm. Speed at the same torque with 2 Ω added.
-
-:::answer
-**Reference equations:** same as the first question. At the same torque with constant flux, $I_a$ is unchanged, and $N\propto E_b$.
-
-1. $E_1=220-20\times0.5=210$ V at 1000 rpm.
-2. $E_2=220-20\times(0.5+2)=170$ V.
-3. $N_2=1000\times\dfrac{170}{210}=$ **809.5 rpm**.
-:::
-
-**B.** <span class="tag">GATE</span> Practice. The motor of A is plugged at 1000 rpm with current limited to 40 A. External resistance?
+**A.** <span class="tag">GATE</span> Practice. A 220 V shunt motor, $R_a=0.5$ Ω, runs at 1000 rpm with $I_a=20$ A (so $E_b=210$ V). It is plugged at 1000 rpm with current limited to 40 A. External resistance?
 
 :::answer
 **Reference equation** (plugging: the supply polarity is reversed so the supply voltage adds to the back emf):
@@ -391,7 +464,7 @@ $$I_a=\frac{V+E_b}{R_a+R_{ext}}$$
 4. Without the resistor the plugging current would be $\dfrac{430}{0.5}=860$ A, so the external resistance is essential.
 :::
 
-**C.** <span class="tag">PSC / KSEB</span> Practice. 4-pole lap armature, 480 conductors, 0.03 Wb, 1000 rpm. EMF, and EMF if wave wound.
+**B.** <span class="tag">PSC / KSEB</span> Practice. 4-pole lap armature, 480 conductors, 0.03 Wb, 1000 rpm. EMF, and EMF if wave wound.
 
 :::answer
 **Reference equation:** $E=\dfrac{\Phi ZNP}{60A}$, with $A=P$ for lap and $A=2$ for wave.
@@ -411,16 +484,6 @@ $$I_a=\frac{V+E_b}{R_a+R_{ext}}$$
 1. On no load, the armature current is very small, so $\Phi$ is tiny.
 2. The motor must still generate $E_b\approx V$, so $N=\dfrac{E_b}{k\Phi}$ must become very large.
 3. The speed rises until the machine (or its load) flies apart: **runaway**. So a series motor must have a load permanently coupled (a gear, never a belt) with a minimum of about 15 to 25 % of rated load.
-:::
-
-**Why is a series motor never run unloaded?**
-
-:::answer
-**Reasoning with the equation** ($N\propto E_b/\Phi$, with $\Phi\propto I_a$ in a series motor).
-
-1. With the load removed, torque $T\propto I_a^2$ falls to a small value, so the current falls.
-2. The flux falls with it, so the motor must speed up to build up the back emf $E_b\approx V$.
-3. There is no no-load speed limit (it tends to infinity in theory), so the speed rises dangerously. That is why a series motor is never run unloaded and is not used with belt drives.
 :::
 
 **Why do interpoles carry armature current?**

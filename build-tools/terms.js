@@ -13,8 +13,8 @@ module.exports=[
  [/slot harmonics?|distribution factor|pitch factor|chording|skewing/i,'em-synchronous','2-winding-factors-and-harmonics'],
  [/th[eé]venin/i,'cs-network','thevenin-and-norton-three-cases'],
  [/maximum power transfer/i,'cs-network','maximum-power-transfer-all-cases'],
- [/equali[sz]er rings?|dummy coils?|wave winding|lap winding/i,'em-dc','key-points-armature-winding'],
- [/armature reaction|interpoles?/i,'em-dc','key-points-armature-reaction-and-commutation'],
+ [/equali[sz]er rings?|dummy coils?|wave winding|lap winding/i,'em-dc','2-armature-windings'],
+ [/armature reaction|interpoles?/i,'em-dc','6-armature-reaction'],
  [/race[- ]around/i,'el-digital','key-points-flip-flop-conversion'],
  [/universal gates?/i,'el-digital','key-points-minimum-universal-gates'],
 ];

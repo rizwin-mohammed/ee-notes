@@ -381,6 +381,18 @@ $$\text{DFT: }N^2,\qquad\text{radix-2 FFT: }\frac N2\log_2N$$
 4. Ratio $\approx205$: the FFT is about 200 times faster.
 :::
 
+**3.** Convolve $\{1,2,3\}$ with $\{1,1\}$.
+
+:::answer
+**Reference equation** (linear convolution): $y[n]=\sum_kx[k]h[n-k]$, of length $L_x+L_h-1=3+2-1=4$.
+
+1. $y[0]=x[0]h[0]=1\times1=1$.
+2. $y[1]=x[0]h[1]+x[1]h[0]=1+2=3$.
+3. $y[2]=x[1]h[1]+x[2]h[0]=2+3=5$.
+4. $y[3]=x[2]h[1]=3\times1=3$.
+5. $y=$ **{1, 3, 5, 3}**. (Check: the sum of outputs $=12=(1+2+3)(1+1)$ ✓.)
+:::
+
 
 **4.** $H(z)=1/(1-0.5z^{-1})$: impulse response and DC gain?
 

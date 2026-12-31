@@ -109,6 +109,44 @@ With 2:1 multiplexers (inputs 0, 1 free): AND needs one; XOR needs two. XOR as i
 5. Rule of thumb: break the bar and swap AND with OR
 :::
 
+### Minterms, maxterms, SOP and POS
+
+- **Minterm** $m_i$: an AND of all variables, each in true form if its bit is 1 and complemented if 0. It is 1 for exactly one input row. Row $101$ of $(A,B,C)$ gives $m_5=A\bar BC$.
+- **Maxterm** $M_i$: an OR of all variables, each in true form if its bit is 0 and complemented if 1. It is 0 for exactly one row. Row $101$ gives $M_5=\bar A+B+\bar C$.
+- Link: $M_i=\overline{m_i}$.
+- **SOP** (sum of products): OR together the minterms where $f=1$: $f=\Sigma m(\ldots)$.
+- **POS** (product of sums): AND together the maxterms where $f=0$: $f=\Pi M(\ldots)$.
+- The two lists are complements of each other: the indices not in $\Sigma m$ are exactly those in $\Pi M$.
+- **Don't care** $d$: an input row that never occurs, or whose output nobody checks. Treat it as 1 if that makes a bigger group, otherwise as 0.
+
+:::answer Write $f(A,B,C)=\Sigma m(1,3,5,6)$ in both canonical forms and simplify
+- **Reference:** minterm bits: 1 means true variable, 0 means complemented; maxterm bits: 0 means true variable, 1 means complemented
+1. Ones at rows 1, 3, 5, 6, so zeros at rows 0, 2, 4, 7: $f=\Pi M(0,2,4,7)$
+2. Canonical SOP: $f=\bar A\bar BC+\bar ABC+A\bar BC+AB\bar C$
+3. Canonical POS: $f=(A+B+C)(A+\bar B+C)(\bar A+B+C)(\bar A+\bar B+\bar C)$
+4. Map (rows $A$, columns $BC=00,01,11,10$):
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| $A=0$ | 0 | 1 | 1 | 0 |
+| $A=1$ | 0 | 1 | 0 | 1 |
+
+5. Groups of ones: $m_1,m_3$ gives $\bar AC$; $m_1,m_5$ gives $\bar BC$; $m_6$ alone gives $AB\bar C$
+6. Minimum SOP: $f=\bar AC+\bar BC+AB\bar C$
+7. Groups of zeros: cells 0 and 2 ($A=0,C=0$) give the factor $A+C$; cells 0 and 4 ($B=0,C=0$) give $B+C$; cell 7 alone gives $\bar A+\bar B+\bar C$
+8. Minimum POS: $f=(A+C)(B+C)(\bar A+\bar B+\bar C)$
+- **Check:** row 6 ($A=1,B=1,C=0$): SOP gives $AB\bar C=1$; POS gives $(1)(1)(0+0+1)=1$ ✓. Row 7: SOP $=0$, POS has $(0+0+0)=0$ ✓
+:::
+
+:::derive NAND and NOR realisation of XOR and XNOR
+1. NAND, XOR: $x=\overline{AB}$, $y=\overline{Ax}$, $z=\overline{Bx}$, $Y=\overline{yz}$, which is 4 gates
+2. Check: $y=\bar A+B$ and $z=A+\bar B$, so $Y=A\bar B+\bar AB$
+3. NAND, XNOR: the same circuit plus one NAND as an inverter, 5 gates
+4. NOR, XNOR: $x=\overline{A+B}$, $y=\overline{A+x}=\bar AB$, $z=\overline{B+x}=A\bar B$, $Y=\overline{y+z}$, which is 4 gates
+5. NOR, XOR: the XNOR circuit plus one NOR as an inverter, 5 gates
+6. So: XOR costs 4 NAND or 5 NOR; XNOR costs 5 NAND or 4 NOR
+:::
+
 ## 3. Karnaugh maps up to five variables
 
 {{fig:kmap|Four-variable map of Σm(0,2,5,7,8,10,13,15).}}
@@ -118,6 +156,64 @@ Group $1,2,4,8,\dots$ adjacent cells; edges wrap. A **prime implicant** cannot b
 **Five variables:** two 4-variable maps, $A=0$ and $A=1$, side by side. Cells in the same position are adjacent, so a group present in both maps drops $A$.
 
 XOR of $n$ variables has $2^{n-1}$ minterms and cannot be reduced on a K-map. Functions of $n$ variables: $2^{2^n}$; self-dual functions: $2^{2^{n-1}}$.
+
+### Karnaugh map examples with don't cares
+
+:::answer Example 1: $f=\Sigma m(1,3,7,11,15)+d(0,2,5)$, minimum SOP and POS
+- **Reference:** a group of $2^k$ cells removes $k$ variables; $d$ cells may join a group but need not be covered
+- **Map** (rows $AB$, columns $CD=00,01,11,10$):
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| $AB=00$ | d | 1 | 1 | d |
+| $AB=01$ | 0 | d | 1 | 0 |
+| $AB=11$ | 0 | 0 | 1 | 0 |
+| $AB=10$ | 0 | 0 | 1 | 0 |
+
+1. Column $CD=11$ is a quad (cells 3, 7, 15, 11): $C=D=1$ stays, term $CD$
+2. Top row with the two d cells is a quad (0, 1, 3, 2): $A=B=0$ stays, term $\bar A\bar B$
+3. Cell 5 (d) is not needed, so leave it as 0
+4. $f=CD+\bar A\bar B$
+5. POS: the zeros are cells 4, 6, 8, 9, 10, 12, 13, 14. Six of them have $D=0$, so the factor $D$ kills them. The remaining zeros, 9 and 13, have $A=1,C=0$, so the factor $\bar A+C$ kills them
+6. $f=D(\bar A+C)$
+- **Check:** cell 7 (0111): SOP $CD=1$ ✓; cell 9 (1001): $CD=0$ and $\bar A\bar B=0$ so $0$ ✓; POS at cell 9: $D=1$, $\bar A+C=0+0=0$ so $0$ ✓
+:::
+
+:::answer Example 2: BCD digit $\ge5$ detector, $f=\Sigma m(5,6,7,8,9)+d(10,11,12,13,14,15)$
+- **Reference:** BCD inputs 10 to 15 never occur, so all six are don't cares
+- **Map:**
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| $AB=00$ | 0 | 0 | 0 | 0 |
+| $AB=01$ | 0 | 1 | 1 | 1 |
+| $AB=11$ | d | d | d | d |
+| $AB=10$ | 1 | 1 | d | d |
+
+1. Octet: the whole $AB=11$ row plus the $AB=10$ row (cells 8 to 15). Only $A=1$ stays: term $A$
+2. Quad cells 5, 7, 13, 15 ($B=1,D=1$): term $BD$
+3. Quad cells 6, 7, 14, 15 ($B=1,C=1$): term $BC$
+4. $f=A+BD+BC$
+- **Check:** digit 6 (0110): $BC=1$ ✓; digit 4 (0100): $A=0$, $BD=0$, $BC=0$ so $0$ ✓. Without the don't cares the answer would need many more terms
+:::
+
+:::answer Example 3: $f=\Sigma m(0,2,6,8,9,10,11,14)+d(4,12)$
+- **Map:**
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| $AB=00$ | 1 | 0 | 0 | 1 |
+| $AB=01$ | d | 0 | 0 | 1 |
+| $AB=11$ | d | 0 | 0 | 1 |
+| $AB=10$ | 1 | 1 | 1 | 1 |
+
+1. Column $CD=00$ and column $CD=10$ together: all eight cells with $D=0$ (with d cells 4 and 12) give an octet: term $\bar D$
+2. Bottom row (cells 8, 9, 11, 10) is a quad: $A=1,B=0$ stays: term $A\bar B$
+3. SOP: $f=\bar D+A\bar B$
+4. POS: the zeros are cells 1, 3, 5, 7, 13, 15, which all have $D=1$. Groups: $B=1$ part (cells 5, 7, 13, 15) needs $\bar B+\bar D$; the $B=0$ part (1, 3 with $A=0$) needs $A+\bar D$
+5. $f=(A+\bar D)(\bar B+\bar D)$
+- **Check:** expand: $\bar D+A\bar B$ ✓ (same function, since $(A+\bar D)(\bar B+\bar D)=A\bar B+\bar D$)
+:::
 
 ### Worked: map minimisation and gate cost <span class="tag">GATE</span>
 

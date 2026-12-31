@@ -120,6 +120,18 @@ Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$
 
 **Why both:** unequal gains change the mix of the frequency components (amplitude distortion); unequal delays $-\angle H/\omega$ shift them against each other (phase distortion). Group delay is $-d\angle H/d\omega$.
 
+### Worked: testing a system property
+
+:::answer Is $y(t)=x(2t)$ time-invariant?
+- **Reference:** a system is time-invariant if delaying the input by $T$ delays the output by exactly $T$; test: (output of the delayed input) against (delayed output)
+1. Delay the input: $x_d(t)=x(t-T)$
+2. Output of the delayed input: $y_1(t)=x_d(2t)=x(2t-T)$
+3. Delay the output: $y_2(t)=y(t-T)=x(2(t-T))=x(2t-2T)$
+4. $x(2t-T)\ne x(2t-2T)$
+- **Result:** not time-invariant (time scaling always breaks it)
+- **Check:** let $x$ be a unit pulse at $t=1$; delaying by 1 should move the output pulse by 1, but here it moves by 0.5
+:::
+
 ## 6. Convolution
 
 - $x(t)*\delta(t-t_0)=x(t-t_0)$
@@ -141,6 +153,27 @@ Magnitude **constant**, phase **linear** in $\omega$ (through zero or $\pm n\pi$
 {{fig:convolve|Two rectangles of widths 1 and 2 convolve to a trapezium of width 3.}}
 
 Widths add, areas multiply, and start times add. Equal widths give a triangle.
+
+{{fig:sg_flip|Flip-and-slide convolution of x = {1,2,3} with h = {1,1}.}}
+
+:::derive Why convolution is flip and slide
+1. Write the input as a sum of scaled, shifted impulses: $x[n]=\sum_kx[k]\delta[n-k]$
+2. A time-invariant system turns $\delta[n-k]$ into $h[n-k]$
+3. Linearity lets us add the scaled responses: $y[n]=\sum_kx[k]h[n-k]$
+4. For a fixed $n$, $h[n-k]$ as a function of $k$ is $h$ flipped (the minus sign) and moved right by $n$ (the $n$)
+5. Multiply with $x[k]$ and add the overlap, then move $n$ by one and repeat
+6. Output length is $L_x+L_h-1$
+:::
+
+:::answer Convolve $x=\{1,2,3\}$ with $h=\{1,1\}$
+- **Reference:** $y[n]=\sum_kx[k]h[n-k]$
+1. $y[0]=x[0]h[0]=1$
+2. $y[1]=x[0]h[1]+x[1]h[0]=1+2=3$
+3. $y[2]=x[1]h[1]+x[2]h[0]=2+3=5$
+4. $y[3]=x[2]h[1]=3$
+5. $y=\{1,3,5,3\}$
+- **Check:** sum of outputs $=12=(1+2+3)(1+1)$ ✓
+:::
 
 ## 7. Fourier representations
 
@@ -215,6 +248,26 @@ Rectangular pulse ↔ sinc.
 
 A DC offset does not change which symmetry the **AC part** has: remove the average first, then test for even, odd or half-wave symmetry.
 
+{{fig:sg_fs|A square wave rebuilt from odd harmonics, and its amplitude spectrum.}}
+
+:::derive Fourier series of a square wave ($\pm1$, period $2\pi$)
+1. The wave is odd, so only sine terms remain: $a_0=a_n=0$
+2. $b_n=\dfrac1\pi\int_{-\pi}^{\pi}x(\theta)\sin n\theta\,d\theta=\dfrac2\pi\int_0^\pi\sin n\theta\,d\theta$ (odd times odd is even)
+3. $\int_0^\pi\sin n\theta\,d\theta=\dfrac{1-\cos n\pi}{n}$
+4. $\cos n\pi=(-1)^n$, so the bracket is $2/n$ for odd $n$ and $0$ for even $n$
+5. $b_n=\dfrac{4}{n\pi}$ for odd $n$
+6. $x(\theta)=\dfrac4\pi\left(\sin\theta+\tfrac13\sin3\theta+\tfrac15\sin5\theta+\cdots\right)$
+:::
+
+:::answer Check with Parseval
+- **Reference:** average power $=\sum$ of each harmonic's $b_n^2/2$ (a sine of amplitude $b$ has power $b^2/2$)
+1. In time, $x^2=1$ everywhere, so the power is $1$
+2. In frequency: $\sum_{n\ odd}\dfrac12\left(\dfrac{4}{n\pi}\right)^2=\dfrac8{\pi^2}\sum_{n\ odd}\dfrac1{n^2}$
+3. $\sum_{n\ odd}1/n^2=\pi^2/8$
+4. Power $=\dfrac8{\pi^2}\times\dfrac{\pi^2}8=1$
+- **Check:** the fundamental alone gives $\tfrac12(4/\pi)^2=0.81$, so 81 % of the power is in the first harmonic ✓
+:::
+
 ## 8. Laplace transform: ROC, stability and end values
 
 $X(s)=\int_{-\infty}^{\infty}x(t)e^{-st}dt$. The ROC never contains a pole.
@@ -231,6 +284,25 @@ Causal **and** stable ⇔ all poles strictly in the left half plane.
 $$x(0^+)=\lim_{s\to\infty}sX(s)\ \ (X\text{ strictly proper}),\qquad x(\infty)=\lim_{s\to0}sX(s)$$
 
 The final value holds only if all poles of $sX(s)$ are in the left half plane.
+
+{{fig:sg_roc|ROC of the same pole position for right-sided, left-sided and two-sided signals.}}
+
+:::derive Laplace transform of $e^{-at}u(t)$ and its ROC
+1. $X(s)=\int_0^\infty e^{-at}e^{-st}dt=\int_0^\infty e^{-(s+a)t}dt$
+2. $=\left[\dfrac{-e^{-(s+a)t}}{s+a}\right]_0^\infty$
+3. The upper limit vanishes only if $\mathrm{Re}(s+a)>0$, that is $\mathrm{Re}(s)>-a$
+4. Then $X(s)=\dfrac1{s+a}$ with ROC $\mathrm{Re}(s)>-a$
+5. The same expression with a left-sided signal has the opposite ROC; the ROC is part of the answer
+6. Stable (absolutely integrable) means the ROC contains the $j\omega$ axis
+:::
+
+:::answer Final value
+- **Reference:** $x(\infty)=\lim_{s\to0}sX(s)$, valid only if all poles of $sX(s)$ lie in the left half-plane
+1. $X(s)=\dfrac{5}{s(s+2)}$
+2. $sX(s)=\dfrac5{s+2}$, whose only pole is at $-2$ (left half-plane), so the theorem applies
+3. $x(\infty)=\dfrac5{0+2}=2.5$
+- **Check:** inverse transform $x(t)=2.5(1-e^{-2t})$, which tends to 2.5 ✓
+:::
 
 ## 9. Z-transform
 
@@ -270,6 +342,25 @@ For a pole $a$: $\dfrac z{z-a}$ is $a^nu[n]$ if $\lvert z\rvert>\lvert a\rvert$,
 
 Difference equation $y[n]-ay[n-1]=x[n]$ gives $H(z)=1/(1-az^{-1})$.
 
+{{fig:sg_zroc|Z-plane regions of convergence relative to the unit circle.}}
+
+:::derive Z-transform of $a^nu[n]$
+1. $X(z)=\sum_{n=0}^\infty a^nz^{-n}=\sum_{n=0}^\infty(az^{-1})^n$
+2. This is a geometric series with ratio $r=az^{-1}$
+3. It converges when $\lvert a/z\rvert<1$, that is $\lvert z\rvert>\lvert a\rvert$
+4. Sum $=\dfrac1{1-az^{-1}}=\dfrac z{z-a}$
+5. A causal signal has an outside-a-circle ROC; stable needs the unit circle inside the ROC, so $\lvert a\rvert<1$
+:::
+
+:::answer Inverse Z-transform by partial fractions
+- **Reference:** expand $X(z)/z$, multiply back by $z$, then use $a^nu[n]\leftrightarrow z/(z-a)$
+1. $X(z)=\dfrac{z}{(z-0.5)(z-0.25)}$, ROC $\lvert z\rvert>0.5$ (causal)
+2. $\dfrac{X(z)}z=\dfrac1{(z-0.5)(z-0.25)}=\dfrac4{z-0.5}-\dfrac4{z-0.25}$
+3. $X(z)=4\dfrac z{z-0.5}-4\dfrac z{z-0.25}$
+4. $x[n]=4\left(0.5^n-0.25^n\right)u[n]$
+- **Check:** $x[0]=0$ and $x[1]=4(0.5-0.25)=1$, matching the expansion $X(z)=z^{-1}+\cdots$; final value $0$ ✓
+:::
+
 ## 10. Sampling and reconstruction
 
 
@@ -292,6 +383,26 @@ Anti-alias filter before sampling. Quantisation SNR for a full-scale sine $=6.02
 Lowpass: $f_s>2f_{max}$. A tone $f$ appears at $\lvert f-kf_s\rvert$ folded into $0$ to $f_s/2$. Ideal reconstruction is a sinc interpolator; a zero-order hold multiplies the spectrum by $T_se^{-j\omega T_s/2}\,\mathrm{sinc}$, causing droop.
 
 **Sampling terms:** Nyquist rate $2f_m$, Nyquist interval $1/2f_m$. **Bandpass** signal from $f_L$ to $f_H$, $B=f_H-f_L$: the lowest usable rate is $f_s=2f_H/\lfloor f_H/B\rfloor$.
+
+{{fig:sg_spec|Sampling repeats the spectrum every fs; overlap is aliasing.}}
+
+:::derive Why fs must exceed 2 fB
+1. Multiplying by an impulse train in time equals convolving with an impulse train in frequency
+2. The impulse train in frequency has spacing $f_s$
+3. So the spectrum of the samples is $\dfrac1{T_s}\sum_kX(f-kf_s)$, copies of the original every $f_s$
+4. The copy at $k=1$ starts at $f_s-f_B$
+5. No overlap needs $f_s-f_B>f_B$, so $f_s>2f_B$
+6. With overlap, a frequency $f$ reappears at $\lvert f-kf_s\rvert$ for the nearest integer $k$
+:::
+
+:::answer Aliasing example
+- **Reference:** alias frequency $=\lvert f-kf_s\rvert$ with $k$ chosen to bring it into $[0,f_s/2]$
+1. A 5 kHz tone sampled at $f_s=8$ kHz
+2. $5>f_s/2=4$, so it aliases
+3. $\lvert5-8\rvert=3$ kHz
+4. After sampling, it is indistinguishable from a 3 kHz tone
+- **Check:** to avoid it, need $f_s>10$ kHz, or an anti-alias filter below 4 kHz ✓
+:::
 
 ## 11. DFT, circular convolution and FFT
 
@@ -319,6 +430,27 @@ Complex multiplications: DFT $N^2$, FFT $\tfrac N2\log_2N$.
 |---|---|---|
 | direct DFT | $N^2$ | $N(N-1)$ |
 | radix-2 FFT | $\tfrac N2\log_2N$ | $N\log_2N$ |
+
+{{fig:sg_twid|The 4-point twiddle factors and the DFT of {1,2,3,4}.}}
+
+:::derive DFT as a matrix of twiddle factors
+1. $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$, with $W_N=e^{-j2\pi/N}$
+2. For $N=4$, $W_4=e^{-j\pi/2}=-j$, and the powers cycle: $1,-j,-1,j$
+3. Row $k$ of the matrix is $W_4^{nk}$ for $n=0..3$
+4. Direct evaluation costs $N^2$ complex multiplies
+5. Split into even and odd samples: $X[k]=E[k]+W_N^kO[k]$, where $E$ and $O$ are $N/2$-point DFTs
+6. Repeat the split $\log_2N$ times: $\dfrac N2\log_2N$ multiplies (the FFT)
+:::
+
+:::answer 4-point DFT
+- **Reference:** $X[k]=\sum_nx[n](-j)^{nk}$
+1. $x=\{1,2,3,4\}$
+2. $X[0]=1+2+3+4=10$
+3. $X[1]=1+2(-j)+3(-1)+4(j)=-2+2j$
+4. $X[2]=1-2+3-4=-2$
+5. $X[3]=1+2(j)+3(-1)+4(-j)=-2-2j$
+- **Check:** $\sum\lvert X\rvert^2/N=(100+8+4+8)/4=30=\sum\lvert x\rvert^2$ ✓ (Parseval)
+:::
 
 ## 12. Digital filters
 

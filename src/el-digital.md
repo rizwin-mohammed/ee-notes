@@ -89,6 +89,16 @@ With 2:1 multiplexers (inputs 0, 1 free): AND needs one; XOR needs two. XOR as i
 | open (floating) input | TTL reads 1; ECL reads 0; CMOS must never be left open |
 | ring oscillator of $N$ (odd) inverters | $T=2Nt_{pd}$ |
 
+{{fig:dg_gates|The six standard gates with symbol, expression and truth table column.}}
+
+:::derive Why NAND alone is enough (universal gate)
+1. NOT: tie both inputs together, $\overline{A\cdot A}=\bar A$
+2. AND: NAND followed by a NOT, $\overline{\overline{AB}}=AB$
+3. OR: invert each input first, then NAND them, $\overline{\bar A\cdot\bar B}=A+B$ (De Morgan)
+4. So NOT, AND and OR all exist, and any function is a sum of products
+5. Four NANDs also build XOR: $x=\overline{AB}$, $y=\overline{Ax}$, $z=\overline{Bx}$, $A\oplus B=\overline{yz}$
+:::
+
 ## 3. Karnaugh maps up to five variables
 
 {{fig:kmap|Four-variable map of Σm(0,2,5,7,8,10,13,15).}}
@@ -98,6 +108,17 @@ Group $1,2,4,8,\dots$ adjacent cells; edges wrap. A **prime implicant** cannot b
 **Five variables:** two 4-variable maps, $A=0$ and $A=1$, side by side. Cells in the same position are adjacent, so a group present in both maps drops $A$.
 
 XOR of $n$ variables has $2^{n-1}$ minterms and cannot be reduced on a K-map. Functions of $n$ variables: $2^{2^n}$; self-dual functions: $2^{2^{n-1}}$.
+
+### Worked: map minimisation and gate cost <span class="tag">GATE</span>
+
+:::answer Minimise $f=\Sigma m(0,2,5,7,8,10,13,15)$
+- **Reference:** a group of $2^k$ adjacent ones removes $k$ variables (adjacent cells differ in one bit, so that variable appears in both forms and cancels)
+1. Cells 0, 2, 8, 10 form a $2\times2$ block at the corners: only $B$ and $D$ stay as $0$, so the term is $\bar B\bar D$
+2. Cells 5, 7, 13, 15 form a $2\times2$ block: $B=1$, $D=1$ stay, so the term is $BD$
+3. All eight ones are covered and both groups are essential
+4. $f=\bar B\bar D+BD=\overline{B\oplus D}$
+- **Check:** $m=5$ is $ABCD=0101$: $B=1,D=1$ gives $BD=1$ ✓; $m=1$ is $0001$: $B=0,D=1$ gives $0$ ✓
+:::
 
 ## 4. Combinational circuits
 
@@ -143,6 +164,58 @@ A **static-1 hazard** is a momentary 0 when one input changes and two different 
 
 **Higher-order decoders from 2:4** (all with enables): 4:16 needs 5; 6:64 needs 21; 8:256 from 4:16 needs 17.
 
+### Adders, carry look-ahead and multiplexers
+
+{{fig:dg_adders|Half adder (XOR and AND) and a full adder built from two half adders and an OR gate.}}
+
+:::derive Full adder from the truth table
+1. Three inputs $A,B,C_{in}$ give eight rows; the sum is 1 when an odd number of inputs are 1
+2. An odd-parity function is XOR: $S=A\oplus B\oplus C_{in}$
+3. The carry is 1 when at least two inputs are 1: $C_{out}=AB+BC_{in}+AC_{in}$
+4. Regroup: $C_{out}=AB+C_{in}(A+B)=AB+C_{in}(A\oplus B)$ (the term $AB$ already covers the case $A=B=1$)
+5. Read it as hardware: the first half adder gives $A\oplus B$ and $AB$; the second adds $C_{in}$ to $A\oplus B$; the OR joins the two carries
+:::
+
+:::answer Add $1011_2+0110_2$ bit by bit
+- **Reference:** $S_i=A_i\oplus B_i\oplus C_i$, $C_{i+1}=A_iB_i+C_i(A_i\oplus B_i)$
+1. Bit 0: $1+0+0$ gives $S=1$, carry $0$
+2. Bit 1: $1+1+0$ gives $S=0$, carry $1$
+3. Bit 2: $0+1+1$ gives $S=0$, carry $1$
+4. Bit 3: $1+0+1$ gives $S=0$, carry $1$
+5. The last carry becomes bit 4: result $10001_2$
+- **Check:** $11+6=17=10001_2$ ✓
+:::
+
+{{fig:dg_cla|Ripple-carry adder against carry look-ahead equations.}}
+
+:::derive Carry look-ahead equations
+1. Define generate $G_i=A_iB_i$ (this stage makes a carry on its own) and propagate $P_i=A_i\oplus B_i$ (this stage passes an incoming carry on)
+2. Then $C_{i+1}=G_i+P_iC_i$
+3. $C_1=G_0+P_0C_0$
+4. $C_2=G_1+P_1C_1=G_1+P_1G_0+P_1P_0C_0$
+5. $C_3=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_0$
+6. Every carry now depends only on $G$, $P$ and $C_0$, so all are formed in parallel: two gate levels, not a chain
+:::
+
+:::answer Delay of a 4-bit adder: ripple against look-ahead
+- **Reference:** a full-adder carry costs 2 gate delays ($t_g$); an XOR costs 1 $t_g$
+1. Ripple: the carry crosses four stages, $4\times2t_g=8t_g$ to $C_4$, and the last sum needs a further $t_g$ (about $9t_g$ in all, quote $8t_g$ for the carry)
+2. Look-ahead: $G_i,P_i$ in $1t_g$, carries in $2t_g$, sum XOR in $1t_g$, total $4t_g$
+3. Speed-up is about $8/4=2$ for four bits, and grows with width
+- **Check:** look-ahead cost is more gates (the $C_3$ term has a 4-input AND), so it trades area for speed
+:::
+
+{{fig:dg_mux|A 4:1 multiplexer, and an 8:1 built from two 4:1 plus one 2:1.}}
+
+:::answer Implement $f(A,B,C)=\Sigma m(1,2,6,7)$ on a 4:1 mux with $A,B$ as selects
+- **Reference:** a 4:1 mux gives $Y=\sum_k I_k\cdot m_k(S_1,S_0)$, so each data input is $f$ restricted to that select value
+1. $AB=00$: only $m_1$ ($C=1$) is in the list, so $I_0=C$
+2. $AB=01$: only $m_2$ ($C=0$), so $I_1=\bar C$
+3. $AB=10$: $m_4,m_5$ absent, so $I_2=0$
+4. $AB=11$: $m_6,m_7$ both present, so $I_3=1$
+- **Check:** $A=0,B=1,C=0$ is minterm 2: $Y=I_1=\bar C=1$ ✓
+:::
+
 ## 5. Parity and Hamming code <span class="tag">GATE</span> <span class="tag">IES</span> <span class="tag">ISRO</span>
 
 One parity bit (XOR of the data) detects any odd number of errors and corrects none. **Hamming code** corrects one bit: $r$ check bits for $m$ data bits need
@@ -159,6 +232,18 @@ Check bits sit at positions $1,2,4,8\ldots$; bit $2^i$ gives even parity over al
 3. $p_2$ (positions 3,6,7): $1\oplus1\oplus1=1$
 4. $p_4$ (positions 5,6,7): $0\oplus1\oplus1=0$
 5. Code word, positions 1 to 7: **0110011**
+:::
+
+### Worked: parity and Hamming positions
+
+:::answer Where does a single error show up?
+- **Reference:** in the (7,4) Hamming code the check bits sit at positions $1,2,4$, and the syndrome $(c_4c_2c_1)$ read as binary is the position of the wrong bit
+1. Received word, positions 1 to 7: 0110111 (the code word 0110011 with position 5 flipped)
+2. $c_1$ over positions 1,3,5,7: $0\oplus1\oplus1\oplus1=1$
+3. $c_2$ over positions 2,3,6,7: $1\oplus1\oplus1\oplus1=0$
+4. $c_4$ over positions 4,5,6,7: $0\oplus1\oplus1\oplus1=1$
+5. Syndrome $c_4c_2c_1=101_2=5$, so position 5 is wrong; flip it to recover 0110011
+- **Check:** the syndrome equals the flipped position, 5 ✓
 :::
 
 ## 6. Sequential circuits and counters
@@ -247,6 +332,78 @@ $t_{clk}\ge n\,t_{pd,FF}$ for ripple; synchronous: $t_{clk}\ge t_{pd,FF}+t_{logi
 - Mod-12 from a 4-bit counter: detect 1100 and clear (asynchronous), or detect 1011 and load 0000 (synchronous).
 - Memory expansion: chips $=\dfrac{\text{words needed}}{\text{words per chip}}\times\dfrac{\text{width needed}}{\text{width per chip}}$.
 
+{{fig:dg_latch|SR latch, gated D latch and the four characteristic equations.}}
+
+:::derive Characteristic equations from the excitation tables
+1. SR: $Q^+=1$ when $S=1$ (set) or when $Q=1$ and $R=0$ (hold), so $Q^+=S+\bar RQ$ with $SR=0$
+2. D: output copies input, $Q^+=D$
+3. JK: $J$ acts when $Q=0$ (set), $K$ acts when $Q=1$ (reset): $Q^+=J\bar Q+\bar KQ$
+4. T: JK with $J=K=T$, so $Q^+=T\bar Q+\bar TQ=T\oplus Q$
+5. The inverse (excitation) form follows from the same table: for $Q\to Q^+$ of $0\to1$ the JK inputs are $J=1,K=X$
+:::
+
+{{fig:dg_ffwave|Edge-triggered D flip-flop: data sampled on the rising edge, output delayed by tcq.}}
+
+:::answer Maximum clock frequency of a flip-flop-logic-flip-flop path
+- **Reference:** $T\ge t_{cq}+t_{comb}+t_{setup}$, $f_{max}=1/T$; hold: $t_{cq}+t_{comb,min}\ge t_{hold}$
+1. Data: $t_{cq}=3$ ns, $t_{comb}=8$ ns, $t_{setup}=2$ ns
+2. $T\ge3+8+2=13$ ns
+3. $f_{max}=1/13\text{ ns}=76.9$ MHz
+4. Hold: with $t_{hold}=1$ ns and minimum logic 0.5 ns, $3+0.5=3.5\ge1$ ns, so hold is met
+- **Check:** a 100 MHz clock has $T=10$ ns, which is below 13 ns, so it would fail setup
+:::
+
+{{fig:dg_race|Race-around in a level-triggered JK flip-flop with J = K = 1.}}
+
+:::derive Race-around and its cures
+1. With $J=K=1$ the next state is $\bar Q$, a toggle
+2. While the clock is high (width $t_p$) the output changes after $t_{pd}$ and feeds back
+3. It toggles again every $t_{pd}$, so about $t_p/t_{pd}$ toggles occur and the final state is uncertain
+4. Cure A: make $t_p<t_{pd}$ (hard to guarantee)
+5. Cure B: master-slave, whose slave sees the master only after the clock falls
+6. Cure C: edge triggering, which samples only at the instant of the edge
+:::
+
+:::answer Toggles in one clock pulse
+- **Reference:** number of toggles $\approx t_p/t_{pd}$
+1. $t_p=20$ ns, $t_{pd}=5$ ns
+2. $20/5=4$ toggles
+3. An even count returns to the original state, an odd count inverts it: unpredictable in practice
+- **Check:** with $t_p=4$ ns $<t_{pd}$ the count is 0, no race
+:::
+
+{{fig:dg_ripple|Three-stage ripple counter with its timing diagram.}}
+
+:::answer Ripple counter frequency and delay
+- **Reference:** each stage divides by 2, so $f_{Q_k}=f_{clk}/2^{k+1}$; total settling delay $=n\,t_{pd}$, $f_{max}=1/(n\,t_{pd})$
+1. 4-bit counter, $f_{clk}=16$ MHz: $f_{Q3}=16/16=1$ MHz
+2. With $t_{pd}=10$ ns per flip-flop, settling $=4\times10=40$ ns
+3. $f_{max}=1/40\text{ ns}=25$ MHz
+- **Check:** a synchronous counter has one $t_{pd}$ of delay, which is why it runs faster
+:::
+
+{{fig:dg_sync|Synchronous counter with D flip-flops sharing one clock.}}
+
+:::answer Design a counter with sequence $00\to10\to11\to01\to00$ ($Q_1Q_0$) using D flip-flops
+- **Reference:** for D flip-flops, $D=Q^+$, so each input equals the next state read from the table
+1. Present $00$: next $10$, so $D_1=1,D_0=0$
+2. Present $10$: next $11$, so $D_1=1,D_0=1$
+3. Present $11$: next $01$, so $D_1=0,D_0=1$
+4. Present $01$: next $00$, so $D_1=0,D_0=0$
+5. Read the columns: $D_1=\bar Q_0$ and $D_0=Q_1$
+- **Check:** from $11$: $D_1=\bar1=0,D_0=1$ gives $01$ ✓
+:::
+
+{{fig:dg_shift|Four-bit shift register; ring and Johnson counter sequences.}}
+
+:::answer Counter moduli
+- **Reference:** ring counter of $n$ flip-flops has $n$ states; Johnson (twisted ring) has $2n$
+1. Ring, $n=4$: $1000\to0100\to0010\to0001$, MOD 4
+2. Johnson, $n=5$: $00000,10000,11000,11100,11110,11111,01111,00111,00011,00001$, MOD 10
+3. A Johnson counter decodes each state with only a 2-input AND, because adjacent states differ by one bit (no glitches)
+- **Check:** a MOD-10 ring counter would need 10 flip-flops; Johnson needs 5
+:::
+
 ## 7. Data converters
 
 $$\text{DAC step}=\frac{V_{ref}}{2^n-1}\ \text{(full scale at all ones)},\qquad V_o=\text{step}\times\text{code},\qquad\%\text{resolution}=\frac{100}{2^n-1}$$
@@ -271,6 +428,29 @@ Quantisation error $=\pm\tfrac12$ LSB.
 
 Speed, slowest first: dual slope, successive approximation, flash. Dual slope is used in voltmeters because integration over one mains period rejects hum, and R and C drift cancels. An $n$-bit SAR needs $n$ clock periods.
 
+{{fig:dg_dac|R-2R ladder DAC with an op-amp summer.}}
+
+:::answer R-2R DAC output
+- **Reference:** $V_o=-V_{ref}\sum b_k/2^{n-k}$, LSB step $=V_{ref}/2^n$
+1. $V_{ref}=5$ V, 4 bits, code $1011$ ($b_3=1,b_2=0,b_1=1,b_0=1$)
+2. $\sum=1/2+0+1/8+1/16=11/16$
+3. $V_o=-5\times11/16=-3.4375$ V
+4. LSB step $=5/16=0.3125$ V
+- **Check:** $11\times0.3125=3.4375$ ✓
+:::
+
+{{fig:dg_adc|Flash, successive-approximation and dual-slope ADC structures.}}
+
+:::answer ADC counts and times
+- **Reference:** flash $2^n-1$ comparators; SAR $n$ clock cycles; dual-slope $T_2=T_1V_{in}/V_{ref}$ with $T_1=2^n/f_c$
+1. 8-bit flash: $2^8-1=255$ comparators
+2. 8-bit SAR at 1 MHz: 8 cycles $=8$ $\mu$s
+3. Dual-slope, $f_c=1$ MHz, $V_{in}=3$ V, $V_{ref}=5$ V: $T_1=256$ $\mu$s
+4. $T_2=256\times3/5=153.6$ $\mu$s, counter reads about 154
+5. Resolution $5/256=19.5$ mV
+- **Check:** if $V_{in}=V_{ref}$ then $T_2=T_1$ (full scale) ✓
+:::
+
 ## 8. Logic families, memory and programmable logic
 
 ## Logic families: figures of merit
@@ -294,6 +474,25 @@ SRAM (latch), DRAM (capacitor, needs refresh), ROM, EPROM, flash.
 | PLA | programmable | programmable |
 
 A memory with $n$ address lines and $m$ outputs holds $2^n\times m$ bits.
+
+{{fig:dg_cmos|CMOS inverter: PMOS pulls up, NMOS pulls down; power is C V squared f.}}
+
+:::derive CMOS dynamic power
+1. For a rising output the supply charges $C_L$ to $V_{DD}$, drawing charge $Q=C_LV_{DD}$ at voltage $V_{DD}$, energy $C_LV_{DD}^2$
+2. Half of that, $\tfrac12C_LV_{DD}^2$, is stored on the capacitor; the other half is lost in the PMOS
+3. On the falling edge the stored half is lost in the NMOS
+4. So each full cycle dissipates $C_LV_{DD}^2$, and at $f$ cycles per second $P=C_LV_{DD}^2f$
+5. With activity factor $\alpha$ (fraction of clocks that switch): $P=\alpha C_LV_{DD}^2f$
+:::
+
+:::answer Dynamic power
+- **Reference:** $P=\alpha C_LV_{DD}^2f$
+1. $C_L=10$ pF, $V_{DD}=3.3$ V, $f=10$ MHz, $\alpha=1$
+2. $V_{DD}^2=10.89$ V$^2$
+3. $P=10\times10^{-12}\times10.89\times10^7=1.089\times10^{-3}$ W
+4. $P\approx1.09$ mW
+- **Check:** halving $V_{DD}$ cuts power to a quarter (the square law)
+:::
 
 ## Scaling and proportionality
 

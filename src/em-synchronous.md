@@ -118,14 +118,38 @@ Data: coil span $150^\circ$, $m=3$, $\alpha=20^\circ$ (so 9 slots per pole).
 
 ### Slot harmonics and fractional-slot windings
 
-Here $\beta=180^\circ/S'$ is the slot angle (written $\gamma$ above) and $S'$ the number of slots per pole.
+**Which harmonics are we talking about?** Three different families appear in the flux and EMF waves, and they are treated differently:
+
+- **Triplen harmonics (3, 9, 15):** in phase in all three phases, so they cancel in a star-connected line voltage.
+- **Belt harmonics (5, 7, 17, 19 in the example above):** reduced strongly by short pitch and distribution, because for these $k_p$ and $k_d$ are small.
+- **Slot harmonics (11, 13, 23, 25 in the example):** the orders $n=2S'k\pm1$ where $S'$ is the number of slots per pole. Pitch and distribution do **not** reduce these. This section proves it.
+
+Notation: $S'$ slots per pole, so the slot angle is $\beta=180^\circ/S'$ (electrical degrees; written $\gamma$ in the formulas above). $m$ slots per pole per phase, and the coil is short by $s$ whole slots.
+
+{{fig:sy_slotharm|Winding factor against harmonic order for 2 slots per pole per phase and 5/6 pitch: the belt harmonics are cut, the slot harmonics are not.}}
 
 :::derive Why slot harmonics survive pitch and distribution
-1. $S'$ slots per pole: $\beta=180^\circ/S'$
-2. Take $n=2S'k\pm1$
-3. Then $n\beta=360^\circ k\pm\beta$
-4. Whole turns change nothing
-5. So $k_d$, $k_p$ equal the fundamental's (in size)
+1. For the $n$th harmonic the slot angle becomes $n\beta$, because a harmonic of order $n$ has $n$ times as many cycles in the same distance.
+2. Distribution factor: $k_{dn}=\dfrac{\sin(nm\beta/2)}{m\sin(n\beta/2)}$. Pitch factor for a coil short by $s$ slots: $k_{pn}=\cos\dfrac{ns\beta}{2}$.
+3. Take the special orders $n=2S'k\pm1$ with $k=1,2,3,\dots$
+4. Multiply by $\beta=180^\circ/S'$: $n\beta=2S'k\beta\pm\beta=360^\circ k\pm\beta$.
+5. A whole number $k$ of full turns ($360^\circ k$) changes nothing in a sine or cosine except possibly a sign. So $n\beta$ behaves like $\pm\beta$, the fundamental's slot angle.
+6. Distribution: $\sin\dfrac{nm\beta}2=\sin\left(180^\circ km\pm\dfrac{m\beta}2\right)$ and $\sin\dfrac{n\beta}2=\sin\left(180^\circ k\pm\dfrac\beta2\right)$, which in size are $\sin\dfrac{m\beta}2$ and $\sin\dfrac\beta2$. Hence $|k_{dn}|=k_{d1}$.
+7. Pitch: $\cos\dfrac{ns\beta}2=\cos\left(180^\circ ks\pm\dfrac{s\beta}2\right)$, in size $\cos\dfrac{s\beta}2$. Hence $|k_{pn}|=k_{p1}$.
+8. So $|k_{wn}|=|k_{w1}|$: the winding passes these harmonics as well as it passes the fundamental. Only the slot openings (the flux ripple) set their amplitude.
+:::
+
+:::answer
+
+**Reference equations:**
+
+- $k_{dn}=\dfrac{\sin(nm\beta/2)}{m\sin(n\beta/2)}$, $k_{pn}=\cos\dfrac{ns\beta}2$, $k_{wn}=k_{dn}k_{pn}$. **Why:** the same chord argument as the fundamental, with angles multiplied by $n$.
+
+Data: $m=2$, $S'=6$ so $\beta=30^\circ$, short by $s=1$ slot (5/6 pitch). Find $k_w$ for $n=1,5,11$.
+
+1. $n=1$: $k_d=\dfrac{\sin30^\circ}{2\sin15^\circ}=\dfrac{0.5}{0.5176}=0.966$, $k_p=\cos15^\circ=0.966$, $k_w=\mathbf{0.933}$.
+2. $n=5$: $k_d=\dfrac{\sin150^\circ}{2\sin75^\circ}=\dfrac{0.5}{1.932}=0.259$, $k_p=\cos75^\circ=0.259$, $k_w=\mathbf{0.067}$.
+3. $n=11=2\times6-1$: $k_d=\dfrac{\sin330^\circ}{2\sin165^\circ}=\dfrac{-0.5}{0.5176}=-0.966$, $k_p=\cos165^\circ=-0.966$, $k_w=\mathbf{0.933}$, equal to the fundamental ✓.
 :::
 
 For three phases with $q$ slots per pole per phase, the first pair is $6q\pm1$ (11 and 13 for $q=2$). They come from the slot openings, which the winding arrangement cannot hide.
@@ -208,7 +232,7 @@ The cost: its MMF can contain **sub-harmonics**, causing extra loss, noise and v
 :::derive Excitation EMF and regulation
 1. The synchronous reactance $X_s=X_{ar}+X_l$ combines the armature-reaction reactance (the flux the armature current sets up in the air gap) and the leakage reactance. Per phase: $\overline E_f=\overline V+\overline I_a(R_a+jX_s)$.
 2. Take $V$ along the reference, $I_a=I_a(\cos\phi\mp j\sin\phi)$ (minus for lagging). Components: horizontal $V+I_aR_a\cos\phi\pm I_aX_s\sin\phi$ and vertical $I_aX_s\cos\phi\mp I_aR_a\sin\phi$.
-3. Hence $|E_f|=\sqrt{(V\cos\phi+I_aR_a)^2+(V\sin\phi\pm I_aX_s)^2}$ with $+$ for lagging and $-$ for leading load, as a function of the load angle $\phi$ measured from $V$.
+3. Hence $|E_f|=\sqrt{(V\cos\phi+I_aR_a)^2+(V\sin\phi\pm I_aX_s)^2}$ with $+$ for lagging and $-$ for leading load, as a function of the **power-factor angle** $\phi$ (the angle between $V$ and $I_a$; it is not the load angle $\delta$).
 4. Load angle $\delta$ between $E_f$ and $V$: $\delta=\tan^{-1}\dfrac{V\sin\phi\pm I_aX_s}{V\cos\phi+I_aR_a}-\phi$.
 5. Voltage regulation: $\%\text{VR}=\dfrac{E_f-V}{V}\times100$ (taking the rated terminal voltage $V$ at full load, $E_f$ is the no-load voltage when the excitation is not changed).
 6. Motor: the current flows into the machine, so $\overline V=\overline E_f+\overline I_a(R_a+jX_s)$, i.e. $\overline E_f=\overline V-\overline I_a(R_a+jX_s)$ and $\delta$ is negative.

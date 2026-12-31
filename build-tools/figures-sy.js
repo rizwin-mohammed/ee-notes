@@ -136,3 +136,14 @@ exports.sy_rotfield=(()=>{let b='';
   b+=arr(cx,cy,px,py,'red')+L(cx,cy,cx+85,cy,dash+' stroke-opacity=".3"')+T(cx,cy+95,'resultant 1.5 F_m at '+t+'°','','middle')});
  b+=T(450,252,'black: the three phase MMFs F_m cos(ωt − 120k)° on axes 0°, 120°, 240°, added head to tail. Red: their sum, constant at 1.5 F_m, rotating at ω.','','middle');
  return svg(900,268,b)})();
+
+// winding factor against harmonic order: slot harmonics repeat the fundamental
+exports.sy_slotharm=(()=>{let b='';
+ const p=P(60,40,780,170,0,26,0,1.1);
+ b+=p.axes('n','|k_w|');
+ const ns=[1,5,7,11,13,17,19,23,25];
+ const kw=n=>{const be=30*D,m=2;const kd=Math.sin(m*n*be/2)/(m*Math.sin(n*be/2));const kp=Math.cos(n*be/2);return Math.abs(kd*kp)};
+ ns.forEach(n=>{const v=kw(n);const slot=(n%12===1||n%12===11);
+  b+=rect(p.X(n)-9,p.Y(v),18,p.Y(0)-p.Y(v),slot?'red':'acc',.55)+T(p.X(n),p.Y(0)+16,String(n),'','middle')+T(p.X(n),p.Y(v)-5,v.toFixed(2),slot?'tred':'tacc','middle')});
+ b+=T(p.X(3),p.Y(1.05),'belt harmonics 5, 7, 17, 19: strongly cut','tacc','start')+T(p.X(10),p.Y(1.05)+0,'','','start')+T(p.X(14.5),p.Y(1.05),'slot harmonics 11, 13, 23, 25: full size','tred','start');
+ return svg(900,235,b)})();

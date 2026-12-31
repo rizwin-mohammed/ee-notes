@@ -171,6 +171,18 @@ The cost: its MMF can contain **sub-harmonics**, causing extra loss, noise and v
 
 - Reducing slot harmonics: skewing (about one slot pitch), fractional-slot winding, semi-closed or closed slots, more slots per pole (raises the order, lowers the amplitude), damper bars at a different pitch. Skew factor is exactly zero when $n\sigma=360^\circ$.
 
+### Causes and cures, harmonic by harmonic
+
+| Harmonic | Cause | Effect | Mitigation |
+|---|---|---|---|
+| **Triplen** (3, 9, 15) | The no-load flux wave is not a pure sine (pole-face shape, saturation). Triplen EMFs of the three phases are **in phase**, since $3\times120^\circ=360^\circ$. | Absent in the line voltage of a star; in a delta they drive a circulating current and heat the winding. | Star connection (no path for the current); coil span $2/3$ ($k_{p3}=\cos90^\circ=0$); wide ($120^\circ$) phase spread ($k_{d3}=0$); shaped pole face. |
+| **Belt** (5, 7, 11, 13 in the flux) | The same non-sinusoidal flux wave. | Distorted terminal voltage, extra iron loss, telephone interference. | Short pitch: a coil short by $180^\circ/n$ removes harmonic $n$ ($k_{pn}=\cos(n\gamma/2)=0$), for example span $4/5$ kills the 5th. Distribute the coils in several slots per pole per phase ($k_{dn}$ small). Shape the pole (arc of about $0.7$ to $0.8$ of the pole pitch, larger gap at the tips, chamfered tips). |
+| **Slot** ($2S'k\pm1$) | The slot openings make the air-gap permeance ripple, which modulates the flux, so these orders get the full winding factor. | Noise, vibration, high-frequency voltage ripple, extra rotor and pole-face loss. | Skew by one slot pitch; semi-closed or closed slots; more slots per pole; fractional-slot winding; magnetic wedges; larger gap. |
+| **Armature MMF space harmonics** (5th and 7th rotate backwards and forwards) | The stepped, three-phase armature MMF is not a pure sine. | Parasitic torques, pulsating torque and loss in the pole faces and damper bars. | Short pitch and distribution; damper windings to carry the induced currents. |
+| **Time harmonics in the load current** (non-linear load, unbalance) | Rectifiers, converters and unbalanced loads draw non-sinusoidal or negative-sequence current. | The negative-sequence field rotates at $-N_s$ against the rotor, so it induces double-frequency currents in the rotor: heating and torque ripple. | Damper bars (continuous, low resistance), limit the unbalance, derate for the harmonic load. |
+
+For example, with $S'=6$ slots per pole, the slot orders are $12k\pm1=11,13,23,25$, and the table above shows that a $5/6$ pitch with two slots per pole per phase cuts 5 and 7 to $k_w=0.067$ while 11 and 13 stay at $0.933$. Only skewing or a different slot arrangement lowers those.
+
 ## 3. Rotating field and armature reaction
 
 ### 3.1 The rotating field of a three-phase winding

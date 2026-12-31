@@ -112,6 +112,48 @@ Forward biased it behaves as an ordinary diode. Reverse biased below $V_Z$ it is
 
 **Zener regulator:** $I_Z=\dfrac{V_{in}-V_Z}{R_s}-I_L$, and it must stay between $I_{Z,min}$ and $I_{Z,max}$.
 
+### Worked: clippers, peak detector, doubler and Zener
+
+{{fig:an_clipper|Series clipper: the diode passes only the part of Vi above the bias level.}}
+
+:::derive How to analyse any diode circuit
+1. Guess the state of each diode (on or off)
+2. Replace an ON diode by a battery $V_\gamma$ (0.7 V silicon, or 0 V if ideal); replace an OFF diode by an open circuit
+3. Solve the circuit
+4. Check the guess: an ON diode must carry forward current; an OFF diode must have reverse voltage across it
+5. If the check fails, change the guess and repeat
+6. For a waveform, find the input value where the state changes (the breakpoint) and solve each side separately
+:::
+
+{{fig:an_peak|Peak detector and voltage doubler.}}
+
+:::derive Why the Villard doubler gives about $2V_m$
+1. Negative half-cycle: the lower diode conducts and charges $C_1$ to $V_m-V_\gamma$ (left plate to the right plate)
+2. $C_1$ now acts as a battery in series with the source
+3. Positive half-cycle: the source ($+V_m$) and $C_1$ ($+V_m$) add, giving a peak of $2V_m$ at the second diode's anode
+4. The upper diode conducts and charges $C_2$ to $2V_m-2V_\gamma$
+5. With a light load $C_2$ holds this value, so $V_o\approx2V_m$
+:::
+
+:::answer Doubler output for a 10 V peak, silicon diodes
+- **Reference:** $V_o\approx2(V_m-V_\gamma)$
+1. $V_m=10$ V, $V_\gamma=0.7$ V
+2. $V_o=2(10-0.7)=18.6$ V
+- **Check:** ideal diodes give 20 V; each real diode costs 0.7 V, so 18.6 V ✓
+:::
+
+{{fig:an_zener|Zener shunt regulator and its design limits.}}
+
+:::answer Design a Zener regulator
+- **Reference:** $R_s=\dfrac{V_{in,min}-V_Z}{I_{Z,min}+I_{L,max}}$ and $I_{Z}=\dfrac{V_{in}-V_Z}{R_s}-I_L$ (current in, minus current to the load)
+1. $V_{in}=12$ V (up to 15 V), $V_Z=5.6$ V, $I_{L,max}=20$ mA, $I_{L,min}=0$, $I_{Z,min}=5$ mA
+2. $R_s=(12-5.6)/(5+20)\text{ mA}=6.4/25\text{ mA}=256\ \Omega$
+3. Worst case for the Zener: $V_{in}=15$ V, no load
+4. $I_Z=(15-5.6)/256=36.7$ mA
+5. So the Zener must be rated for at least 37 mA ($P=5.6\times36.7=206$ mW)
+- **Check:** at 12 V and full load, $I_Z=25-20=5$ mA, exactly the minimum ✓
+:::
+
 ## 3. The BJT
 
 $$I_E=I_B+I_C,\qquad I_C=\beta I_B+(\beta+1)I_{CBO},\qquad\alpha=\frac{\beta}{\beta+1}$$
@@ -186,6 +228,41 @@ Collector heating raises $I_{CO}$ and lowers $V_{BE}$, which raises $I_C$ and he
 3. Largest symmetrical swing when $V_{CEQ}=I_{CQ}R_{ac}$, giving $I_{CQ}=\dfrac{V_{CC}}{R_{dc}+R_{ac}}$.
 4. For bias stability take $V_E\approx V_{CC}/10$ and $R_{Th}\le0.1\beta R_E$.
 
+### Worked: biasing, regions and the small-signal model
+
+{{fig:an_bjt|CE output characteristics, the load line and the three regions.}}
+
+:::derive Voltage-divider bias with the Thevenin trick
+1. The divider $R_1,R_2$ from $V_{CC}$ gives an open-circuit base voltage $V_{TH}=V_{CC}\dfrac{R_2}{R_1+R_2}$
+2. Its resistance is $R_{TH}=R_1\parallel R_2$
+3. Base loop: $V_{TH}=I_BR_{TH}+V_{BE}+I_ER_E$
+4. Use $I_E=(\beta+1)I_B$
+5. $I_B=\dfrac{V_{TH}-V_{BE}}{R_{TH}+(\beta+1)R_E}$
+6. If $(\beta+1)R_E\gg R_{TH}$, $I_E\approx(V_{TH}-V_{BE})/R_E$, independent of $\beta$ (this is why the circuit is stable)
+:::
+
+:::answer Operating point
+- **Reference:** $V_{TH}=V_{CC}R_2/(R_1+R_2)$, $R_{TH}=R_1\parallel R_2$, $I_B$ from step 5 above, $V_{CE}=V_{CC}-I_CR_C-I_ER_E$
+1. $V_{CC}=12$ V, $R_1=47$ k, $R_2=10$ k, $R_C=2.2$ k, $R_E=1$ k, $\beta=100$, $V_{BE}=0.7$ V
+2. $V_{TH}=12\times10/57=2.105$ V
+3. $R_{TH}=47\times10/57=8.246$ k$\Omega$
+4. $I_B=(2.105-0.7)/(8.246+101\times1)=1.405/109.25=12.86\ \mu$A
+5. $I_C=\beta I_B=1.286$ mA, $I_E=1.299$ mA
+6. $V_{CE}=12-1.286\times2.2-1.299\times1=7.87$ V
+- **Check:** $V_{CE}=7.87$ V is above 0.2 V, so the transistor is in the active region as assumed ✓
+:::
+
+{{fig:an_hmodel|The h-parameter model and the hybrid-pi model.}}
+
+:::answer Hybrid-pi parameters at $I_C=1$ mA
+- **Reference:** $g_m=I_C/V_T$, $r_\pi=\beta/g_m$, $r_o=V_A/I_C$
+1. $V_T=25$ mV, $\beta=100$, $V_A=100$ V
+2. $g_m=1\text{ mA}/25\text{ mV}=40$ mS
+3. $r_\pi=100/0.04=2.5$ k$\Omega$
+4. $r_o=100/1\text{ mA}=100$ k$\Omega$
+- **Check:** $g_mr_\pi=\beta$ ✓
+:::
+
 ## 4. The MOSFET
 
 $$\text{Saturation: }I_D=\tfrac12k_n(V_{GS}-V_t)^2,\qquad g_m=k_n(V_{GS}-V_t)=\sqrt{2k_nI_D}$$
@@ -207,6 +284,28 @@ $g_m=\sqrt{2k_nI_D}=2I_D/V_{ov}$, $r_o=1/\lambda I_D$.
 | CS with $R_S$ | $\approx-R_D/(R_S+1/g_m)$ | very high | higher | linearity |
 | CG | $+g_mR_D$ | $1/g_m$ | $R_D$ | high frequency |
 | CD (follower) | $\dfrac{g_mR_S}{1+g_mR_S}$ | very high | $1/g_m\parallel R_S$ | buffer |
+
+### Worked: MOSFET bias and gain
+
+{{fig:an_mosamp|Common-source amplifier and its small-signal circuit.}}
+
+:::derive Common-source voltage gain
+1. Replace the transistor by the current source $g_mv_{gs}$ in parallel with $r_o$
+2. The input is the gate, which draws no current, so $v_{gs}=v_i$
+3. The source current flows through $R_D\parallel r_o$
+4. The current enters the output node from the source side, so $v_o=-g_mv_{gs}(R_D\parallel r_o)$
+5. $A_v=\dfrac{v_o}{v_i}=-g_m(R_D\parallel r_o)$; the minus sign is the 180° phase inversion
+:::
+
+:::answer Gain and saturation check
+- **Reference:** $I_D=\tfrac12k_n(V_{GS}-V_t)^2$, $g_m=k_n(V_{GS}-V_t)$, saturation if $V_{DS}\ge V_{GS}-V_t$
+1. $k_n=2$ mA/V$^2$, $V_t=1$ V, $V_{GS}=2$ V, $V_{DD}=10$ V, $R_D=5$ k$\Omega$
+2. $I_D=\tfrac12\times2\times(2-1)^2=1$ mA
+3. $g_m=2\times1=2$ mS
+4. $V_{DS}=10-1\text{ mA}\times5\text{ k}=5$ V
+5. $A_v=-g_mR_D=-2\text{ mS}\times5\text{ k}=-10$ (taking $r_o\to\infty$)
+- **Check:** $V_{DS}=5\ge V_{GS}-V_t=1$, so the device is in saturation ✓
+:::
 
 ## 5. Current mirrors
 
@@ -250,6 +349,27 @@ Negative feedback lowers gain but improves stability and bandwidth and lowers di
 $$\text{Hartley: }f_0=\frac1{2\pi\sqrt{(L_1+L_2+2M)C}},\qquad\text{Colpitts: }f_0=\frac1{2\pi\sqrt{L\,\dfrac{C_1C_2}{C_1+C_2}}}$$
 
 - **Relaxation oscillator:** with thresholds $\pm\beta V_{sat}$, $T=2RC\ln\dfrac{1+\beta}{1-\beta}$. If the thresholds or saturation levels differ, add the two exponential times separately: $t=RC\ln\dfrac{V_{final}-V_{start}}{V_{final}-V_{end}}$.
+
+### Worked: feedback
+
+{{fig:an_fb|The four feedback topologies and their effect on input and output resistance.}}
+
+:::derive Closed-loop gain and its desensitivity
+1. Input to the amplifier: $x_i=x_s-\beta x_o$ (the mixer subtracts the feedback)
+2. Output: $x_o=Ax_i=A(x_s-\beta x_o)$
+3. $x_o(1+A\beta)=Ax_s$
+4. $A_f=\dfrac{A}{1+A\beta}$
+5. Differentiate: $\dfrac{dA_f}{A_f}=\dfrac{1}{1+A\beta}\dfrac{dA}{A}$, so a change in $A$ is reduced by the factor $1+A\beta$
+6. For large $A\beta$, $A_f\approx1/\beta$, set by the passive feedback network only
+:::
+
+:::answer Gain change with feedback
+- **Reference:** $A_f=A/(1+A\beta)$, desensitivity $D=1+A\beta$
+1. $A=1000$, $\beta=0.1$, $D=1+100=101$
+2. $A_f=1000/101=9.90$
+3. If $A$ drifts by 10 %, $A_f$ drifts by $10/101=0.099$ %
+- **Check:** $1/\beta=10$, and $A_f=9.90$ is close ✓
+:::
 
 ## 7. Op-amps and their circuits
 
@@ -336,6 +456,27 @@ $$T_{high}=0.693(R_A+R_B)C,\quad T_{low}=0.693R_BC,\quad f=\frac{1.44}{(R_A+2R_B
 The duty cycle is above 50% unless a diode bypasses $R_B$ during charging.
 
 **Op-amp input resistance:** inverting $R_{in}=R_1$; non-inverting ideally infinite.
+
+### Worked: op-amp circuits
+
+{{fig:an_opamp2|Integrator and Schmitt trigger.}}
+
+:::derive Inverting amplifier with the virtual short
+1. High gain plus negative feedback forces $V_-\approx V_+=0$ (virtual ground)
+2. The input current is $I=V_i/R_1$
+3. No current enters the op-amp input, so the same current flows through $R_f$
+4. $V_o=0-IR_f=-\dfrac{R_f}{R_1}V_i$
+5. Replace $R_f$ by a capacitor: $I=C\,dV_C/dt$ with $V_o=-V_C$, giving $V_o=-\dfrac1{R_1C}\int V_i\,dt$
+:::
+
+:::answer Gain, bandwidth, slew rate and integrator
+- **Reference:** $A_{CL}=-R_f/R_1$, $BW=GBW/\lvert A_{CL}\rvert$, $f_{max}=SR/(2\pi V_p)$, $dV_o/dt=-V_i/RC$
+1. $R_f=100$ k, $R_1=10$ k: gain $-10$
+2. $GBW=1$ MHz: $BW=1\text{ MHz}/10=100$ kHz
+3. $SR=1$ V/$\mu$s, $V_p=5$ V: $f_{max}=1/(2\pi\times5\ \mu\text{s})=31.8$ kHz (full-power bandwidth)
+4. Integrator, $R=10$ k, $C=0.1\ \mu$F, step $V_i=2$ V: slope $=-2/(10^4\times10^{-7})=-2000$ V/s
+- **Check:** the slew limit (31.8 kHz) is below the small-signal limit (100 kHz), so a 5 V output is slew-limited above 31.8 kHz
+:::
 
 ## 8. Power amplifiers and distortion
 

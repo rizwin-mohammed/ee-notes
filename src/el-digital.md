@@ -99,6 +99,16 @@ With 2:1 multiplexers (inputs 0, 1 free): AND needs one; XOR needs two. XOR as i
 5. Four NANDs also build XOR: $x=\overline{AB}$, $y=\overline{Ax}$, $z=\overline{Bx}$, $A\oplus B=\overline{yz}$
 :::
 
+### Why the identities work (no need to memorise)
+
+:::derive Four identities from one idea: test A = 0 and A = 1
+1. $A+AB=A$: factor, $A(1+B)=A\cdot1=A$. If $A=1$ the sum is already 1; $AB$ adds nothing
+2. $A+\bar AB=A+B$: if $A=1$ both sides are 1; if $A=0$ then $\bar A=1$ and the left side is $B$, the same as the right
+3. $AB+\bar AC+BC=AB+\bar AC$ (consensus): if $A=1$ the left is $B+BC=B$ and the right is $B$; if $A=0$ the left is $C+BC=C$ and the right is $C$. So $BC$ is never needed
+4. De Morgan, $\overline{A+B}=\bar A\bar B$: "A or B is false" means both are false. $\overline{AB}=\bar A+\bar B$: "A and B is false" means at least one is false
+5. Rule of thumb: break the bar and swap AND with OR
+:::
+
 ## 3. Karnaugh maps up to five variables
 
 {{fig:kmap|Four-variable map of Σm(0,2,5,7,8,10,13,15).}}

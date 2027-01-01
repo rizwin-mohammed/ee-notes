@@ -228,10 +228,10 @@ exports.dg_adders=(()=>{let b='';
  return svg(900,250,b)})();
 
 exports.dg_cla=(()=>{let b='';
- b+=T(290,16,'Ripple carry: the carry passes through every stage','tacc','middle');
- for(let i=0;i<4;i++){const x=50+i*130;b+=rect(x,64,80,56,'acc',.08)+T(x+40,97,'FA'+(3-i),'tacc','middle')
-  +L(x+25,42,x+25,64)+L(x+55,42,x+55,64)+T(x+25,38,'A'+(3-i),'','middle')+T(x+55,38,'B'+(3-i),'','middle')+L(x+40,120,x+40,140)+T(x+40,156,'S'+(3-i),'tred','middle');
-  if(i<3)b+=arr(x+80,92,x+130,92,'acc')+T(x+105,84,'C'+(3-i),'tacc','middle')}
+ b+=T(290,16,'Ripple carry: the carry moves left to right, LSB stage first','tacc','middle');
+ for(let i=0;i<4;i++){const x=50+i*130;b+=rect(x,64,80,56,'acc',.08)+T(x+40,97,'FA'+i,'tacc','middle')
+  +L(x+25,42,x+25,64)+L(x+55,42,x+55,64)+T(x+25,38,'A'+i,'','middle')+T(x+55,38,'B'+i,'','middle')+L(x+40,120,x+40,140)+T(x+40,156,'S'+i,'tred','middle');
+  if(i<3)b+=arr(x+80,92,x+130,92,'acc')+T(x+105,84,'C'+(i+1),'tacc','middle')}
  b+=arr(10,92,50,92,'acc')+T(30,84,'C0','tacc','middle')+arr(520,92,560,92,'acc')+T(560,84,'C4','tacc','start');
  b+=T(290,185,'delay ≈ 2 gate delays per stage, so 2n gate delays for n bits','','middle');
  b+=T(740,30,'Look-ahead','tacc','middle')+T(740,60,'Gi = Ai·Bi   (generate)','','middle')+T(740,84,'Pi = Ai⊕Bi   (propagate)','','middle')

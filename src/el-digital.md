@@ -782,6 +782,72 @@ Speed, slowest first: dual slope, successive approximation, flash. Dual slope is
 - **Check:** if $V_{in}=V_{ref}$ then $T_2=T_1$ (full scale) ✓
 :::
 
+### Worked: each ADC type with a number and its conversion time
+
+**Common data for the first four:** $n=4$ bits, $V_{ref}=16$ V (so one step is $16/2^4=1$ V), input $V_{in}=10.4$ V, clock period $T=1\ \mu$s. The expected code is $\lfloor10.4/1\rfloor=10=1010_2$.
+
+:::answer Counter (ramp) ADC
+- **Reference:** a counter drives a DAC; the comparator stops the count when the DAC output reaches $V_{in}$. Time $=$ (number of clocks counted) $\times T$; worst case $(2^n-1)T$
+1. Counter starts at 0; the DAC output after $k$ clocks is $k$ volts
+2. The DAC output is below 10.4 V for $k=0$ to $10$, and reaches $11>10.4$ at $k=11$, where the comparator flips
+3. The last count with DAC $\le V_{in}$ is 10, so the code is $1010$
+4. Time $=11T=11\ \mu$s (the conversion time depends on the input)
+5. Worst case, $V_{in}$ at full scale: $(2^4-1)T=15\ \mu$s; for 8 bits it would be $255\ \mu$s
+- **Check:** small inputs convert quickly and large inputs slowly, which is why it is the slowest type
+:::
+
+:::answer Successive-approximation (SAR) ADC
+- **Reference:** binary search from the MSB; each clock decides one bit. Time $=nT$, independent of the input
+1. Trial 1: try $1000_2$, the DAC gives 8 V, and $8\le10.4$, so **keep** $b_3=1$
+2. Trial 2: try $1100_2$, the DAC gives 12 V, and $12>10.4$, so **drop** $b_2=0$
+3. Trial 3: try $1010_2$, the DAC gives 10 V, and $10\le10.4$, so **keep** $b_1=1$
+4. Trial 4: try $1011_2$, the DAC gives 11 V, and $11>10.4$, so **drop** $b_0=0$
+5. Code $1010_2$, after $4T=4\ \mu$s
+6. For 12 bits at 1 MHz: $12\ \mu$s, so about 80 000 conversions per second
+- **Check:** the first trial is half scale ($2^{n-1}$), so the comparator halves the uncertainty each time
+:::
+
+:::answer Flash ADC
+- **Reference:** $2^n-1$ comparators, each connected to a different threshold from a resistor chain; all compare at the same time, then an encoder makes the binary code
+1. Thresholds at $1,2,\ldots,15$ V from a chain of 16 equal resistors: $15=2^4-1$ comparators
+2. $V_{in}=10.4$ V is above thresholds $1$ to $10$, so 10 comparators output 1 and 5 output 0 (a thermometer code)
+3. The priority encoder reads the position of the top 1 and gives $10=1010_2$
+4. Time: 1 clock (plus the comparator and encoder delay), so about $1\ \mu$s here, and much faster with a fast clock
+5. Cost: 8 bits need $255$ comparators, and 10 bits need $1023$, so the hardware doubles with every extra bit
+- **Check:** it is the fastest type, but it is used only for low resolution (6 to 8 bits) at very high speed, such as video
+:::
+
+:::answer Dual-slope ADC
+- **Reference:** phase 1 integrates $V_{in}$ for a fixed time $T_1=2^nT$; phase 2 discharges with $-V_{ref}$ until zero, in time $T_2=T_1V_{in}/V_{ref}$. Total $\le2^{n+1}T$
+1. $T_1=2^4\times1\ \mu\text{s}=16\ \mu$s
+2. The integrator ends phase 1 at a voltage proportional to $V_{in}T_1$
+3. $T_2=T_1\dfrac{V_{in}}{V_{ref}}=16\times\dfrac{10.4}{16}=10.4\ \mu$s
+4. The counter counts during $T_2$: $10.4\to$ code $10=1010_2$
+5. Total time $=T_1+T_2=26.4\ \mu$s; worst case $V_{in}=V_{ref}$: $T_2=T_1$, total $32\ \mu\text{s}=2^5T$ ✓
+6. **Why it rejects mains noise:** integration averages the input over $T_1$. A 50 Hz hum has a 20 ms period, so if $T_1$ is a whole multiple of 20 ms (for example 100 ms), the hum integrates to zero
+7. The clock frequency and the integrator $R$, $C$ drop out of the result, so they need not be accurate
+- **Check:** slow (a few conversions per second in a digital voltmeter), but accurate and noise-proof
+:::
+
+:::answer Sigma-delta ADC
+- **Reference:** a 1-bit modulator samples at $f_s=\text{OSR}\times f_N$ ($f_N=2f_B$ is the Nyquist rate), and a digital filter then averages and reduces the rate; a higher oversampling ratio (OSR) pushes quantisation noise out of the signal band
+1. Audio: signal bandwidth $f_B=20$ kHz, so $f_N=40$ kHz
+2. With $\text{OSR}=64$, the modulator clock is $64\times40\text{ kHz}=2.56$ MHz
+3. The filter combines 64 one-bit samples into each output word, so one word comes every $64/2.56\text{ MHz}=25\ \mu$s (that is, $1/f_N$)
+4. First-order modulator: SQNR $\approx6.02N+1.76-5.17+30\log_{10}\text{OSR}$ with $N=1$, giving $56.8$ dB, about $9.1$ effective bits
+5. Second-order modulator: SQNR $\approx6.02N+1.76-12.9+50\log_{10}\text{OSR}=85.2$ dB, about $13.9$ effective bits
+6. So from a 1-bit converter you get 14-bit resolution by oversampling, with no precision components
+- **Check:** each doubling of OSR adds about 1.5 bits (first order) or 2.5 bits (second order)
+:::
+
+| ADC | Time for $n=4$, $T=1\ \mu$s, $V_{in}=10.4$ V | Fixed or variable | Main cost |
+|---|---|---|---|
+| Counter ramp | $11\ \mu$s (worst $15\ \mu$s) | variable | slowest |
+| SAR | $4\ \mu$s | fixed | medium speed, general purpose |
+| Flash | 1 clock | fixed | $2^n-1$ comparators |
+| Dual slope | $26.4\ \mu$s (worst $32\ \mu$s) | variable | slow but noise-proof |
+| Sigma-delta | $1/f_N$ per word | fixed rate | digital filter, high resolution |
+
 ## 8. Logic families, memory and programmable logic
 
 ## Logic families: figures of merit

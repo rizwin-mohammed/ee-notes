@@ -316,3 +316,17 @@ exports.dg_dac=(()=>{let b='';
  b+=T(650,190,'Vo = −Vref (b3/2 + b2/4 + b1/8 + b0/16)','tred','middle');
  b+=T(300,245,'each 2R leg switches to Vref (bit = 1) or ground (bit = 0)','','middle');
  return svg(900,262,b)})();
+
+exports.dg_place=(()=>{let b='';
+ b+=T(450,20,'Place value: each digit is worth digit × base^position','tacc','middle');
+ const row=(y,base,digs,name)=>{let s=T(40,y+18,name,'tacc','start');
+  digs.forEach((d,i)=>{const x=200+i*95,pos=3-i-(i>=4?0:0);const e=(i<4)?3-i:3-i;
+   s+=rect(x,y,80,30,'acc',.06)+T(x+40,y+21,d,'','middle')+T(x+40,y+46,base+'^'+e,'','middle')});
+  return s};
+ // binary 1011.101: exponents 3 2 1 0 . -1 -2 -3
+ const dg=['1','0','1','1','1','0','1'];
+ dg.forEach((d,i)=>{const x=60+i*110,e=3-i;b+=rect(x,50,80,34,'acc',.06)+T(x+40,73,d,'','middle')+T(x+40,104,'2^'+e,'','middle')+T(x+40,124,String(Math.pow(2,e)),'tred','middle')});
+ b+=T(60+4*110-15,80,'.','tacc','middle');
+ b+=T(450,165,'1011.101₂ = 8 + 0 + 2 + 1 + 0.5 + 0 + 0.125 = 11.625','tred','middle');
+ b+=T(450,195,'Binary ↔ octal ↔ hex: group 3 bits (octal) or 4 bits (hex) from the point outward','','middle');
+ return svg(900,215,b)})();

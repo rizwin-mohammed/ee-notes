@@ -23,6 +23,106 @@ Digital circuits keep only two levels, so noise smaller than the margin is wiped
 
 $r$'s complement $=r^n-N$. In $n$-bit two's complement the range is $-2^{n-1}$ to $2^{n-1}-1$. Overflow: carry into the sign bit differs from carry out. **Gray code:** $G_i=B_{i+1}\oplus B_i$. BCD addition: add 0110 when a digit exceeds 9. Excess-3 is self-complementing.
 
+### Number systems: the fundamentals
+
+{{fig:dg_place|Place value in binary: every digit is worth the digit times base to the power of its position.}}
+
+- A number system with **base** (radix) $r$ uses digits $0$ to $r-1$: binary $r=2$ (0,1), octal $r=8$ (0 to 7), decimal $r=10$, hex $r=16$ (0 to 9, A=10, B=11, C=12, D=13, E=14, F=15).
+- **Place value:** the digit in position $k$ (counting from 0 on the left of the point, and $-1,-2,\ldots$ to the right) is worth $d_k\,r^k$.
+- So $N=\sum d_kr^k$. This one line is the whole of base conversion; everything below is a quick way to apply it.
+- Binary, octal and hex fit together because $8=2^3$ and $16=2^4$: one octal digit is exactly 3 bits and one hex digit is exactly 4 bits.
+
+| Decimal | Binary | Octal | Hex |
+|---|---|---|---|
+| 0 | 0000 | 0 | 0 |
+| 5 | 0101 | 5 | 5 |
+| 8 | 1000 | 10 | 8 |
+| 10 | 1010 | 12 | A |
+| 15 | 1111 | 17 | F |
+| 16 | 10000 | 20 | 10 |
+
+:::derive Why repeated division gives the digits (decimal to base r)
+1. Write $N=d_nr^n+\cdots+d_1r+d_0$
+2. Divide by $r$: every term except $d_0$ has a factor $r$, so the remainder is $d_0$, the last digit
+3. The quotient is $d_nr^{n-1}+\cdots+d_1$; divide again and the remainder is $d_1$
+4. Repeat until the quotient is 0
+5. The remainders come out last digit first, so read them from bottom to top
+6. For a fraction, multiply by $r$ instead: the integer part that appears is the next digit, and only the fractional part is carried on ($0.d_{-1}d_{-2}\ldots\times r=d_{-1}.d_{-2}\ldots$)
+:::
+
+:::answer Binary to decimal: $1011.101_2$
+- **Reference:** $N=\sum d_kr^k$, $r=2$
+1. Integer part: $1\cdot2^3+0\cdot2^2+1\cdot2^1+1\cdot2^0=8+0+2+1=11$
+2. Fraction: $1\cdot2^{-1}+0\cdot2^{-2}+1\cdot2^{-3}=0.5+0+0.125=0.625$
+3. Total $=11.625_{10}$
+- **Check:** $11=1011_2$ and $0.625=5/8=0.101_2$ ✓
+:::
+
+:::answer Decimal to binary: $45.6875$
+- **Reference:** integer: divide by 2, read remainders upward; fraction: multiply by 2, read integer parts downward
+1. $45\div2=22$ r **1**
+2. $22\div2=11$ r **0**
+3. $11\div2=5$ r **1**
+4. $5\div2=2$ r **1**
+5. $2\div2=1$ r **0**
+6. $1\div2=0$ r **1**
+7. Read upward: $45=101101_2$
+8. $0.6875\times2=1.375$, digit **1**, keep $0.375$
+9. $0.375\times2=0.75$, digit **0**
+10. $0.75\times2=1.5$, digit **1**, keep $0.5$
+11. $0.5\times2=1.0$, digit **1**, done
+12. $45.6875=101101.1011_2$
+- **Check:** $32+8+4+1=45$ and $0.5+0.125+0.0625=0.6875$ ✓. A fraction like $0.1$ never ends in binary: it repeats
+:::
+
+:::answer Binary to octal and hex by grouping: $1101101.1011_2$
+- **Reference:** group 3 bits (octal) or 4 bits (hex), starting at the point and going outward; pad with zeros at the outer ends
+1. Octal: $001\ 101\ 101\ .\ 101\ 100$ (pad the integer part on the left, the fraction on the right)
+2. Read each group: $1,5,5\ .\ 5,4$, so $155.54_8$
+3. Hex: $0110\ 1101\ .\ 1011$
+4. Read each group: $6,D\ .\ B$, so $6D.B_{16}$
+- **Check:** decimal value $109.6875$; $1\cdot64+5\cdot8+5+5/8+4/64=109.6875$ ✓; $6\cdot16+13+11/16=109.6875$ ✓
+:::
+
+:::answer Hex and octal to decimal, and between them
+- **Reference:** $N=\sum d_kr^k$; to go octal to hex, pass through binary
+1. $2AF_{16}=2\cdot256+10\cdot16+15=512+160+15=687$
+2. Back: $687\div16=42$ r $15$ (F); $42\div16=2$ r $10$ (A); $2$ r $2$; read upward: $2AF$
+3. $745_8=7\cdot64+4\cdot8+5=448+32+5=485$
+4. $745_8=111\ 100\ 101_2=1\ 1110\ 0101_2=1E5_{16}$
+- **Check:** $1E5_{16}=256+14\cdot16+5=485$ ✓
+:::
+
+:::answer Find the unknown base (GATE style)
+- **Reference:** write each number by place value in base $r$ and equate
+1. $(121)_r=(36)_{10}$: $r^2+2r+1=36$
+2. $(r+1)^2=36$, so $r+1=6$ and $r=5$
+3. Second case: $(41)_r=29_{10}$: $4r+1=29$, $r=7$
+- **Check:** in base 5 the digits 0 to 4 allow the digit 2 ✓; in base 7 the digits 4 and 1 are allowed ✓
+:::
+
+:::answer Two's complement subtraction and overflow (8-bit and 4-bit)
+- **Reference:** $A-B=A+(\text{two's complement of }B)$; discard the carry out; overflow if the carry into the sign bit differs from the carry out
+1. $+13=00001101$; invert: $11110010$; add 1: $11110011$, which is $-13$
+2. $25-13$: $00011001+11110011=1\ 00001100$; drop the carry out
+3. Result $00001100=12$ ✓
+4. Overflow, 4 bits: $0101+0011=1000$ ($5+3=8$, but the range is $-8$ to $+7$)
+5. Carry into the sign bit $=1$, carry out $=0$, they differ, so **overflow**: two positives gave a negative
+- **Check:** adding two numbers of opposite sign can never overflow
+:::
+
+:::answer BCD, Gray and excess-3
+- **Reference:** BCD writes each decimal digit in 4 bits; if a 4-bit sum is above 9, add 0110 to skip the six unused codes
+1. $47_{10}$ in BCD: $0100\ 0111$
+2. BCD add $38+45$: low digit $1000+0101=1101$ (13, above 9), so add $0110$: $10011$, digit $0011$, carry 1
+3. High digit: $0011+0100+1=1000$
+4. Result $1000\ 0011=83$ ✓
+5. Binary to Gray, $1011$: $G_3=1$, $G_2=1\oplus0=1$, $G_1=0\oplus1=1$, $G_0=1\oplus1=0$, so $1110$
+6. Gray to binary, $1110$: $B_3=1$, $B_2=1\oplus1=0$, $B_1=0\oplus1=1$, $B_0=1\oplus0=1$, so $1011$ ✓
+7. Excess-3 of $6$: $6+3=9=1001$; of $3$: $0110$, which is the bit-inverse of $1001$, so it is self-complementing ($9-6=3$)
+- **Check:** only one bit changes between consecutive Gray codes, which is why it is used in encoders
+:::
+
 ### Representing signed numbers
 
 Positive numbers look the same in all three forms: a leading 0 and the magnitude.

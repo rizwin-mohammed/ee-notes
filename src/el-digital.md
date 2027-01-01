@@ -260,6 +260,26 @@ A **demultiplexer** routes one input to one of $2^n$ outputs; a decoder with its
 
 A **static-1 hazard** is a momentary 0 when one input changes and two different groups hand over. Cure: add the consensus term that overlaps them: $AB+\bar AC$ needs $BC$.
 
+### Worked: how a comparator is built
+
+:::derive 2-bit magnitude comparator, and cascading
+1. Let $x_i=\overline{A_i\oplus B_i}$ (1 when bit $i$ of both numbers is the same)
+2. Equal: every bit matches, $(A=B)=x_1x_0$
+3. Greater: the first differing bit from the top decides. Either the top bit decides, $A_1\bar B_1$, or the top bits tie and the next bit decides, $x_1A_0\bar B_0$
+4. $(A>B)=A_1\bar B_1+x_1A_0\bar B_0$, and $(A<B)=\bar A_1B_1+x_1\bar A_0B_0$
+5. Cascading (7485): a chip adds the lower stage's three results, used only when its own four bit pairs are all equal: $(A>B)_{out}=(A>B)_{own}+(A=B)_{own}\cdot(A>B)_{in}$
+6. The lowest chip gets $(A=B)_{in}=1$ and the other two inputs 0
+:::
+
+:::answer Compare $A=10_2$ with $B=01_2$
+- **Reference:** $(A>B)=A_1\bar B_1+x_1A_0\bar B_0$, $x_i=\overline{A_i\oplus B_i}$
+1. $A_1=1,A_0=0,B_1=0,B_0=1$
+2. $x_1=\overline{1\oplus0}=0$, so the top bits differ
+3. $A_1\bar B_1=1\cdot1=1$
+4. $(A>B)=1+0=1$
+- **Check:** $2>1$ ✓, and $(A=B)=x_1x_0=0$ ✓
+:::
+
 ### Multiplexers and decoders
 
 - $2^n:1$ MUX has $n$ select lines. Using only 2:1 MUXes needs $2^n-1$.

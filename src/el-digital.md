@@ -630,6 +630,111 @@ $t_{clk}\ge n\,t_{pd,FF}$ for ripple; synchronous: $t_{clk}\ge t_{pd,FF}+t_{logi
 - **Check:** a MOD-10 ring counter would need 10 flip-flops; Johnson needs 5
 :::
 
+### Worked examples: flip-flops, counters and registers
+
+Each example below first states the rule from the summary lines above, then works one number or one trace through it.
+
+:::answer D flip-flop: what does Q do for a given D sequence?
+- **Reference:** $Q^+=D$, sampled at the rising clock edge only; between edges $Q$ holds
+1. Clock edges 1 to 6, data present at each edge: $D=1,1,0,1,0,0$
+2. Edge 1: $Q=1$; edge 2: $Q=1$; edge 3: $Q=0$; edge 4: $Q=1$; edge 5: $Q=0$; edge 6: $Q=0$
+3. $Q$ is $D$ delayed by one clock period ($T$)
+4. A change in $D$ between two edges (a glitch) is ignored
+- **Check:** this delay of one clock is why a chain of D flip-flops is a shift register
+:::
+
+:::answer T flip-flop: divide by 2, and $n$ stages divide by $2^n$
+- **Reference:** $T=1$ gives $Q^+=\bar Q$, so $Q$ toggles once per clock edge; one full $Q$ cycle takes two clock cycles
+1. One stage: $f_Q=f/2$
+2. Two stages in cascade: $f/2/2=f/4$, and $n$ stages give $f/2^n$
+3. Clock a watch crystal $32768=2^{15}$ Hz to make 1 Hz: $n=\log_2 32768=15$ stages
+4. Check: $32768/2^{15}=1$ Hz ✓
+5. The output of each stage has 50 % duty cycle, because each half-cycle lasts one input period
+:::
+
+:::answer How many flip-flops for a MOD-$N$ counter, and how many states are unused?
+- **Reference:** flip-flops $n=\lceil\log_2N\rceil$, unused states $=2^n-N$
+1. MOD-6: $\lceil\log_26\rceil=3$, unused $8-6=2$
+2. MOD-10 (decade): $\lceil3.32\rceil=4$, unused $16-10=6$
+3. MOD-12: 4 flip-flops, unused $16-12=4$
+4. MOD-60: $\lceil5.9\rceil=6$, unused $64-60=4$
+5. MOD-100: $\lceil6.64\rceil=7$, unused $128-100=28$
+- **Check:** always round up, never down: 3 flip-flops only reach 8 states, so MOD-10 is impossible with 3
+:::
+
+:::answer Asynchronous MOD-6 counter (ripple counter with a reset gate)
+- **Reference:** a 3-bit ripple counter counts $0$ to $7$. To stop at 5, detect the first unwanted state $6=110$ and clear all flip-flops
+1. Sequence $Q_2Q_1Q_0$: $000,001,010,011,100,101$, then $110$
+2. Detect $110$ with a NAND of $Q_2$ and $Q_1$ (both are 1 only in states 6 and 7, and 6 comes first)
+3. The NAND output goes low and drives the asynchronous clear of every flip-flop
+4. The counter returns to $000$ at once, so state $110$ lasts only a few nanoseconds (a glitch)
+5. The output frequency is $f/6$
+- **Check:** MOD-10 the same way: 4 flip-flops, detect $1010$ with a NAND of $Q_3$ and $Q_1$, reset; output $f/10$
+- **Trap:** the reset state appears for a moment, so do not decode it as a valid count
+:::
+
+:::answer Ring counter with 4 flip-flops
+- **Reference:** the last output feeds the first input; MOD $=n$; states used $n$, unused $2^n-n$
+1. Preset to $1000$ (one flip-flop preset, the rest cleared)
+2. Sequence ($Q_0Q_1Q_2Q_3$): $1000\to0100\to0010\to0001\to1000$, MOD 4
+3. Unused states $2^4-4=12$
+4. Each output is high for one clock in four, so each output is $f/4$ with 25 % duty cycle
+5. It needs no decoding: each flip-flop output already is a one-hot state signal
+6. It is **not self-starting**: from $1100$ the pattern rotates as $0110\to0011\to1001\to1100$ and never reaches $1000$, so a preset is essential
+- **Check:** $n=4$ flip-flops give only 4 states, against 16 for a binary counter: a ring counter is wasteful but needs no gates
+:::
+
+:::answer Johnson counter with 4 flip-flops
+- **Reference:** the inverted last output feeds the first input; MOD $=2n$; unused $2^n-2n$; output frequency $f/2n$
+1. Start at $0000$; sequence ($Q_0Q_1Q_2Q_3$ shifting right): $0000\to1000\to1100\to1110\to1111\to0111\to0011\to0001\to0000$
+2. Eight states, so MOD $2\times4=8$
+3. Unused states $16-8=8$
+4. Each output is high for 4 clocks and low for 4, so each output is $f/8$ with **50 %** duty cycle
+5. Each state is decoded with one 2-input AND gate (adjacent states differ in a single bit, so the decoding has no glitches)
+6. Lock-out: the unused loop $0101\to0010\to1001\to0100\to1010\to1101\to0110\to1011\to0101$ never rejoins the main sequence, so a self-correcting feedback (or a reset) is needed
+- **Check:** 5 flip-flops give MOD-10, 10 states used and $32-10=22$ unused
+:::
+
+:::answer Maximum clock frequency: ripple against synchronous
+- **Reference:** ripple $f_{max}=1/(n\,t_{pd})$; synchronous $f_{max}=1/(t_{pd}+t_{gates}+t_{setup})$
+1. Data: $n=4$, $t_{pd}=10$ ns, gate delay $t_{gates}=8$ ns, $t_{setup}=2$ ns
+2. Ripple: $4\times10=40$ ns, so $f_{max}=25$ MHz
+3. Synchronous: $10+8+2=20$ ns, so $f_{max}=50$ MHz
+4. The synchronous counter is twice as fast because all flip-flops change together; only one $t_{pd}$ plus the gate delay matters
+- **Check:** doubling the bits to 8 makes the ripple counter $80$ ns ($12.5$ MHz), while the synchronous counter barely changes (a slightly larger gate delay)
+:::
+
+:::answer Cascaded counters multiply moduli
+- **Reference:** the overall MOD is the product of the stage moduli; the output frequency is $f/\text{MOD}$
+1. MOD-5 followed by MOD-2: $5\times2=10$, a decade counter
+2. Seconds counter: MOD-10 followed by MOD-6 gives MOD-60; a 1 Hz input gives one output pulse per minute
+3. Frequency divider: 1 MHz to 1 Hz needs a division of $10^6$, which is six MOD-10 counters in cascade
+4. Clock: seconds MOD-60, minutes MOD-60, hours MOD-12 or MOD-24; the divisions are $60$, $60\times60=3600$ and $3600\times12=43200$
+- **Check:** the modulus is not the sum: MOD-5 then MOD-2 is $5\times2=10$, not 7
+:::
+
+:::answer Synchronous MOD-3 counter with D flip-flops (self-starting check)
+- **Reference:** for a D flip-flop, $D=Q^+$; draw the table of present state against next state, including the unused state
+1. Sequence ($Q_1Q_0$): $00\to01\to10\to00$; unused state $11$
+2. Table: $00\to01$, $01\to10$, $10\to00$, and choose $11\to10$ (so it enters the cycle)
+3. $D_1$ is 1 for present states $01$ and $11$: $D_1=Q_0$
+4. $D_0$ is 1 only for present state $00$: $D_0=\bar Q_1\bar Q_0$
+5. From $11$: $D_1=1,D_0=0$, next state $10$, which is in the cycle
+- **Check:** without a choice for the unused state, a noise pulse could lock the counter in $11$; always assign unused states to enter the main sequence
+:::
+
+:::answer Shift registers: SISO, SIPO, PISO, PIPO, and shift as $\times2$ and $\div2$
+- **Reference:** SISO total $2N-1$ clocks (load $N$, read $N-1$ more); SIPO $N$ to load, read at once; PISO 1 to load, $N-1$ to read; PIPO 1
+1. Load $1011$ into a 4-bit SISO (first bit 1, then 0, 1, 1). State $Q_0Q_1Q_2Q_3$ after each clock: $1000$, $0100$, $1010$, $1101$
+2. After clock 4 the first bit is at $Q_3$ (the output); three more clocks (with $D_{in}=0$) give $0110$, $0011$, $0001$
+3. Output sequence at $Q_3$ on clocks 4 to 7: $1,0,1,1$; total $4+3=7=2N-1$ clocks ✓
+4. SIPO: after 4 clocks, read all four outputs at once: zero extra clocks
+5. PISO: one load pulse puts all $N$ bits in; the first bit is already at the output, then $N-1=3$ shifts bring out the rest
+6. Arithmetic: shifting an 8-bit unsigned number left by one bit doubles it, shifting right halves it: $10110100_2=180$; right shift gives $01011010_2=90$ ✓; left shift of $0101_2$ gives $1010_2$, so $5\to10$
+7. Right shift of a **signed** number repeats the sign bit (arithmetic shift), or $-4\to-2$ would become a large positive number
+- **Check:** shifting left multiplies by 2 only if no 1 is lost off the end (overflow)
+:::
+
 ## 7. Data converters
 
 $$\text{DAC step}=\frac{V_{ref}}{2^n-1}\ \text{(full scale at all ones)},\qquad V_o=\text{step}\times\text{code},\qquad\%\text{resolution}=\frac{100}{2^n-1}$$
